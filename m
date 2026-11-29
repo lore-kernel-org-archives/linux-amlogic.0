@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A181606A31C
-	for <linux-amlogic@archiver.kernel.org>; Sun, 29 Nov 2026 07:30:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20526606A31C
+	for <linux-amlogic@archiver.kernel.org>; Sun, 29 Nov 2026 07:31:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=SIwtiqXN;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NSGCeBpQ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=h6FvQTcd;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V0x8JZhj
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
@@ -14,90 +14,88 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:Subject:Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=zqwKM9yiyNZw7OrhpyL60t9T/pJBcb147l6SFpKTx1I=; b=SIwtiqXNns+WSIKh0nlREbA44Q
-	CKlmg5RjIW+u+YXW9Y0qvnlrMru99tjT9aN4O1sdesYMjBeNzoHOuLDS2jRN3hPKIM41WgMAbFkte
-	/EjQXtfW/OdXfR0+6MLOeDfrjlsCnGsOqFAzzBnTpdO6UqzzbE7mGyNnICizTTEBoViRLBVHcckBL
-	SQy7f9w9nTjRYNpSEQfU5P3RIxPtuxm6OS9urjClPnjhfJBiiDCkSJTx0pg3QPFRFnGgBBEo7yERh
-	a1/XLhH6hlAgAX1i7tNi4YNErSjGv6o63hIoH1Fq1V3KyMjnPRnmJtwO3J2FOKOp3I0ReahU4OUL2
-	u3pWYgrg==;
+	bh=kRQY/6wmHdxGq/SNfuEWRwv5VmNu4vUxrz0Al+Pm5PY=; b=h6FvQTcdfxqgkFQI1KK++1OP7K
+	107NnBAOd7KG5D9MyL4gbkB9rCFF0hEQgZaptJFLIeUo5aVscn9PCYjqvfnoS24dtdxfF2vuj/+wo
+	mOcpTXM9edf2PE1f4CTF7hHj//q19AkPsd1GWOEvfjLtoOlNc1h0DO+aUGe8AYcAJLA/b/i4HWsi5
+	FNR5SQo4sqXzNdd8xUxPxCJv0z5fnGK0HhAXU81EiLjoM5nbgFG0VrRvNnRW0dUHJKceHSTfSQf7U
+	zB24P5cQ3YqT8UmOW8ZjCO/MCZJZ3YV2a/UmzVf9wW1TqH0V8XYLXUxo5eu2AJXljvPc4N79FOxRn
+	whxaKvGg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXZN5-00000001ezO-0snL;
-	Sun, 29 Nov 2026 07:30:51 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xXZNV-00000001f3s-1dyD;
+	Sun, 29 Nov 2026 07:31:17 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXZN4-00000001ezC-02C2;
-	Sun, 29 Nov 2026 07:30:50 +0000
+	id 1xXZNT-00000001f3b-25Q2
+	for linux-amlogic@lists.infradead.org;
+	Sun, 29 Nov 2026 07:31:15 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id ABC304397E;
-	Sun, 29 Nov 2026 07:30:49 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 33B5A434B1;
+	Sun, 29 Nov 2026 07:31:15 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1795937449;
-	b=gKgpGBy3AUsS542GKl0CZJ5ugMXYk4TvcCvOQn2D1LL6nz+FL/hX41oHUsXadXUAG3vz
-	 loqKAHiFK6XJTxwrMCCk1JRc4pdq7rfgpaDN7t4dorBPH2ES3WXG8y93USYLWl6MMAu/h
-	 oW2q45UusF5tsJ1PHG2dcQjOFrMpWzAMx0KlAUxi1OCDeZtUQjuWVHhJm8HTLgrtDdSyt
-	 SW6DuyKDCWBEijSKGpJt62onEyIOMVP0Yz1H193YXIYcfTL5vKYv7Q1q0rZAzCniKFVti
-	 kqiKVMJw3KLK7nR67t/gXhelbCxLB8wog+KlzSrvN4JaiLYQAjlfSryx6oOj17m+EdA==
+	t=1795937475;
+	b=K0yGJUe32FMS3/febkIHdxqnxFr+BrVyqLSxVzy3hLk+7hiFH3huIcpbnYkWqpE0bcVT
+	 Cc3kiMeLCYDst9M8VPqLMvy+wTenuIYGQCyruwQj1heBSC3y9u4ZSp92YzQSfUldZJwQU
+	 y8BqiduRuOeus7BZKjVyJLleL/D+WcxRQTMq2igssTjkQxbdNrZHMv2nQNh5w0P3iL78A
+	 S/y0C/6Ayg95/8PKHoTdWOI2twP+h+1KErqHpVKZNv7yVTz8V0ZPPb+O7cl8ajxBQypOx
+	 LUCz+uL/nyGmc0B6HjYb4i71uBCpBZdhAsxstDjWemWvtmLFlxzJCNlELAsU7PggWJQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1795937449;
+	c=relaxed/relaxed; t=1795937475;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=fnLOBr4qzMBQWeyb+UdSem2kjA7ty3e08QSO6rv6dZU=;
-	b=bjTCkzVNJpOv/lE3sxmmEsoPtMIBPTOUZh5oFHATDEC+ZuYi2bwc0AzpGBwxY5L2Q+BQ
-	 kpDwzcHFbfyhvYnWDbm89TN3icJE6e0fMhEH2rKPgHTwvsK8Caokyyul8BMQvhOPgxHnv
-	 VBryc60DEpnOby4eD0Z7bZVgjZYuyrLylIaUepQvLQ4l6bvplGrz7SHDIw3ynwJvEWD/Z
-	 KeLU85Hj27McoZGQkN7kS6pf6rYc8uiMm9gKYkSH8M4oa2CAZJ6NBTwWMX/4UjDFz+u7v
-	 1PrclYnbXOFuQS1cnd27SYCVZMt/3qJxAuK7OkbCbWivYNK+9qMpVPcL4zys0PB81aw==
+	bh=1EwG0xfUr0pj/ZjxXTbZP1AhMyVLHcP7ztavaQTk6Zs=;
+	b=b9khFDyIZ5RI4nrZuy1o3Tx1CaqPm6uKiDZI1iFGYJKpEQ4lJYuiOC/Y2KeLkaAHiBUq
+	 NzVgHTfqPpHqjLcsA/aXlTIe67UYu150kGOAIZ6Rz2ge0qgt8qsncCTWZKWF0K31Ixrrf
+	 +ToWsZilWF4hw+BuSr1AdBgiT9WsHZjXjO0SRCUYvIoU8CdKq1rK+KAVGpDfrxUGhr8e2
+	 /O1obL+oifBeMMB6dO5ccf71QFpUKi2EBZRE2JoYgqGxPU5r5Q/48mFVuOpkqYEx9/Own
+	 Y23L0xu5xOaBtUFGfG/VGi4mP8lzQOvrzxKxsb62cRtREJfaM/SS6nW2vwhkt7xbmhg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 85D921F00924;
-	Sun, 29 Nov 2026 07:30:46 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id D737A1F0089A;
+	Sun, 29 Nov 2026 07:31:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1795937449;
-	bh=fnLOBr4qzMBQWeyb+UdSem2kjA7ty3e08QSO6rv6dZU=;
+	s=k20260515; t=1795937475;
+	bh=1EwG0xfUr0pj/ZjxXTbZP1AhMyVLHcP7ztavaQTk6Zs=;
 	h=From:Date:Subject:To:Cc:Reply-To;
-	b=NSGCeBpQcrRdGfg/6d6ltx7klK6daw57nm3deq00PRJ5SSvpa2Kc7X3ZeKO5TYYhf
-	 aqrhnoguHo+/OKNrxMeNJ64AyG9sDvrUB7NPaS90g+KzouC3zf/3ylmXbvi8YTUJCI
-	 6Ozt2ltiW9wYCtCuVR5PYmPtknfg3rO7PYwWOVweP0gAx9+kHXzmNORJroPFPi1eAH
-	 W0rEo20P84F2jpuERJJDolZxgQY1Ku9rvFfrh5zW8bUIahg+FRZsEkzRiu/8yXSdjQ
-	 ljKM+RPAQKl4TN7nLxOBHak8qjWyY3bidjFjd752e7P/0SJ3bIr6qZapnoW5dRhxhe
-	 ty+04/0Q251ug==
+	b=V0x8JZhj1vvslsW+Rc9pfSsC1dKuQ5ZNhxCP6fo35W7fSyB5GgOleRIa3H+OoHtdJ
+	 f8hHKMlpeZuLZJNn+PdUSZGjzxoxFAnVVbQyYGJkTH/Tr+46dY9zvkuZ7YMFm6fKbp
+	 py0KXJ6E84o3FSKzb6Xn3rkYh3eN0ZvQ8LKZfnV4h45Hw2xgij7Mci63ecHz0rQZ9s
+	 zdHeViJB8Pscvg12HIuC+/J71fllSeCrMRYZP9PdIkYsQUcCEBOTvJ6K1AmitMpF4Y
+	 OpbVLQ/lD0K1DqoMIACBgtyo5lpJZkqsucPKn7aW42jFn1TC2a4ZJPDSHnzSl6hG11
+	 qW2pjqwhekD1Q==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 13A2A4E390;
-	Sun, 29 Nov 2026 07:30:46 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 633E54E390;
+	Sun, 29 Nov 2026 07:31:10 +0000 (UTC)
 From: Arina Kharlamova via B4 Relay <devnull+arina.kharlamova.mbzuai.ac.ae@kernel.org>
-Date: Sun, 29 Nov 2026 11:30:44 +0400
-Subject: [PATCH] usb: dwc3: meson-g12a: disable the OTG ID interrupt at
- unbind
+Date: Sun, 29 Nov 2026 11:31:09 +0400
+Subject: [PATCH] thermal/drivers/amlogic: Disable the sensor after the zone
+ is gone
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261129-s2p-d88-v1-1-8cdfa0ca7bf8@mbzuai.ac.ae>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMyw5AMBCF4VeRWWvSS1LlVcSCGowF0kEkjXdXL
- L/kPycCYyBkqLIIAU9iWpcElWfgp3YZUVCfDFpqq5QuBetN9M6JVhlbDEZKlA5SvQUc6Pqe6uY
- 3H92Mfn/ncN8PsTpyFGsAAAA=
-X-Change-ID: 20261129-s2p-d88-a1367f300e08
-To: Thinh Nguyen <Thinh.Nguyen@synopsys.com>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Neil Armstrong <neil.armstrong@linaro.org>, 
- Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
- Felipe Balbi <felipe.balbi@linux.intel.com>
-Cc: linux-usb@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-amlogic@lists.infradead.org, 
+Message-Id: <20261129-s2p-d95-v1-1-3618c6d48854@mbzuai.ac.ae>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQ5AMBCF4avIrDXRSqV1FbEoHYwF0kEk0rsrl
+ l/yv3cDYyBkqLMbAp7EtC4JMs+gn9wyoiCfDKpQlZTKClab8FYLaQc0pTFeuwpSvQUc6PqemvY
+ 3H92M/f7OIcYH1xYDhGsAAAA=
+X-Change-ID: 20261129-s2p-d95-19fe8388d5a6
+To: Guillaume La Roque <glaroque@baylibre.com>, 
+ "Rafael J. Wysocki" <rafael@kernel.org>, 
+ Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
+ Lukasz Luba <lukasz.luba@arm.com>, Amit Kucheria <amit.kucheria@linaro.org>
+Cc: linux-pm@vger.kernel.org, linux-amlogic@lists.infradead.org, 
  Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1795937445; l=2009;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1795937469; l=2821;
  i=arina.kharlamova@mbzuai.ac.ae; s=20261123; h=from:subject:message-id;
- bh=dZQTfd0ENmE8zZuYo6NS8naSA85CDEX7IkTIpQamUZI=;
- b=iVjNK0Fc9wSyJSSyqo+HwybXquACvCP3hjYWI73e1x+L3FXXgqh2AYWhC3aLS2RARMI+oodZ9
- v5pI8xA5by5DDPk4ykitx+Mjlczh7J0ecPeEz09a3iHykqQtIcJn/Ii
+ bh=ilu4f67cwd67PEIeQR4BuPXRB7qhgkfhzQEYZFGdePg=;
+ b=ey6wm5E4NvGwrt17e9KTvvlYxKYN6aEIIrNzrhqMmETp1wP5xqlsVRJZqGUmdjqluP+jInTYt
+ k2IBgqC/hSkDoNK6btSjMTAUmusmWxJZ+sJi3GUYCLwUsFMrbUMAJo1
 X-Developer-Key: i=arina.kharlamova@mbzuai.ac.ae; a=ed25519;
  pk=DzQWwMpUtJvSDuzprqvRdbrC72n4Sq8dW6cq3NRt2Mk=
 X-Endpoint-Received: by B4 Relay for arina.kharlamova@mbzuai.ac.ae/20261123
@@ -125,60 +123,87 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 
-The OTG ID interrupt is requested with devm and is only freed after
-dwc3_meson_g12a_remove() returns, but remove() already powers off and
-exits the PHYs and disables the glue clocks. An ID pin change in that
-window runs dwc3_meson_g12a_irq_thread(), which switches the PHY mode
-on PHYs that were exited and writes the glue registers with the clocks
-off.
+The thermal zone is registered with devm_thermal_of_zone_register(),
+so it is unregistered only after amlogic_thermal_remove() has run. The
+remove callback disables the sensor and its clocks, and until the
+devres release a polling or sysfs temperature read accesses the sensor
+registers with the clocks off.
 
-Keep the interrupt number and disable the interrupt at the start of
-remove().
+Enable the sensor before the zone is registered and disable it from a
+devm action, so that the zone is unregistered first. This also means
+the first temperature read at registration sees an enabled sensor.
 
-Fixes: f90db10779ad ("usb: dwc3: meson-g12a: Add support for IRQ based OTG switching")
+Fixes: 421eda108e6c ("thermal: amlogic: Add thermal driver to support G12 SoCs")
 Signed-off-by: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 ---
 Found by checks derived from the spec2patch kernel API specifications,
 with the help of an AI coding assistant (Claude); I reviewed the
 analysis and the fix.
 ---
- drivers/usb/dwc3/dwc3-meson-g12a.c | 5 +++++
- 1 file changed, 5 insertions(+)
+ drivers/thermal/amlogic_thermal.c | 25 ++++++++++++++-----------
+ 1 file changed, 14 insertions(+), 11 deletions(-)
 
-diff --git a/drivers/usb/dwc3/dwc3-meson-g12a.c b/drivers/usb/dwc3/dwc3-meson-g12a.c
-index ca07e813fd64..e05923cb94d9 100644
---- a/drivers/usb/dwc3/dwc3-meson-g12a.c
-+++ b/drivers/usb/dwc3/dwc3-meson-g12a.c
-@@ -255,6 +255,7 @@ struct dwc3_meson_g12a {
- 	struct phy		*phys[PHY_COUNT];
- 	enum usb_dr_mode	otg_mode;
- 	enum phy_mode		otg_phy_mode;
-+	int			otg_irq;
- 	unsigned int		usb2_ports;
- 	unsigned int		usb3_ports;
- 	struct regulator	*vbus;
-@@ -596,6 +597,7 @@ static int dwc3_meson_g12a_otg_init(struct platform_device *pdev,
- 						IRQF_ONESHOT, pdev->name, priv);
- 		if (ret)
- 			return ret;
-+		priv->otg_irq = irq;
- 	}
+diff --git a/drivers/thermal/amlogic_thermal.c b/drivers/thermal/amlogic_thermal.c
+index 5f2565d02829..8971c5304e5d 100644
+--- a/drivers/thermal/amlogic_thermal.c
++++ b/drivers/thermal/amlogic_thermal.c
+@@ -160,6 +160,11 @@ static void amlogic_thermal_disable(struct amlogic_thermal *data)
+ 	clk_bulk_disable_unprepare(data->num_clks, data->clks);
+ }
  
- 	/* Setup OTG mode corresponding to the ID pin */
-@@ -835,6 +837,9 @@ static void dwc3_meson_g12a_remove(struct platform_device *pdev)
- 	struct device *dev = &pdev->dev;
- 	int i;
- 
-+	if (priv->otg_irq)
-+		disable_irq(priv->otg_irq);
++static void amlogic_thermal_disable_action(void *data)
++{
++	amlogic_thermal_disable(data);
++}
 +
- 	usb_role_switch_unregister(priv->role_switch);
+ static int amlogic_thermal_get_temp(struct thermal_zone_device *tz, int *temp)
+ {
+ 	unsigned int tval;
+@@ -336,6 +341,14 @@ static int amlogic_thermal_probe(struct platform_device *pdev)
+ 	if (ret)
+ 		return ret;
  
- 	put_device(priv->switch_desc.udc);
++	ret = amlogic_thermal_enable(pdata);
++	if (ret)
++		return ret;
++
++	ret = devm_add_action_or_reset(dev, amlogic_thermal_disable_action, pdata);
++	if (ret)
++		return ret;
++
+ 	pdata->tzd = devm_thermal_of_zone_register(&pdev->dev,
+ 						   0,
+ 						   pdata,
+@@ -348,16 +361,7 @@ static int amlogic_thermal_probe(struct platform_device *pdev)
+ 
+ 	devm_thermal_add_hwmon_sysfs(&pdev->dev, pdata->tzd);
+ 
+-	ret = amlogic_thermal_enable(pdata);
+-
+-	return ret;
+-}
+-
+-static void amlogic_thermal_remove(struct platform_device *pdev)
+-{
+-	struct amlogic_thermal *data = platform_get_drvdata(pdev);
+-
+-	amlogic_thermal_disable(data);
++	return 0;
+ }
+ 
+ static int amlogic_thermal_suspend(struct device *dev)
+@@ -387,7 +391,6 @@ static struct platform_driver amlogic_thermal_driver = {
+ 		.of_match_table = of_amlogic_thermal_match,
+ 	},
+ 	.probe = amlogic_thermal_probe,
+-	.remove = amlogic_thermal_remove,
+ };
+ 
+ module_platform_driver(amlogic_thermal_driver);
 
 ---
 base-commit: 25faec9ce61c01fb45abf812a222c5b43c3cd5c5
-change-id: 20261129-s2p-d88-a1367f300e08
+change-id: 20261129-s2p-d95-19fe8388d5a6
 
 Best regards,
 --  
