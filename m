@@ -2,62 +2,107 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7C58606A31C
-	for <linux-amlogic@archiver.kernel.org>; Sat, 28 Nov 2026 09:56:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A181606A31C
+	for <linux-amlogic@archiver.kernel.org>; Sun, 29 Nov 2026 07:30:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=KkLMUSiK;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=fX7dszdI
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=SIwtiqXN;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NSGCeBpQ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:List-Subscribe:List-Help:
-	List-Post:List-Archive:List-Unsubscribe:List-Id:Message-ID:Date:References:
-	In-Reply-To:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
+	List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:Message-Id:MIME-Version
+	:Subject:Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=hRSkD0Ul8g0wI+BziCPPnrxftXvrsMGT7yXJQP0uIk4=; b=KkLMUSiKtixYW6SyWcoRnI2SP3
-	C1fp32XI9ZYYVETW6WvCpdeif3L/+Jv33onjm258kGjcAw2zeQQTlMx4iSBAe9lgrjuT9NYzYxapU
-	q+uoZC6cE1dTla7FlNhOWUIxp+MeP7R77uOtPZBiMGmoj+4jfHfFBVWgq8lTwYWXuPhYWQzrBjQNB
-	Sxcf+p1QYTPyJeu+r8f/HAXuv5edxhIvHRivD8zCR0Svtt6kiYVD+uub4R1F3DJnffn0vRcWWcOcL
-	em1khi2YMrcV14lqtR9+YIuqqp1Wbebqfr8ioLiPwhGY/306LlBHjW8FwOjweAC6jFjQTM6z/PcG0
-	nymNepSg==;
+	bh=zqwKM9yiyNZw7OrhpyL60t9T/pJBcb147l6SFpKTx1I=; b=SIwtiqXNns+WSIKh0nlREbA44Q
+	CKlmg5RjIW+u+YXW9Y0qvnlrMru99tjT9aN4O1sdesYMjBeNzoHOuLDS2jRN3hPKIM41WgMAbFkte
+	/EjQXtfW/OdXfR0+6MLOeDfrjlsCnGsOqFAzzBnTpdO6UqzzbE7mGyNnICizTTEBoViRLBVHcckBL
+	SQy7f9w9nTjRYNpSEQfU5P3RIxPtuxm6OS9urjClPnjhfJBiiDCkSJTx0pg3QPFRFnGgBBEo7yERh
+	a1/XLhH6hlAgAX1i7tNi4YNErSjGv6o63hIoH1Fq1V3KyMjnPRnmJtwO3J2FOKOp3I0ReahU4OUL2
+	u3pWYgrg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXFAr-00000000ec2-0qZ6;
-	Sat, 28 Nov 2026 09:56:53 +0000
-Received: from mail-m49197.qiye.163.com ([45.254.49.197])
+	id 1xXZN5-00000001ezO-0snL;
+	Sun, 29 Nov 2026 07:30:51 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXFAn-00000000ebd-3PQ9
-	for linux-amlogic@lists.infradead.org;
-	Sat, 28 Nov 2026 09:56:51 +0000
-Received: from [127.0.1.1] (unknown [223.80.110.101])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 5655966b2;
-	Sat, 28 Nov 2026 17:56:41 +0800 (GMT+08:00)
-From: Tian Xuechen <202300460064@mail.sdu.edu.cn>
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-amlogic@lists.infradead.org
-Subject: Re: [PATCH 1/2] pmdomain: amlogic: Tear down EE domains and their OF
- provider
-In-Reply-To: <sashiko-outbox-237266@kernel.org>
-References: <20261127113326.390398-1-202300460064@mail.sdu.edu.cn>
- <20261127113326.390398-2-202300460064@mail.sdu.edu.cn>
- <sashiko-outbox-237266@kernel.org>
-Date: Sat, 28 Nov 2026 17:56:40 +0800
-Message-ID: <179585980075.840297.8016707396281840480@mail.sdu.edu.cn>
-X-HM-Tid: 0aa22195e3fa03a2kunme507d62a3c9357
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaTBgfVkNKQk5DTE4aQ0NMT1YeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJSUhVQ0tVSkpLVUpLSllXWRYaDxIVHRRZQVlPS0hVSktISk
-	hNSlVKS0tVSkJLS1kG
-DKIM-Signature: a=rsa-sha256;
-	b=fX7dszdIv9QxPfnpPGK1zGd5HbWsbil6DObSWcn7nqI0KbNbzXSIBniJBEGs3ydE9c7Jg8qrsa60XZIxhPbZiaKIS6BVgzkUIgVFsnY1saBdb3MipthEhwyV2W9ChGBghvw4F4swR/ieqARAYJdE1H9lta27W5RO2QOb91nXgKM=; s=default; c=relaxed/relaxed; d=mail.sdu.edu.cn; v=1;
-	bh=ZiWaDkpxdLe/Gp4v7YP0CnYgxICRo8a577hfB5pINcY=;
-	h=date:mime-version:subject:message-id:from;
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261128_015650_323074_8C741FBC 
-X-CRM114-Status: UNSURE (   2.56  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.1 (--)
+	id 1xXZN4-00000001ezC-02C2;
+	Sun, 29 Nov 2026 07:30:50 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id ABC304397E;
+	Sun, 29 Nov 2026 07:30:49 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1795937449;
+	b=gKgpGBy3AUsS542GKl0CZJ5ugMXYk4TvcCvOQn2D1LL6nz+FL/hX41oHUsXadXUAG3vz
+	 loqKAHiFK6XJTxwrMCCk1JRc4pdq7rfgpaDN7t4dorBPH2ES3WXG8y93USYLWl6MMAu/h
+	 oW2q45UusF5tsJ1PHG2dcQjOFrMpWzAMx0KlAUxi1OCDeZtUQjuWVHhJm8HTLgrtDdSyt
+	 SW6DuyKDCWBEijSKGpJt62onEyIOMVP0Yz1H193YXIYcfTL5vKYv7Q1q0rZAzCniKFVti
+	 kqiKVMJw3KLK7nR67t/gXhelbCxLB8wog+KlzSrvN4JaiLYQAjlfSryx6oOj17m+EdA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1795937449;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=fnLOBr4qzMBQWeyb+UdSem2kjA7ty3e08QSO6rv6dZU=;
+	b=bjTCkzVNJpOv/lE3sxmmEsoPtMIBPTOUZh5oFHATDEC+ZuYi2bwc0AzpGBwxY5L2Q+BQ
+	 kpDwzcHFbfyhvYnWDbm89TN3icJE6e0fMhEH2rKPgHTwvsK8Caokyyul8BMQvhOPgxHnv
+	 VBryc60DEpnOby4eD0Z7bZVgjZYuyrLylIaUepQvLQ4l6bvplGrz7SHDIw3ynwJvEWD/Z
+	 KeLU85Hj27McoZGQkN7kS6pf6rYc8uiMm9gKYkSH8M4oa2CAZJ6NBTwWMX/4UjDFz+u7v
+	 1PrclYnbXOFuQS1cnd27SYCVZMt/3qJxAuK7OkbCbWivYNK+9qMpVPcL4zys0PB81aw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 85D921F00924;
+	Sun, 29 Nov 2026 07:30:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1795937449;
+	bh=fnLOBr4qzMBQWeyb+UdSem2kjA7ty3e08QSO6rv6dZU=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=NSGCeBpQcrRdGfg/6d6ltx7klK6daw57nm3deq00PRJ5SSvpa2Kc7X3ZeKO5TYYhf
+	 aqrhnoguHo+/OKNrxMeNJ64AyG9sDvrUB7NPaS90g+KzouC3zf/3ylmXbvi8YTUJCI
+	 6Ozt2ltiW9wYCtCuVR5PYmPtknfg3rO7PYwWOVweP0gAx9+kHXzmNORJroPFPi1eAH
+	 W0rEo20P84F2jpuERJJDolZxgQY1Ku9rvFfrh5zW8bUIahg+FRZsEkzRiu/8yXSdjQ
+	 ljKM+RPAQKl4TN7nLxOBHak8qjWyY3bidjFjd752e7P/0SJ3bIr6qZapnoW5dRhxhe
+	 ty+04/0Q251ug==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 13A2A4E390;
+	Sun, 29 Nov 2026 07:30:46 +0000 (UTC)
+From: Arina Kharlamova via B4 Relay <devnull+arina.kharlamova.mbzuai.ac.ae@kernel.org>
+Date: Sun, 29 Nov 2026 11:30:44 +0400
+Subject: [PATCH] usb: dwc3: meson-g12a: disable the OTG ID interrupt at
+ unbind
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Message-Id: <20261129-s2p-d88-v1-1-8cdfa0ca7bf8@mbzuai.ac.ae>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMyw5AMBCF4VeRWWvSS1LlVcSCGowF0kEkjXdXL
+ L/kPycCYyBkqLIIAU9iWpcElWfgp3YZUVCfDFpqq5QuBetN9M6JVhlbDEZKlA5SvQUc6Pqe6uY
+ 3H92Mfn/ncN8PsTpyFGsAAAA=
+X-Change-ID: 20261129-s2p-d88-a1367f300e08
+To: Thinh Nguyen <Thinh.Nguyen@synopsys.com>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, 
+ Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
+ Felipe Balbi <felipe.balbi@linux.intel.com>
+Cc: linux-usb@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-amlogic@lists.infradead.org, 
+ Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1795937445; l=2009;
+ i=arina.kharlamova@mbzuai.ac.ae; s=20261123; h=from:subject:message-id;
+ bh=dZQTfd0ENmE8zZuYo6NS8naSA85CDEX7IkTIpQamUZI=;
+ b=iVjNK0Fc9wSyJSSyqo+HwybXquACvCP3hjYWI73e1x+L3FXXgqh2AYWhC3aLS2RARMI+oodZ9
+ v5pI8xA5by5DDPk4ykitx+Mjlczh7J0ecPeEz09a3iHykqQtIcJn/Ii
+X-Developer-Key: i=arina.kharlamova@mbzuai.ac.ae; a=ed25519;
+ pk=DzQWwMpUtJvSDuzprqvRdbrC72n4Sq8dW6cq3NRt2Mk=
+X-Endpoint-Received: by B4 Relay for arina.kharlamova@mbzuai.ac.ae/20261123
+ with auth_id=1625
+X-Original-From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 X-BeenThere: linux-amlogic@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -67,32 +112,79 @@ List-Post: <mailto:linux-amlogic@lists.infradead.org>
 List-Help: <mailto:linux-amlogic-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-amlogic>,
  <mailto:linux-amlogic-request@lists.infradead.org?subject=subscribe>
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
+Reply-To: arina.kharlamova@mbzuai.ac.ae
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-amlogic" <linux-amlogic-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-3.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FROM_LOCAL_DIGITS,FROM_LOCAL_HEX,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi all,
+From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
 
-During probe, the driver takes clock references for a VPU that is
-already powered on. Dropping the last reference can turn off its
-clocks. Should the driver keep those clocks running if probe fails?
+The OTG ID interrupt is requested with devm and is only freed after
+dwc3_meson_g12a_remove() returns, but remove() already powers off and
+exits the PHYs and disables the glue clocks. An ID pin change in that
+window runs dwc3_meson_g12a_irq_thread(), which switches the PHY mode
+on PHYs that were exited and writes the glue registers with the clocks
+off.
 
-If we can release the references, I would do so if pm_genpd_init()
-fails, or after pm_genpd_remove() succeeds for a registered domain.
+Keep the interrupt number and disable the interrupt at the start of
+remove().
 
-Should the clocks stay on during normal unbind? Can the driver rely
-on all consumers detaching before pm_genpd_remove() runs?
+Fixes: f90db10779ad ("usb: dwc3: meson-g12a: Add support for IRQ based OTG switching")
+Signed-off-by: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+---
+Found by checks derived from the spec2patch kernel API specifications,
+with the help of an AI coding assistant (Claude); I reviewed the
+analysis and the fix.
+---
+ drivers/usb/dwc3/dwc3-meson-g12a.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-Thanks,
-Tian
+diff --git a/drivers/usb/dwc3/dwc3-meson-g12a.c b/drivers/usb/dwc3/dwc3-meson-g12a.c
+index ca07e813fd64..e05923cb94d9 100644
+--- a/drivers/usb/dwc3/dwc3-meson-g12a.c
++++ b/drivers/usb/dwc3/dwc3-meson-g12a.c
+@@ -255,6 +255,7 @@ struct dwc3_meson_g12a {
+ 	struct phy		*phys[PHY_COUNT];
+ 	enum usb_dr_mode	otg_mode;
+ 	enum phy_mode		otg_phy_mode;
++	int			otg_irq;
+ 	unsigned int		usb2_ports;
+ 	unsigned int		usb3_ports;
+ 	struct regulator	*vbus;
+@@ -596,6 +597,7 @@ static int dwc3_meson_g12a_otg_init(struct platform_device *pdev,
+ 						IRQF_ONESHOT, pdev->name, priv);
+ 		if (ret)
+ 			return ret;
++		priv->otg_irq = irq;
+ 	}
+ 
+ 	/* Setup OTG mode corresponding to the ID pin */
+@@ -835,6 +837,9 @@ static void dwc3_meson_g12a_remove(struct platform_device *pdev)
+ 	struct device *dev = &pdev->dev;
+ 	int i;
+ 
++	if (priv->otg_irq)
++		disable_irq(priv->otg_irq);
++
+ 	usb_role_switch_unregister(priv->role_switch);
+ 
+ 	put_device(priv->switch_desc.udc);
+
+---
+base-commit: 25faec9ce61c01fb45abf812a222c5b43c3cd5c5
+change-id: 20261129-s2p-d88-a1367f300e08
+
+Best regards,
+--  
+Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+
+
 
 _______________________________________________
 linux-amlogic mailing list
