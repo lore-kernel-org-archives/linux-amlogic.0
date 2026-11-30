@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BD73606A31C
-	for <linux-amlogic@archiver.kernel.org>; Mon, 30 Nov 2026 08:37:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AC51606A31C
+	for <linux-amlogic@archiver.kernel.org>; Mon, 30 Nov 2026 08:37:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=B1psHpvv;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=XlmnEDSB
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=GE9K3M9r;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Y7Hv4Tz8
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,88 +14,86 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	References:In-Reply-To:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=wcTJItyzxY3EyrrBzcr/AYJCR5D7X6QOCbE84shVB9w=; b=B1psHpvvVVyUjr+O24UST2ww++
-	NxxTVLdkhSngwNh6D/Ohd7fmF3btUhNyhWt25QEKMSNX1qfKspAzsatBBkDViiYswFTmrx8gRzQ7v
-	8jkM/Kmt4sHnb4SA+whhlUDfUv+O09+oGYlGZAtq6iuH2ilrRQSYz+uLC3QwR4jkbsB42QewJmCky
-	zB3Rplw/OJmX7dvknyN/YZc4VJ3EOqKmaXyQPTqoqheNDR32Qqx1Mu2qgQJ6E6PWUhYVXy6y3CSok
-	IfwLRenw3iwQcu/DrQnQNth7t2krYv1BLwamemR7gy54BYnbqe5Oj5Zlc1NmBLU35hi+55w0E30Sf
-	M8KX6yBQ==;
+	bh=myk/1jvm5qC2Hxas2p3V+KZ/BbJbxJ2dP4v3PnL8Bh8=; b=GE9K3M9rnGTp1aVjpOzARQebjv
+	4hEhiuMbnXcdeCE3+31IfDPinU9k1q6r2glM6wWaEj2fJZ10BGNNBugE1jha5xSVT5dh41R2Bre6f
+	l0dJ3rLTOxeGtErdf9yA2NHIvAaF8a3xy9zdr/djTotrCyLxCp0GHM1lPkhF23zJ042top+ZfrwDR
+	iD0mBdrIriIyJ7SPbTnYTZ3zy0riUWj/9JdrFXX7F85YgVzhdOhCf5vENmN6YcENj/j5HK55i5kwc
+	r+A+LmL2fnTNkrRTDyvQVwvDhCKbxnkwtFBTYxZjCOPciZYSQ7pBueNDG9M2qvMGsUOLPCvRqMLb/
+	dmlMyztA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXwtD-00000003mjV-1ViJ;
-	Mon, 30 Nov 2026 08:37:35 +0000
-Received: from mail-wm1-x32e.google.com ([2a00:1450:4864:20::32e])
+	id 1xXwtF-00000003mlF-2ms9;
+	Mon, 30 Nov 2026 08:37:37 +0000
+Received: from mail-wr1-x435.google.com ([2a00:1450:4864:20::435])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXwtB-00000003mht-1WL5
+	id 1xXwtC-00000003mi2-1v8e
 	for linux-amlogic@lists.infradead.org;
-	Mon, 30 Nov 2026 08:37:34 +0000
-Received: by mail-wm1-x32e.google.com with SMTP id 5b1f17b1804b1-4bb61185057so64176615e9.1
-        for <linux-amlogic@lists.infradead.org>; Mon, 30 Nov 2026 00:37:32 -0800 (PST)
+	Mon, 30 Nov 2026 08:37:36 +0000
+Received: by mail-wr1-x435.google.com with SMTP id ffacd0b85a97d-4a68190a2a7so8735358f8f.1
+        for <linux-amlogic@lists.infradead.org>; Mon, 30 Nov 2026 00:37:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796027851; x=1796632651; darn=lists.infradead.org;
+        d=linaro.org; s=google; t=1796027853; x=1796632653; darn=lists.infradead.org;
         h=content-transfer-encoding:content-type:mime-version:date:message-id
          :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=3PKF9zLjK1ei6TadSCuL6gnBy4/qQ30Ce+1luqlrT+o=;
-        b=XlmnEDSBEfaBadq/WpzDkUJgHxJd8F4g8Swy6BWVde86TkWHsfq4+Mg/4oQOH72lT2
-         4mH/l8pSvDD2Vh1b62q17f++N8Wh5L/w57Qp0SWK9+3ZwJwP+UZUnWCUYVURdNb/geea
-         3ZYLNzzZni2U1v6wYFQ3XMT0uyWczGHE99qjLCjZyJsspmYN0TJBAzMzfIlOfNIs3Arc
-         hcSqG7t7NpSk2Qz5QTzWvbxqieic/RXF9AB92mU60tTDhA0bT+Cea1LIZ5ilhvaei2VC
-         TvxXKL5+JPM2htVge1fjYKvph5ehXenLT60CYav07Icfo3RDxlHwJMVqdk65UWAmxdRq
-         AFvg==
+        bh=oMAmhQxYNZVsjEl5Mo3GHXk+xq7t3Ru4hA+/mpc8GR8=;
+        b=Y7Hv4Tz8kWY4kzhHHrbkiMWjc6KYHMnV0MYrNvTHcVbQ9KKiiyE+lb+rIMB+V3Icss
+         hoHYBwvDAzr1tnlk+lFwQdlsq5IDGFIvk0+/xJ0SL7AetHCL5kxssfHyYh1VFOlNiijX
+         +yu7XFHwsSJDK2+N2+jNMVfKSWzzpTxy7Be8LGuJwKnxK6Oq29YNVzJF5QbaEGmFQG45
+         kFzKs3j8IWjOSS+1PS7hQULsO7vADDmai6GXS2tDmQR2xSOF3Bz+ItYuHR9cYnmfvcGy
+         as7DodFkwK0/+mOzuPZuNnlKGsGVLZt99dUx0DwfEOsNmtir/XvqavmNw5r4w6KQ2e9z
+         9OwQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796027851; x=1796632651;
+        d=1e100.net; s=20260707; t=1796027853; x=1796632653;
         h=content-transfer-encoding:content-type:mime-version:date:message-id
          :subject:references:in-reply-to:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=3PKF9zLjK1ei6TadSCuL6gnBy4/qQ30Ce+1luqlrT+o=;
-        b=04NA10gsSbWv8LOxfAnVA6dWmZxtEi2KcH7F8gAc2AcYVXIwsq3/d3ON0XW9VzRTss
-         uUBo8EnrojeBkZYqYQ32iLGeN8k5yVqEvarF4aU501TGriW85f7gzek2HDaJmxtdle6b
-         vi7gz/sG1nskoPxNQDRFDa/fee5gzcH28mbr72J0jse8Pg5g/DSPOVwstZW39gj3TM4L
-         FDkZUZxgJRQi1cHf8IIY4JKZDegyQNyP9bV6OUh2q/+nLTgUkSrTqyubOWR6288y+mnP
-         Vm30w8+UtCXjJpbcEkzAXo82RKQB15VSn/LPiZ+cZeBDf0uR2v0SCDJHhM3uN3CV9GPC
-         QOSg==
-X-Forwarded-Encrypted: i=1; AL+hErHERSRGvZrmhTqlMb1/BS2QdVvaMNtvavJYJVTrSRE+XLooI+KMIgVBBk+E4ToSaOAsT55jgy8cKtM0Fdk4@lists.infradead.org
-X-Gm-Message-State: APuU4Z8z3nL7k+yRvtMDEtgs2CXxlz1OBqqMxVtf9gbQsmPkjTOG2q7R
-	LjuRb17nx+qKYrMx3xOQaGpDD/FQBFgh7XXfochKe93UsyXJD4yvNlk7SoR4bVdZiVw=
-X-Gm-Gg: AZFdTZeZ+mHYKHAy4QG6LoBJ9RXlGsgJ4op/8DKV0KrOcEr1kYgk8fFFFtZppyQcukQ
-	qcyaJX3xnumRqK9e/AgnPfgefGwh1EijgvOEdnzEvMjl0W9Bm4Jn1C0W8Y5O3aPxFgK6sYI0Hg5
-	Cr+hy+kzcuOpyCpl2eNYOGnR3mNtkaX/rku+z4Rbt0VMHeMH4NF1Ff8blV+VTKkjtd4gyMcOjGs
-	EvUJhLdOp9Jex5AvBKR/dwLGMO0nsXxAXBwSmO6Z70Ro8r/b4LRa5wDe/1RAfDB4UIVz9i4Foep
-	8p9hrkBehdqqtgXCg4d3vue1wpjDpZwXQQT1uK/3taoTvArNoLl1K8GlUAXTfXvaGEvZhCzagHX
-	trG0FnzdwCESzI0kJ78lUtBYxywWUbwzQt9oUkHDc4oVg3S+qYAm9DAfnaPvDW9JGJAklCjd0X2
-	Ym06qIKD+keQAPZ0xxHLAtK6cPMXSUCIrIIf1XB4bu9S3Cc6d7vOlvFCB8eAklzY/sPkFNfP1GQ
-	7l4lyMNxXee6ealeC+0XjJTyuH4W8PQYYtwBKOKMobOv5u25Xca756X2VdEu4il3+M5DCADzCEg
-	cU4ekp6f0qVXK877WBkhOw0ITrMy+uWweIvFfRkMb+kHuU26Who=
-X-Received: by 2002:a05:600c:4f07:b0:4bb:5dbf:af06 with SMTP id 5b1f17b1804b1-4bb88804d58mr749435125e9.9.1796027850962;
-        Mon, 30 Nov 2026 00:37:30 -0800 (PST)
+        bh=oMAmhQxYNZVsjEl5Mo3GHXk+xq7t3Ru4hA+/mpc8GR8=;
+        b=tsEkdcTdxm369jbMOMSY1u+QQ4LTDZQ/8qo17NjUiHe9bykFLOBl0vVFihH89ihEg+
+         kwi6EP7JtzkSHZCY+nVRrI9ZAL/uSDJWaIPKhS94USHYcj395w5S7oWMJHkS6MrekOUK
+         dPxxbpjEx4az26VSaFnX5t50HLdqXCc3OjQGpPjCQ+NlS8viy651UMKG4lBeAjHXqfwl
+         mAY6sCiZYw/P0RyD/zypXiQh3+ZMcq2QSKoLScYScCQ9yQHiQ1QAAF2bCl81NeYXs9LL
+         9ivgQCJh9RQdhHtOVrelbmOX/9prRKDs3kt3mQMpjsbxhfssIUfz9NL1RhJR4LSQ01Gs
+         MwNg==
+X-Forwarded-Encrypted: i=1; AL+hErHqGRrXh7PABwWNRBiTC/rIDaabkMYMt9jjzmgz5WBkJKB2naCys+pmMgxV9Xf735RoeDXvcl/VLBN6ooQC@lists.infradead.org
+X-Gm-Message-State: APuU4Z8slftcJv2o3CerPAtyXDyeEFKiq12PUi1k5Cr8q5kt+QgiOZFe
+	B8MbYf59BFSo363ZNsGqEqM1gYxfMPQglhqqEa2VQnrRk+L8oNnK+MacPAy5eK2x/gE=
+X-Gm-Gg: AZFdTZesnAM11Ka58fwjMuc3GB4/2bQp/LD+1eN3ib4A1OnI6BFFCjP6IiHQDhXFWAE
+	5ekFHK99HeTnp32rKF+x/pmJ5u8xeKj4Thb6DWgCJjnS/DcBQFWEVfEnbn1QFBoJD8YTu1+wJHZ
+	NjqSoVRPllCiPhAslLMK4Cgaop5G9bfqzshXsu+quXFzMuRCqw6Dj8us4XZ2mbnZkGcbjGwMhBU
+	yYpRjNHj/WPDxyaTDQwGOuriNz/jCYnM4/tvOHkvZC7o87t/4kgBwxySrtKYU/ITURQDcaSA2wB
+	DiUWZUJjIbcVZ05qlYfXYsIpgkBtv51npmSwNcSpd25p3U/oKwoASH3Y2iysI5IOZQ4PAtwKSnU
+	Vxl+DO9lxC5fQDJ5AD8yaPolnvPElNcj/yWWIilqSAn9vf3T+5MqEWpwjmPxGqizgRDhwM2Ly0Z
+	XLvlEJF5N/qHtmLduQL+VXCsA+j3agcSr51W/PCUI70vaotKqJPn4z91Oaa7fTRpQjGESBkyWXA
+	KPGiESh9DK+qsGXXVv1qP5qzgONyvhnLSnwYiio3YExp8qoHFrZ1JgBKEMCrfw+sPTiocJsK96h
+	YjK4r8yVF+QXoex8nt4VZeLrhdCdwRiX+X8YbWNBRfmsCUwkIAw=
+X-Received: by 2002:a05:600c:8b83:b0:4a3:59c9:a747 with SMTP id 5b1f17b1804b1-4bb8880642cmr623242315e9.17.1796027852412;
+        Mon, 30 Nov 2026 00:37:32 -0800 (PST)
 Received: from arrakeen.starnux.net ([2a01:e0a:106d:1080:8261:5fff:fe11:bdda])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb88402ce9sm752977225e9.0.2026.11.30.00.37.30
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb88402ce9sm752977225e9.0.2026.11.30.00.37.31
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 30 Nov 2026 00:37:30 -0800 (PST)
+        Mon, 30 Nov 2026 00:37:32 -0800 (PST)
 From: Neil Armstrong <neil.armstrong@linaro.org>
-To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Kevin Hilman <khilman@baylibre.com>, 
+To: Kevin Hilman <khilman@baylibre.com>, 
  Jerome Brunet <jbrunet@baylibre.com>, 
  Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
- Jianxin Pan <jianxin.pan@amlogic.com>, Ulf Hansson <ulfh@kernel.org>, 
- Xianwei Zhao <xianwei.zhao@amlogic.com>
-Cc: devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-amlogic@lists.infradead.org, linux-kernel@vger.kernel.org, 
- linux-pm@vger.kernel.org
-In-Reply-To: <20260722-a9-pm-v1-0-1fe20a44bf2d@amlogic.com>
-References: <20260722-a9-pm-v1-0-1fe20a44bf2d@amlogic.com>
-Subject: Re: (subset) [PATCH 0/3] Power: Add power domain for A9
-Message-Id: <179602785027.1116420.12436969011085611399.b4-ty@b4>
-Date: Mon, 30 Nov 2026 09:37:30 +0100
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Ronald Claveau <linux-kernel-dev@aliel.fr>
+Cc: linux-arm-kernel@lists.infradead.org, linux-amlogic@lists.infradead.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261115-fix-amlogic-dt-warnings-v1-0-94cbd67a32ea@aliel.fr>
+References: <20261115-fix-amlogic-dt-warnings-v1-0-94cbd67a32ea@aliel.fr>
+Subject: Re: [PATCH 0/7] arm64: dts: amlogic: Fix dtc warnings with W=1
+Message-Id: <179602785175.1116420.5528391923522070528.b4-ty@b4>
+Date: Mon, 30 Nov 2026 09:37:31 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-Mailer: b4 0.15.2
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_003733_433910_D2C5A97F 
-X-CRM114-Status: UNSURE (   9.63  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261130_003734_514777_00C6E8D2 
+X-CRM114-Status: GOOD (  10.88  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-amlogic@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -118,13 +116,33 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Hi,
 
-On Wed, 22 Jul 2026 08:39:30 +0000, Xianwei Zhao wrote:
-> Add power controller driver support for Amlogic A9 SoC.
+On Sun, 15 Nov 2026 23:29:35 +0100, Ronald Claveau wrote:
+> Building the Amlogic device trees with W=1 CHECK_DTBS=y currently
+> produces several dtc warnings, all related to the same pattern:
+> 
+>   Warning (unit_address_vs_reg): /soc/bus@.../pinctrl@XXXX: node has a
+>   unit name, but no reg or ranges property
+>   Warning (simple_bus_reg): /soc/bus@.../pinctrl@XXXX: missing or
+>   empty reg/ranges property
+> 
+> [...]
 
 Thanks, Applied to https://git.kernel.org/pub/scm/linux/kernel/git/amlogic/linux.git (v7.5/arm64-dt)
 
-[3/3] arm64: dts: amlogic: a9: Add power domain controller node
-      https://git.kernel.org/amlogic/c/c12d57bbfb3b1e15bdf31f1f7eb931251eec1e1e
+[1/7] arm64: dts: amlogic: t7: Add ranges to periphs pinctrl node
+      https://git.kernel.org/amlogic/c/f7c15fc6fd1b1c94e5b630370f8b3e455c02d73c
+[2/7] arm64: dts: amlogic: a1: Add ranges to periphs pinctrl node
+      https://git.kernel.org/amlogic/c/b58460636df64bce0f3399dc850ef11c08b4a992
+[3/7] arm64: dts: amlogic: axg: Add ranges to periphs pinctrl node
+      https://git.kernel.org/amlogic/c/d962a72b3044d280a0480567d5718d9003f04c62
+[4/7] arm64: dts: amlogic: g12: Add ranges to periphs pinctrl node
+      https://git.kernel.org/amlogic/c/fc16919c6e026f2c69e6f34e5701ea1b7ef6b3ef
+[5/7] arm64: dts: amlogic: gxbb: Add ranges to periphs pinctrl node
+      https://git.kernel.org/amlogic/c/f5accb7e7479d65febe73448cb83268338ec91d6
+[6/7] arm64: dts: amlogic: gxl: Add ranges to periphs pinctrl node
+      https://git.kernel.org/amlogic/c/93f91aba164f8aed3ad07e5b0a516844c56f1fe5
+[7/7] arm64: dts: amlogic: s4: Add ranges to periphs pinctrl node
+      https://git.kernel.org/amlogic/c/d236b5fecb4d667b656191144a30f349cd38b7ea
 
 These changes has been applied on the intermediate git tree [1].
 
