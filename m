@@ -2,66 +2,101 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29693606A31C
-	for <linux-amlogic@archiver.kernel.org>; Mon, 30 Nov 2026 08:34:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BD73606A31C
+	for <linux-amlogic@archiver.kernel.org>; Mon, 30 Nov 2026 08:37:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=pe6srLgw;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ghYHisx3
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=B1psHpvv;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=XlmnEDSB
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
-	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	In-Reply-To:MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:
-	Reply-To:Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date
-	:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Date:Message-Id:Subject:
+	References:In-Reply-To:Cc:To:From:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=w6IRaGyvt0VwW7beN1Tx1chns7enGPtf23w2UXSQvos=; b=pe6srLgw8NGQ09HnbePgQZeO8p
-	3waa4wo9AvUC72D7stjCSs5q8N3TiPVDLnv3e4Zl0POSAbCUSKa+rYn7fZmSpPTcp6il//Lnyw03C
-	qknozWvId8QwNfne/cWWSB3KVXzyPA+YzEAneUqv+tCZdKsB7N9oet/pnzWTD5/e+ULo5gjuo1zIm
-	4+6m0CeJ6pGe39Fl9KZEa7ahvUZyxpHPcxSc6/TzRsUp086Oj2056ERUUXy7XJX25/9VlOZjCrKz4
-	LwMAZukBEgwfoNMhPLg5ODxjfYZScWGxLA9SAvBKK1P6sfgH6o7FEC7qTxkeNQAYQSvt29rei8fiy
-	Jn+UKh+A==;
+	bh=wcTJItyzxY3EyrrBzcr/AYJCR5D7X6QOCbE84shVB9w=; b=B1psHpvvVVyUjr+O24UST2ww++
+	NxxTVLdkhSngwNh6D/Ohd7fmF3btUhNyhWt25QEKMSNX1qfKspAzsatBBkDViiYswFTmrx8gRzQ7v
+	8jkM/Kmt4sHnb4SA+whhlUDfUv+O09+oGYlGZAtq6iuH2ilrRQSYz+uLC3QwR4jkbsB42QewJmCky
+	zB3Rplw/OJmX7dvknyN/YZc4VJ3EOqKmaXyQPTqoqheNDR32Qqx1Mu2qgQJ6E6PWUhYVXy6y3CSok
+	IfwLRenw3iwQcu/DrQnQNth7t2krYv1BLwamemR7gy54BYnbqe5Oj5Zlc1NmBLU35hi+55w0E30Sf
+	M8KX6yBQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXwqG-00000003mFW-3r9i;
-	Mon, 30 Nov 2026 08:34:32 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xXwtD-00000003mjV-1ViJ;
+	Mon, 30 Nov 2026 08:37:35 +0000
+Received: from mail-wm1-x32e.google.com ([2a00:1450:4864:20::32e])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXwqF-00000003mF0-0bzd;
-	Mon, 30 Nov 2026 08:34:31 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with UTF8SMTP id 4FDCA61D21;
-	Mon, 30 Nov 2026 08:34:30 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 1040D1F00897;
-	Mon, 30 Nov 2026 08:34:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796027669;
-	bh=jSVUM50IIZFvouJ2zVUm3aywu+6w9ByZEZdUkyG+H8M=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ghYHisx3jA7hkSrKNqY0MfAIzpYe9F3E+esVwnG/AtnNobR91e9SJc1WcEBfTI1ix
-	 nlEHqXAZ03zKnki6yTeyQ+RlZdcLsIoYKpSBw8p8f763nrVQZJ+PImO5N/GeDks3cy
-	 QQjVjOFGMnhYSwuo8iv1xtYOMKVwqKL18ZwgVE9d8GfGmCl6z7qMZIQI/ykyZx3lnR
-	 MQDApJHflsnGvBpo1VxY0ZE9WCkx7nFYd2FaOBrU3oxOygeDkLMRpMtkz4d1M70rxs
-	 iGChiR/UqKBxAWpgW0PBcf0IF8aeiEukfyOXhBEX7T2yspzVAaeOTbCPd9p+OFedO9
-	 NGm6h6bDIfAgw==
-Date: Mon, 30 Nov 2026 09:34:27 +0100
-From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
-To: xianwei.zhao@amlogic.com
-Cc: Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Heiner Kallweit <hkallweit1@gmail.com>, Neil Armstrong <neil.armstrong@linaro.org>, 
-	Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>, linux-pwm@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-amlogic@lists.infradead.org, Junyi Zhao <junyi.zhao@amlogic.com>, 
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, Alexandre Mergnat <amergnat@baylibre.com>
-Subject: Re: [PATCH v4 1/4] dt-bindings: pwm: amlogic: Add new bindings for
- S6 S7 S7D
-Message-ID: <aw00y9WBIB2ZnMcR@monoceros>
-References: <20260827-s6-s7-pwm-v4-0-d28a2015177d@amlogic.com>
- <20260827-s6-s7-pwm-v4-1-d28a2015177d@amlogic.com>
+	id 1xXwtB-00000003mht-1WL5
+	for linux-amlogic@lists.infradead.org;
+	Mon, 30 Nov 2026 08:37:34 +0000
+Received: by mail-wm1-x32e.google.com with SMTP id 5b1f17b1804b1-4bb61185057so64176615e9.1
+        for <linux-amlogic@lists.infradead.org>; Mon, 30 Nov 2026 00:37:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1796027851; x=1796632651; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=3PKF9zLjK1ei6TadSCuL6gnBy4/qQ30Ce+1luqlrT+o=;
+        b=XlmnEDSBEfaBadq/WpzDkUJgHxJd8F4g8Swy6BWVde86TkWHsfq4+Mg/4oQOH72lT2
+         4mH/l8pSvDD2Vh1b62q17f++N8Wh5L/w57Qp0SWK9+3ZwJwP+UZUnWCUYVURdNb/geea
+         3ZYLNzzZni2U1v6wYFQ3XMT0uyWczGHE99qjLCjZyJsspmYN0TJBAzMzfIlOfNIs3Arc
+         hcSqG7t7NpSk2Qz5QTzWvbxqieic/RXF9AB92mU60tTDhA0bT+Cea1LIZ5ilhvaei2VC
+         TvxXKL5+JPM2htVge1fjYKvph5ehXenLT60CYav07Icfo3RDxlHwJMVqdk65UWAmxdRq
+         AFvg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796027851; x=1796632651;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=3PKF9zLjK1ei6TadSCuL6gnBy4/qQ30Ce+1luqlrT+o=;
+        b=04NA10gsSbWv8LOxfAnVA6dWmZxtEi2KcH7F8gAc2AcYVXIwsq3/d3ON0XW9VzRTss
+         uUBo8EnrojeBkZYqYQ32iLGeN8k5yVqEvarF4aU501TGriW85f7gzek2HDaJmxtdle6b
+         vi7gz/sG1nskoPxNQDRFDa/fee5gzcH28mbr72J0jse8Pg5g/DSPOVwstZW39gj3TM4L
+         FDkZUZxgJRQi1cHf8IIY4JKZDegyQNyP9bV6OUh2q/+nLTgUkSrTqyubOWR6288y+mnP
+         Vm30w8+UtCXjJpbcEkzAXo82RKQB15VSn/LPiZ+cZeBDf0uR2v0SCDJHhM3uN3CV9GPC
+         QOSg==
+X-Forwarded-Encrypted: i=1; AL+hErHERSRGvZrmhTqlMb1/BS2QdVvaMNtvavJYJVTrSRE+XLooI+KMIgVBBk+E4ToSaOAsT55jgy8cKtM0Fdk4@lists.infradead.org
+X-Gm-Message-State: APuU4Z8z3nL7k+yRvtMDEtgs2CXxlz1OBqqMxVtf9gbQsmPkjTOG2q7R
+	LjuRb17nx+qKYrMx3xOQaGpDD/FQBFgh7XXfochKe93UsyXJD4yvNlk7SoR4bVdZiVw=
+X-Gm-Gg: AZFdTZeZ+mHYKHAy4QG6LoBJ9RXlGsgJ4op/8DKV0KrOcEr1kYgk8fFFFtZppyQcukQ
+	qcyaJX3xnumRqK9e/AgnPfgefGwh1EijgvOEdnzEvMjl0W9Bm4Jn1C0W8Y5O3aPxFgK6sYI0Hg5
+	Cr+hy+kzcuOpyCpl2eNYOGnR3mNtkaX/rku+z4Rbt0VMHeMH4NF1Ff8blV+VTKkjtd4gyMcOjGs
+	EvUJhLdOp9Jex5AvBKR/dwLGMO0nsXxAXBwSmO6Z70Ro8r/b4LRa5wDe/1RAfDB4UIVz9i4Foep
+	8p9hrkBehdqqtgXCg4d3vue1wpjDpZwXQQT1uK/3taoTvArNoLl1K8GlUAXTfXvaGEvZhCzagHX
+	trG0FnzdwCESzI0kJ78lUtBYxywWUbwzQt9oUkHDc4oVg3S+qYAm9DAfnaPvDW9JGJAklCjd0X2
+	Ym06qIKD+keQAPZ0xxHLAtK6cPMXSUCIrIIf1XB4bu9S3Cc6d7vOlvFCB8eAklzY/sPkFNfP1GQ
+	7l4lyMNxXee6ealeC+0XjJTyuH4W8PQYYtwBKOKMobOv5u25Xca756X2VdEu4il3+M5DCADzCEg
+	cU4ekp6f0qVXK877WBkhOw0ITrMy+uWweIvFfRkMb+kHuU26Who=
+X-Received: by 2002:a05:600c:4f07:b0:4bb:5dbf:af06 with SMTP id 5b1f17b1804b1-4bb88804d58mr749435125e9.9.1796027850962;
+        Mon, 30 Nov 2026 00:37:30 -0800 (PST)
+Received: from arrakeen.starnux.net ([2a01:e0a:106d:1080:8261:5fff:fe11:bdda])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb88402ce9sm752977225e9.0.2026.11.30.00.37.30
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 30 Nov 2026 00:37:30 -0800 (PST)
+From: Neil Armstrong <neil.armstrong@linaro.org>
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Kevin Hilman <khilman@baylibre.com>, 
+ Jerome Brunet <jbrunet@baylibre.com>, 
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
+ Jianxin Pan <jianxin.pan@amlogic.com>, Ulf Hansson <ulfh@kernel.org>, 
+ Xianwei Zhao <xianwei.zhao@amlogic.com>
+Cc: devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-amlogic@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ linux-pm@vger.kernel.org
+In-Reply-To: <20260722-a9-pm-v1-0-1fe20a44bf2d@amlogic.com>
+References: <20260722-a9-pm-v1-0-1fe20a44bf2d@amlogic.com>
+Subject: Re: (subset) [PATCH 0/3] Power: Add power domain for A9
+Message-Id: <179602785027.1116420.12436969011085611399.b4-ty@b4>
+Date: Mon, 30 Nov 2026 09:37:30 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-In-Reply-To: <20260827-s6-s7-pwm-v4-1-d28a2015177d@amlogic.com>
+X-Mailer: b4 0.15.2
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261130_003733_433910_D2C5A97F 
+X-CRM114-Status: UNSURE (   9.63  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-amlogic@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -71,123 +106,52 @@ List-Post: <mailto:linux-amlogic@lists.infradead.org>
 List-Help: <mailto:linux-amlogic-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-amlogic>,
  <mailto:linux-amlogic-request@lists.infradead.org?subject=subscribe>
-Content-Type: multipart/mixed; boundary="===============1100496604119245596=="
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "linux-amlogic" <linux-amlogic-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Hi,
 
---===============1100496604119245596==
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="ltxi6tac5qrjy357"
-Content-Disposition: inline
+On Wed, 22 Jul 2026 08:39:30 +0000, Xianwei Zhao wrote:
+> Add power controller driver support for Amlogic A9 SoC.
 
+Thanks, Applied to https://git.kernel.org/pub/scm/linux/kernel/git/amlogic/linux.git (v7.5/arm64-dt)
 
---ltxi6tac5qrjy357
-Content-Type: text/plain; protected-headers=v1; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH v4 1/4] dt-bindings: pwm: amlogic: Add new bindings for
- S6 S7 S7D
-MIME-Version: 1.0
+[3/3] arm64: dts: amlogic: a9: Add power domain controller node
+      https://git.kernel.org/amlogic/c/c12d57bbfb3b1e15bdf31f1f7eb931251eec1e1e
 
-On Thu, Aug 27, 2026 at 08:40:10AM +0000, Xianwei Zhao via B4 Relay wrote:
-> From: Junyi Zhao <junyi.zhao@amlogic.com>
->=20
-> Amlogic S7/S7D/S6 different from the previous SoCs, a controller
-> includes one pwm, at the same time, the controller has only one
-> input clock source.
->=20
-> Signed-off-by: Junyi Zhao <junyi.zhao@amlogic.com>
-> Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-> Reviewed-by: Martin Blumenstingl <martin.blumenstingl@googlemail.com>
-> Reviewed-by: Alexandre Mergnat <amergnat@baylibre.com>
-> Signed-off-by: Xianwei Zhao <xianwei.zhao@amlogic.com>
-> ---
->  .../devicetree/bindings/pwm/pwm-amlogic.yaml          | 19 +++++++++++++=
-++++++
->  1 file changed, 19 insertions(+)
->=20
-> diff --git a/Documentation/devicetree/bindings/pwm/pwm-amlogic.yaml b/Doc=
-umentation/devicetree/bindings/pwm/pwm-amlogic.yaml
-> index c337d85da40f..93fa97f4011b 100644
-> --- a/Documentation/devicetree/bindings/pwm/pwm-amlogic.yaml
-> +++ b/Documentation/devicetree/bindings/pwm/pwm-amlogic.yaml
-> @@ -37,6 +37,7 @@ properties:
->        - enum:
->            - amlogic,meson8-pwm-v2
->            - amlogic,meson-s4-pwm
-> +          - amlogic,s7-pwm
->        - items:
->            - enum:
->                - amlogic,a4-pwm
-> @@ -45,6 +46,11 @@ properties:
->                - amlogic,t7-pwm
->                - amlogic,meson-a1-pwm
->            - const: amlogic,meson-s4-pwm
-> +      - items:
-> +          - enum:
-> +              - amlogic,s6-pwm
-> +              - amlogic,s7d-pwm
-> +          - const: amlogic,s7-pwm
->        - items:
->            - enum:
->                - amlogic,meson8b-pwm-v2
-> @@ -146,6 +152,19 @@ allOf:
->          clock-names: false
->        required:
->          - clocks
-> +  - if:
-> +      properties:
-> +        compatible:
-> +          contains:
-> +            enum:
-> +              - amlogic,s7-pwm
-> +    then:
-> +      properties:
-> +        clocks:
-> +          maxItems: 1
-> +        clock-names: false
+These changes has been applied on the intermediate git tree [1].
 
-The clock doesn't have a name? It's fine for me to keep as suggested in
-this patch, but maybe it would be cleaner to state a name just to make
-it easier to match to the reference for a human?!
+The v7.5/arm64-dt branch will then be sent via a formal Pull Request to the Linux SoC maintainers
+for inclusion in their intermediate git branches in order to be sent to Linus during
+the next merge window, or sooner if it's a set of fixes.
 
-Best regards
-Uwe
+In the cases of fixes, those will be merged in the current release candidate
+kernel and as soon they appear on the Linux master branch they will be
+backported to the previous Stable and Long-Stable kernels [2].
 
---ltxi6tac5qrjy357
-Content-Type: application/pgp-signature; name="signature.asc"
+The intermediate git branches are merged daily in the linux-next tree [3],
+people are encouraged testing these pre-release kernels and report issues on the
+relevant mailing-lists.
 
------BEGIN PGP SIGNATURE-----
+If problems are discovered on those changes, please submit a signed-off-by revert
+patch followed by a corrective changeset.
 
-iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsNNRAACgkQj4D7WH0S
-/k6cPgf+IPU1Dh1CByuZ5tM6tH3lDv9h/WNAq34eEaDgxTz1HNKUSVcGKzJTa9gu
-pzfD4VPwm0nYN5Diuavljnx7VEp/jOJeZtaQtwl6HjN+s7CnXSp4BEt8Y963vM+Y
-QHndQzLGMt+Lmlxpedl3opG03Bq+B2iM2I22L/2fFt4R2ptlwK5KUyHo1x7YP65y
-ld352Oq0upiSheO36nySDLsq8Gr6gVz/XEiwqp5gP6piFHtxS0nPjeSTSfq84/bo
-mTyo0jpqW3gu/YKGnhDi+txaSHm33GyaH66ipV4ne6j2xt6V6Ht9A05BhUpTp+so
-ocgFRmq4ATmuHgntJMetLcwuEad7SA==
-=TqpB
------END PGP SIGNATURE-----
+[1] https://git.kernel.org/pub/scm/linux/kernel/git/amlogic/linux.git
+[2] https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git
+[3] https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git
 
---ltxi6tac5qrjy357--
+-- 
+Neil
 
-
---===============1100496604119245596==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
 
 _______________________________________________
 linux-amlogic mailing list
 linux-amlogic@lists.infradead.org
 http://lists.infradead.org/mailman/listinfo/linux-amlogic
-
---===============1100496604119245596==--
-
