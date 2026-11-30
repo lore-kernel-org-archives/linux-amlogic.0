@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 243BF606A331
-	for <linux-amlogic@archiver.kernel.org>; Mon, 30 Nov 2026 11:59:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B6D6606A327
+	for <linux-amlogic@archiver.kernel.org>; Mon, 30 Nov 2026 11:59:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=mhhZa11I;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F5WXsGYZ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ESDWsgSS;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Catoztrl
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
@@ -14,71 +14,70 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-Id:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=9BIpQ05+I5P5Nq5eD4uaVHPHY30qUhbpZTB0RixpVro=; b=mhhZa11Iyrj9yO5mErX4MZ7ei9
-	3NqW29YiwfTCIXpYFVi0hZbo07xwWGBVMLhpgdUM9foS33SAGTbrayhduled7CruBQ6lQuEO+0F17
-	SQE23MKfpxScfA5gKy+omXYZn21qOKS0Cz8UIc3XhE+O8jmc9iX330meYZkshvbb1OXjExefQl6rx
-	YZxxYL7+bwKI2UOFcQEgNVb6veYSjRfMbC7/YF5qAoq/Bfzl+urq5u2oZaTalP1rn/ICfeHpDRmuA
-	p7SCFv/g3/4SdTt5jXGfyNcDsQVJiFD7gg396G+eVR/WOHse5SZ0BpHkJU+K/9afPpOdE3GOnakOc
-	4clI/nlA==;
+	bh=esgrKMkICQrt/qgG9IQMfhYNZIfVFrMbE2CCkz1Bcz8=; b=ESDWsgSSKs0Mgc+BhNX9o4V1pp
+	4Ob3iBmdev0mczsMBEbo2W2GVzh+xq+6DxMYRlzh8FQPEobI5Zp/HlliVxQ5KDi3eam8zE7HpE5gf
+	DTknQiuWxfZ510kaAthTXW+8hLsiFYXOnqzv4x066osbk359g2dOEzChmbXOU1ynuvg3opA1sr8SK
+	zUBsUMfGi2jPRim6n13nif2w41kwl3IZej1mUlHq+R3L/IFtOW/4LhMCAide/p1rhYHViupO9Gpr+
+	xmIBhKgwHsK3ePmWjALwqhVYrv4cfqimz6inkhC0XASt9BXZAzRXA1MGxUQkbeKOgyzopP78HqZr3
+	inGqmEHw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY02v-00000004RKi-3JW3;
-	Mon, 30 Nov 2026 11:59:49 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xY035-00000004RQN-0JKh;
+	Mon, 30 Nov 2026 11:59:59 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xY02u-00000004RJR-36xT;
-	Mon, 30 Nov 2026 11:59:48 +0000
+	id 1xY02x-00000004RLe-0pUb;
+	Mon, 30 Nov 2026 11:59:51 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 31E5B60D7E;
-	Mon, 30 Nov 2026 11:59:48 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 7178761F66;
+	Mon, 30 Nov 2026 11:59:50 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796039987;
-	b=yZbtM7Ey+N1p3b+89x56/ZZp9/WEbM20omR5D0w4oOrDXm3QRTIxWs1rwn4tZAGkANrm
-	 9haLsMvmMFpw3c+bDmaKx2+HECONUj8Vpotn05y6B87c3DPQucg+RoEAIUN0YOusOK7fj
-	 VUYlv485XKl4ktZIktCMfvKE100MZNA9ZK1yvqoxc0akDCMapksz98kz7lY/+5iGIMiwN
-	 /p3Cd8tWju1wKlw1TnZL+HubEF4wMJLVWKoxavHwWdSZeScy0R/ZhxSZntUYps1LtVAW0
-	 efrr9K8Fdu3LsgaGNymHQXh+4EUdbNm235Dz/Lph1qp03ViGIJp2kgu91G4i0wjmfcg==
+	t=1796039990;
+	b=wsfNsb8y3eiN+0xjgM0uniYWoZoxtIjo7utXXeP9FSATUeB00ohB90DqQ5kjO42zX4zP
+	 AijERGc4RitIZAp62ZUFBlWhUlNUGRmIQj7vSvZfpBm9hOsc6/VRaVWgbIBuu/DBXGu5W
+	 n8v/9CXZbWOUjwZrr1AgAQB/edzbuqVPHO77n1NPs4Ef278gnSK6h8sS1BNmKDp7L0y/F
+	 D+7h33tLZCcEEZsjloDh/pX3FRhovhTOetraZIW1UsYmjJgeNAgrgChxNdniMANyeZrJ3
+	 RHWh1H8M4iAElb6aYWPWMioIUb4Ypi/6iJmJhwI+wO4oGqCnKGRi0KaU7eHyo8z5bwA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796039987;
+	c=relaxed/relaxed; t=1796039990;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=6+d+7MJ54ia63NXM36i1TgmSA0wAPIjaooK39p+8MRQ=;
-	b=Tr7wAYH40lkDiMwNyvytJUExLuy8ury50xB3i5Fwy9cMlkOuYMaNlYkQ6fiMxVF+9Fjo
-	 ymucQAi1Vpqw+Jq77MReyy/FGej7uBniXtIk9CylHJ6szjm9eVgP4SJlFAGGSMGuEg/0l
-	 qNR0tfFz2WDg2y02P98qeTN4/tWXAYVXNGrD6kVuRJJWqKADWsMWc6JT1vr5Xvgt9X8/J
-	 2Fd00kIOK9+whLkwxqHNz+E4UAfPFtbiWpUsyoiA6/fHLVrFPQmr6FpZaR9EbKMO3n6PH
-	 tpbLxyHc6HxuqdegAVp4YUe9lxQXacL0oFlY0hmlpuvSkeNodGJ2q6ETZIggS0M51PQ==
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=B4C7ZkbZDRZ4zV/UrSOS8CTyfTCwH/ShQ1uugtFBiyg=;
+	b=BwHXZbyuzzy226AQyJBdZWkBowztduox+/gqiQDj81oCQJysG4cQBfLIyqF2p1cNjWGN
+	 /t5GMlcUYz7ietDyEcIWAHI5Z64wVJXvFuFF5y4NrhA6i2Y0r92StRbouv0zR/rqCQXdr
+	 v/cdY6QyD1upWUPWfVA4fUNXsGUukUaLp5v/JZDno5+gRgIfwDIzQioCnqK0/WIpRnv6l
+	 HTTXkB7Bef1wJ5c8emcUBHEia5QoBbwDSXN8iEF7QmXgyibY8mlpCmM4O7DgCUFx5Ggr8
+	 HdISSXEM+fGOciO8GZ2wh5xN1E0piWz32nEIPX6iugjfd5QjvHtoW5dCg05P2FSb1GQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 3B6491F00898;
+	by smtp.kernel.org (Postfix) with ESMTPS id 5972D1F00899;
 	Mon, 30 Nov 2026 11:59:41 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796039987;
-	bh=6+d+7MJ54ia63NXM36i1TgmSA0wAPIjaooK39p+8MRQ=;
+	s=k20260515; t=1796039990;
+	bh=B4C7ZkbZDRZ4zV/UrSOS8CTyfTCwH/ShQ1uugtFBiyg=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=F5WXsGYZQN1dBilvMpsCgN3S0JDVEHPZ6XHw627So5+Sx20SUy/B6RAymok5S4HAq
-	 Hw8yCWZPcznLEDvfz9kdrz13s23JWs0FoyIXHzQUKSso+TMukyBSGgbePfzxpGMwLT
-	 eA2BHGjGcFGj+KH9PN7tmo0C8huvYeORgehfx8DrorB0v9tcDEqOSz2sDxQw1kbPe0
-	 Hpd2+/wqKwLq7VVv+SHpXc+/p5LuTjYTvLHRvmp9Blz8rOPIOJn4bOD0OLtmewaQAj
-	 zrbQW40eIl8W7LPlR2PrpOjQR6Po3MiH9H2NvdJiym78R1lQyd6nUyaJLVxwzugGRQ
-	 rvQqVcINz5Bpw==
+	b=CatoztrlhV4rEWm200sQVixN37KsH4GE8gr/kHeekU6nDEKph/xRYgngNar9C3siW
+	 xeysBLY89yRkdiWUX2Vl+Y+/Ll/t7+utdfMCMz5t12rMM+zkKtHtfmfaJVlNU6t0xF
+	 y5F5E/OCwJIMKDII98Q6hlf8IKFbbS0MKDTYxGVpQ43QBtCua/DBDuEzZOGeRz+0l1
+	 8cZF3DXBNYm+bn5leMHkr6DnafKP/h6I5jECq2LwYN8PH/4kr88HKg1+fFXJ5J9z3S
+	 6+d3svv1JODog6Bs9KDjY6xBAT1ksrQZ1yYpwxcNpwXsGvQ3QZWkjlw5vXtwDtA43O
+	 ZOeQGbbc9gAvw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id B572B4E818;
+	by lkml.kernel.org (Postfix) with ESMTP id D6ACE4E819;
 	Mon, 30 Nov 2026 11:59:40 +0000 (UTC)
 From: Xianwei Zhao via B4 Relay <devnull+xianwei.zhao.amlogic.com@kernel.org>
-Date: Mon, 30 Nov 2026 11:59:21 +0000
-Subject: [PATCH v5 1/3] dt-bindings: pwm: amlogic: Add new bindings for S6
- S7 S7D
+Date: Mon, 30 Nov 2026 11:59:22 +0000
+Subject: [PATCH v5 2/3] pwm: meson: add the PWM count driver data
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261130-s6-s7-pwm-v5-1-396935d2987d@amlogic.com>
+Message-Id: <20261130-s6-s7-pwm-v5-2-396935d2987d@amlogic.com>
 References: <20261130-s6-s7-pwm-v5-0-396935d2987d@amlogic.com>
 In-Reply-To: <20261130-s6-s7-pwm-v5-0-396935d2987d@amlogic.com>
 To: =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>, 
@@ -90,15 +89,13 @@ To: =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>,
 Cc: linux-pwm@vger.kernel.org, devicetree@vger.kernel.org, 
  linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
  linux-amlogic@lists.infradead.org, Xianwei Zhao <xianwei.zhao@amlogic.com>, 
- Junyi Zhao <junyi.zhao@amlogic.com>, 
- Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
  Alexandre Mergnat <amergnat@baylibre.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796039978; l=1867;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796039978; l=4336;
  i=xianwei.zhao@amlogic.com; s=20251216; h=from:subject:message-id;
- bh=EyhN/nBz1aGm3bA756eZeqYpc8GpJGOBSwKy4zTbe6s=;
- b=5f4weGhZY+t6DVk3v/goIVs/w/9aDy3XvKKnZLgDda9Pb0scL0WjGv64l/oH24SCDkIIxlTGQ
- HZSTEkm0utYAm3Ccwap2VMNwn39Ix6zwAfx8SGPuT3IGVvxHcsW4/M7
+ bh=UFA+4HIieRGY66BIlfpQHgfnmS5eqVMOMPEuesWlAHE=;
+ b=kLHA4FnsqTi3ClsKmVu/bHFlk7llh/61quHWxZ0itw/NY0VykYZWgwzfFy/Y5t5t1hkfaPXMW
+ PzI5+QPqKNfBI10uMo1CM1PGIvo8etgAXrhlkcpNtBB+dJWuim6Aqgg
 X-Developer-Key: i=xianwei.zhao@amlogic.com; a=ed25519;
  pk=dWwxtWCxC6FHRurOmxEtr34SuBYU+WJowV/ZmRJ7H+k=
 X-Endpoint-Received: by B4 Relay for xianwei.zhao@amlogic.com/20251216 with
@@ -124,65 +121,135 @@ X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Junyi Zhao <junyi.zhao@amlogic.com>
+From: Xianwei Zhao <xianwei.zhao@amlogic.com>
 
-Amlogic S7/S7D/S6 different from the previous SoCs, a controller
-includes one pwm, at the same time, the controller has only one
-input clock source.
+To prepare adding support for XYZ which doesn't have 2 but 1
+PWM outputs, make the various loops iterater using chip->npwm
+instead of the constant MESON_NUM_PWMS.
 
-Signed-off-by: Junyi Zhao <junyi.zhao@amlogic.com>
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Reviewed-by: Martin Blumenstingl <martin.blumenstingl@googlemail.com>
 Reviewed-by: Alexandre Mergnat <amergnat@baylibre.com>
 Signed-off-by: Xianwei Zhao <xianwei.zhao@amlogic.com>
 ---
- .../devicetree/bindings/pwm/pwm-amlogic.yaml          | 19 +++++++++++++++++++
- 1 file changed, 19 insertions(+)
+ drivers/pwm/pwm-meson.c | 18 +++++++++++++++---
+ 1 file changed, 15 insertions(+), 3 deletions(-)
 
-diff --git a/Documentation/devicetree/bindings/pwm/pwm-amlogic.yaml b/Documentation/devicetree/bindings/pwm/pwm-amlogic.yaml
-index c337d85da40f..93fa97f4011b 100644
---- a/Documentation/devicetree/bindings/pwm/pwm-amlogic.yaml
-+++ b/Documentation/devicetree/bindings/pwm/pwm-amlogic.yaml
-@@ -37,6 +37,7 @@ properties:
-       - enum:
-           - amlogic,meson8-pwm-v2
-           - amlogic,meson-s4-pwm
-+          - amlogic,s7-pwm
-       - items:
-           - enum:
-               - amlogic,a4-pwm
-@@ -45,6 +46,11 @@ properties:
-               - amlogic,t7-pwm
-               - amlogic,meson-a1-pwm
-           - const: amlogic,meson-s4-pwm
-+      - items:
-+          - enum:
-+              - amlogic,s6-pwm
-+              - amlogic,s7d-pwm
-+          - const: amlogic,s7-pwm
-       - items:
-           - enum:
-               - amlogic,meson8b-pwm-v2
-@@ -146,6 +152,19 @@ allOf:
-         clock-names: false
-       required:
-         - clocks
-+  - if:
-+      properties:
-+        compatible:
-+          contains:
-+            enum:
-+              - amlogic,s7-pwm
-+    then:
-+      properties:
-+        clocks:
-+          maxItems: 1
-+        clock-names: false
-+      required:
-+        - clocks
+diff --git a/drivers/pwm/pwm-meson.c b/drivers/pwm/pwm-meson.c
+index 3a28c853089f..422aa8bb20b4 100644
+--- a/drivers/pwm/pwm-meson.c
++++ b/drivers/pwm/pwm-meson.c
+@@ -108,6 +108,7 @@ struct meson_pwm_data {
+ 	int (*channels_init)(struct pwm_chip *chip);
+ 	bool has_constant;
+ 	bool has_polarity;
++	u8 npwm;
+ };
  
-   - if:
-       properties:
+ struct meson_pwm {
+@@ -440,7 +441,7 @@ static int meson_pwm_init_clocks_meson8b(struct pwm_chip *chip,
+ 	char name[255];
+ 	int err;
+ 
+-	for (i = 0; i < MESON_NUM_PWMS; i++) {
++	for (i = 0; i < chip->npwm; i++) {
+ 		struct meson_pwm_channel *channel = &meson->channels[i];
+ 		struct clk_parent_data div_parent = {}, gate_parent = {};
+ 		struct clk_init_data init = {};
+@@ -580,6 +581,7 @@ static int meson_pwm_init_channels_per_channel_clk(struct pwm_chip *chip)
+ static const struct meson_pwm_data pwm_meson8b_data = {
+ 	.parent_names = { "xtal", NULL, "fclk_div4", "fclk_div3" },
+ 	.channels_init = meson_pwm_init_channels_meson8b_legacy,
++	.npwm = 2,
+ };
+ 
+ /*
+@@ -589,6 +591,7 @@ static const struct meson_pwm_data pwm_meson8b_data = {
+ static const struct meson_pwm_data pwm_gxbb_ao_data = {
+ 	.parent_names = { "xtal", "clk81", NULL, NULL },
+ 	.channels_init = meson_pwm_init_channels_meson8b_legacy,
++	.npwm = 2,
+ };
+ 
+ static const struct meson_pwm_data pwm_axg_ee_data = {
+@@ -596,6 +599,7 @@ static const struct meson_pwm_data pwm_axg_ee_data = {
+ 	.channels_init = meson_pwm_init_channels_meson8b_legacy,
+ 	.has_constant = true,
+ 	.has_polarity = true,
++	.npwm = 2,
+ };
+ 
+ static const struct meson_pwm_data pwm_axg_ao_data = {
+@@ -603,6 +607,7 @@ static const struct meson_pwm_data pwm_axg_ao_data = {
+ 	.channels_init = meson_pwm_init_channels_meson8b_legacy,
+ 	.has_constant = true,
+ 	.has_polarity = true,
++	.npwm = 2,
+ };
+ 
+ static const struct meson_pwm_data pwm_g12a_ee_data = {
+@@ -610,6 +615,7 @@ static const struct meson_pwm_data pwm_g12a_ee_data = {
+ 	.channels_init = meson_pwm_init_channels_meson8b_legacy,
+ 	.has_constant = true,
+ 	.has_polarity = true,
++	.npwm = 2,
+ };
+ 
+ static const struct meson_pwm_data pwm_g12a_ao_ab_data = {
+@@ -617,6 +623,7 @@ static const struct meson_pwm_data pwm_g12a_ao_ab_data = {
+ 	.channels_init = meson_pwm_init_channels_meson8b_legacy,
+ 	.has_constant = true,
+ 	.has_polarity = true,
++	.npwm = 2,
+ };
+ 
+ static const struct meson_pwm_data pwm_g12a_ao_cd_data = {
+@@ -624,22 +631,26 @@ static const struct meson_pwm_data pwm_g12a_ao_cd_data = {
+ 	.channels_init = meson_pwm_init_channels_meson8b_legacy,
+ 	.has_constant = true,
+ 	.has_polarity = true,
++	.npwm = 2,
+ };
+ 
+ static const struct meson_pwm_data pwm_meson8_v2_data = {
+ 	.channels_init = meson_pwm_init_channels_meson8b_v2,
++	.npwm = 2,
+ };
+ 
+ static const struct meson_pwm_data pwm_meson_axg_v2_data = {
+ 	.channels_init = meson_pwm_init_channels_meson8b_v2,
+ 	.has_constant = true,
+ 	.has_polarity = true,
++	.npwm = 2,
+ };
+ 
+ static const struct meson_pwm_data pwm_s4_data = {
+ 	.channels_init = meson_pwm_init_channels_per_channel_clk,
+ 	.has_constant = true,
+ 	.has_polarity = true,
++	.npwm = 2,
+ };
+ 
+ static const struct of_device_id meson_pwm_matches[] = {
+@@ -699,9 +710,10 @@ static int meson_pwm_probe(struct platform_device *pdev)
+ {
+ 	struct pwm_chip *chip;
+ 	struct meson_pwm *meson;
++	const struct meson_pwm_data *pdata = of_device_get_match_data(&pdev->dev);
+ 	int err;
+ 
+-	chip = devm_pwmchip_alloc(&pdev->dev, MESON_NUM_PWMS, sizeof(*meson));
++	chip = devm_pwmchip_alloc(&pdev->dev, pdata->npwm, sizeof(*meson));
+ 	if (IS_ERR(chip))
+ 		return PTR_ERR(chip);
+ 	meson = to_meson_pwm(chip);
+@@ -713,7 +725,7 @@ static int meson_pwm_probe(struct platform_device *pdev)
+ 	spin_lock_init(&meson->lock);
+ 	chip->ops = &meson_pwm_ops;
+ 
+-	meson->data = of_device_get_match_data(&pdev->dev);
++	meson->data = pdata;
+ 
+ 	err = meson->data->channels_init(chip);
+ 	if (err < 0)
 
 -- 
 2.52.0
