@@ -2,108 +2,91 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1627E606A31C
-	for <linux-amlogic@archiver.kernel.org>; Mon, 30 Nov 2026 08:12:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 914A2606A33B
+	for <linux-amlogic@archiver.kernel.org>; Mon, 30 Nov 2026 08:30:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=xi5QLc4H;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kucoXTY8
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Mn8u+BZH;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=Gi6etfMh
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
 	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	In-Reply-To:References:To:From:Cc:Subject:Message-Id:Date:Mime-Version:
+	In-Reply-To:MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:
 	Reply-To:Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date
 	:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=uALmw+fYp8jDxY9ZE0VAF9fW3eil/eD8DRH13x3+la0=; b=xi5QLc4HMAatscthC6yJFP+yHW
-	Xf/VUsLOjyafz2Ukly+heORWphfaQ5NEqmaXPBclLErxcKWXNU5Nz28YLalv1n8XxzqCFClvVx/JQ
-	H9oGH7Kgn3/6uPViqqBodqiYXPT1oXA/hFHYybUNuFxEeuHwhO6njEHJpd3u2CX5uLM2dgbstyYzi
-	IR9OO5ZlDBqqb/Prs6ZEeNp+jddaBCutKZMYSV9ntYvWmgnKmePtoTeHKuYWkByJhpyMvz8KWpKte
-	a/nzBv1J4a4smWOv/ucEm1hhHEHMCUm/enhH6Oh9N37J1HVQw1V6McdXXeFE30UQiKrH21vnXV70g
-	yKIKdTzg==;
+	bh=6ysJ1Iv1aUQLtJra8FlTejcfOwK5k1qOmCztFW8UjSQ=; b=Mn8u+BZHyMCPnUYtQcw0TgBXWq
+	k5IIhfwv+Ss3Zh2v2DBl6jRZXA0pmE+Uu5NLUXD/iuSItcLoAdwSxYaUIBQZ5kPIhXrYHeBquw4vi
+	wLLOHLlA8m8rf6oO/N0Nf2SAWmy4yhyJq2XGcEaoHsFfHM+YOHVGYIsyZbf+DndI61/WWZf/XUQiQ
+	+bxvclL7aC3gDbhByz+oEWQ4Mq7PBeg+08wbDjbQG/NxWRUDoClvUkFbqw+I24p60+QgqB/GeCmke
+	t5NCJaQuUpQ1qYefPuMGdTN47DGiZ32Rd8JLQxji0C6ao5ZirbTIkutc6yzkxoA4XXByqo4e2catX
+	+lFz629g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXwVA-00000003iEi-1nai;
-	Mon, 30 Nov 2026 08:12:45 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xXwm7-00000003lPd-1ozF;
+	Mon, 30 Nov 2026 08:30:15 +0000
+Received: from mx1.white.stw.pengutronix.de ([185.203.200.13])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xXwV8-00000003iEJ-42XT;
-	Mon, 30 Nov 2026 08:12:43 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with UTF8SMTP id 2491561200;
-	Mon, 30 Nov 2026 08:12:42 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 3960E1F00897;
-	Mon, 30 Nov 2026 08:12:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796026361;
-	bh=O39ZKpbFj3O0eqYOJQi5U9Ldrc4sdVwXOprFVcwRYpA=;
-	h=Date:Subject:Cc:From:To:References:In-Reply-To;
-	b=kucoXTY8hsfY+/VFMyKkA3PHBCnYyUvklRx5qoQTmH/cs3pizHHRab1o11Z3xfOJi
-	 f4I/QX2UXbAojqBtQQXMumpCadXkspkhAz1ceBuM5iM7Z8MTJ2Is2hR0h+hEgTayqG
-	 ixBn9G3e6H+I0QftNuMhcpUFNG/QfiHOfjqfUkKlukY/xiPKPzTdH0VcUwrTmqHVIf
-	 F+0CFtIcO15xAkhJpBex53XF6m6lSvgQx2GkhFe5sZuJQKtaTEzwUkbswneoP+gSfH
-	 YJjuUrA6QDFHQpAf240aGTdw8dAqOX0nkLU3PZCCTgIRJaZUufK3KVa6pg5kMupCZ0
-	 P/2wlTl5psrJg==
+	id 1xXwm4-00000003lOq-0v78;
+	Mon, 30 Nov 2026 08:30:14 +0000
+Received: from pengutronix.de (ptz.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::77])
+	(Authenticated sender: mkl@pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id CF5C4201783;
+	Mon, 30 Nov 2026 09:30:09 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796027410;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=ba3X0YVN19zmka6nkIwqFzSoemQXYM2g1R8L6mz+UlA=;
+	b=Gi6etfMhcb84CLAu+pfbS4Uys6ldyesI/GIAQgODiAwjLx4kWpZX2kNYm/h3MCKwDoBEPF
+	B9uD0r+et02IG4MdOfKw/aD1kLW3UfIUSLDr1eM1+UWgUIRT6xqt1njED//vF7Z8hEUo+X
+	aqU/1+6B0vVXKAx7PgYrHjxFE01yOI8NpwcfNt5oz6hVb4MupGdqdlZgVkakBbbJr/4Jdj
+	9H8wxyeEHmFBmD6p5IRNsAfWMrRX3WIQUIZNOQfDUxej6WYnfBI/CsIBeG/j4TOqbKHE3d
+	58zvrhnvlnGQzEmlVRSMyIZ/gvf+khSSVM4NVYPpSHropYQbd164Pns4rJrIQg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796027410;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=ba3X0YVN19zmka6nkIwqFzSoemQXYM2g1R8L6mz+UlA=;
+	b=el/NJOXZ6Oe7scNOlMgjet7I9KlpX0W1rsKy4xQDt+x7/DOgbMnxTri81BREw5vfWv43AR
+	MjoG3wg2dKLbWWwTe7iFEhcMmwuBN/l4rXSVbI/AHEleDlyqWudYeTOnTHXJqkaOSssf+f
+	selOlISZS+TCTFbMdDxHoKk5Wsw59tD1X11LYOWgoCIbXhPcwslvhfCjcdKap3JuJiA+Xy
+	9DfJaecO627O2CdbjwgOzr5RmRwWbe1aVsapQxIVV9jXCH6w9JjKT8Sx6wc7uqHVbBMqo3
+	8Be3tcylAURRFhdjW6/nofPrW1luorbOtFnUFQMR95MHVXbR9hF8QmOHz7qTKA==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796027410; a=rsa-sha256;
+	cv=none;
+	b=TUvZgKLkwwjf1IeORbCiWLPaLHh9M4tWWVI/Qcw14QeFI1sYpM1pkstpsO06pljQ0hw15F
+	61Ni2f79969Y1GwUCtxaUMgLfTaBme58Ib29gXOPm/qf5vpDS3L+KTkbmu69LaQz2ljdZJ
+	1I7d6fxwzw0IwdXoEASk8uEm0E1+5171IqDDqowse/FPmkhlfM1XPDVpw+frHmYBKNpKbb
+	BJg0oVTOlYUs9btlG/9aqSbGJubbzYLTGpLNuP1zloojD2Jlys9p/7FGNhtlQEl9+s74GS
+	e07DJM8xAfj8l6JdMQdqKg7BvD++p+zrUBS4A66V2/lmjM9QgNYD7jUa9OoxtA==
+Date: Mon, 30 Nov 2026 09:30:09 +0100
+From: Marc Kleine-Budde <mkl@pengutronix.de>
+To: Zelong Dong <Zelong.Dong@amlogic.com>
+Cc: Neil Armstrong <neil.armstrong@linaro.org>, 
+	Kevin Hilman <khilman@baylibre.com>, Rob Herring <robh@kernel.org>, 
+	Martin Blumenstingl <martin.blumenstingl@googlemail.com>, Jerome Brunet <jbrunet@baylibre.com>, 
+	Vincent Mailhol <mailhol@kernel.org>, "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, 
+	"linux-amlogic@lists.infradead.org" <linux-amlogic@lists.infradead.org>, 
+	"linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>, "devicetree@vger.kernel.org" <devicetree@vger.kernel.org>, 
+	"linux-can@vger.kernel.org" <linux-can@vger.kernel.org>
+Subject: Re: [PATCH 0/3] can: amlogic: add support for Amlogic A9 CAN-FD
+ controller
+Message-ID: <20261130-wakeful-rainbow-wyvern-dbdfec-mkl@pengutronix.de>
+References: <20261120080820.3340646-1-zelong.dong@amlogic.com>
+ <20261120-positive-strong-rooster-bb80bf-mkl@pengutronix.de>
+ <6dd79fd6-1504-42f7-9600-d915162acf53@amlogic.com>
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-Date: Mon, 30 Nov 2026 09:12:37 +0100
-Message-Id: <DN8E7IDQ3FMA.C1F6Q88WCQJV@kernel.org>
-Subject: Re: [PATCH 02/10] mtd: spi-nor: Use named initializers for
- spi_device_id
-Cc: <linux-mtd@lists.infradead.org>, <linux-arm-kernel@lists.infradead.org>,
- <linuxppc-dev@lists.ozlabs.org>, <imx@lists.linux.dev>,
- <linux-mips@vger.kernel.org>, <linux-amlogic@lists.infradead.org>,
- <linux-kernel@vger.kernel.org>, <linux-mediatek@lists.infradead.org>,
- <linux-arm-msm@vger.kernel.org>, <linux-rockchip@lists.infradead.org>,
- <linux-stm32@st-md-mailman.stormreply.com>, <linux-sunxi@lists.linux.dev>,
- <linux-tegra@vger.kernel.org>, =?utf-8?q?Uwe_Kleine-K=C3=B6nig?=
- <u.kleine-koenig@baylibre.com>
-From: "Michael Walle" <mwalle@kernel.org>
-To: "Pawel Zalewski" <pzalewski@thegoodpenguin.co.uk>, "Miquel Raynal"
- <miquel.raynal@bootlin.com>, "Richard Weinberger" <richard@nod.at>,
- "Vignesh Raghavendra" <vigneshr@ti.com>, "Pratyush Yadav"
- <pratyush@kernel.org>, "Takahiro Kuwano" <takahiro.kuwano@infineon.com>,
- "Vladimir Zapolskiy" <vz@mleia.com>, "Robert Jarzmik"
- <robert.jarzmik@free.fr>, "Alexander Usyskin"
- <alexander.usyskin@intel.com>, "Joern Engel" <joern@lazybastard.org>,
- "Madhavan Srinivasan" <maddy@linux.ibm.com>, "Michael Ellerman"
- <mpe@ellerman.id.au>, "Nicholas Piggin" <npiggin@gmail.com>, "Christophe
- Leroy (CS GROUP)" <chleroy@kernel.org>, "Ritesh Harjani (IBM)"
- <ritesh.list@gmail.com>, "Shrikanth Hegde" <sshegde@linux.ibm.com>, "Michal
- Simek" <michal.simek@amd.com>, "Nicolas Ferre"
- <nicolas.ferre@microchip.com>, "Alexandre Belloni"
- <alexandre.belloni@bootlin.com>, "Claudiu Beznea"
- <claudiu.beznea@tuxon.dev>, "Brian Norris" <computersforpeace@gmail.com>,
- "Kamal Dasu" <kamal.dasu@broadcom.com>, "Broadcom internal kernel review
- list" <bcm-kernel-feedback-list@broadcom.com>, "William Zhang"
- <william.zhang@broadcom.com>, "Anand Gore" <anand.gore@broadcom.com>,
- "Kursad Oney" <kursad.oney@broadcom.com>, "Florian Fainelli"
- <florian.fainelli@broadcom.com>, =?utf-8?q?Rafa=C5=82_Mi=C5=82ecki?=
- <rafal@milecki.pl>, "Ray Jui" <rjui@broadcom.com>, "Scott Branden"
- <sbranden@broadcom.com>, "Han Xu" <han.xu@nxp.com>, "Paul Cercueil"
- <paul@crapouillou.net>, "Harvey Hunt" <harveyhuntnexus@gmail.com>, "Keguang
- Zhang" <keguang.zhang@gmail.com>, "Piotr Wojtaszczyk"
- <piotr.wojtaszczyk@timesys.com>, "Liang Yang" <liang.yang@amlogic.com>,
- "Neil Armstrong" <neil.armstrong@linaro.org>, "Kevin Hilman"
- <khilman@baylibre.com>, "Jerome Brunet" <jbrunet@baylibre.com>, "Martin
- Blumenstingl" <martin.blumenstingl@googlemail.com>, "Matthias Brugger"
- <matthias.bgg@gmail.com>, "AngeloGioacchino Del Regno"
- <angelogioacchino.delregno@collabora.com>, "Frank Li" <Frank.Li@nxp.com>,
- "Sascha Hauer" <s.hauer@pengutronix.de>, "Pengutronix Kernel Team"
- <kernel@pengutronix.de>, "Fabio Estevam" <festevam@gmail.com>, "Manivannan
- Sadhasivam" <mani@kernel.org>, "Heiko Stuebner" <heiko@sntech.de>, "Maxime
- Coquelin" <mcoquelin.stm32@gmail.com>, "Alexandre Torgue"
- <alexandre.torgue@foss.st.com>, "Chen-Yu Tsai" <wens@kernel.org>, "Jernej
- Skrabec" <jernej.skrabec@gmail.com>, "Samuel Holland"
- <samuel@sholland.org>, "Stefan Agner" <stefan@agner.ch>, "Lucas Stach"
- <dev@lynxeye.de>, "Thierry Reding" <thierry.reding@kernel.org>, "Jonathan
- Hunter" <jonathanh@nvidia.com>, "Jacky Huang" <ychuang3@nuvoton.com>,
- "Shan-Chun Hung" <schung@nuvoton.com>, "Tudor Ambarus"
- <tudor.ambarus@linaro.org>, "Linus Walleij" <linusw@kernel.org>, "Kyungmin
- Park" <kyungmin.park@samsung.com>
-X-Mailer: aerc 0.20.0
-References: <20261125-acpi-mtd-v1-0-42ad2f645bee@thegoodpenguin.co.uk>
- <20261125-acpi-mtd-v1-2-42ad2f645bee@thegoodpenguin.co.uk>
-In-Reply-To: <20261125-acpi-mtd-v1-2-42ad2f645bee@thegoodpenguin.co.uk>
+MIME-Version: 1.0
+In-Reply-To: <6dd79fd6-1504-42f7-9600-d915162acf53@amlogic.com>
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261130_003012_426925_0B66FBA1 
+X-CRM114-Status: GOOD (  13.03  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-amlogic@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -113,7 +96,7 @@ List-Post: <mailto:linux-amlogic@lists.infradead.org>
 List-Help: <mailto:linux-amlogic-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-amlogic>,
  <mailto:linux-amlogic-request@lists.infradead.org?subject=subscribe>
-Content-Type: multipart/mixed; boundary="===============8732620825019096955=="
+Content-Type: multipart/mixed; boundary="===============3357618721064382308=="
 Sender: "linux-amlogic" <linux-amlogic-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-3.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
@@ -122,46 +105,74 @@ X-Spam-Status: No, score=-3.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============8732620825019096955==
-Content-Type: multipart/signed;
- boundary=cf2a938589bdecf375de781feb8dc6d41263f04860b6840a36f946601c68;
- micalg=pgp-sha384; protocol="application/pgp-signature"
 
---cf2a938589bdecf375de781feb8dc6d41263f04860b6840a36f946601c68
+--===============3357618721064382308==
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="jx4m7vhszl7o6ff7"
+Content-Disposition: inline
+
+
+--jx4m7vhszl7o6ff7
+Content-Type: text/plain; protected-headers=v1; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
+Subject: Re: [PATCH 0/3] can: amlogic: add support for Amlogic A9 CAN-FD
+ controller
+MIME-Version: 1.0
 
-On Wed Nov 25, 2026 at 5:28 PM CET, Pawel Zalewski wrote:
-> Use a designated initializer for the spi_device_id fields which makes the
-> code more readable and consistent with how lists are initialized in the
-> rest of the kernel code base.
+On 27.11.2026 12:09:54, Zelong Dong wrote:
+> Yes, A9 CAN Bus Controller is base on FlexCAN, but some registers are
+> appended, and not for NXP chip,
+
+Was this done by amlogic or is this a newer FlexCAN core?
+
+> #define CAN_VERSION          0x3800
+> #define CAN_TOP_CTRL                            0x3804
+> #define CAN_DMA_CFG                             0x3808
+> #define CAN_TMTIK_CFG                           0x380C
+> #define CAN_TWRAP_INT_CLR                       0x3810
+>                                                  /* 0x3814 - 0x3818 */
+> #define CAN_TIMESTAMP                           0x381C
+> #define CAN_WARN_INT_STS                        0x3820
+> #define CAN_MB_INT_STS0                         0x3824
+> #define CAN_MB_INT_STS1                         0x3828
+> #define CAN_MB_INT_STS2                         0x382C
+> #define CAN_MB_INT_STS3                         0x3830
+> #define CAN_STS_REG                             0x3834
+> #define CAN_ECC_ERR_ADDR                        0x3838
 >
-> Put every list item on a new line and unify the list terminator to have
-> a single space between the brackets and no trailing comma.
+> In my opinion, FlexCAN driver is only for NXP chip.
 
-Honestly, this is old legacy code and it's not expected that there
-will be any new entries. And I'm not sure this improves readability.
-Since they don't use the data pointers, this is not really needed
-for the conversion, correct?
+No - spacemit K1 support is currently added.
 
--michael
+> Do you think I should update FlexCAN driver rather than a new driver?
 
---cf2a938589bdecf375de781feb8dc6d41263f04860b6840a36f946601c68
+Yes, please go ahead.
+
+regards,
+Marc
+
+--=20
+Pengutronix e.K.                 | Marc Kleine-Budde          |
+Embedded Linux                   | https://www.pengutronix.de |
+Vertretung N=C3=BCrnberg              | Phone: +49-5121-206917-129 |
+Amtsgericht Hildesheim, HRA 2686 | Fax:   +49-5121-206917-9   |
+
+--jx4m7vhszl7o6ff7
 Content-Type: application/pgp-signature; name="signature.asc"
 
 -----BEGIN PGP SIGNATURE-----
 
-iKgEABMJADAWIQTIVZIcOo5wfU/AngkSJzzuPgIf+AUCaw0v9hIcbXdhbGxlQGtl
-cm5lbC5vcmcACgkQEic87j4CH/ikCwF/Qlkl1ihgjOQMaGJ59Z/918P8NrFzf02y
-+HtYgmkhg4fOhH/94WCjzPbV+YBKPjGhAYDN36VLSr1oRZtoRbNC9E6fda7Zvwoe
-R81eL27PB2EvKI3lJKaMPuXwnt4m/lp2Zk8=
-=CKVS
+iHUEABYKAB0WIQSl+MghEFFAdY3pYJLMOmT6rpmt0gUCaw00DwAKCRDMOmT6rpmt
+0rvlAP9Q168HWGGA6poz11FGERCXWY029QIu/3TYseNbmr5oNAEAuwBRrLtBGIkT
+SO1/+9YnXoW61OFZ2/UJbSTseieObwc=
+=BSU6
 -----END PGP SIGNATURE-----
 
---cf2a938589bdecf375de781feb8dc6d41263f04860b6840a36f946601c68--
+--jx4m7vhszl7o6ff7--
 
 
---===============8732620825019096955==
+--===============3357618721064382308==
 Content-Type: text/plain; charset="us-ascii"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
@@ -172,5 +183,5 @@ linux-amlogic mailing list
 linux-amlogic@lists.infradead.org
 http://lists.infradead.org/mailman/listinfo/linux-amlogic
 
---===============8732620825019096955==--
+--===============3357618721064382308==--
 
