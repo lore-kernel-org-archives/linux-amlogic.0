@@ -2,58 +2,111 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4453F606A337
-	for <linux-amlogic@archiver.kernel.org>; Tue,  1 Dec 2026 03:22:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36D27606A330
+	for <linux-amlogic@archiver.kernel.org>; Tue,  1 Dec 2026 03:34:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=AgIko0Ag;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HD7VFos2
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=HGziiGSw;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BvOrA703
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Date:References:
-	In-Reply-To:Cc:To:Subject:From:Message-ID:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
+	List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:MIME-Version:Message-Id
+	:Date:Subject:From:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=/e2omr1ZShH/nyfDOVQmgvm2VSMDiL0MzRxRiqdNYIU=; b=AgIko0AgJUFG8vFd1pWTzDz3mD
-	Vv7KJlL1ZtPvwhlPaj7qt52Cq83OCo5to368UC8F1J+fCIIX91vBOwS6XVxWSdQcKrWyKlSyEMJt2
-	RMU7L74Q2ZlM0exGZtIKOIQxHccMK+XjbGJWaPe1ZNkXdHhIqurrxWSogHgKWW+6vxpIj6YcUSYjd
-	xt+atacJmcSOXCkVR3pTPN9bLM91aVoW6UWi0Sn9Qq1iypMOzvZJ9FHD6+q/Y6KlOh35QsemRG7hB
-	JhqkqIcCZcWXsZCnOIivupKhCH/P7m+DQurrT3bL6qFvMPU4C+Wra7buQjb5MOLRyhFPQAfYMZXXP
-	S951EGjw==;
+	bh=207LjnmV1dqTZzwComG4sdBob1uMMpRcyq4ERDM66yk=; b=HGziiGSwEEDwXt6UNxruvGPBYC
+	5jIN3GGU5CfB6NTEzr5Kxx/rR0Nbx1I4A5Be4iRoPrX1PaXdMrDqRAmU54LQrSAwprtToSd7ZDGFD
+	5YQ2hgMQjGQlNlawE9j6ed9Dppaxu5VFyV2NKNIcC1s6HiQrnpKrHiAi6fw40qh4b2e3/mnnQ2J54
+	mJi0MCf6br60UzPo1/k8H3cfxcPJE8wHC7tENsEaBixtcOgEPf4WDCFrHkwfReMM5AKSVcpkqEJO3
+	08PtoDLPcr+nDzohNT+oytAjs38mGBO+gff4rpW89scsKXBnsR6hovgCtAfalFn2O93Lr71Mllozf
+	EkL0PY+w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYERf-00000006Rao-1QP9;
-	Tue, 01 Dec 2026 03:22:19 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xYEdK-00000006Si0-0E59;
+	Tue, 01 Dec 2026 03:34:22 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYERd-00000006RaD-2Eoy
-	for linux-amlogic@lists.infradead.org;
-	Tue, 01 Dec 2026 03:22:17 +0000
+	id 1xYEdH-00000006ShD-3qtg;
+	Tue, 01 Dec 2026 03:34:19 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id DD98A6110E;
-	Tue,  1 Dec 2026 03:22:16 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 310661F00893;
-	Tue,  1 Dec 2026 03:22:16 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 5B7F7400C5;
+	Tue,  1 Dec 2026 03:34:19 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796096059;
+	b=zf/1uGE98FxrZwB0Azt3hvc7O1zMYrL+MfGcPJ7LnAbT+GO5T28GbMYh2a0ClD/ka6iB
+	 +McZxp1up/FQaxyDYGI6kOwoMGg6197fssuQO3YdptLl4ZNVkTImL645/kUz/e3+n+0RX
+	 G9UrvbEk80dhjDrbtDfBh0FRAEwajUqKa4/8m5mC6MRMCP0MGwLe0TA8VblJHrvLmaixt
+	 xPWwyDG/CPSPjHrTon4FToxm8mSfwS2u8nzymsRchc8hu3DewGudm0Nxk/AG049tC65QX
+	 dd6wv9XTqpRmfYyBidP8NOlyyQEOhLufMN9Dg3knHew0ptH4ftW/QeRBinwCCn7HIFw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796096059;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=peq2f4rlB6kGg7uUMQOjSSuSv/7y68UhWvdxkoOOjvE=;
+	b=XS7uSm9aKjjqTDR0/RnyhYeus595ye8fK22mDCzEnc9UVuGKBgQOaLj5z1Oe/ITWLcmB
+	 iU1SJ/guu/8rcOHANdLOLgd8l5bMr4EvGcfdvXetFWlPaSzzSiC7KhVaNhEzOUefaEra0
+	 nuQGz21GGzui46EVK9i5qrXQ8mB+1xA/KIxeekk2yuryThwxmcTMP2sKk1g5StQqpaYev
+	 lWPCixZ/fq1GBvgQ5t/ICeZCE5StwnK/rUnSCZg3h29KZBQ9hEuodRkO9vakS7rynutd0
+	 UlLeSTqQ2wb1WklkLenLaZT/lMTY/N5DlYYxY/T2hPDY6d6IbzktwicNXLakYoUvbcw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 3D5B91F00897;
+	Tue,  1 Dec 2026 03:34:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796095336;
-	bh=ZtjD4i7ilPNG5l/JPfHdpXCqb4blvJge0VmvqriGFLA=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=HD7VFos2f0dpPkbwHgh12sbUxAzTWUztNYlN2zYOeSKgOLxpsAXvxFhxRvqOKWLQx
-	 s3yMSJGqvmGQk4Rcj8l+FjtZ8nO5+Evu+qRMo/iuBgtfjshBhRrrJM7grnNDxSR+Yt
-	 znsjy1WGEVZp8ayEmHLpW1aHbeYosX1gxfv8c0E0D2fyI1fnls/lKQ10xOP4YTfOLx
-	 vZj+JGN3pr1n+9npFRev0U2KRaJbSIeM0MNbO+3S+2EwA6ywQ2wge16sfEGq9c3nWp
-	 eN9SY1cqTJBbQvnz63remInoGzx6NwmX8c75L5S5e93Vi+6Yq794xsQRBI7OffKZJf
-	 h3iKkGTlJOLdg==
-Message-ID: <sashiko-outbox-242422@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v9 2/2] dt-bindings: clock: meson: Add audio power
- domain for S4 soc
-To: "Jiebing Chen" <jiebing.chen@amlogic.com>
-Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, linux-amlogic@lists.infradead.org, linux-clk@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, neil.armstrong@linaro.org
-In-Reply-To: <20261201-audio_drvier-v9-2-cab2614f3807@amlogic.com>
-References: <20261201-audio_drvier-v9-0-cab2614f3807@amlogic.com>
- <20261201-audio_drvier-v9-2-cab2614f3807@amlogic.com>
-Date: Tue, 01 Dec 2026 03:22:15 +0000
+	s=k20260515; t=1796096059;
+	bh=peq2f4rlB6kGg7uUMQOjSSuSv/7y68UhWvdxkoOOjvE=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=BvOrA703Zwd6m7Z9awBWJj7dEbFeOf1DYtbUXTtCADtjY5RfEmrJVpZ0TfqaT1hCu
+	 LxRwq2TMxcbzfKySCLQlCgwYhip3geUI3anm2hs2buuGax8eB6CB6Dxgh+GMar4X4j
+	 0nPRCTwcnfqBlvpyU51OWwJnSBW7QabW3wIM/da+XezliMmiaNAD85XpyNYc1TCy+r
+	 8cxmnDi0EVh1bFlGVVosRM1VyC+UCTgjwOsv96Mrc9GFEXJQhYy23tnJFDxky+aV0z
+	 TLWe0pddcst0cqbJCNKFuekt5yQcyh1iKWM66zrIIGYWIiYAIbatQsg0DVTkQnAirB
+	 11cNOsMmyjDLw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 8E64A4EB84;
+	Tue,  1 Dec 2026 03:34:17 +0000 (UTC)
+From: Xianwei Zhao via B4 Relay <devnull+xianwei.zhao.amlogic.com@kernel.org>
+Subject: [PATCH v6 0/3] Add PWM support Amlogic S7 S7D S6
+Date: Tue, 01 Dec 2026 03:34:11 +0000
+Message-Id: <20261201-s6-s7-pwm-v6-0-703cc13d4da5@amlogic.com>
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+X-B4-Tracking: v=1; b=H4sIADNADmsC/2XMTW7DIBCG4atErEsFg4eBrHqPqAvzlyDVcWQqp
+ 1XkuxdHao3q5QfzvA9W4pRjYcfDg01xziWP1zr0y4H5S389R55D3QwEaKEAedG8EL/dBw5GajT
+ OGFKa1fvbFFP+erZO73Vfcvkcp+9nepbr629FN5VZcsE1RUgEzhrn3/rhYzxn/+rHga2dGTbbC
+ WgtrBYp+Fh/LOq9VZtFkK1V1SI5QSq5PsW0t91mDVBru2oDmB6EREkU9hb/rJRKtBarVVZbhQG
+ s+W+XZfkBWhqyzZQBAAA=
+X-Change-ID: 20260325-s6-s7-pwm-281658b88736
+To: =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Heiner Kallweit <hkallweit1@gmail.com>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, 
+ Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>
+Cc: linux-pwm@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-amlogic@lists.infradead.org, Xianwei Zhao <xianwei.zhao@amlogic.com>, 
+ Junyi Zhao <junyi.zhao@amlogic.com>, 
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
+ Alexandre Mergnat <amergnat@baylibre.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796096055; l=1976;
+ i=xianwei.zhao@amlogic.com; s=20251216; h=from:subject:message-id;
+ bh=HQ0AGzKzoeE71+wMjYr4uaWTlu42cDvicfg8ba6tSGM=;
+ b=mc2qvqsjlfMTUrICKrsZVdCfBYLYhw+fS7wMR6OOdW1JxXAC+cz9kTWZYNuDUE2r7n+ZeCAy2
+ K8ah+6+XqEBAUr8IPp4KOw5/zq7JszW9UpNKsSCdlasjOzW5Q+biNGB
+X-Developer-Key: i=xianwei.zhao@amlogic.com; a=ed25519;
+ pk=dWwxtWCxC6FHRurOmxEtr34SuBYU+WJowV/ZmRJ7H+k=
+X-Endpoint-Received: by B4 Relay for xianwei.zhao@amlogic.com/20251216 with
+ auth_id=578
+X-Original-From: Xianwei Zhao <xianwei.zhao@amlogic.com>
 X-BeenThere: linux-amlogic@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -63,54 +116,68 @@ List-Post: <mailto:linux-amlogic@lists.infradead.org>
 List-Help: <mailto:linux-amlogic-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-amlogic>,
  <mailto:linux-amlogic-request@lists.infradead.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Reply-To: xianwei.zhao@amlogic.com
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "linux-amlogic" <linux-amlogic-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-8.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-VGhhbmsgeW91IGZvciB5b3VyIGNvbnRyaWJ1dGlvbiEgU2FzaGlrbyBBSSByZXZpZXcgZm91bmQg
-MSBwb3RlbnRpYWwKaXNzdWUgdG8gY29uc2lkZXI6Ci0gW0xvd10gZHQtYmluZGluZ3M6IGNsb2Nr
-OiBtZXNvbjogY29tbWl0IG1lc3NhZ2Ugb21pdHMgczQtYXVkaW8tY2xrYwogIGNvbXBhdGlibGUK
-LS0KCmNvbW1pdCBlNmQ1YzhlNmVlMDY1MDM1YjNkNGEwY2M3YzczMTM0NDBlZTc2ZDIwCkF1dGhv
-cjogSmllYmluZyBDaGVuIDxqaWViaW5nLmNoZW5AYW1sb2dpYy5jb20+CgpkdC1iaW5kaW5nczog
-Y2xvY2s6IG1lc29uOiBBZGQgYXVkaW8gcG93ZXIgZG9tYWluIGZvciBTNCBzb2MKClRoaXMgY29t
-bWl0IGFkZHMgdGhlIGFtbG9naWMsczQtYXVkaW8tY2xrYyBjb21wYXRpYmxlIHN0cmluZyB0byB0
-aGUKQW1sb2dpYyBBWEcgYXVkaW8gY2xvY2sgY29udHJvbGxlciBiaW5kaW5nIGFsb25nIHdpdGgg
-aXRzICNyZXNldC1jZWxscwphbmQgcG93ZXItZG9tYWlucyByZXF1aXJlbWVudHMuCgo+IGRpZmYg
-LS1naXQgYS9Eb2N1bWVudGF0aW9uL2RldmljZXRyZWUvYmluZGluZ3MvY2xvY2svYW1sb2dpYyxh
-eGctYXVkaW8tY2xrYy55YW1sIGIvRG9jdW1lbnRhdGlvbi9kZXZpY2V0cmVlL2JpbmRpbmdzL2Ns
-b2NrL2FtbG9naWMsYXhnLWF1ZGlvLWNsa2MueWFtbAo+IGluZGV4IGZkNzk4MmRkNGNlYWIuLjc1
-ZGRhZjhkODA5MTcgMTAwNjQ0Cj4gLS0tIGEvRG9jdW1lbnRhdGlvbi9kZXZpY2V0cmVlL2JpbmRp
-bmdzL2Nsb2NrL2FtbG9naWMsYXhnLWF1ZGlvLWNsa2MueWFtbAo+ICsrKyBiL0RvY3VtZW50YXRp
-b24vZGV2aWNldHJlZS9iaW5kaW5ncy9jbG9jay9hbWxvZ2ljLGF4Zy1hdWRpby1jbGtjLnlhbWwK
-PiBAQCAtMjAsNiArMjAsNyBAQCBwcm9wZXJ0aWVzOgo+ICAgICAgZW51bToKPiAgICAgICAgLSBh
-bWxvZ2ljLGF4Zy1hdWRpby1jbGtjCj4gICAgICAgIC0gYW1sb2dpYyxnMTJhLWF1ZGlvLWNsa2MK
-PiArICAgICAgLSBhbWxvZ2ljLHM0LWF1ZGlvLWNsa2MKPiAgICAgICAgLSBhbWxvZ2ljLHNtMS1h
-dWRpby1jbGtjCj4gIAo+ICAgICcjY2xvY2stY2VsbHMnOgo+IEBAIC0xMDAsNiArMTAxLDkgQEAg
-cHJvcGVydGllczoKPiAgICByZXNldHM6Cj4gICAgICBkZXNjcmlwdGlvbjogaW50ZXJuYWwgcmVz
-ZXQgbGluZQo+ICAKPiArICBwb3dlci1kb21haW5zOgo+ICsgICAgbWF4SXRlbXM6IDEKPiArCj4g
-IHJlcXVpcmVkOgo+ICAgIC0gY29tcGF0aWJsZQo+ICAgIC0gJyNjbG9jay1jZWxscycKPiBAQCAt
-MTE1LDYgKzExOSw3IEBAIGFsbE9mOgo+ICAgICAgICAgICAgY29udGFpbnM6Cj4gICAgICAgICAg
-ICAgIGVudW06Cj4gICAgICAgICAgICAgICAgLSBhbWxvZ2ljLGcxMmEtYXVkaW8tY2xrYwo+ICsg
-ICAgICAgICAgICAgIC0gYW1sb2dpYyxzNC1hdWRpby1jbGtjCj4gICAgICAgICAgICAgICAgLSBh
-bWxvZ2ljLHNtMS1hdWRpby1jbGtjCj4gICAgICB0aGVuOgo+ICAgICAgICByZXF1aXJlZDoKCltT
-ZXZlcml0eTogTG93XQpUaGUgY29tbWl0IHN1YmplY3QgYW5kIG1lc3NhZ2Ugb25seSBkZXNjcmli
-ZSBhZGRpbmcgdGhlIGF1ZGlvIHBvd2VyCmRvbWFpbiBmb3IgUzQsIGJ1dCB0aGlzIHBhdGNoIGFs
-c28gaW50cm9kdWNlcyB0aGUgYW1sb2dpYyxzNC1hdWRpby1jbGtjCmNvbXBhdGlibGUgc3RyaW5n
-IGFuZCBpdHMgI3Jlc2V0LWNlbGxzIHJlcXVpcmVtZW50IHRvIHRoZSBiaW5kaW5nIGZvcgp0aGUg
-Zmlyc3QgdGltZS4gIENvdWxkIHRoZSBjb21taXQgc3ViamVjdCBhbmQgY2hhbmdlbG9nIGJlIHVw
-ZGF0ZWQgdG8KcmVmbGVjdCB0aGF0IHRoaXMgYWRkcyB0aGUgUzQgYXVkaW8gY2xvY2sgY29udHJv
-bGxlciBjb21wYXRpYmxlPwoKLS0gClNhc2hpa28gQUkgcmV2aWV3IMK3IGh0dHBzOi8vc2FzaGlr
-by5kZXYvIy9wYXRjaHNldC8yMDI2MTIwMS1hdWRpb19kcnZpZXItdjktMC1jYWIyNjE0ZjM4MDdA
-YW1sb2dpYy5jb20/cGFydD0yCgpfX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
-X19fX19fX19fXwpsaW51eC1hbWxvZ2ljIG1haWxpbmcgbGlzdApsaW51eC1hbWxvZ2ljQGxpc3Rz
-LmluZnJhZGVhZC5vcmcKaHR0cDovL2xpc3RzLmluZnJhZGVhZC5vcmcvbWFpbG1hbi9saXN0aW5m
-by9saW51eC1hbWxvZ2ljCg==
+Add bindings and driver support Amlogic S7/S7D/S6 SoCs.
+
+Signed-off-by: Xianwei Zhao <xianwei.zhao@amlogic.com>
+---
+Changes in v6:
+- Drop the subject of [1/3] redundant characters "bindings".
+- A maximum limit of 2 for npwm in func probe [2/3] and update the commit message.
+- Link to v5: https://lore.kernel.org/r/20261130-s6-s7-pwm-v5-0-396935d2987d@amlogic.com
+
+Changes in v5:
+- Since [3/4] has already been merged, drop it from the series.
+- Update the commit message of [2/4] to better match the actual change.
+- In [4/4], add the missing space in the commit message and move private_data to a more appropriate location.
+- Link to v4: https://lore.kernel.org/r/20260827-s6-s7-pwm-v4-0-d28a2015177d@amlogic.com
+
+Changes in v4:
+- It is divided into three submissions based on the function-driven part.
+- Merge and modify functions for init clocks, According to Alexandre's suggestion.
+- Link to v3: https://lore.kernel.org/r/20260521-s6-s7-pwm-v3-0-57b073fbafef@amlogic.com
+
+Changes in v3:
+- Use npwm instead of single_pwm in priv_data and format adjustments.
+- Link to v2: https://lore.kernel.org/r/20260402-s6-s7-pwm-v2-0-657dce040956@amlogic.com
+
+Changes in v2:
+- Simpler s7 clock desc, and drop the example in bindings.
+- Make minor changes to probe based on Martin's suggestion.
+- Link to v1: https://lore.kernel.org/r/20260326-s6-s7-pwm-v1-0-67e2f72b98bc@amlogic.com
+
+---
+Junyi Zhao (1):
+      dt-bindings: pwm: amlogic: Add S6, S7 and S7D PWM
+
+Xianwei Zhao (2):
+      pwm: meson: add the PWM count driver data
+      pwm: meson: Add support for Amlogic S7
+
+ .../devicetree/bindings/pwm/pwm-amlogic.yaml       | 19 ++++++++++++++
+ drivers/pwm/pwm-meson.c                            | 30 +++++++++++++++++++---
+ 2 files changed, 46 insertions(+), 3 deletions(-)
+---
+base-commit: ed17ca6b91b8258eb5fe023992875cbb54d04614
+change-id: 20260325-s6-s7-pwm-281658b88736
+
+Best regards,
+-- 
+Xianwei Zhao <xianwei.zhao@amlogic.com>
+
+
+
+_______________________________________________
+linux-amlogic mailing list
+linux-amlogic@lists.infradead.org
+http://lists.infradead.org/mailman/listinfo/linux-amlogic
