@@ -2,88 +2,75 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2F81606A332
-	for <linux-amlogic@archiver.kernel.org>; Mon, 30 Nov 2026 22:54:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A68BF606A320
+	for <linux-amlogic@archiver.kernel.org>; Tue,  1 Dec 2026 02:15:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Y8Ri1uii;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=WSL9wXUR
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=173nYihO;
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=h/tFrmu9
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:Cc:To:From:Subject:Message-ID:
-	References:Mime-Version:In-Reply-To:Date:Reply-To:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID:List-Unsubscribe-Post:List-Owner;
-	bh=jr5pbfD0Fz8DzXtAo2tiOz4NXaU5Sr8mb07ySD348Ak=; b=Y8Ri1uii6a2JyVgKhOT+2lbJxZ
-	+8+pyXJjRku+ymuVmh0ccELgyMbZ7OuhByd+nVEo4+v9QecDYGLFKzya9CgdU/ftt+WorC3vvKih8
-	MvWM3R+pHJNTNdKNaa727R5BW+EQYjZyDzswuzaU2L+rP0LMZen8/pnV2dT1m2D8ksGXq9d+2KWnm
-	SARtoKPHtlk/I8WhoaMlgpMatdGfPKOCAfx5FiXBvADuyqVhpNG1GrTwXdh3zjkY5+7S7483G0emd
-	6XGSecRco66ffm3DAC9AN1aVPPXp0U3LzMXejwnq0SqOndgUFmZZTT/ON5Fy+9OKJWG1hG1ZgfaQS
-	6w3QPLHg==;
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
+	Content-Transfer-Encoding:List-Subscribe:List-Help:List-Post:List-Archive:
+	List-Unsubscribe:List-Id:In-Reply-To:From:References:Cc:To:Subject:
+	MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=doZp4OEllzZ9H7j6r1SGl6JMSLLzn2jsgLM34Faq4as=; b=173nYihOgVWwSxtrc7hWMbRrZD
+	GEnNPm5mkpm5YV9e81VqjMAi2G3trcNvK05FtBbSghSmTSizmQtrO+NsKSMM4h8KjTEyNDcAmvY3+
+	B81ngfLYXZ4j9LBm7gVGR0eN9oOmSiK0221ZLhEa+Ig7E79QRuVPLzdsyt8DQAiTHDWTKRrtSB5l8
+	nSUjueWk7pL37bILahyD5Yw9wzS+//3fmAFfT+3iUw74Ys4ad2qBXwtEKcP1e7w8eOXJ/31D/JqpD
+	IvObYW4NgESZlFdk7n9wH9CibbMUm/rgQpnNA5kas4powNOe2Cov/Nqisn18wrd3K90NpPRMKzMin
+	Ta0fGfEg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYAGU-000000060ag-17hb;
-	Mon, 30 Nov 2026 22:54:30 +0000
-Received: from mail-dy1-x1348.google.com ([2607:f8b0:4864:20::1348])
+	id 1xYDPI-00000006ImR-228U;
+	Tue, 01 Dec 2026 02:15:48 +0000
+Received: from m16.mail.163.com ([117.135.210.4])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYAGR-000000060Yf-2pmx
-	for linux-amlogic@lists.infradead.org;
-	Mon, 30 Nov 2026 22:54:28 +0000
-Received: by mail-dy1-x1348.google.com with SMTP id 5a478bee46e88-33c35f5ca6cso12974019eec.1
-        for <linux-amlogic@lists.infradead.org>; Mon, 30 Nov 2026 14:54:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796079266; x=1796684066; darn=lists.infradead.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=p6PZj0/fexStXE2mPzXGqcWJ3jsYN+J7Y834payVjGI=;
-        b=WSL9wXURn5xhISlraS373q3/LnBi36+lx7ALiAPhDhMUsiMB0Zn+Xm0mSH6O07jOUG
-         ce1TyPHoDA3cBHWlyR3QBYjzstQzRQe1rSnxDzaR75KrSMEVhX3dJnxTc0zQ3YKGEYb1
-         LShqxuv3jsvKjHZZ3OjW8qbUNtzBcJNbPOs2ufnU4rK0l5NeXu1g+NU0C7YQdO5zRcM5
-         5QDjIrgyoRGfEgKzp1y36bM0CN0ymoIn/9B5L+qCIdOznYFajv8DaF6h8GgGJGGnSIBH
-         jP8gjuAuoeX6eG+uOo0IbRwdiK7jznk2FUZRjv3XK89u2YzBFgeId1SIHdBNMWfJLsiJ
-         HG+g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796079266; x=1796684066;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=p6PZj0/fexStXE2mPzXGqcWJ3jsYN+J7Y834payVjGI=;
-        b=ApK7MnCX1V4HuAqrnEf4N9UBApjdyvndfAuRX+j29RyKAv4Ctqz1/iLUl3FUZOcyO6
-         PigrBzPLybS/mSFJ+ZexvTS+xyEdabTM10wx6/i9pF6pb7+QgUxmFRMY9r2t2/NO1I7Q
-         5P8x34xX8GAJgUcyZG65fOR0qGJAhRwNyHK/xQv/ayIiqey9J7SvB/yxJ+tLO0VjEuuD
-         b0xatdhc7fESRsy97mGKqoWRsZyhiIUIRni6TKcQVbMwl0ZTsWi+kt+bNKFrvhIh/vX5
-         ICj2gl3gwjanAFQEkytVWAHVuu292beFtAPc67DBcmngkpIQ9HGnDUw+TNJST+e3Yt4/
-         HsXA==
-X-Forwarded-Encrypted: i=1; AL+hErHYVITl/6ljlCPokvA4v8q8M/qn5twseqfEKLxd5xeSHV71oLjIeZ/sPXG34gj5AE7LMplX/vExxGHZGp/N@lists.infradead.org
-X-Gm-Message-State: APuU4Z8glQOeieGNpptqkccZkRKK14txZjJfZ2kQ083QiSGGfEttkFzL
-	TPiyQxrrhfa9EH6kn39lX+YlLe6R65ifzt38giNNJlS6MPUQ3Y11ccW0HDXKBHvVB3mN3INlLMY
-	KLpglKd2cdA==
-X-Received: from dyaw26-n1.prod.google.com ([2002:a05:693c:415a:10b0:359:a8c8:38e2])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7301:6188:10b0:386:9ba8:2864
- with SMTP id 5a478bee46e88-3869ba82acfmr27930297eec.0.1796079265624; Mon, 30
- Nov 2026 14:54:25 -0800 (PST)
-Date: Mon, 30 Nov 2026 14:54:09 -0800
-In-Reply-To: <20261130225410.98349-1-irogers@google.com>
+	id 1xYDPE-00000006Ill-2po5;
+	Tue, 01 Dec 2026 02:15:46 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
+	Content-Type; bh=HK43zNC/WlsDYGkkOHBk+nSluCG7kfP/ksRHZZpTyLM=;
+	b=h/tFrmu93bzlxB+eLXSnJ2quCRMrHREpIIQ5sTZ2RE14Q5z9hhroKCblRQAvMt
+	/SzpWxlpR0krQZAALzsKPP25I5PLPcNdFNpZv7jFJAgo9XgOKi3it299DnXR7hDn
+	THpwVZ3J0EM68eCJguZyxJOpjuDeof9y6OuVt1AGP9wgQ=
+Message-ID: <30806769-48be-45f1-b2de-55b3237ef53e@163.com>
+Date: Tue, 1 Dec 2026 10:14:40 +0800
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-References: <20261130225410.98349-1-irogers@google.com>
-X-Mailer: git-send-email 2.56.1.839.g22a8290db9-goog
-Message-ID: <20261130225410.98349-6-irogers@google.com>
-Subject: [PATCH 5/5] watchdog: meson_gxbb_wdt: Set .owner = THIS_MODULE in watchdog_ops
-From: Ian Rogers <irogers@google.com>
-To: Wim Van Sebroeck <wim@linux-watchdog.org>, Guenter Roeck <linux@roeck-us.net>
-Cc: Nathan Chancellor <nathan@kernel.org>, linux-watchdog@vger.kernel.org, llvm@lists.linux.dev, 
-	linux-kernel@vger.kernel.org, Ian Rogers <irogers@google.com>, 
-	Neil Armstrong <neil.armstrong@linaro.org>, Kevin Hilman <khilman@baylibre.com>, 
-	Jerome Brunet <jbrunet@baylibre.com>, 
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>, linux-arm-kernel@lists.infradead.org, 
-	linux-amlogic@lists.infradead.org
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 0/3] PCI: Fix and improve default MPS configuration
+To: Niklas Cassel <cassel@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>,
+ Bjorn Helgaas <helgaas@kernel.org>, Lorenzo Pieralisi
+ <lpieralisi@kernel.org>, =?UTF-8?Q?Krzysztof_Wilczy=C5=84ski?=
+ <kwilczynski@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>,
+ Heiko Stuebner <heiko@sntech.de>, Yue Wang <yue.wang@Amlogic.com>,
+ Rob Herring <robh@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>,
+ Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>,
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+ Jon Mason <jdmason@kudzu.us>, Myron Stowe <myron.stowe@redhat.com>
+Cc: Keith Busch <kbusch@kernel.org>, mx2pg@pm.me,
+ Lukas Wunner <lukas@wunner.de>, Frank Li <Frank.Li@nxp.com>,
+ Mahesh Vaidya <mahesh.vaidya@altera.com>,
+ Ricardo Pardini <ricardo@pardini.net>, Shawn Lin <shawn.lin@rock-chips.com>,
+ =?UTF-8?Q?Pali_Roh=C3=A1r?= <pali@kernel.org>,
+ Jingoo Han <jingoohan1@gmail.com>, linux-pci@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-amlogic@lists.infradead.org, linux-rockchip@lists.infradead.org
+References: <20261020122854.1500883-5-cassel@kernel.org>
+Content-Language: en-US
+From: Hans Zhang <18255117159@163.com>
+In-Reply-To: <20261020122854.1500883-5-cassel@kernel.org>
+X-CM-TRANSID: PygvCgBX7Y6VLQ5rgdHQJA--.55619S2
+X-Coremail-Antispam: 1Uf129KBjvAXoW3CF45tFWUAFWDKr4xGF18Grg_yoW8GF1DKo
+	WSv3WY9w10gr4fAan7KasrCay3Xr10gF95Xr1Ygw15JFs7XF1Y93y5Gw4FgFZ0qF4Y9an8
+	Z3W7Xr1DCFsrtFyrn29KB7ZKAUJUUUU8529EdanIXcx71UUUUU7v73VFW2AGmfu7bjvjm3
+	AaLaJ3UbIYCTnIWIevJa73UjIFyTuYvjxUoUDGDUUUU
+X-CM-SenderInfo: rpryjkyvrrlimvzbiqqrwthudrp/xtbC6xjPc2sOLZjKMgAA3n
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_145427_763755_B9F97E55 
-X-CRM114-Status: UNSURE (   9.63  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -9.5 (---------)
+X-CRM114-CacheID: sfid-20261130_181545_358274_3639C0FC 
+X-CRM114-Status: GOOD (  60.36  )
+X-Spam-Score: -1.8 (-)
 X-BeenThere: linux-amlogic@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -93,47 +80,307 @@ List-Post: <mailto:linux-amlogic@lists.infradead.org>
 List-Help: <mailto:linux-amlogic-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-amlogic>,
  <mailto:linux-amlogic-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="us-ascii"; Format="flowed"
 Sender: "linux-amlogic" <linux-amlogic-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-7.3 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	FROM_LOCAL_DIGITS,FROM_LOCAL_HEX,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_SANE_1 autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-watchdog_open() calls try_module_get(wdd->ops->owner) to prevent the
-watchdog driver module from being unloaded while /dev/watchdog is open,
-and watchdog_release() calls module_put(wdd->ops->owner). Because
-try_module_get(NULL) succeeds without incrementing any module reference
-count, omitting .owner = THIS_MODULE allows the module to be unloaded
-while the watchdog character device is open.
+Hello Bjorn,
 
-Set .owner = THIS_MODULE in meson_gxbb_wdt_ops, found with Clang's
-require_explicit_initialization attribute.
+Friendly ping on this series.  It's based on pci/next and the bot
+findings from the RFC are addressed.  Anything you'd like changed?
 
-Fixes: 683fa50f0e18 ("watchdog: Add Meson GXBB Watchdog Driver")
-Signed-off-by: Ian Rogers <irogers@google.com>
----
- drivers/watchdog/meson_gxbb_wdt.c | 1 +
- 1 file changed, 1 insertion(+)
+Thanks, Niklas.
 
-diff --git a/drivers/watchdog/meson_gxbb_wdt.c b/drivers/watchdog/meson_gxbb_wdt.c
-index a88fe8cbeef5..7ee8632eba36 100644
---- a/drivers/watchdog/meson_gxbb_wdt.c
-+++ b/drivers/watchdog/meson_gxbb_wdt.c
-@@ -108,6 +108,7 @@ static unsigned int meson_gxbb_wdt_get_timeleft(struct watchdog_device *wdt_dev)
- }
- 
- static const struct watchdog_ops meson_gxbb_wdt_ops = {
-+	.owner = THIS_MODULE,
- 	.start = meson_gxbb_wdt_start,
- 	.stop = meson_gxbb_wdt_stop,
- 	.ping = meson_gxbb_wdt_ping,
--- 
-2.56.1.839.g22a8290db9-goog
+
+
+Best regards,
+Hans
+
+On 10/20/26 20:28, Niklas Cassel wrote:
+> This series reworks Hans's series "PCI: Configure Root Port MPS during
+> host probing" (v9, link below).  Besides configuring Root Ports, which
+> that series was about, it fixes other problems in how mainline programs
+> the Maximum Payload Size (MPS), and lists the problems it doesn't fix.
+> 
+> It is based on pci/next, which has the first patch of the RFC (link
+> below), "PCI: Update saved Max Payload Size in pcie_set_mps()".
+> 
+> The changes compared to v9, including the commit messages and this
+> cover letter, were developed with the help of an LLM, based on its
+> review of v9 and of the sashiko-bot reports, and reviewed by me.
+> 
+> Background
+> ==========
+> 
+> A PCIe device must not send a TLP with a payload larger than the MPS it
+> is programmed with, and a receiver treats a TLP larger than its own MPS
+> as Malformed, so all devices on a path need compatible MPS settings.
+> 
+> Unless a "pci=pcie_bus_*" option is given, the kernel uses the default
+> strategy, PCIE_BUS_DEFAULT: pci_configure_mps() programs each device, as
+> it is enumerated, to the MPS of its upstream bridge.  If the device's MPS
+> Supported (MPSS) is smaller and the upstream bridge is a Root Port, the
+> Root Port is lowered instead (9f0e89359775).  The other strategies either
+> configure whole hierarchies in pcie_bus_configure_settings()
+> (pcie_bus_safe, pcie_bus_perf, pcie_bus_peer2peer) or don't touch MPS at
+> all (pcie_bus_tune_off).
+> 
+> Problems found in mainline
+> ==========================
+> 
+> Enumeration:
+> 
+> 1. Root Ports keep whatever MPS they came up with.  Fixed by patch 2.
+> 
+>     Root Ports have no upstream bridge, so pci_configure_mps() never
+>     configures them, and every hierarchy inherits the MPS that firmware or
+>     the hardware reset left in its Root Port.  On platforms whose firmware
+>     doesn't configure MPS, which is typical for DT-based systems with
+>     native host controller drivers, every hierarchy runs at the 128-byte
+>     reset value even if the Root Port and all devices below it support
+>     more, at a cost in throughput.  Host controller drivers work around
+>     this: the Meson driver programs its Root Port to 256 bytes itself,
+>     regardless of what the devices below it support, which patch 3
+>     removes.
+> 
+> 2. Lowering the MPS only works directly below a Root Port.  Fixed by
+>     patch 1.
+> 
+>     - Below a Switch, the Switch ports keep the larger MPS, and a device
+>       that supports less is left mismatched with a "use
+>       pci=pcie_bus_safe" warning.  This happens at boot whenever firmware
+>       or a host controller driver programmed a larger MPS than a device
+>       below a Switch supports.  It has been a known limitation since the
+>       default strategy was introduced (27d868b5e6cf).
+> 
+>     - For a multi-function device directly below a Root Port, function 0
+>       is programmed to the Root Port's MPS first.  If function 1 supports
+>       less, the Root Port is lowered, but function 0 is left at the larger
+>       value and can send TLPs larger than the Root Port now accepts.  Only
+>       an informational message about the Root Port is printed.  This was
+>       introduced by 9f0e89359775.
+> 
+> Hotplug and rescan:
+> 
+> 3. A device hot-added directly below a Root Port.  Fixed by patches 1
+>     and 2.
+> 
+>     If the device supports less than the Root Port's MPS, the Root Port
+>     is lowered, with the multi-function problem from 2.  If it supports
+>     more, it is only matched to the Root Port's current MPS: a Root Port
+>     is never raised again, e.g. after a device that supported less has
+>     been replaced, and without firmware MPS setup it stays at 128 bytes.
+>     Devices found by a rescan below an empty Root Port slot behave the
+>     same.
+> 
+> 4. A Switch hot-added directly below a Root Port.  Fixed by patches 1
+>     and 2.
+> 
+>     The Upstream Port can lower the Root Port, but the Downstream Ports
+>     and the devices below them are only matched to their upstream bridge,
+>     and any of them that supports less is left mismatched with a warning.
+>     With patch 1, nothing below the Root Port is in use yet, so the whole
+>     new hierarchy is lowered.  If the new Switch has hotplug-capable
+>     ports, patch 2 then limits the hierarchy to 128 bytes, so devices
+>     hot-added below it later can match (5).
+> 
+> 5. A device hot-added below a Switch.  Fixed by patches 1 and 2, unless
+>     endpoints below the Root Port are already in use (7).
+> 
+>     Only a Root Port is ever lowered, so a device that supports less than
+>     the MPS of the Switch ports, e.g. less than what firmware programmed,
+>     is left mismatched with a warning.  Patch 2 limits hierarchies with
+>     hotplug-capable Switch ports to 128 bytes, like pcie_bus_safe does, so
+>     devices hot-added below such ports always match.  Below a Switch
+>     without hotplug support, e.g. when a device is found by a rescan,
+>     patch 1 lowers the whole hierarchy as long as no endpoint below the
+>     Root Port is in use, since the Switch ports themselves don't do DMA.
+> 
+> 6. A Switch hot-added below another Switch.  Fixed by patches 1 and 2,
+>     unless endpoints below the Root Port are already in use (7).
+> 
+>     Same as 5, for every port and device of the new Switch.  With patch
+>     2, a hierarchy whose Switch has hotplug-capable ports, e.g. a chain of
+>     Thunderbolt devices, already runs at 128 bytes, so the new Switch can
+>     match.  Below a Switch without hotplug support, patch 1 lowers the
+>     hierarchy as in 5.
+> 
+> 7. A device added next to endpoints already in use below the same Root
+>     Port, e.g. a new function found by a rescan while function 0 is
+>     bound, or a device below one Downstream Port of a Switch while an
+>     endpoint below another one is bound.  Only partly addressed.
+> 
+>     Directly below a Root Port, mainline lowers the Root Port below the
+>     active function, which is left at the larger MPS.  With patch 1, the
+>     hierarchy isn't changed, and the new device is left mismatched with a
+>     warning instead, as below a Switch today.
+> 
+> Other:
+> 
+> 8. With pci=pcie_bus_safe or pcie_bus_perf, devices found by a rescan
+>     aren't configured at all: pci_configure_mps() leaves them to
+>     pcie_bus_configure_settings(), which the rescan helpers don't call.
+>     This doesn't affect the default strategy, where pci_configure_mps()
+>     configures each device as it's enumerated.  Calling
+>     pcie_bus_configure_settings() from the rescan helpers wouldn't fix
+>     this safely, since those strategies reprogram every device of the
+>     hierarchy, including ones in use.  Not addressed.
+> 
+> Approach
+> ========
+> 
+> Two constraints drive the design:
+> 
+> - The MPS of a device that may have a driver bound can't be changed
+>    safely: the device may have DMA in flight, its driver may have cached
+>    the value, and the core's read-modify-write of Device Control isn't
+>    serialized against the driver's own updates of that register.
+>    Changes to a hierarchy are therefore limited to hierarchies in which
+>    no device below the Root Port, other than a Switch port, has been
+>    added or made available for driver binding yet, i.e. during the
+>    initial scan, or when devices are hot-added or rescanned into a
+>    hierarchy without endpoints in use, such as an empty slot directly
+>    below a Root Port.  As today, the Root Port itself may still be
+>    changed, and so may Switch ports, since they don't do DMA and the port
+>    driver doesn't change Device Control after enumeration.
+> 
+> - A device hot-added below a Switch later can't lower the MPS of a
+>    hierarchy with endpoints in use, so it only works if it supports the
+>    MPS the hierarchy already runs at (5).  Hierarchies with
+>    hotplug-capable Switch ports are therefore limited to 128 bytes, which
+>    every device supports.
+> 
+> A better solution would be to quiesce the drivers of all devices below
+> the Root Port, e.g. the way a reset does with ->reset_prepare() and
+> ->reset_done(), change the MPS of the whole hierarchy, and then resume
+> them.  That would allow changing the MPS of a system that is in use,
+> including when a device that supports less shows up next to endpoints
+> in use (7), and hierarchies with hotplug-capable Switch ports wouldn't
+> need to be limited to 128 bytes.  It requires every affected driver to
+> support being quiesced and to cope with a changed MPS, e.g. drivers
+> that cache it, which is beyond this series.
+> 
+> Only PCIE_BUS_DEFAULT changes; the other strategies are unchanged.
+> 
+> Why the Root Port MPS is set from pcie_bus_configure_settings()
+> ===============================================================
+> 
+> v9 raised each Root Port to its maximum MPS when pci_configure_mps() ran
+> for the Root Port itself, and relied on lowering it again as devices
+> below it were enumerated.  At that point, nothing below the Root Port
+> has been enumerated yet, so the kernel can't know the smallest MPSS
+> below it, whether the hierarchy has hotplug-capable Switch ports, or
+> whether the slot is empty.  Raising the Root Port there:
+> 
+> - can't take hotplug-capable Switch ports into account, since they
+>    haven't been found yet: hierarchies that have to be limited to 128
+>    bytes (5) would be raised first and lowered again as those ports are
+>    found, and bridges that are only marked as hotplug-capable later, e.g.
+>    by acpiphp, would be missed;
+> 
+> - raises empty slots, so a Switch hot-added into one later inherits the
+>    raised MPS;
+> 
+> - happens only once, since a Root Port isn't enumerated again on
+>    hot-add, so the Root Port can't be raised again after a device that
+>    supported less has been replaced (3).
+> 
+> pcie_bus_configure_settings() runs after the hierarchy below a Root Port
+> has been scanned and before its drivers are bound: from pci_host_probe()
+> and the ACPI and arch-specific root bus scans, and from pciehp, acpiphp
+> and shpchp after a hot-add.  It is where the other strategies already
+> configure MPS for a whole hierarchy, and pcie_find_smpss() already
+> computes the smallest MPSS of a hierarchy, returning 128 bytes for
+> hierarchies with a hotplug bridge other than the Root Port, which is
+> exactly the limit patch 2 applies to them.  An empty slot isn't
+> configured until something is hot-added or rescanned there, and every
+> hot-add directly below a Root Port re-evaluates its hierarchy.  The
+> rescan helpers don't call pcie_bus_configure_settings(), so patch 2 does
+> the same from them.
+> 
+> Configuring the MPS in pci_bus_add_device() instead would also run after
+> the scan, but once per device rather than once per hierarchy, and it
+> would move all of the default MPS configuration into the driver binding
+> path.
+> 
+> Behavior changes
+> ================
+> 
+> - With firmware that programs MPS, e.g. on x86, a hierarchy may now run
+>    at a larger MPS than firmware chose, and different Root Port
+>    hierarchies may end up with different values.  This could matter for
+>    peer-to-peer DMA between devices below different Root Ports, unless
+>    the Root Complex splits such TLPs.  pci=pcie_bus_peer2peer remains
+>    available for that case.
+> 
+> - Hierarchies with hotplug-capable Switch ports are limited to 128
+>    bytes, even where firmware programmed more.  This costs throughput,
+>    but makes every device hot-added below them work.
+> 
+> - A single device with a small MPSS found during enumeration lowers the
+>    MPS of every device below its Root Port.
+> 
+> - A device that shows up later below a Switch without hotplug support,
+>    e.g. found by a rescan, next to endpoints already in use, may find its
+>    hierarchy raised by patch 2, and is left mismatched with a warning if
+>    it supports less (7).
+> 
+> - Read completion coalescing is now also disabled on Intel 5000/5100 in
+>    the default mode (quirk_intel_mc_errata()), since the default mode can
+>    now raise MPS above what firmware programmed.
+> 
+> - Scan paths that call neither pcie_bus_configure_settings() nor the
+>    rescan helpers, mostly legacy ones or ones without Root Ports, are left
+>    as they are today.
+> 
+> ---
+> Changes in v2:
+> - Drop "PCI: Update saved Max Payload Size in pcie_set_mps()", which has
+>    been applied to pci/next, and rebase on pci/next.
+> - Patch 1: Don't count Switch ports as devices in use, since they don't
+>    do DMA and the port driver doesn't change Device Control after
+>    enumeration, so that a device that shows up below a Switch without
+>    endpoints in use can still lower the hierarchy.
+> - Patch 2 (was 3): Limit hierarchies with hotplug-capable Switch ports to
+>    128 bytes, so that devices hot-added below them always match, instead
+>    of leaving them at their current MPS.  The hierarchy's MPS is now set
+>    rather than only raised.
+> - Patch 2: Stop at the first device whose MPS can't be set and restore the
+>    previous MPS of the hierarchy, instead of carrying on and leaving it
+>    with mismatched settings (reported by sashiko-bot:
+>    https://lore.kernel.org/r/20260930150617.CE88A1F000FF@smtp.kernel.org/).
+> - Patch 3 (was 4): Update the comment in meson_size_to_mrrs() to refer to
+>    MRRS (reported by sashiko-bot:
+>    https://lore.kernel.org/r/20260930145752.C0D4D1F00893@smtp.kernel.org/).
+> - No longer an RFC: raising the MPS above what firmware programmed is
+>    acceptable, hierarchies with hotplug-capable Switch ports are limited to
+>    128 bytes, and a device that can't match a hierarchy in use stays bound
+>    with a warning, as today.
+> 
+> RFC: https://lore.kernel.org/linux-pci/20260930145017.1356088-6-cassel@kernel.org/
+> v9: https://lore.kernel.org/linux-pci/20260916153907.60344-1-18255117159@163.com/
+> 
+> Hans Zhang (2):
+>    PCI: Match the hierarchy's MPS to a device's MPSS as necessary
+>    PCI: meson: Remove redundant MPS configuration
+> 
+> Niklas Cassel (1):
+>    PCI: Configure Root Port MPS after scanning its hierarchy
+> 
+>   drivers/pci/controller/dwc/pci-meson.c |  27 +---
+>   drivers/pci/probe.c                    | 194 ++++++++++++++++++++++++-
+>   drivers/pci/quirks.c                   |   3 +-
+>   3 files changed, 195 insertions(+), 29 deletions(-)
+> 
+> 
+> base-commit: a907c0643fb44bb260f3133b9c73bd34fd125e4c
 
 
 _______________________________________________
