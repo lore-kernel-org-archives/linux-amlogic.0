@@ -2,100 +2,102 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93EBC606A31A
-	for <linux-amlogic@archiver.kernel.org>; Tue,  1 Dec 2026 12:32:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 784CB606A329
+	for <linux-amlogic@archiver.kernel.org>; Tue,  1 Dec 2026 13:16:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qKUNuc6v;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Dw5UxxNu
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=LgrAFJp/;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=URVXayNG
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
+	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=NqN+uw/xdMiPNaX/vEUPlUH4Os4OE+1X+mksVsigeNw=; b=qKUNuc6vrkg6rPFtFQ4/rGjHb7
-	zNQXY11BdrWZLS1QR0GT8oChRuldjH7UZELLo58VrcbSl3BxIlXPy1B1SLYaFMsPgELls40L4CaE0
-	EOYXeWUe2peiWxe19G1UOqTFcGOB03XKLPj4I2c/OxqTQzXyVhoggdC6m+2/PsfaIcmucFGgDAapy
-	DPpFoOZ0Yguw/Bv0RBADJkHyq6fp16M2GSNmexe429j6CCgXSwz1KNiN27HX6lEtm3bTIbz18FjTM
-	gu8Ogknml/qpdXMsL8L/a6x2YuVzvh2kQbAEUs8jrxh7v7YPDljhFTyTdYt0375J1fqr/In80wnEX
-	i3yRjIIQ==;
+	bh=ZG9Xp7iMHt8doSe8AqSbf4RZh8wo6AovvcZ7X4sjtTc=; b=LgrAFJp/eycLPiniPs2ZQSS6CE
+	ciKEtX0D+TJkE4roemDGMzm63rd2DPjbsYCHqyb+HLq5FO3MAdbzYJwhxeLe3O1TEri5gAo7Nd/Bv
+	OeDptqcnzdd4dBrMkl3ov+kU+5To0XmVDGrCegSw/C8ut2T27H2GpQZJlLrfBHX3F1iRUPpUTGiQk
+	Y4WHmYV30ToReaqVhPB988WW52DLLRxek8FgkS3SLQQfutTkghGLEEjCKKuMJX2Bjny33QJ7NcRwW
+	HzdnKjl+eP51IiZ6D66BcaVYa4TNmfD1+a6KCBhLaspDE7yUoJBLOHbb4zcQ4zJaGzfAN5mVBfmGr
+	J2pvYYsg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYN1s-00000007mik-0tjS;
-	Tue, 01 Dec 2026 12:32:16 +0000
-Received: from mail-pl1-x629.google.com ([2607:f8b0:4864:20::629])
+	id 1xYNiR-00000008D5P-3vOB;
+	Tue, 01 Dec 2026 13:16:15 +0000
+Received: from mail-wm1-x332.google.com ([2a00:1450:4864:20::332])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYN1c-00000007mYs-0ezL
+	id 1xYNiO-00000008D49-1nlJ
 	for linux-amlogic@lists.infradead.org;
-	Tue, 01 Dec 2026 12:32:12 +0000
-Received: by mail-pl1-x629.google.com with SMTP id d9443c01a7336-2f045b921caso66759225ad.3
-        for <linux-amlogic@lists.infradead.org>; Tue, 01 Dec 2026 04:32:00 -0800 (PST)
+	Tue, 01 Dec 2026 13:16:15 +0000
+Received: by mail-wm1-x332.google.com with SMTP id 5b1f17b1804b1-4a35ac4475dso83685055e9.2
+        for <linux-amlogic@lists.infradead.org>; Tue, 01 Dec 2026 05:16:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796128319; x=1796733119; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=jxputENLIQE5K2P0nOitJG+KOSXqXckYb+Decxw3+m0=;
-        b=Dw5UxxNuRFoi6CDb588UQQag3GKBPwqXFHe32HlEYMMvyRCxRieyN6bN7ZWbp9TOlr
-         LFYu5NUjX/q6rFwRru3oadn+ffGIEoQcFYldyWFxrnons0g7I9OM2JHFu2RdN52Pni+W
-         lPNY5lOb9q0m+jKLMs/1fSC9lNL6+jv4g2gVB0OsxY4o0SMhfytUakmii3lJwYH0h8mv
-         mqdXY1V5oWPFDcdcf489kYGb3UlQpgRcV7EWKmG402ga35LVS3Kn3WYhpNkw/JCdNOUP
-         pagQqm4ZOslTSKG8OKG5Oi8HNw272YboBk0Ip+c1yb7rbCIuAnpuQiZY0iyA+PcnBZqX
-         Neiw==
+        d=baylibre.com; s=google; t=1796130970; x=1796735770; darn=lists.infradead.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Oue6WrLNY+1atY0uh9AFbKFcmTMgvmyazSPVBJoBKBQ=;
+        b=URVXayNGmEYyZul/rlod/JDkWgzDKuguHDD3GBB5hH8QeMHaw3F1JF4BJaR+bQiFLh
+         QANZDt43aiO2A7/FRyJpNoKHlAdDFLkAs6rRHfr7pmQdoYtJbZGog56sxKjhcW9LAeLD
+         aaLd02XpbExo0WRZCb0vMKUCuAhEQ2sUXwTDNM1Qc/jwnPtCZHUrvi7Qo7P3KaRHmkW9
+         iHK6pqi50HqyAGlya8vqJLSz1n5jmXg7RlEtpPGChXIjunJDEdDhgbdLnHeAuJ0HTcNs
+         3Jdq8szg35QVPDysAqREaJfusQ20HT1Nsqmi1BqMN49lYgRdoO6qgHyMzancSwWcpmmx
+         Exmg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796128319; x=1796733119;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=jxputENLIQE5K2P0nOitJG+KOSXqXckYb+Decxw3+m0=;
-        b=zHzTjBkAxbs+9WxLq5GuvrlqdHV5uGswvCiDaa3/J91z1u8Jxl4J5oCTVKOv6FI55u
-         5Xfbyp6y20PkHsaSVNTPgduL/xhiemVIDMVtCggDoj0zdWz8NnMEzxG9cTsVq/gmOlQw
-         ocvUu+VR8Mxo+6XOlZAsQPqdAmKR3ZI/jyMF0p5VWG/pATmNqmySV8aWRv4wgA+wEyNi
-         yVFP/GENMeqxmI3dtNhW4vplpcbVLMaXSuOdR6sf6Oppv7qLYaLXnwGe4JRfekJFczTi
-         eVSfWQ8pbB4XiL8Y8OOMQTZ4QyLaovHEdU7TVa1vtHlcq17vtMyobUujyIgpwCm05Chc
-         Yezw==
-X-Forwarded-Encrypted: i=1; AL+hErHAd1g8BCU3XdcoBsvKuhbNpw0/4ALh9TSIPsdU9uihLHeZLZqT+1PawnfyJ3YoXf2OFLZHp0Iol1sDKghB@lists.infradead.org
-X-Gm-Message-State: APuU4Z/k6C4p3zTB3v0lwlOsNnWKBcBgOD56oOW2893N6J4TD5Pt53Yi
-	FBV1c412vvaLx6D6gGEAkNKYIydr/XigH9r3nogyL37K3KJi7VIEGcBk
-X-Gm-Gg: AZFdTZe+UyQIZwZUBcUttYmqbddhgu1RNsCuCCO2jM13ytlfuL1Q6h6Nrlm7+ADQPjL
-	sDAjinDVu6bbVMF5RxwxeVM2Y2xFYthcjXqnTL6TX/77f0vLmIG0Wrg4lBhl0P6SJpn3kqA2/Hs
-	MumK/6kFyAn7EqYCHmsHGZMufDbePDIdx2i582F3tDmoI82t/HnrnbuJ8BI5Zqy3bINComUlCWR
-	OL97d+UcWgDisuOFUsPlay2HP2oR7yoPvIVa3AqzmavXIXKqpYgHiw1D53X8jUNxBtwXEYaxO8r
-	b9UMUG/wv25XxynL9AQY8VtBht4t1q46iHxaJOseOtFTSjKRL4g8xtVYkXH+gxQ8bEbehJPW9xs
-	GD7MACld7BIyem0+btuxVJvj4WsiZSaG4HzLaZrCULFLzDvUXhbLBDrLYYT74UeBxhSgNCsWHic
-	drEGTY+XzGBsJaAPO5CEu6qeUVkpC4UCYKbDBItsHduDFTB0vNv0CMusEuJeEipd2Hr5nk3N6B/
-	yvyy47KEkgy0q+DTRzA8AH0FUh+FdsPFQ+CBEohC9nN6zHu5lm5MsnXj2OKQBtgLhwZNaxLvjW/
-	V2sfifxg/GNDUxIEC3N1uMHvyoLD1LEKO+Fjw6/7WMXkkk3YA8LBFPd/y63hS4qQKZGt6m2q
-X-Received: by 2002:a17:902:e88d:b0:2ef:e864:e0fd with SMTP id d9443c01a7336-2f03ef870f4mr391544985ad.5.1796128319469;
-        Tue, 01 Dec 2026 04:31:59 -0800 (PST)
-Received: from WIN-EMAETCAKUL0 ([101.94.236.74])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f03f1215e2sm184324165ad.63.2026.12.01.04.31.56
+        d=1e100.net; s=20260707; t=1796130970; x=1796735770;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Oue6WrLNY+1atY0uh9AFbKFcmTMgvmyazSPVBJoBKBQ=;
+        b=CQ1DD8fyd4+O0wdbugZwZGDjRJb0XY3kI04aoezt/lhN8mGahTVDUxiRSauZOo+xIn
+         +wQl+52or25YSKkez08d6fBigmKEsvxPTg6XYfAP4MRhywZmp3LVM7xiu940iDUPqG3V
+         q9ubVBJNongQl1pXRGPKWe08PWYnajJyDmYGqawP+XxlUN+VDPyTtEfyiHaIxz6dbUcP
+         lfo/lsu+Wv9IhryuVC9pVbjYi0Zzr2bAdBhk1z1Ti3MEEUmkmF2k4o69i3Iyx/QKqzF9
+         4cJ2LAbAyjjnhBBR7djP5ZDL7I+wov7WTQ+e5auOt4XEruAT2AEWnQSWZdsZ/oCyBolt
+         3DCw==
+X-Forwarded-Encrypted: i=1; AL+hErFXR0MFmRT55MLH/8c6uFV+1ziyRfiPAg5BrKlVQ6VBskW2Hz6OR3v71o3xEoBxbGAl1+EoaX6svVZOE/EH@lists.infradead.org
+X-Gm-Message-State: APuU4Z8WmaVpQYLQcAobm5ba+HOpEdgkvXujwEDIaQ0NXLXb0VtscFv6
+	dDn8NAcU40vp97U/r9S2lKvZiCeoeKOS6HAWWi9J7i2rLb9twjbyBLUnM52IyHRqDz0=
+X-Gm-Gg: AZFdTZe7JPPBzV2pNssuw6p1jvZ+/k6B2pbPoodtB+Qz4nA54UytVl5IjPXAfai7Q7j
+	mB7FH5sdULr18Rtq34pPkU4f55LcPrHraFkT6GOdvEBRKz+mvr4gfiAJTK+2+qaQh12Yf+Imk6V
+	LcNKRoV1tgXSssxw9LvZVsJjJ3hndeUYNkhz3MKoIkcyjS52ds4nbB6HbNM9yTZ1bZDTg/nKQT+
+	3QCgKMPPCtKmDbaS3CfIX5f1DHrWBiJgS14eZwiRKnaWyDY7Y+y2Do7qn7yZXUxe+P20dQ8OoiY
+	cNV9y7K7x+eOrzkD4nrOFNV8tFiWlzJBPu15Bu0U6KAp/cghtQRDgCIPLS8+d6vsDlegkl5KwYp
+	hLJZZ2DyG8HqeKDMh4ePQOP03tdSbiXRpXKSLdxgK3KZuKRYNzfC0cei+VCrhDjInHke+qr789b
+	sigu5pybrNxKq8V3/iFIJyxqTa1/Ox+9/ypg836Lwz9hSAf4W/TEH3NDciuXKym1WRWHhBKeNnW
+	GGKaaMgNPfPoUIozvFmUaeyWgEKa0zUB3+OPw4cmb05/1TNn9SaIgXK61vRXbvy3tsCY/oG2uja
+	Z3rZ2RYInzPLaVJxvk+M6PiOlm+zu24ulGqxh4xyvQnNR5lzEyyKqFEIAw7Pa+dHWaQvJdumI0y
+	v361S883k6hk=
+X-Received: by 2002:a05:600c:19d0:b0:4bb:c483:ecaf with SMTP id 5b1f17b1804b1-4bbc483edc0mr131237525e9.4.1796130970401;
+        Tue, 01 Dec 2026 05:16:10 -0800 (PST)
+Received: from macbook (host-95-246-144-141.retail.telecomitalia.it. [95.246.144.141])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884865a2sm1058738525e9.3.2026.12.01.05.16.06
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 04:31:59 -0800 (PST)
-From: ZHENPENG YUAN <yuanzhenpeng210@gmail.com>
-To: Ulf Hansson <ulfh@kernel.org>,
-	linux-mmc@vger.kernel.org,
-	Ulf Hansson <ulf.hansson@oss.qualcomm.com>,
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>
-Cc: Neil Armstrong <neil.armstrong@linaro.org>,
-	Kevin Hilman <khilman@baylibre.com>,
-	Jerome Brunet <jbrunet@baylibre.com>,
-	linux-amlogic@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [RFC PATCH] mmc: meson-mx-sdhc: add DMA bounce buffer support
-Date: Tue,  1 Dec 2026 20:31:50 +0800
-Message-ID: <20261201123150.105-1-yuanzhenpeng210@gmail.com>
-X-Mailer: git-send-email 2.54.0.windows.1
-In-Reply-To: <CAPx+jO_oAnJFY9hodP6gxPCD2ch0=+0MNXkKoJXz=3OzeAq+iQ@mail.gmail.com>
-References: <20261031200925.3364-1-yuanzhenpeng210@gmail.com> <CAFBinCBo0C=KABcg5ueDTRSJhF9vmWnPwYHbaMGTOYppOsabwA@mail.gmail.com> <CAEDN0nDjYLE5hy7gVLQ3hv1WESVJQWgc7T_8aLqzRui036A-_A@mail.gmail.com> <CAEDN0nBEK5PvkV-eC11XHYG04Occgs6o9_9K67OZn+xtkh68yQ@mail.gmail.com> <CAFBinCCxfp65Fe0D1UnupghgiOkTB0-m=+L0kNSOUm7DzRFKcQ@mail.gmail.com> <CAPx+jO_oAnJFY9hodP6gxPCD2ch0=+0MNXkKoJXz=3OzeAq+iQ@mail.gmail.com>
+        Tue, 01 Dec 2026 05:16:09 -0800 (PST)
+Date: Tue, 1 Dec 2026 14:16:06 +0100
+From: Carlo Caione <ccaione@baylibre.com>
+To: jian.hu@amlogic.com
+Cc: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+	Jerome Brunet <jbrunet+clk@baylibre.com>, Neil Armstrong <neil.armstrong@linaro.org>, 
+	Jerome Brunet <jbrunet@baylibre.com>, Kevin Hilman <khilman@baylibre.com>, 
+	Martin Blumenstingl <martin.blumenstingl@googlemail.com>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, linux-clk@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-amlogic@lists.infradead.org, 
+	linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org
+Subject: Re: [PATCH RFC RFT v3 13/13] clk: meson: pll: Remove the dedicated n
+ parameter
+Message-ID: <aw7E7eNBSLZiezDu@macbook>
+References: <20261201-meson_refactor_n-v3-0-f85a4460fd80@amlogic.com>
+ <20261201-meson_refactor_n-v3-13-f85a4460fd80@amlogic.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Disposition: inline
+In-Reply-To: <20261201-meson_refactor_n-v3-13-f85a4460fd80@amlogic.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261201_043201_381948_07ECF5A5 
-X-CRM114-Status: GOOD (  16.23  )
-X-Spam-Score: -1.9 (-)
+X-CRM114-CacheID: sfid-20261201_051612_492998_824B3306 
+X-CRM114-Status: GOOD (  29.81  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-amlogic@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -108,47 +110,121 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-amlogic>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-amlogic" <linux-amlogic-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-3.8 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-13.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Nov 10, 2026 at 02:39:46PM +0100, Ulf Hansson wrote:
-> On Sun, Nov 1, 2026 at 11:52 PM Martin Blumenstingl
-> <martin.blumenstingl@googlemail.com> wrote:
-> >
-> > Let's wait for Ulf's feedback in the next few days if it's something
-> > that should go into MMC core (either by default or opt-in) or if we
-> > should keep it driver specific.
->
-> I think I need to see an updated patch to see whether it makes sense
-> to move this to the mmc core. And even it would, we can always apply
-> it and make rework on top.
+On Tue, Dec 01, 2026 at 16:56:26 +0100, Jian Hu via B4 Relay wrote:
+> From: Jian Hu <jian.hu@amlogic.com>
 
-Hi Ulf and Martin,
+Hi Jian,
 
-First, please accept my apologies for taking so long to reply -- some
-personal matters kept me away from following up sooner.
+> The Meson PLL framework models the PLL pre-divider (N) using a dedicated
+> field in struct meson_clk_pll_data. Since the common clock framework
+> already provides a generic divider implementation, there is no need to
+> keep PLL-specific support for it.
+> 
+> Remove the dedicated n parameter from the framework and simplify the PLL
+> rate calculation accordingly.
+> 
+> The parent rate is now negotiated on every rate request: the middle of the
+> multiplier range is tried first, then the boundary the computed multiplier
+> overflowed, and the request is rejected if the multiplier still does not fit.
+> 
+> The PLL tables are arrays of struct pll_params_table entries, which only
+> carry a multiplier now that the pre-divider is gone. Replace them with
+> 0-terminated arrays of unsigned int.
+> 
+> Signed-off-by: Jian Hu <jian.hu@amlogic.com>
+> ---
+>  drivers/clk/meson/axg.c     |  10 +-
+>  drivers/clk/meson/clk-pll.c | 241 +++++++++++++++++++++++++-------------------
+>  drivers/clk/meson/clk-pll.h |  14 +--
+>  drivers/clk/meson/g12a.c    |   7 +-
+>  drivers/clk/meson/meson8b.c |  58 ++---------
+>  5 files changed, 150 insertions(+), 180 deletions(-)
+> 
 
-I have now prepared and posted an updated v2 series as a separate thread:
-  [PATCH v2 0/2] mmc: meson-mx-sdhc: fix DMA error handling and add bounce buffer
-  https://lore.kernel.org/r/<MESSAGE-ID-OF-V2-COVER-LETTER>
+[...]
+> +	/*
+> +	 * The pre-divider is a regular clock now, so the parent rate must be
+> +	 * negotiated. Aim for the middle of the multiplier range first, so a
+> +	 * divider parent, which can only round down, still leaves the
+> +	 * multiplier within [m_min, m_max].
+> +	 */
+> +	ret = meson_clk_get_pll_parent_rate(req,
+> +					    DIV_ROUND_UP(m_min + m_max, 2),
+> +					    &parent_rate, &m, pll);
+>  	if (ret)
+>  		return ret;
+>  
+> -	round = __pll_params_to_rate(req->best_parent_rate, m, n, 0, pll);
+> +	/* Parent rounded too far: retry from the other end of the range */
+> +	if (m > m_max)
+> +		ret = meson_clk_get_pll_parent_rate(req, m_min, &parent_rate,
+> +						    &m, pll);
+> +	else if (!m || m < m_min)
+> +		ret = meson_clk_get_pll_parent_rate(req, m_max, &parent_rate,
+> +						    &m, pll);
+> +	if (ret)
+> +		return ret;
+> +
+> +	if (!m || m < m_min || m > m_max)
+> +		return -EINVAL;
+> +
 
-This v2 series addresses all the issues raised in this thread
-(https://lore.kernel.org/linux-mmc/CAFBinCBo0C=KABcg5ueDTRSJhF9vmWnPwYHbaMGTOYppOsabwA@mail.gmail.com/T/#t):
-- Patch 1/2 splits out and fixes the DMA error completion bug flagged by
-  Sashiko (checking !cmd->error as well as !data->error, always unmapping
-  DMA, propagating ready-poll failures, and keeping mapping errors local).
-- Patch 2/2 provides the cleaned-up 128 KiB multi-segment bounce buffer
-  using data->sg_len == 1 for direct DMA, devm_get_free_pages() with
-  single-segment fallback, and bounded max_blk_count for SDIO, along with
-  the MMC_CAP2_MERGE_CAPABLE comparison details.
+Doesn't the m > m_max check prevent the upper clamp in
+meson_clk_get_pll_range() from doing its job?
 
-Best regards,
-Zhenpeng
+I'm asking this because on S7 GP0, a 4 GHz VCO request used to round to
+3191999909 Hz while with this v3 I get -EINVAL on the board (I have a
+test for that since my work on S7).
+
+I think it also affects the output divider because comparing the
+callbacks in software an 800 MHz request used to give 797999978 Hz but
+now rounds to 0.
+
+The /1 and /2 candidates need a VCO below its minimum and /4 asks
+for 3.2 GHz which previously got clamped. With this v3 none of the
+candidates work and the same happens at 400 and 1600 MHz.
+
+In theory (and on my tests on S7) dropping just m > m_max restores the
+old results in the fixed-parent cases I checked. I'd keep the lower
+check because removing it makes an S7 GP0 VCO request of 1 GHz succeed
+at 1608 MHz whereas it used to fail.
+
+> +	/*
+> +	 * -ENODATA only means the multiplier was clamped to one of the range
+> +	 * boundaries, which is a usable setting.
+> +	 */
+> +	ret = meson_clk_get_pll_mult(req->rate, parent_rate, &m, pll);
+> +	if (ret && ret != -ENODATA)
+> +		return ret;
+> +
+> +	req->best_parent_rate = parent_rate;
+> +	round = __pll_params_to_rate(parent_rate, m, 0, pll);
+>  
+>  	if (!MESON_PARM_APPLICABLE(&pll->frac) || req->rate == round) {
+>  		req->rate = round;
+> @@ -270,8 +305,8 @@ static int meson_clk_pll_determine_rate(struct clk_hw *hw,
+>  	 * The rate provided by the setting is not an exact match, let's
+>  	 * try to improve the result using the fractional parameter
+>  	 */
+> -	frac = __pll_params_with_frac(req->rate, req->best_parent_rate, m, n, pll);
+> -	req->rate = __pll_params_to_rate(req->best_parent_rate, m, n, frac, pll);
+> +	frac = __pll_params_with_frac(req->rate, parent_rate, m, pll);
+> +	req->rate = __pll_params_to_rate(parent_rate, m, frac, pll);
+>  
+>  	return 0;
+>  }
+ 
+Ciao,
+
+--
+Carlo Caione
 
 _______________________________________________
 linux-amlogic mailing list
