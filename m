@@ -2,69 +2,97 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18396606A31A
-	for <linux-amlogic@archiver.kernel.org>; Tue,  1 Dec 2026 12:27:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60D83606A331
+	for <linux-amlogic@archiver.kernel.org>; Tue,  1 Dec 2026 12:31:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=NafLFld1;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IHwj8UDe
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=KOpU328/;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MLpCJtrJ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Date:Message-Id:Subject:
-	References:In-Reply-To:Cc:To:From:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=DIU91V4uBOhhWz7ZoezaLFVgu3r+kuGtP+swQ5V2mcI=; b=NafLFld1A0eMqia3e37ULrlVl8
-	A+/Dy88x3Rgj72v2Ut8rSKEHuewTdm8YjnjjDWoyoQj1Eb7jyaLtsOOWEqOPOpdEfwhYKMDBeFqbO
-	1LSu9r9WHlgga6h5skTufq8cVaFpVFsaj074VAJLcBjnVYnN0ML0vsgldmbUwKirnSB8DnuvNAlWy
-	lHG01ODZsXky6x2eystDNVtD5xED0cauDc44VibQj0QChmFJVdXFa1oo7yb+Shm4NTm0aA21ZgMRU
-	MHRZNcKqGMYlhFVT+ViKOa40fXGGJFmxaZZss6FGZMDMgji7+Yp/IoSdZv+F0tPJOWX7EZysDEBHf
-	CFT8V3yw==;
+	bh=bgdGvDdRHxzk7sjmk0F+bWQo5RxvuuCTLaintimO3cQ=; b=KOpU328/btKZOP6k/3OgjI790t
+	a6UNGdEcat94RM3WaZSIK1Y3fjx9CiREXmzC8uhZVU7Jud7yiHeWqnCk4xR7K2oIAWjIfDmCBIbpk
+	8dNmDZq/Vx9VDN5biVUeHVRImDfn3LfX9FMvyCdEJqoWHsPSTIOvgGUiteBzGLKhTU8543uE5rZD1
+	/x6vdareuth/HzF5kRaTtzwl7/5Vk/TvibAbjFbP1plbhoBgfUOFiavXALZI2fY2g3MgVbhIln1HQ
+	eqs0TI5+1/sCmK7jqxCvgFAY2ZwIivkNGTDD9qhcFN0SExHHc4Nr7jc4F5XO1NC/P0Naib/UYAaTh
+	bcMgspkw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYMwn-00000007leQ-2Hrh;
-	Tue, 01 Dec 2026 12:27:06 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xYN1L-00000007mKS-1kil;
+	Tue, 01 Dec 2026 12:31:44 +0000
+Received: from mail-pl1-x635.google.com ([2607:f8b0:4864:20::635])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYMwl-00000007leA-2FBv
+	id 1xYN1G-00000007mHj-2Rb7
 	for linux-amlogic@lists.infradead.org;
-	Tue, 01 Dec 2026 12:27:00 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 33CD840760;
-	Tue,  1 Dec 2026 12:26:59 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 825E51F00893;
-	Tue,  1 Dec 2026 12:26:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796128018;
-	bh=rjcui7JUX463YiwN5Cukdug6+XoRb/dgo4aFJGNvyZc=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=IHwj8UDeoC41br7Gvpehh7MnNuUGD/FCxBxk5HNk7xvrcq4tbHthCxcdTQqFaO/oX
-	 r/vhkGOK0L4dluATcGH6zJkJWXTMXk+4GLPXm+DvoN2+dLg1kaJKTIByYSInxf3h2W
-	 Hx5r+qL1GuSEPePS0YA6ifRIuHC84N0ty8qoRSfePyEjbZdiIxsQ233WCaaUptjezQ
-	 Pvm2C8MAGa3w8eFMDK5+/gbmO/TKE1cjr58o8T7SLAwMr/ftO5chnakOGU7lR+2P30
-	 /EZPVlCvh+2aUoaun3hWAtPQci+ybhRoriX3cN1K/H4egoJ46WSbxjW7NTTSbNZq8x
-	 01KZGkOb2KBJg==
-From: Mark Brown <broonie@kernel.org>
-To: Pengpeng Hou <hppiscas@163.com>
-Cc: sunny.luo@amlogic.com, xianwei.zhao@amlogic.com, 
- linux-spi@vger.kernel.org, linux-amlogic@lists.infradead.org, 
- linux-kernel@vger.kernel.org
-In-Reply-To: <20261130132216.83127-1-hppiscas@163.com>
-References: <20261130132216.83127-1-hppiscas@163.com>
-Subject: Re: [PATCH] spi: amlogic-spisg: select REGMAP_MMIO
-Message-Id: <179606479024.253439.17067810812973334932.b4-ty@b4>
-Date: Mon, 30 Nov 2026 18:53:10 +0000
+	Tue, 01 Dec 2026 12:31:42 +0000
+Received: by mail-pl1-x635.google.com with SMTP id d9443c01a7336-2f03eeda984so63425115ad.2
+        for <linux-amlogic@lists.infradead.org>; Tue, 01 Dec 2026 04:31:37 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796128297; x=1796733097; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=odhQ9LMVIfcy+XMIoxx7lHLsjYYPpvyvjNE1KV2YQZI=;
+        b=MLpCJtrJyjqnSQzsa+uWPb1kWcZX+bcLJOk/+j6QgQAIg5O0M1rUy2S91pt7VdTLU8
+         5jP0nXeVfnxDMm1zxbb0sn/OISMvUrXXw2097qR2wlUiiN5UwbnykiSHWDSdggJgB6nL
+         JjgfSZAyB8C9VovjXjnvvUqDzfde2IUtmuI8EXpUyGx2cnv0oEoLEvsmsWv40WJGz9kg
+         X2qbq3tMaJQn4uXZzmiEHc33lCJvVE/clZ5UtdOt6A4kv15Yldi7EdywzVhLto1kr6R7
+         36y50/R13edxMc8+s9XeO5w0V5RXEJMs3JEDq34Cgw4BCfpbfEvt5jQ5OnvOS+zji01v
+         3S9w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796128297; x=1796733097;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=odhQ9LMVIfcy+XMIoxx7lHLsjYYPpvyvjNE1KV2YQZI=;
+        b=YsawMcs/5UM5QI3oi+8P9ph3Vaz8wClBxfbdNtyVLRAs0YADw5kyI5VkCSyQz2wQ6Z
+         xvuFDEUU1aVIUbY4GhD1LD3DcGzqkAChZORaLHQ5xTwwAWzVCpaUX4M16SgrD9i5Dcv1
+         ThFlC3Nc4A/ZD7TxBitZZEDIXLgZbFstGKKLSieQ4au0CaNRv5eQLFAHrK7wzdqyOTuk
+         XoB4oBH8V43B+kAJ9+EEhZDg0fClEGqxRABzPfBY8bSNOxSsUU/24NIvsqC56J7Ku8+w
+         BuoK49HFPPURnburIQRyi6Xy02nLhWBA5nVu50VZLl1nq7D7qnX9FJplJB/prdZtjnXf
+         pE0A==
+X-Forwarded-Encrypted: i=1; AL+hErEW2/+LuKwBrxA+z/zIGyC5IfjOZgP15e+Qr8l5YvvIsP6ubYnhLqvXyi7LK7nsttdImZ75m3/lYMwz0jfS@lists.infradead.org
+X-Gm-Message-State: APuU4Z80XhOGb5/nPO/BhD1PdFFaJcL+Yq6cKbP0XudwcyaH1PjsTb0X
+	GerPjZCq3FphqhHasl90XK8LwlpF0oahm657KSjHJrCgQKClnAgYFJxM
+X-Gm-Gg: AZFdTZfw9FZcNlA0q8e24j0CnnxceJCZw+QoVlmGsOxxnhadu4aSjD0XhDKttomn5uu
+	oTtSJ/i3Am2Zu3xKXh+HUmFGU2gbYt7YZhWC1iqObfdSrZS4HrU5UWgPVjIy8xOb1L8UgMWd84L
+	gn/TKa41CgrWuA+2toTpqHjxnrcgksJyidfwEwYOGyiBBXwP1GUGNtFK5AKxX8qEf7HhOdpt+ta
+	RR5BKeOj0I4Sb1Mt8fUdLowL+Ho+7pzHgnRzIb0NwAIuW/ZOvYprD6TgJcSOj/kdyjn++dzOdg5
+	YMsi8pRNJnyIIigaojXlNAJgKNrY5MjW7SVNzCf0lgnDh7knjuySpawTiAw304MfUqMFGBXyR6X
+	CiquHSSwkX/h1zuuRRZhRKwzQruFxKrqIGMc6q2skVknRGqCSyTavaXSeTH7BSaUnOyPxKGLAi6
+	624cDhEZX3xCZxQG6szlsfUa1L0HOX748w2IlTrteqkqTIKUzM8q72qAMNl9zXt6fBx6cbigjW0
+	hb38LcKZ8lC1m1ySodFKQd5E8Bagc/MM5pbZ8V28Pc2C/jKbVVLgxpIwjkbTHy7fGX0B0gTTW8Q
+	CZL4k63bt5IlVuZcR88Fnp4VTTarxOsNha9UFHE6aALfrvd79qFWfs9b3YVmGgdcFkFbp5c0
+X-Received: by 2002:a17:903:19cb:b0:2ed:2c40:6273 with SMTP id d9443c01a7336-2f03f1c08c5mr383945065ad.40.1796128297057;
+        Tue, 01 Dec 2026 04:31:37 -0800 (PST)
+Received: from WIN-EMAETCAKUL0 ([101.94.236.74])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f099a4d875sm141489255ad.37.2026.12.01.04.31.34
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 04:31:36 -0800 (PST)
+From: ZHENPENG YUAN <yuanzhenpeng210@gmail.com>
+To: Ulf Hansson <ulfh@kernel.org>,
+	linux-mmc@vger.kernel.org
+Cc: Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+	Ulf Hansson <ulf.hansson@oss.qualcomm.com>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Kevin Hilman <khilman@baylibre.com>,
+	Jerome Brunet <jbrunet@baylibre.com>,
+	linux-amlogic@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2 0/2] mmc: meson-mx-sdhc: fix DMA error handling and add bounce buffer
+Date: Tue,  1 Dec 2026 20:31:28 +0800
+Message-ID: <20261201123130.814-1-yuanzhenpeng210@gmail.com>
+X-Mailer: git-send-email 2.54.0.windows.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1090; i=broonie@kernel.org;
- h=from:subject:message-id; bh=cRheAIMZRT+5fOlPK8/lhiC32pZ5Z3Nut4r6TZFC36M=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLL59vLPqXacZMIXruex0nvHPOWfP5gC9Yus7Zfrrjt1d
- drv7PilHaUsDGJcDLJiiixxWdwv60ter+E7uLANZg4rE8gQBi5OAZjIOh+G/6ETCxdfvL1UNblN
- 4cjb68VLdBK/nmmeGfdds0ukwlbQ6hTDb7akhDPnRKfftWM52JujL7+17Wuv0woviQfxgbX2ofN
- W8QMA
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261201_043138_625323_B555C5BE 
+X-CRM114-Status: GOOD (  13.68  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-amlogic@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -77,44 +105,78 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-amlogic>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-amlogic" <linux-amlogic-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-10.8 required=3.0 tests=BAYES_00,DATE_IN_PAST_12_24,
-	DKIMWL_WL_HIGH,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-8.8 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
+	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, 30 Nov 2026 21:22:16 +0800, Pengpeng Hou wrote:
-> spi: amlogic-spisg: select REGMAP_MMIO
+Hi Ulf, Martin, and all,
 
-Applied to
+First, please accept my apologies for the long delay in following up on
+this thread -- some personal matters kept me from getting back to this
+sooner.
 
-   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/spi.git for-7.5
+This v2 series follows up on the RFC discussion [1] and addresses all
+the issues raised there, including Ulf's request to see an updated patch
+[2] and the critical bug flagged during RFC review [3]:
 
-Thanks!
+1. Fix DMA completion, error reporting, and retry handling (Patch 1/2)
 
-[1/1] spi: amlogic-spisg: select REGMAP_MMIO
-      https://git.kernel.org/broonie/spi/c/af42f464b8b9
+   During RFC review, Sashiko flagged [3] that
+   meson_mx_sdhc_irq_thread() only checked !data->error without checking
+   !cmd->error before accounting bytes_xfered (and, in the RFC, copying
+   from the bounce buffer). That same bug exists in the upstream driver
+   since its introduction: a command error can report a full transfer
+   length, and a data error can skip dma_unmap_sg().
 
-All being well this means that it will be integrated into the linux-next
-tree (usually sometime in the next 24 hours) and sent to Linus during
-the next merge window (or sooner if it is a bug fix), however if
-problems are discovered then the patch may be dropped or reverted.
+   Patch 1/2 separates this into a standalone fix ahead of the bounce
+   buffer change so it can be applied and backported independently. It
+   clears bytes_xfered on each attempt, checks controller readiness
+   before programming a command and propagates poll failures, unmaps DMA
+   for every data request, accounts bytes_xfered only when both cmd and
+   data succeed, and keeps DMA mapping errors local to the request.
 
-You may get further e-mails resulting from automated or manual testing
-and review of the tree, please engage with people reporting problems and
-send followup patches addressing any issues that are reported if needed.
+2. Add 128 KiB multi-segment DMA bounce buffer (Patch 2/2)
 
-If any updates are required or you are submitting further changes they
-should be sent as incremental updates against current git, existing
-patches will not be replaced.
+   In response to Martin's question in [1], the comparison reported in
+   [4] confirmed that MMC_CAP2_MERGE_CAPABLE alone does not help on
+   Meson8b (Xunlei OneCloud): dma_get_merge_boundary() returns 0,
+   host->can_dma_map_merge remains 0, and max_segments stays at 1
+   (13.05 MiB/s vs 13.11 MiB/s baseline, compared to 69.43 MiB/s with
+   the 128 KiB bounce buffer for 1 MiB sequential reads).
 
-Please add any relevant lists and maintainers to the CCs when replying
-to this mail.
+   Patch 2/2 updates the bounce buffer implementation since the RFC:
+   - Selects direct DMA vs bounce buffering based on data->sg_len == 1.
+   - Allocates the 128 KiB bounce buffer via devm_get_free_pages() and
+     falls back to single-segment requests if allocation fails.
+   - Keeps the tested 128 KiB transfer size and bounds
+     mmc->max_blk_count so block-mode SDIO requests fit as well.
 
-Thanks,
-Mark
+Disclosure and testing status:
+- Codex assisted with refactoring the v2 patches and changelogs.
+- The OneCloud throughput numbers were measured on the earlier RFC
+  bounce-buffer prototype. This rebased v2 series against mmc/next
+  (7aa13b7bc3a4) has not yet been compiled or tested on hardware.
+
+[1] https://lore.kernel.org/linux-mmc/CAFBinCBo0C=KABcg5ueDTRSJhF9vmWnPwYHbaMGTOYppOsabwA@mail.gmail.com/T/#t
+[2] https://lore.kernel.org/r/CAPx+jO_oAnJFY9hodP6gxPCD2ch0=+0MNXkKoJXz=3OzeAq+iQ@mail.gmail.com
+[3] https://lore.kernel.org/r/sashiko-outbox-192112@kernel.org
+[4] https://lore.kernel.org/r/CAEDN0nBEK5PvkV-eC11XHYG04Occgs6o9_9K67OZn+xtkh68yQ@mail.gmail.com
+
+ZHENPENG YUAN (2):
+  mmc: meson-mx-sdhc: complete failed DMA requests with zero bytes
+  mmc: meson-mx-sdhc: bounce multi-segment DMA requests
+
+ drivers/mmc/host/meson-mx-sdhc-mmc.c | 155 ++++++++++++++++++---------
+ 1 file changed, 107 insertions(+), 48 deletions(-)
+
+
+base-commit: 7aa13b7bc3a4d1efc0cbe3d24233db2c033cbf01
+-- 
+2.54.0.windows.1
 
 
 _______________________________________________
