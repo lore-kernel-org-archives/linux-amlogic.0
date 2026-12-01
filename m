@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C7AF606A32A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A02F4606A32C
 	for <linux-amlogic@archiver.kernel.org>; Tue,  1 Dec 2026 08:56:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=VnHj0D0v;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CmvvTQtA
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=10m/ESZ1;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cLw/EHzc
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
@@ -14,71 +14,71 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-Id:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=cPxr3/AdFuS72YXtpea7ay1z2NLhVV6E/mZLQOkSgZM=; b=VnHj0D0vKfdqGx+goUOtnfUDxu
-	TsFSkbio9qYHD3MsqtttUmAs54m5bEeJ7tyihb7/4C/FdmJm7GgT6AdhV0f3NFuBsv9mAiyqzn+cp
-	acoLE/Ys9kdc6S62hfAulwfNBjiZIHO8mtJJa5c9UcJLF4fUvQ3BGM6MqumU1YcegOXzTnAU9Bt+R
-	N/7ne7eC3yY1pZcWjWx+T3+NC8xdsL+TqSeIOHIqV6/pVqZ7lJR+OwA6bt6jDddV0RV+fr8MhUAvp
-	nKGVqJNYyHnpZ4WIRp707kbmSdPRceIeWueqjoLe9+Jj9YwjKZSpQmBLFAbdeBycXBIJ6lK6gy8Cm
-	7LE4COFg==;
+	bh=RR8q4++53A98XMPxKGO5gux83V05Sm+3EWWyr59Na/Y=; b=10m/ESZ1N+VHTT7W5s4qHoGmbr
+	mgSRZDg4Eic4pdHM98Kpl2LWwFu4ghKQxakIPwPqpimiINul9ikMyu1+24zGxMsZDwHXBh7Vr1DKC
+	AGejB8mF6b8qdx+McgQ2XGPNfBV7zYpUQu7U1ofm8o1SIcwmJYR+HPSq4JeG8jxyHwak1sXYG3mft
+	8UZ8Gw5se/n1cMZijaDMvY67tbvWotxITgGXdtJ3U37M2I/f+xijqOOs129lK6dJJ3hz2GpKa82T9
+	tE5+DJiTdn5ieg/zxpIMxeWd8pPWbmeo88pEO9JPkPSH2kQiK7JXOYCF9LfPkYimHymzhmKc5Wm0f
+	Ur5P7yZA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYJfK-000000075lK-3fRT;
-	Tue, 01 Dec 2026 08:56:46 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xYJfM-000000075mS-1a3b;
+	Tue, 01 Dec 2026 08:56:48 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYJfH-000000075k9-1y8f;
-	Tue, 01 Dec 2026 08:56:45 +0000
+	id 1xYJfK-000000075kx-252a;
+	Tue, 01 Dec 2026 08:56:46 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 3CF1640655;
-	Tue,  1 Dec 2026 08:56:43 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 9C63F623CC;
+	Tue,  1 Dec 2026 08:56:45 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796115403;
-	b=Sw+3r3BFuZBmRfEy6y8Cqx36HE5HIhohGGYFSgIXSAgud4GdvKFRilWNU+Eby5Q8q6Rl
-	 GLQFfMIY04chDfz7L8ha3twTr3HxcK2HsIi1u2vuFC8O3IbvYEZC8ZlozbiZcw6xXJV9x
-	 /z2URZt1Sl9xThMk/TrjkoGif0BUafWn5Sou5b7V4rBElxdPaj/Jx44LhrztWqR41nCtD
-	 XZEaFFPyvDRFW/qt12k6/fW6XeAu+JSL5MKkXvGO0RJGJs54ekJs8Ip4qyYd14r0FQ527
-	 PoOG8YAkcWTq/d52GpRGHd7tJQHJD7cyAXdpzxXqM1pNRmF2C1DlWjGNI1W05kFt5Kw==
+	t=1796115405;
+	b=onqDgOgcqFtJb9dN0Ln4AfAdtC62GQueK5qeq86+tU16JUrwakn4JB5zZ/6B3HbDzI8a
+	 kgmrqVm27ImoSwrboU5C6yZGQGTyRyXcYOaghMYcP2PlfZz9bQ6VmOtvdFoG44TbYI/Lu
+	 cddOEQ7oN2VkT7areNOI/AZt2xMxw6mwF+cdC1bpEYYdR8CfvwCLeO+yk2SNhIEZi97Ae
+	 biaXwv0nWaJeLC7Pkios6YTR2fGpZ2fYHG/bZj6ImnfIioMCh//BuFYxtnr0B8lKp+6Lz
+	 yCAX6sq79rd35HdG1gD1dHpSJKMy1WCbeMTEOYd2amkeQ42TZEo3Ks3lqlf/bWNJeww==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796115403;
+	c=relaxed/relaxed; t=1796115405;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=d5DpdoJSrS3ePQeGNxGFQkiX+IUN/ZINyrTBC5ZdnEQ=;
-	b=0rzz3DDrEc1wNmgmObOF0H9+LtInQOgo0Ld09zwVPKE+L/WfGa02HJXhJDtUTIkNu6ef
-	 p82CGUUIKM8E0z+06Lr2IGgumBZFPc6LALh2Ffl8f0QMdDUiJEPAoJGaFq3qTJTJBgxVi
-	 mRLLYhYTzFJ/ApdaUOm96oiqOhSg684X+LsOM7gAcqmQP5MpDwXm9mbLjaY6E5YbL/iUC
-	 TSQsye436JHuk24c4KtyhTOp8VJjIOtD69lYAuyC1zQ/h3+n3p15+ocFYOhmDJQgYlrqs
-	 wbKXpSE/UAB+dYLrW1NvHYeIh+LiAOSr0jharlFupYpruW4SUOLzDHTlAdpQ1HtDkqA==
+	bh=IYfpZcjqwu4nfd0rVty2G+yvLsOTAU+5b5qTO8FQsw4=;
+	b=k1haiRx6UZYVP78XNViAac58Ao3lybhdvxHlLNnunMOYW6SVME/wU0ozF4ZBi2Kkz013
+	 ZNLrYxOsKQoQjYxubFNuY5Guu8VjXHB+nd5hareTmic1vIxUKl5kCiVeZ5Rfl7ZjyfdMR
+	 sShrO70SsKnB2SkshaNIzza47kU59nwbKu9Eesy6l+W499oivrpjohAOd2Bb7sYQY07y3
+	 IXySIUwb+h2OVzsdq8JU59/6+pKtK5WwCqIgnvc5PVCyU6YJbIUOhg5kUG7tM+5ou1ThS
+	 GKdbdZAnriEXs25zt8rsdwIsvMr9T6K//+WKt6Z1XryLJJbFcl/GVsRKG/nW5snoLlg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id D79121F0089B;
-	Tue,  1 Dec 2026 08:56:41 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 0883E1F0089A;
+	Tue,  1 Dec 2026 08:56:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796115403;
-	bh=d5DpdoJSrS3ePQeGNxGFQkiX+IUN/ZINyrTBC5ZdnEQ=;
+	s=k20260515; t=1796115405;
+	bh=IYfpZcjqwu4nfd0rVty2G+yvLsOTAU+5b5qTO8FQsw4=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=CmvvTQtAyy/zG0g4CJ24SC+5LJoTODtPuQ75LLyhrFi6Yfl+mpJxGNSuhUKM0feDA
-	 5siDsxGWDnAT1xVAUK8Clsu87stGkknVEW9OGmUAEY39rXRhJxsyoNGbk4eUf4w4Oj
-	 hsAtD/Fh+Bmp3heBXMxiWc4vkncXFbbkHHnOjmZ5yOb4ZE2Kg0s+BFPFH/loXuZ4LU
-	 Rj5fSdQskHTX5Mzlhvv0V+11SolV8n7HjQBvsdWqhhj+OUYDJQeV5ms+/cZ3m4m0X+
-	 EkrpztgVh87GcEhV1hpGC0Acbx1xM/CqOJsR5zwRWefxc4aCPzPjmbmfax4B+Fj4nX
-	 SCwAuEeLDGN6Q==
+	b=cLw/EHzcogc2oo8NqOo/tU82Yff0HzoZL2qGXLwipxzMkxx6g5kDYT14Ur+b/lS1M
+	 fkbjh9y0+qTzcMrdNDs9ej1eeTRq3mcvRj3WVQDpe/43FkWv8SSdyiWJRReij+H5aM
+	 S52OTpkYxVF4uXk4ozowd4JfgoTUlLsskF2/Ius3JmtfHX87Gu81uy7hbRSPRo/c0i
+	 bdK8hicusyDhBDOuIcdnLejgzX1uqQreZH3SdbQkjhFcaZgHbdPi8ZNNYf9ioTOw2g
+	 AM1NByw+iDTgZkzBCLTZVhqA7a5J/2u6wIZPhr1uYSrrkiz4LNKQuU3jNtbb0NcV/p
+	 ItVD4RuGgcUXw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 6297E4EC86;
+	by lkml.kernel.org (Postfix) with ESMTP id 8781A4EC8A;
 	Tue,  1 Dec 2026 08:56:41 +0000 (UTC)
 From: Jian Hu via B4 Relay <devnull+jian.hu.amlogic.com@kernel.org>
-Date: Tue, 01 Dec 2026 16:56:15 +0800
-Subject: [PATCH RFC RFT v3 02/13] clk: meson: clk-regmap: Widen the divider
- flags to 16 bits
+Date: Tue, 01 Dec 2026 16:56:16 +0800
+Subject: [PATCH RFC RFT v3 03/13] dt-bindings: clock: amlogic: Add PLL
+ pre-divider clock IDs
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261201-meson_refactor_n-v3-2-f85a4460fd80@amlogic.com>
+Message-Id: <20261201-meson_refactor_n-v3-3-f85a4460fd80@amlogic.com>
 References: <20261201-meson_refactor_n-v3-0-f85a4460fd80@amlogic.com>
 In-Reply-To: <20261201-meson_refactor_n-v3-0-f85a4460fd80@amlogic.com>
 To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
@@ -93,11 +93,11 @@ Cc: Carlo Caione <ccaione@baylibre.com>, linux-clk@vger.kernel.org,
  linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
  Jian Hu <jian.hu@amlogic.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796115398; l=717;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796115398; l=6725;
  i=jian.hu@amlogic.com; s=20260415; h=from:subject:message-id;
- bh=p2fkHRsE0Mt3fdhEGoZf9FmF28YReulbanGT4yW9yo8=;
- b=sH1HCBqCItf7g5k08CkCD3rJKurphAssHIwBrGHEM0SduFROoBW037peZvH5a294+KmopoeYg
- 86Y7VmEnOtQCmxdEy+lKrM6ztwRTjx5x1CJ+WTI8MXkYenu5cTigQUY
+ bh=FhP051kCzPr9Xw0ADeQS+FG/NMLlrwKLw6Rzx+UrCBw=;
+ b=3zHk9ZuUVGshAy3JXBBYnapU+hheNtJiePp3wx6xmNi/l0rCmVOPkn25sIcps+ZoMt2U8WNg+
+ 68veo4HUcFJBPH0GMoID3EK8CkzvodMbDW4udl4W2P1I9pWGa2+486/
 X-Developer-Key: i=jian.hu@amlogic.com; a=ed25519;
  pk=zHUE+rNtH9z+Sb8au1/elWknjFQmy5QDVkBoxleuOIA=
 X-Endpoint-Received: by B4 Relay for jian.hu@amlogic.com/20260415 with
@@ -125,30 +125,189 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Jian Hu <jian.hu@amlogic.com>
 
-The common clock framework gained CLK_DIVIDER_INVALID_ZERO (BIT(9)),
-so the divider flags no longer fit in the u8 field of struct
-clk_regmap_div_data.
-
-Widen the divider flags to u16.
+Add clock IDs for the PLL pre-divider clocks. These IDs are
+required for the subsequent conversion of the PLL pre-divider
+into a standalone divider clock following the PLL framework refactoring.
 
 Signed-off-by: Jian Hu <jian.hu@amlogic.com>
 ---
- drivers/clk/meson/clk-regmap.h | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ include/dt-bindings/clock/amlogic,a1-pll-clkc.h | 3 +++
+ include/dt-bindings/clock/amlogic,c3-pll-clkc.h | 3 +++
+ include/dt-bindings/clock/amlogic,s4-pll-clkc.h | 4 ++++
+ include/dt-bindings/clock/amlogic,s7-pll-clkc.h | 1 +
+ include/dt-bindings/clock/amlogic,t7-pll-clkc.h | 6 ++++++
+ include/dt-bindings/clock/axg-clkc.h            | 5 +++++
+ include/dt-bindings/clock/g12a-clkc.h           | 8 ++++++++
+ include/dt-bindings/clock/gxbb-clkc.h           | 4 ++++
+ include/dt-bindings/clock/meson8-ddr-clkc.h     | 1 +
+ include/dt-bindings/clock/meson8b-clkc.h        | 4 ++++
+ 10 files changed, 39 insertions(+)
 
-diff --git a/drivers/clk/meson/clk-regmap.h b/drivers/clk/meson/clk-regmap.h
-index 8e5c39b023e1..ee2a4b3408f0 100644
---- a/drivers/clk/meson/clk-regmap.h
-+++ b/drivers/clk/meson/clk-regmap.h
-@@ -75,7 +75,7 @@ struct clk_regmap_div_data {
- 	unsigned int	offset;
- 	u8		shift;
- 	u8		width;
--	u8		flags;
-+	u16		flags;
- 	const struct clk_div_table	*table;
- };
+diff --git a/include/dt-bindings/clock/amlogic,a1-pll-clkc.h b/include/dt-bindings/clock/amlogic,a1-pll-clkc.h
+index 0dfc5e78a2d5..c09f215bf75b 100644
+--- a/include/dt-bindings/clock/amlogic,a1-pll-clkc.h
++++ b/include/dt-bindings/clock/amlogic,a1-pll-clkc.h
+@@ -22,5 +22,8 @@
+ #define CLKID_FCLK_DIV7		9
+ #define CLKID_HIFI_PLL		10
+ #define CLKID_SYS_PLL		11
++#define CLKID_FIXED_PREDIV	12
++#define CLKID_HIFI_PREDIV	13
++#define CLKID_SYS_PREDIV	14
  
+ #endif /* __A1_PLL_CLKC_H */
+diff --git a/include/dt-bindings/clock/amlogic,c3-pll-clkc.h b/include/dt-bindings/clock/amlogic,c3-pll-clkc.h
+index fcdc558715e8..771be7d53bc0 100644
+--- a/include/dt-bindings/clock/amlogic,c3-pll-clkc.h
++++ b/include/dt-bindings/clock/amlogic,c3-pll-clkc.h
+@@ -36,5 +36,8 @@
+ #define CLKID_MCLK1_SEL_EN			26
+ #define CLKID_MCLK1_DIV				27
+ #define CLKID_MCLK1				28
++#define CLKID_GP0_PREDIV			29
++#define CLKID_HIFI_PREDIV			30
++#define CLKID_MCLK_PREDIV			31
+ 
+ #endif  /* _DT_BINDINGS_CLOCK_AMLOGIC_C3_PLL_CLKC_H */
+diff --git a/include/dt-bindings/clock/amlogic,s4-pll-clkc.h b/include/dt-bindings/clock/amlogic,s4-pll-clkc.h
+index af9f110f8b62..e194185f5be8 100644
+--- a/include/dt-bindings/clock/amlogic,s4-pll-clkc.h
++++ b/include/dt-bindings/clock/amlogic,s4-pll-clkc.h
+@@ -39,5 +39,9 @@
+ #define CLKID_MPLL2			29
+ #define CLKID_MPLL3_DIV			30
+ #define CLKID_MPLL3			31
++#define CLKID_FIXED_PREDIV		32
++#define CLKID_GP0_PREDIV		33
++#define CLKID_HIFI_PREDIV		34
++#define CLKID_HDMI_PREDIV		35
+ 
+ #endif /* _DT_BINDINGS_CLOCK_AMLOGIC_S4_PLL_CLKC_H */
+diff --git a/include/dt-bindings/clock/amlogic,s7-pll-clkc.h b/include/dt-bindings/clock/amlogic,s7-pll-clkc.h
+index 6bea314deb31..594dc94630c0 100644
+--- a/include/dt-bindings/clock/amlogic,s7-pll-clkc.h
++++ b/include/dt-bindings/clock/amlogic,s7-pll-clkc.h
+@@ -38,5 +38,6 @@
+ #define CLKID_HDMI_PLL_PIX_DIV6P25		29
+ #define CLKID_HDMI_PLL_PIX_DIV7P5		30
+ #define CLKID_HDMI_PLL_PIX			31
++#define CLKID_FIXED_PLL_PREDIV			32
+ 
+ #endif /* _DT_BINDINGS_CLOCK_AMLOGIC_S7_PLL_CLKC_H */
+diff --git a/include/dt-bindings/clock/amlogic,t7-pll-clkc.h b/include/dt-bindings/clock/amlogic,t7-pll-clkc.h
+index e2481f2f1163..69c90bc0be0a 100644
+--- a/include/dt-bindings/clock/amlogic,t7-pll-clkc.h
++++ b/include/dt-bindings/clock/amlogic,t7-pll-clkc.h
+@@ -9,20 +9,24 @@
+ /* GP0 */
+ #define CLKID_GP0_PLL_DCO	0
+ #define CLKID_GP0_PLL		1
++#define CLKID_GP0_PREDIV	2
+ 
+ /* GP1 */
+ #define CLKID_GP1_PLL_DCO	0
+ #define CLKID_GP1_PLL		1
++#define CLKID_GP1_PREDIV	2
+ 
+ /* HIFI */
+ #define CLKID_HIFI_PLL_DCO	0
+ #define CLKID_HIFI_PLL		1
++#define CLKID_HIFI_PREDIV	2
+ 
+ /* PCIE */
+ #define CLKID_PCIE_PLL_DCO	0
+ #define CLKID_PCIE_PLL_DCO_DIV2	1
+ #define CLKID_PCIE_PLL_OD	2
+ #define CLKID_PCIE_PLL		3
++#define CLKID_PCIE_PREDIV	4
+ 
+ /* MPLL */
+ #define CLKID_MPLL_PREDIV	0
+@@ -39,6 +43,7 @@
+ #define CLKID_HDMI_PLL_DCO	0
+ #define CLKID_HDMI_PLL_OD	1
+ #define CLKID_HDMI_PLL		2
++#define CLKID_HDMI_PREDIV	3
+ 
+ /* MCLK */
+ #define CLKID_MCLK_PLL_DCO	0
+@@ -52,5 +57,6 @@
+ #define CLKID_MCLK_1_DIV2	8
+ #define CLKID_MCLK_1_PRE	9
+ #define CLKID_MCLK_1		10
++#define CLKID_MCLK_PREDIV	11
+ 
+ #endif /* __T7_PLL_CLKC_H */
+diff --git a/include/dt-bindings/clock/axg-clkc.h b/include/dt-bindings/clock/axg-clkc.h
+index 442162822b88..798b92919f60 100644
+--- a/include/dt-bindings/clock/axg-clkc.h
++++ b/include/dt-bindings/clock/axg-clkc.h
+@@ -144,5 +144,10 @@
+ #define CLKID_VDIN_MEAS_SEL			134
+ #define CLKID_VDIN_MEAS_DIV			135
+ #define CLKID_VDIN_MEAS				136
++#define CLKID_FIXED_PREDIV			137
++#define CLKID_SYS_PREDIV			138
++#define CLKID_GP0_PREDIV			139
++#define CLKID_HIFI_PREDIV			140
++#define CLKID_PCIE_PREDIV			141
+ 
+ #endif /* __AXG_CLKC_H */
+diff --git a/include/dt-bindings/clock/g12a-clkc.h b/include/dt-bindings/clock/g12a-clkc.h
+index fd09819da2ec..d2aa3df14149 100644
+--- a/include/dt-bindings/clock/g12a-clkc.h
++++ b/include/dt-bindings/clock/g12a-clkc.h
+@@ -287,5 +287,13 @@
+ #define CLKID_MIPI_ISP_GATE			276
+ #define CLKID_MIPI_ISP_CSI_PHY0			277
+ #define CLKID_MIPI_ISP_CSI_PHY1			278
++#define CLKID_FIXED_PREDIV			279
++#define CLKID_SYS_PREDIV			280
++#define CLKID_GP0_PREDIV			281
++#define CLKID_HIFI_PREDIV			282
++#define CLKID_HDMI_PREDIV			283
++#define CLKID_PCIE_PREDIV			284
++#define CLKID_SYS1_PREDIV			285
++#define CLKID_GP1_PREDIV			286
+ 
+ #endif /* __G12A_CLKC_H */
+diff --git a/include/dt-bindings/clock/gxbb-clkc.h b/include/dt-bindings/clock/gxbb-clkc.h
+index c0ce5e9c4151..e2e1ec60285d 100644
+--- a/include/dt-bindings/clock/gxbb-clkc.h
++++ b/include/dt-bindings/clock/gxbb-clkc.h
+@@ -212,5 +212,9 @@
+ #define CLKID_HDMI_DIV		204
+ #define CLKID_HDMI		205
+ #define CLKID_ACODEC		206
++#define CLKID_FIXED_PREDIV	207
++#define CLKID_HDMI_PREDIV	208
++#define CLKID_SYS_PREDIV	209
++#define CLKID_GP0_PREDIV	210
+ 
+ #endif /* __GXBB_CLKC_H */
+diff --git a/include/dt-bindings/clock/meson8-ddr-clkc.h b/include/dt-bindings/clock/meson8-ddr-clkc.h
+index a8e0fa2987ab..ce97a15c28a9 100644
+--- a/include/dt-bindings/clock/meson8-ddr-clkc.h
++++ b/include/dt-bindings/clock/meson8-ddr-clkc.h
+@@ -2,3 +2,4 @@
+ 
+ #define DDR_CLKID_DDR_PLL_DCO			0
+ #define DDR_CLKID_DDR_PLL			1
++#define DDR_CLKID_DDR_PREDIV			2
+diff --git a/include/dt-bindings/clock/meson8b-clkc.h b/include/dt-bindings/clock/meson8b-clkc.h
+index 385bf243c56c..c4fd127dca1e 100644
+--- a/include/dt-bindings/clock/meson8b-clkc.h
++++ b/include/dt-bindings/clock/meson8b-clkc.h
+@@ -221,5 +221,9 @@
+ #define CLKID_VCLK2_EN		215
+ #define CLKID_VID_PLL_LVDS_EN	216
+ #define CLKID_HDMI_PLL_DCO_IN   217
++#define CLKID_PLL_FIXED_PREDIV	218
++#define CLKID_PLL_SYS_PREDIV	219
++#define CLKID_HDMI_PREDIV	220
++#define CLKID_GP_PREDIV		221
+ 
+ #endif /* __MESON8B_CLKC_H */
 
 -- 
 2.47.1
