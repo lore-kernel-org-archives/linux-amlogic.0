@@ -2,127 +2,114 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 445AA606A31A
-	for <linux-amlogic@archiver.kernel.org>; Tue,  1 Dec 2026 08:32:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A6CA606A31A
+	for <linux-amlogic@archiver.kernel.org>; Tue,  1 Dec 2026 08:41:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=S+7yH2FQ;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=bKKMZEAq
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=cKudC5Cz;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=YqospcM9;
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=ZojrsPOn
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
-	Content-Transfer-Encoding:Reply-To:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:References:Cc:To:Subject:
-	From:MIME-Version:Date:Message-ID:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Date:Message-Id:Subject:
+	References:In-Reply-To:Cc:To:From:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=J/geSI7Agvu5/PE3JMzuPy27mS0OmOotDlpvo8zBtr4=; b=S+7yH2FQG01o39gLtnG2SyuLK8
-	G+h7bxoEK0FR+a0i6HS/jVlwjrHX9UYVBXDG+B1YdoVFqLkUM4RMmlrXV5qa6vM35TjLuVlPWHD7M
-	IA1Gf/ic7/MSiNuoTY/05G/35ikxNEeAnRl5ZfkYTIyBM4Bf0S+BpmmJtfm06DfLmwMZS9isLA0aI
-	ppxD43P9Wn5CBn+0+Ehr33HLrDgNP3O0P/z9GeN/yi94oaZg0al/bxprPlV/KMvJDvrO880izd25f
-	ZgjHeUzq60iFmxUKv0u7OMwfc2IYYe9zPAq5RTtixaRki1HpllohgDYsJ9QhX3k7trQchH5VCrPGf
-	bqqzbGRQ==;
+	bh=sXCBnghrXJR6R/2T0LNvFEB1ozGk5E2ovy8B2yf42VA=; b=cKudC5CzH6RyZznbDM7mx588+X
+	8uxH+0b1t4fnNUzaKNXJpbSV1tgKH19K9b5LNtxzJPKRHDCPLKQ5SoK1zjGhXSf95s9bpIz0EZXUI
+	doij3AidDJMdDVriNNuBtoICpucU9cKImW58Ui9wsOWee3D204/WgmPW2c6dgMSJJWBFiLuPpAsrR
+	VSFU6TvKjzYSceewNqjAFEABH8Vhqu0iaW/pP+3BKZG2B3qA1oBiRHzTVoya1+NYWxOFl+usVJkAA
+	KlPGIsq2hJpcCmLUjO22gM7ppAsRa/mjUl08vn/Q4A7lVhjGySyc50rQDLLyruy1mB6o0HLZhCG3h
+	A7lJUglw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYJHj-000000071d3-2Bzu;
-	Tue, 01 Dec 2026 08:32:23 +0000
-Received: from mail-wm1-x32b.google.com ([2a00:1450:4864:20::32b])
+	id 1xYJQJ-000000074Ca-1vCx;
+	Tue, 01 Dec 2026 08:41:15 +0000
+Received: from casper.infradead.org ([2001:8b0:10b:1236::1])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYJHg-000000071c4-0S86
+	id 1xYJQH-000000074A5-2esm
+	for linux-amlogic@bombadil.infradead.org;
+	Tue, 01 Dec 2026 08:41:14 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=casper.20170209; h=Content-Transfer-Encoding:Content-Type:
+	MIME-Version:Date:Message-Id:Subject:References:In-Reply-To:Cc:To:From:Sender
+	:Reply-To:Content-ID:Content-Description;
+	bh=h2TPP8Uzz/WmCJ327elo/QzK1pM1Hd2eYmeph9hNYC8=; b=YqospcM9CM9Su9xCT/oVkIieHt
+	J+XDZr2+r9zzVFkAdaIlxk1fYQyIYLzJH+Z2Q3K20HOk+LvYXlQp36nr8ooTETFzzZr8aMlQqPUZz
+	rvWhg2E6Q0uWycVEdfIcCkjYlfRk7uJG8Cn+LudGTKnjFjnrsUfxlYN68dPKqMNxA6olft3PxYObF
+	z3G5rx+7fZjTSk/svhOW0mYnehHiR1pJvzmZ6Fb1g6HhpCWXxny9LuEdVpRGUgK8ONOj8qgiQaX0P
+	BGPtCeXwGGHJVQnQevAK0sfA9o5kGCNLYAdoAsKUuvS/e2+gCfYa9HzGHzYZn+JT5EPcIg2KWQYuY
+	E2UunXqw==;
+Received: from mail-wm1-f48.google.com ([209.85.128.48])
+	by casper.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xYJQ6-0000000G019-3TCo
 	for linux-amlogic@lists.infradead.org;
-	Tue, 01 Dec 2026 08:32:22 +0000
-Received: by mail-wm1-x32b.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a00so93024425e9.3
-        for <linux-amlogic@lists.infradead.org>; Tue, 01 Dec 2026 00:32:19 -0800 (PST)
+	Tue, 01 Dec 2026 08:41:09 +0000
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4ba013938d7so107691625e9.2
+        for <linux-amlogic@lists.infradead.org>; Tue, 01 Dec 2026 00:41:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796113938; x=1796718738; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:in-reply-to:organization
-         :autocrypt:content-language:references:cc:to:subject:reply-to:from
-         :user-agent:mime-version:date:message-id:from:to:cc:subject:date
+        d=linaro.org; s=google; t=1796114159; x=1796718959; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=zbKgi812c8Bkr/LSFdokfL8kcBDKFV7Ja0639RdAGlo=;
-        b=bKKMZEAqVViVqh8NcHsbVBN+SC0ZIv/Fk3hlc/kYLcllQwpURLHPWpZ2UrtLQZpoHz
-         +IJOLLz08HNVHaEW6T3qN7JKXz/XKkucOmh/P+y9M1B7dQUr6LXnKJjL/HZicMM5ZUMP
-         xlabg6IC66v8lLlzHQz1PS7Hoa2gUXsjCcVZxg7K5HC5PrKvU34k4/0VDixLgq64slnR
-         wUo4SErRjbOdBTKbWLDJT6AfmeIEAFB8j2a+hck4X//qMiguSL2MeZoQ/A0CvbVGOKld
-         Yy4pPuVjVX0VidGqXUU0iZmAEIeimA1tG0LS4Y/t8VQj8YM3J0Myn4JwBqd4Xdin2jEa
-         FF0g==
+        bh=h2TPP8Uzz/WmCJ327elo/QzK1pM1Hd2eYmeph9hNYC8=;
+        b=ZojrsPOntKQLPopHOkJkNTjzWFemms7HCdj5sagV5tusjLjdUQNm2inlq72av3o96T
+         alXHCOxEYsXl0u5RZKI9qBeP51V0kmI6xfeiWzPA70jMgHTaXHPFOZGeXiyOAXqg/HUR
+         get+MUNMEAk/8l+f5QA8G69+aFRFuNeViBIqZ2PDR6BHCrWJK/n7UzqhtokGy6LwN4HW
+         7Ev++e/awSOBfkG3kqGBL/sAr+RVVQqAawJztuGm2Rprf3POz0f9I/9upZsEwhNXTlEl
+         opwpbTH2Ho5I9MI6WABDRs/ZSbbKe/CtR1zfpM5Rt5M8cOd4m2vjek88aJdfzUHtkcW/
+         xzbQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796113938; x=1796718738;
-        h=content-transfer-encoding:content-type:in-reply-to:organization
-         :autocrypt:content-language:references:cc:to:subject:reply-to:from
-         :user-agent:mime-version:date:message-id:x-gm-gg:x-gm-message-state
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=zbKgi812c8Bkr/LSFdokfL8kcBDKFV7Ja0639RdAGlo=;
-        b=PieC80lbmb+sojBfrT2KjPiXA2buQuqu6YCbojF8bO36QEfKBPBgR1JDQBtHQYIc09
-         ajhj9csSoMLTTdg/GrPfKj1mP0PowGq8KO9c3c2z4Y+eNjGDiA3OOMBFSxyj4EBMs6Fc
-         FvcRUXfNsHeprtkmTWNE2l6/XMHGRgQ78IR05pIbicuKqKhRu9VkFvnqeBNep8skXXlJ
-         35liOaLAKPGFlNAqpNSazwz+NDczEI3QZs83e0xNI+GxA3107saSPCQ3Y0xNfBZdQxMQ
-         1VrccoLuOoFhQ2yxmwZOGbG4hoRd8/CYMgHpYHCVu8hjNa9jNkiGhcOXeTkLeoqBl9ZX
-         qDEw==
-X-Forwarded-Encrypted: i=1; AL+hErGVgM+sqJhhtbj6AlopQW84LN29unOatYi9xTZr0CxCQPAzoTGPNN8B5jhZxWuR+NEN/W1y4zhi6dXSJdjW@lists.infradead.org
-X-Gm-Message-State: APuU4Z8g7zBdCN8C4xVTUDxMho0PBv/GzH2h/8obMneTaZJHhygetoMu
-	sapCXCQy0JuwDVh+HkYCJ5+BMe8cwK4Yo2TStTrnCeNMY0bPRVZJ9+dU2+kHGvUPulc=
-X-Gm-Gg: AZFdTZfwpoXWJiyfuBwdCUYo2Lfy2eW3R2y2cptpyuq4EvJOqkmWdyAvdgcVovIcnNQ
-	qPmmrw8d3H5lB7HEU2I0bUwAME36r87O7OlJPJvYyOwwzrPHv/HrwcYwy4cqKki4Grr43cdTO4u
-	tigo9b0Igyxvo0T7FIVqf+z8vcoV0PfXgeM5XNVsOSLHc/R/acXTMlZ6V803vrCX4gjfTMAwdsb
-	DpCTKEjFB9UkE5Rwq+KjSX5pGpUuUq2xwcIvaL4FJ5BGd+c1EdzCd/deejS8VO92zZIBIegmAD2
-	AYObOAReohasuZ0IEi59i/BIthTLAL8X/sKGPwiNdBtXgmKUwNpu+BdoyKdm+pOSsfNs+m9Rvs4
-	7yNZvN4xTZyUtth9uO4DiXY1F5YwCdtd2isqYChcze/k6ndpM7XcJWuQfIoQr9OSjw8+pQ3HKAh
-	rpfTh/xwm89FPD2apNMEi6ojKY/KDYqORyd4Kprzy7zGyPZ1QAUjN4Pdmb29qnqbIDF2y3TBKyv
-	NZA8As67hPUITAZaDdkUTG+AqX8kTyCWsXugNEZcGldiLZprO31zmZJixOkbb0EltAbDhhDXWdT
-	8K79Go1ZPCOB50u7ndscJ9kWTGxS1anaaSBFpgk9UgI5K8mHlr9w7VRIvI6JrfFJ5BtpezAAx9s
-	PDk2s1DbW
-X-Received: by 2002:a05:600c:674b:b0:4bb:6947:3e1d with SMTP id 5b1f17b1804b1-4bb8892c0fcmr630667265e9.20.1796113937791;
-        Tue, 01 Dec 2026 00:32:17 -0800 (PST)
-Received: from ?IPV6:2a01:e0a:106d:1080:1a4a:b6e3:6c45:fba8? ([2a01:e0a:106d:1080:1a4a:b6e3:6c45:fba8])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884865a2sm1040027195e9.3.2026.12.01.00.32.16
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 01 Dec 2026 00:32:17 -0800 (PST)
-Message-ID: <0a3316ae-37f9-4739-a3b7-4b521427abd2@linaro.org>
-Date: Tue, 1 Dec 2026 09:32:16 +0100
+        d=1e100.net; s=20260707; t=1796114159; x=1796718959;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=h2TPP8Uzz/WmCJ327elo/QzK1pM1Hd2eYmeph9hNYC8=;
+        b=OhbZc7Ba6MCBK6RUYXnGZLEvQ7kXa17q3CTnV3teAgt4E2UWa/8BOOGZedla0zYf6B
+         MQ8Ay7NikVtS43xAYgoqAGEh6ibNIpuVghQ3VdSdqpKT8jLg3tKB3H8w6inUKho3Mvc9
+         6X9qXb+fXFXA/LUIyWcnUxsOg6jBnjq7OdghzxalWnTssuUlu62CCgwgpTaeRHhAouNy
+         kAaoglQfamp874MLADFoINXOgXEn+q7po1hUhPerKeg8l8kb9tXhltIbLh9s9FWGe+Z/
+         azQH0qTNqFNNwGiMr6mWyCJTDUmbu247d6aMjZ54Y7UnEzWQSdZ5/UQbq8tqfwl0Jovq
+         Pifg==
+X-Forwarded-Encrypted: i=1; AL+hErEVkvUH3OK9CTJ+tFQ2jEFGtvqb0Juaithv0nbVAL9iAMH+cYrPXUb6CwigDN1XAP59AOo0U1uipJpEU1WP@lists.infradead.org
+X-Gm-Message-State: APuU4Z+kEVIkrOs7ql2o2VLIfbsXiFzNlhnH0hHBLKQgZO9aKSWReIPE
+	rZwcd8ioRJEgAEtQP3JG2bR5qLntos2wwb8sYyJwQ8wI5wvKJd90xUaH2BwSTN9TwRk=
+X-Gm-Gg: AZFdTZcW9W7KbL0c4vOnhtP3461ntL1mcpWXSOtdv0Hw1HAWuNsrUzXCJQeMtwISCJj
+	HzcukD+627tDZqEPXx2pSonmeJfvCwkxnJP0gR0bmAJqJK35UFV/D4bKN3OsCHOWa2rER5ACmGO
+	oe1rD0NCIO2u3xqXQgTMHZCxTRixYkMnV2XLUz4Yox/8nLu3lc+lqTv2j0pG0kqxsj2sI8p2pS+
+	uybPQwSuVV6Ec7SPs7ojChr4BF01OWHRub+wLmb2Zt5Bkvoe0FxComdST27S/P3qpGJcnDce6uW
+	dVRJNV/KKxrF9sdyUPhmICZfaj0Py+ZOcO3+R2psyW8RUT3buG0Ds5hQ3c5gPKdUr7v6y/el7bv
+	XWSByZjpnmrWnFkXQVKWgOoO7mc4s/jHtEQzv8xBnTEuggCnSqx9F/X6oSKMzUrqK9rwB4+h6t4
+	yYwmUI+KayiG26KfQq8kBMlcQpChZKXrpVxH4eh7TsVlRDpXojRXbmBBD2cdauCFhmZVF7rc0o3
+	O82z4s514Kmer7+Is00fSubvMvNo7W5DPZF/r4C2abYeQXOpB04COwPRcGTi9k/heRgRqSdsc8u
+	gg9Q7T5P7UYcCnvS2w5zsQUsFsuS/1eCAe+4jMpCODxZEHjWysk=
+X-Received: by 2002:a05:600c:6290:b0:4bb:741d:eba with SMTP id 5b1f17b1804b1-4bb88824a5bmr700864045e9.13.1796114159099;
+        Tue, 01 Dec 2026 00:35:59 -0800 (PST)
+Received: from arrakeen.starnux.net ([2a01:e0a:106d:1080:8261:5fff:fe11:bdda])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab69bf630esm71431161f8f.16.2026.12.01.00.35.58
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 00:35:58 -0800 (PST)
+From: Neil Armstrong <neil.armstrong@linaro.org>
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Kevin Hilman <khilman@baylibre.com>, 
+ Jerome Brunet <jbrunet@baylibre.com>, 
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
+ Igor Velkov <iav@iav.lv>
+Cc: devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-amlogic@lists.infradead.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261019-hc4-rtc-alarm-irq-v1-1-078fc79e596f@iav.lv>
+References: <20261019-hc4-rtc-alarm-irq-v1-1-078fc79e596f@iav.lv>
+Subject: Re: [PATCH] arm64: dts: amlogic: meson-sm1-odroid-hc4: wire the
+ RTC alarm interrupt
+Message-Id: <179611415847.3268139.9661846038823876647.b4-ty@b4>
+Date: Tue, 01 Dec 2026 09:35:58 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Neil Armstrong <neil.armstrong@linaro.org>
-Subject: Re: [PATCH 6/8] drm/meson: select RGB plane registers by OSD index
-To: Guillaume La Roque <glaroque@baylibre.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>,
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>
-Cc: dri-devel@lists.freedesktop.org, linux-amlogic@lists.infradead.org,
- linux-arm-kernel@lists.infradead.org, Simona Vetter <simona.vetter@ffwll.ch>
-References: <20261130-meson-g12a-osd2-v1-0-aa982300c20e@baylibre.com>
- <20261130-meson-g12a-osd2-v1-6-aa982300c20e@baylibre.com>
-Content-Language: en-US, fr
-Autocrypt: addr=neil.armstrong@linaro.org; keydata=
- xsBNBE1ZBs8BCAD78xVLsXPwV/2qQx2FaO/7mhWL0Qodw8UcQJnkrWmgTFRobtTWxuRx8WWP
- GTjuhvbleoQ5Cxjr+v+1ARGCH46MxFP5DwauzPekwJUD5QKZlaw/bURTLmS2id5wWi3lqVH4
- BVF2WzvGyyeV1o4RTCYDnZ9VLLylJ9bneEaIs/7cjCEbipGGFlfIML3sfqnIvMAxIMZrvcl9
- qPV2k+KQ7q+aXavU5W+yLNn7QtXUB530Zlk/d2ETgzQ5FLYYnUDAaRl+8JUTjc0CNOTpCeik
- 80TZcE6f8M76Xa6yU8VcNko94Ck7iB4vj70q76P/J7kt98hklrr85/3NU3oti3nrIHmHABEB
- AAHNKk5laWwgQXJtc3Ryb25nIDxuZWlsLmFybXN0cm9uZ0BsaW5hcm8ub3JnPsLAkQQTAQoA
- OwIbIwULCQgHAwUVCgkICwUWAgMBAAIeAQIXgBYhBInsPQWERiF0UPIoSBaat7Gkz/iuBQJk
- Q5wSAhkBAAoJEBaat7Gkz/iuyhMIANiD94qDtUTJRfEW6GwXmtKWwl/mvqQtaTtZID2dos04
- YqBbshiJbejgVJjy+HODcNUIKBB3PSLaln4ltdsV73SBcwUNdzebfKspAQunCM22Mn6FBIxQ
- GizsMLcP/0FX4en9NaKGfK6ZdKK6kN1GR9YffMJd2P08EO8mHowmSRe/ExAODhAs9W7XXExw
- UNCY4pVJyRPpEhv373vvff60bHxc1k/FF9WaPscMt7hlkbFLUs85kHtQAmr8pV5Hy9ezsSRa
- GzJmiVclkPc2BY592IGBXRDQ38urXeM4nfhhvqA50b/nAEXc6FzqgXqDkEIwR66/Gbp0t3+r
- yQzpKRyQif3OwE0ETVkGzwEIALyKDN/OGURaHBVzwjgYq+ZtifvekdrSNl8TIDH8g1xicBYp
- QTbPn6bbSZbdvfeQPNCcD4/EhXZuhQXMcoJsQQQnO4vwVULmPGgtGf8PVc7dxKOeta+qUh6+
- SRh3vIcAUFHDT3f/Zdspz+e2E0hPV2hiSvICLk11qO6cyJE13zeNFoeY3ggrKY+IzbFomIZY
- 4yG6xI99NIPEVE9lNBXBKIlewIyVlkOaYvJWSV+p5gdJXOvScNN1epm5YHmf9aE2ZjnqZGoM
- Mtsyw18YoX9BqMFInxqYQQ3j/HpVgTSvmo5ea5qQDDUaCsaTf8UeDcwYOtgI8iL4oHcsGtUX
- oUk33HEAEQEAAcLAXwQYAQIACQUCTVkGzwIbDAAKCRAWmrexpM/4rrXiB/sGbkQ6itMrAIfn
- M7IbRuiSZS1unlySUVYu3SD6YBYnNi3G5EpbwfBNuT3H8//rVvtOFK4OD8cRYkxXRQmTvqa3
- 3eDIHu/zr1HMKErm+2SD6PO9umRef8V82o2oaCLvf4WeIssFjwB0b6a12opuRP7yo3E3gTCS
- KmbUuLv1CtxKQF+fUV1cVaTPMyT25Od+RC1K+iOR0F54oUJvJeq7fUzbn/KdlhA8XPGzwGRy
- 4zcsPWvwnXgfe5tk680fEKZVwOZKIEuJC3v+/yZpQzDvGYJvbyix0lHnrCzq43WefRHI5XTT
- QbM0WUIBIcGmq38+OgUsMYu4NzLu7uZFAcmp6h8g
-Organization: Linaro
-In-Reply-To: <20261130-meson-g12a-osd2-v1-6-aa982300c20e@baylibre.com>
+X-Mailer: b4 0.15.2
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261201_003220_805486_0D5E0E98 
-X-CRM114-Status: GOOD (  25.71  )
+X-CRM114-CacheID: sfid-20261201_084104_627052_BF9B4DF2 
+X-CRM114-Status: GOOD (  11.14  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-amlogic@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -133,237 +120,57 @@ List-Post: <mailto:linux-amlogic@lists.infradead.org>
 List-Help: <mailto:linux-amlogic-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-amlogic>,
  <mailto:linux-amlogic-request@lists.infradead.org?subject=subscribe>
-Reply-To: Neil Armstrong <neil.armstrong@linaro.org>
+Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
-Content-Type: text/plain; charset="us-ascii"; Format="flowed"
 Sender: "linux-amlogic" <linux-amlogic-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 11/30/26 22:57, Guillaume La Roque wrote:
-> Pass the OSD index through plane creation and use it to select the scanout
-> cache, canvas and control registers. Move the common register writes to
-> meson_crtc_flush_osd() so OSD2 can reuse them.
-> 
-> Keep OSD1 as the only registered RGB plane and preserve its AFBC test and
-> hardware programming order.
-> 
-> Signed-off-by: Guillaume La Roque <glaroque@baylibre.com>
-> ---
->   drivers/gpu/drm/meson/meson_crtc.c  | 35 +++++++++++++++++++++--------------
->   drivers/gpu/drm/meson/meson_drv.c   |  2 +-
->   drivers/gpu/drm/meson/meson_plane.c | 37 +++++++++++++++++++++++--------------
->   drivers/gpu/drm/meson/meson_plane.h |  2 +-
->   4 files changed, 46 insertions(+), 30 deletions(-)
-> 
-> diff --git a/drivers/gpu/drm/meson/meson_crtc.c b/drivers/gpu/drm/meson/meson_crtc.c
-> index 27a10508c56e..55edb8e2e1af 100644
-> --- a/drivers/gpu/drm/meson/meson_crtc.c
-> +++ b/drivers/gpu/drm/meson/meson_crtc.c
-> @@ -145,6 +145,26 @@ static void meson_crtc_atomic_enable(struct drm_crtc *crtc,
->   	drm_crtc_vblank_on(crtc);
->   }
->   
-> +static void meson_crtc_flush_osd(struct meson_drm *priv, unsigned int index)
-> +{
-> +	struct meson_osd_state *osd = &priv->viu.osd[index];
-> +	u32 ctrl_stat = index ? VIU_OSD2_CTRL_STAT : VIU_OSD1_CTRL_STAT;
-> +	u32 ctrl_stat2 = index ? VIU_OSD2_CTRL_STAT2 : VIU_OSD1_CTRL_STAT2;
-> +	u32 blk0_cfg = index ? VIU_OSD2_BLK0_CFG_W0 : VIU_OSD1_BLK0_CFG_W0;
-> +	u32 blk0_cfg4 = index ? VIU_OSD2_BLK0_CFG_W4 : VIU_OSD1_BLK0_CFG_W4;
-> +	unsigned int i;
-> +
-> +	writel_relaxed(osd->ctrl_stat,
-> +		       priv->io_base + _REG(ctrl_stat));
-> +	writel_relaxed(osd->ctrl_stat2,
-> +		       priv->io_base + _REG(ctrl_stat2));
+Hi,
 
-Both can fit in a single line
-
-> +	for (i = 0; i < 4; i++)
-> +		writel_relaxed(osd->blk0_cfg[i],
-> +			       priv->io_base + _REG(blk0_cfg + i));
-> +
-> +	writel_relaxed(osd->blk0_cfg[4], priv->io_base + _REG(blk0_cfg4));
-> +}
-> +
->   static void meson_g12a_crtc_atomic_disable(struct drm_crtc *crtc,
->   					   struct drm_atomic_commit *state)
->   {
-> @@ -317,20 +337,7 @@ void meson_crtc_irq(struct meson_drm *priv)
->   
->   	/* Update the OSD registers */
->   	if (priv->viu.osd[0].enabled && priv->viu.osd[0].commit) {
-> -		writel_relaxed(priv->viu.osd[0].ctrl_stat,
-> -			       priv->io_base + _REG(VIU_OSD1_CTRL_STAT));
-> -		writel_relaxed(priv->viu.osd[0].ctrl_stat2,
-> -			       priv->io_base + _REG(VIU_OSD1_CTRL_STAT2));
-> -		writel_relaxed(priv->viu.osd[0].blk0_cfg[0],
-> -			       priv->io_base + _REG(VIU_OSD1_BLK0_CFG_W0));
-> -		writel_relaxed(priv->viu.osd[0].blk0_cfg[1],
-> -			       priv->io_base + _REG(VIU_OSD1_BLK0_CFG_W1));
-> -		writel_relaxed(priv->viu.osd[0].blk0_cfg[2],
-> -			       priv->io_base + _REG(VIU_OSD1_BLK0_CFG_W2));
-> -		writel_relaxed(priv->viu.osd[0].blk0_cfg[3],
-> -			       priv->io_base + _REG(VIU_OSD1_BLK0_CFG_W3));
-> -		writel_relaxed(priv->viu.osd[0].blk0_cfg[4],
-> -			       priv->io_base + _REG(VIU_OSD1_BLK0_CFG_W4));
-> +		meson_crtc_flush_osd(priv, 0);
->   
->   		if (priv->viu.osd1_afbcd) {
->   			if (meson_crtc->enable_osd1_afbc)
-> diff --git a/drivers/gpu/drm/meson/meson_drv.c b/drivers/gpu/drm/meson/meson_drv.c
-> index 94d100d8963c..1a3215bf239c 100644
-> --- a/drivers/gpu/drm/meson/meson_drv.c
-> +++ b/drivers/gpu/drm/meson/meson_drv.c
-> @@ -328,7 +328,7 @@ static int meson_drv_bind_master(struct device *dev, bool has_components)
->   			goto exit_afbcd;
->   	}
->   
-> -	ret = meson_plane_create(priv);
-> +	ret = meson_plane_create(priv, 0);
->   	if (ret)
->   		goto exit_afbcd;
->   
-> diff --git a/drivers/gpu/drm/meson/meson_plane.c b/drivers/gpu/drm/meson/meson_plane.c
-> index 1c65aedd3926..dca295841728 100644
-> --- a/drivers/gpu/drm/meson/meson_plane.c
-> +++ b/drivers/gpu/drm/meson/meson_plane.c
-> @@ -66,6 +66,7 @@
->   struct meson_plane {
->   	struct drm_plane base;
->   	struct meson_drm *priv;
-> +	unsigned int index;
->   	bool enabled;
->   };
->   #define to_meson_plane(x) container_of(x, struct meson_plane, base)
-> @@ -251,11 +252,12 @@ static void meson_plane_atomic_update(struct drm_plane *plane,
->   									   plane);
->   	struct drm_rect dest = drm_plane_state_dest(new_state);
->   	struct meson_drm *priv = meson_plane->priv;
-> -	struct meson_osd_state *osd = &priv->viu.osd[0];
->   	struct drm_framebuffer *fb = new_state->fb;
->   	struct drm_gem_dma_object *gem;
->   	unsigned long flags;
-> -	u8 canvas_id_osd1;
-> +	unsigned int index = meson_plane->index;
-> +	struct meson_osd_state *osd = &priv->viu.osd[index];
-> +	bool afbcd;
->   
->   	/*
->   	 * Update Coordinates
-> @@ -269,9 +271,10 @@ static void meson_plane_atomic_update(struct drm_plane *plane,
->   	if ((meson_vpu_is_compatible(priv, VPU_COMPATIBLE_GXM) ||
->   	     meson_vpu_is_compatible(priv, VPU_COMPATIBLE_G12A)) &&
->   	    fb->modifier & DRM_FORMAT_MOD_ARM_AFBC(MESON_MOD_AFBC_VALID_BITS))
-> -		priv->viu.osd1_afbcd = true;
-> +		afbcd = true;
->   	else
-> -		priv->viu.osd1_afbcd = false;
-> +		afbcd = false;
-> +	priv->viu.osd1_afbcd = afbcd;
-
-Drop this since you're rewritting it completly in patch 8, keep afbcd handling as-is for this patch
-
->   
->   	/* Enable OSD and BLK0, set max global alpha */
->   	osd->ctrl_stat = OSD_ENABLE |
-> @@ -279,14 +282,12 @@ static void meson_plane_atomic_update(struct drm_plane *plane,
->   				   OSD_BLK0_ENABLE;
->   
->   	osd->ctrl_stat2 = readl(priv->io_base +
-> -					  _REG(VIU_OSD1_CTRL_STAT2));
-> -
-> -	canvas_id_osd1 = priv->canvas_id_osd[0];
-> +					  _REG(index ? VIU_OSD2_CTRL_STAT2 : VIU_OSD1_CTRL_STAT2));
->   
->   	/* Set up BLK0 to point to the right canvas */
-> -	osd->blk0_cfg[0] = canvas_id_osd1 << OSD_CANVAS_SEL;
-> +	osd->blk0_cfg[0] = priv->canvas_id_osd[index] << OSD_CANVAS_SEL;
->   
-> -	if (priv->viu.osd1_afbcd) {
-> +	if (afbcd) {
->   		if (meson_vpu_is_compatible(priv, VPU_COMPATIBLE_G12A)) {
->   			/* This is the internal decoding memory address */
->   			priv->viu.osd1_blk1_cfg4 = MESON_G12A_AFBCD_OUT_ADDR;
-> @@ -310,7 +311,7 @@ static void meson_plane_atomic_update(struct drm_plane *plane,
->   	if (meson_vpu_is_compatible(priv, VPU_COMPATIBLE_GXBB))
->   		osd->blk0_cfg[0] |= OSD_OUTPUT_COLOR_RGB;
->   
-> -	if (priv->viu.osd1_afbcd &&
-> +	if (afbcd &&
->   	    meson_vpu_is_compatible(priv, VPU_COMPATIBLE_G12A)) {
->   		osd->blk0_cfg[0] |= OSD_MALI_SRC_EN |
->   			priv->afbcd.ops->fmt_to_blk_mode(fb->modifier,
-> @@ -385,7 +386,7 @@ static void meson_plane_atomic_update(struct drm_plane *plane,
->   	osd->height = fb->height;
->   	osd->width = fb->width;
->   
-> -	if (priv->viu.osd1_afbcd) {
-> +	if (afbcd) {
->   		priv->afbcd.modifier = fb->modifier;
->   		priv->afbcd.format = fb->format->format;
->   
-> @@ -429,7 +430,7 @@ static void meson_plane_atomic_disable(struct drm_plane *plane,
->   				    priv->io_base + _REG(VPP_MISC));
->   
->   	meson_plane->enabled = false;
-> -	priv->viu.osd[0].enabled = false;
-> +	priv->viu.osd[meson_plane->index].enabled = false;
->   }
->   
->   static const struct drm_plane_helper_funcs meson_plane_helper_funcs = {
-> @@ -542,7 +543,14 @@ static const uint64_t format_modifiers_default[] = {
->   	DRM_FORMAT_MOD_INVALID,
->   };
->   
-> -int meson_plane_create(struct meson_drm *priv)
-> +/**
-> + * meson_plane_create - Register an RGB plane
-> + * @priv: Meson DRM device
-> + * @index: Zero-based OSD index
-> + *
-> + * Return: 0 on success or a negative error code.
-> + */
-> +int meson_plane_create(struct meson_drm *priv, unsigned int index)
->   {
->   	struct meson_plane *meson_plane;
->   	struct drm_plane *plane;
-> @@ -554,6 +562,7 @@ int meson_plane_create(struct meson_drm *priv)
->   		return -ENOMEM;
->   
->   	meson_plane->priv = priv;
-> +	meson_plane->index = index;
->   	plane = &meson_plane->base;
->   
->   	if (meson_vpu_is_compatible(priv, VPU_COMPATIBLE_GXM))
-> @@ -575,7 +584,7 @@ int meson_plane_create(struct meson_drm *priv)
->   	drm_plane_helper_add(plane, &meson_plane_helper_funcs);
->   
->   	/* For now, OSD Primary plane is always on the front */
-> -	ret = drm_plane_create_zpos_immutable_property(plane, 1);
-> +	ret = drm_plane_create_zpos_immutable_property(plane, index + 1);
->   	if (ret) {
->   		drm_plane_cleanup(plane);
->   		return ret;
-> diff --git a/drivers/gpu/drm/meson/meson_plane.h b/drivers/gpu/drm/meson/meson_plane.h
-> index 1460e182cd22..6e891d54bb63 100644
-> --- a/drivers/gpu/drm/meson/meson_plane.h
-> +++ b/drivers/gpu/drm/meson/meson_plane.h
-> @@ -13,6 +13,6 @@
->   
->   #include "meson_drv.h"
->   
-> -int meson_plane_create(struct meson_drm *priv);
-> +int meson_plane_create(struct meson_drm *priv, unsigned int index);
->   
->   #endif /* __MESON_PLANE_H */
+On Mon, 19 Oct 2026 21:52:01 +0000, Igor Velkov wrote:
+> The PCF8563 on the OLED/RTC add-on board drives its interrupt output
+> to GPIOX_5, pin 4 of the P1 header, but the rtc node does not describe
+> it. The alarm interrupt is therefore never delivered and cannot wake
+> the board.
 > 
+> Describe the line as a level-low interrupt of the GPIO interrupt
+> controller.
+> 
+> [...]
+
+Thanks, Applied to https://git.kernel.org/pub/scm/linux/kernel/git/amlogic/linux.git (v7.5/arm64-dt)
+
+[1/1] arm64: dts: amlogic: meson-sm1-odroid-hc4: wire the RTC alarm interrupt
+      https://git.kernel.org/amlogic/c/49db8ad2807a09ca535c26eaac1b4dfe13b8db9f
+
+These changes has been applied on the intermediate git tree [1].
+
+The v7.5/arm64-dt branch will then be sent via a formal Pull Request to the Linux SoC maintainers
+for inclusion in their intermediate git branches in order to be sent to Linus during
+the next merge window, or sooner if it's a set of fixes.
+
+In the cases of fixes, those will be merged in the current release candidate
+kernel and as soon they appear on the Linux master branch they will be
+backported to the previous Stable and Long-Stable kernels [2].
+
+The intermediate git branches are merged daily in the linux-next tree [3],
+people are encouraged testing these pre-release kernels and report issues on the
+relevant mailing-lists.
+
+If problems are discovered on those changes, please submit a signed-off-by revert
+patch followed by a corrective changeset.
+
+[1] https://git.kernel.org/pub/scm/linux/kernel/git/amlogic/linux.git
+[2] https://git.kernel.org/pub/scm/linux/kernel/git/stable/linux.git
+[3] https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git
+
+-- 
+Neil
 
 
 _______________________________________________
