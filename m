@@ -2,140 +2,111 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94737606A320
-	for <linux-amlogic@archiver.kernel.org>; Tue,  1 Dec 2026 03:08:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CF52606A687
+	for <linux-amlogic@archiver.kernel.org>; Tue,  1 Dec 2026 03:14:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=wBN8S+7L;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=amlogic.com header.i=@amlogic.com header.a=rsa-sha256 header.s=selector1 header.b=Wlb3p3d6
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=L0rDbWke;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bOJE8A57
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
-	Content-Transfer-Encoding:List-Subscribe:List-Help:List-Post:List-Archive:
-	List-Unsubscribe:List-Id:MIME-Version:In-Reply-To:From:References:Cc:To:
-	Subject:Date:Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
+	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
+	List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References:
+	Message-Id:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=f6Y0xzuSEFsK4NYiMXqpE3/aslBiiJAFM6a2wiw4o74=; b=wBN8S+7LXF5d3BQbFKXUhO8fpU
-	ndkGHVmeYTog1XBdP7JLThl7/uwFDNfMMAXYIX9dqk9+Cn1rKu1Bf4rji5wENiHsgSeeYd43bNFsD
-	SY3xBjua3Mvwzn7ygTWXUDSr+wUk6xU8ZvTb2EK0rJPN0sRYBgxCM8w/79YsKf8/lmu9hF2Cly01B
-	M/sWsA1+dvkLReSktftfjgSv4Hd5V16ZTtBV3VBrvyKBO1du/8y7lhpNJF0QGs9E+9M91dk3Zkjoi
-	e+LtKfvM3onpFzTbvEcqpqfU1nQHlJKKoTrisgY0ZbPy70hbt+LpXLJCMOHauvNGmNobr6YCNlE2S
-	LgS8B0BQ==;
+	bh=BAHThP4MekMkjBngKmYZbIQ3wQ4IalHOm8OhtpyZTZQ=; b=L0rDbWkeTNEeBZVpBFSvRnwcEZ
+	vH7AcEEATluuuAY3fR+jgpcpzDl4nXu/wJLsnO3FkDwnzWuusKeoarBPNNu8KeU5mYWIQJBxdeIwA
+	+jPq4WWfUxvtZJDQap17itUtfiWFstOi1RTauxa0jorIFTRhCQTj0UL12aMi+xeW0QVgVCAdzq323
+	ogmz3AgGoiS7Bsg+XfV8F+GH1wBFP3jbk34g66JlQ/0Qfm6MNtpcGoxXAqX5H3Cu9VAOFOGqwJhfj
+	5qH99cp4mW2SwiqgMWSZoaNxKkxq/rovS/za19oeU1DenNf2M9VV5FtkLZDSCc5uqQTDs5E49Js+2
+	rGyOvuAQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYEDp-00000006P8p-0Run;
-	Tue, 01 Dec 2026 03:08:01 +0000
-Received: from mail-japanwestazlp170120003.outbound.protection.outlook.com ([2a01:111:f403:c406::3] helo=OS8PR02CU002.outbound.protection.outlook.com)
+	id 1xYEJz-00000006QDM-3nic;
+	Tue, 01 Dec 2026 03:14:23 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYEDm-00000006P80-0ntX
-	for linux-amlogic@lists.infradead.org;
-	Tue, 01 Dec 2026 03:07:59 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=uIiHc6c0a4Vlu3lCNMqLKIOidL7YpM6AKVHtHtNN7Mm2fAeFCUDH4rrtXoa6fYEJz3zAbIkoBnWcU0w7dQu1UAz8bWm8WOVgt4AmsNjO0nlY4L2CCIeeNewhj+G+kNrzZDDSlPuroLzD3OKJSTiw4dbP3Opmbp5BdeAGduV3Zi/aYii9zVoGjnuTTRrb0O/ACHBT016QYsJ5rdf088Yv9uMyb+7oeNfDM+Go1zYEIFsq4mlDWF+gjAJ7hRCj8v8BI00ctg7qX7a2jpiqqNHBXaI3KZkD9EIBSNILJf6OP7Kcb3mKlrNoNUPNcmg1IQTUteWHtGk99ycE1z2jjb1vYQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=agEemTq4aS+/CZ2iQ97kwka6+haCreyNJVzzYZLuCow=;
- b=XmVqjoH7ElIONhiPW+LUeOyqKQ2I7TtCnefGKimZl04dWxAziUI5rZXYOaGGPMWSBoKK3MERAaHscAiPX2BZhk40uoVBgVIgeLZ7150TT3g1G1fOtOS7FCc37Yq5jhD1246zKms7O4dxusEnBJlX2mZUbQnwVlDMvptEclEaYqcUbZzvYd8l55sr1OkibnKzTjy1b7uZoOBCtOfPvNj7vwAUjqbIs9mLwHHMxsNzbm8yyQtgF0B7w+Yh8nsotLtC/hOL7TvCGzR23rr9ZnOETUIVDFfcKlGoHoz6kz7J9IcRlPO5BMQ9dEJ4TQM9kyHlHTppu+UtpLpQtLB6FLFeOw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amlogic.com; dmarc=pass action=none header.from=amlogic.com;
- dkim=pass header.d=amlogic.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amlogic.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=agEemTq4aS+/CZ2iQ97kwka6+haCreyNJVzzYZLuCow=;
- b=Wlb3p3d6LW7Sp+EfR9xDPD/Ie/kQsBjyrTKtdcLlCMkm/98d29s7ONZ+y0x7wgUEZj8gRWyb7sPjbnoXvFgT5Au8E3Jqo29fjkuMO+r9eFm4SW5H/cQUG4/T/NqJvi/AV9E6NLvMIseEfyThJ4eJqJub3DXSyVT9/UOX0Hh2nCXIkr6bTKmsZWjwjA9A20EdoX9GuuN/ECJxzTiMz58M0gyLHI+p90gTMrmABjvxzLxMcRgCpgDfotpQq7F+bucbGaMooLw7Nyrua0XG6ZVAL+WemD3JOmGD9APmMuxu5NtADicdKhz7w6skiiPDAOV3KpTmVaRZezdA1BC6Konvnw==
-Received: from TYZPR03MB6896.apcprd03.prod.outlook.com (2603:1096:400:289::14)
- by SEYPR03MB8580.apcprd03.prod.outlook.com with HTTP via P2P; Tue, 1 Dec 2026
- 03:07:51 +0000
-Received: from TYZPR03MB6896.apcprd03.prod.outlook.com
- ([fe80::78d4:9dee:2e32:d1e4]) by TYZPR03MB6896.apcprd03.prod.outlook.com
- ([fe80::78d4:9dee:2e32:d1e4%7]) with mapi id 15.21.0662.012; Tue, 1 Dec 2026
- 03:07:51 +0000
-Message-ID: <807f4ab3-632c-46a0-8827-ca7c1f9b707d@amlogic.com>
-Date: Tue, 1 Dec 2026 11:07:48 +0800
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 2/3] pwm: meson: add the PWM count driver data
-Content-Language: en-US
-To: =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>,
- sashiko-reviews@lists.linux.dev
-Cc: devicetree@vger.kernel.org, linux-amlogic@lists.infradead.org,
- robh@kernel.org, conor+dt@kernel.org, neil.armstrong@linaro.org
-References: <20261130-s6-s7-pwm-v5-0-396935d2987d@amlogic.com>
- <20261130-s6-s7-pwm-v5-2-396935d2987d@amlogic.com>
- <sashiko-outbox-241019@kernel.org> <aw18Za1zi5XLNV4r@monoceros>
- <aw19qgHbRH9oGfYL@monoceros>
-From: Xianwei Zhao <xianwei.zhao@amlogic.com>
-In-Reply-To: <aw19qgHbRH9oGfYL@monoceros>
-X-ClientProxiedBy: SEYPR04CA0014.apcprd04.prod.outlook.com
- (2603:1096:101:2ae::15) To TYZPR03MB6896.apcprd03.prod.outlook.com
- (2603:1096:400:289::14)
+	id 1xYEJy-00000006QD6-1ywI;
+	Tue, 01 Dec 2026 03:14:22 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id BCD6B60D66;
+	Tue,  1 Dec 2026 03:14:21 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796094860;
+	b=lq6TGqx10EODsCBclgxkWjUNTyJYhgvQLBYx2hU3qSCEXypRHaa8GMCkVRgEN/msLkJG
+	 FUKepfhYirGHrQcTaIcf1liAj7zfFJzjubN0vFHqPcXfhqiD3Z0tkVF93J4j3l18l/BNz
+	 TNCy5Y3RX4pqX3s83PBB3gOHP5Bi0+uNcSub1K2MiAcwwnbcGbCmDT7aSiiG21rKoqw5U
+	 XuHzLM19WajAb0/tNpCm5aO29pCeRBY/itymYiiyq5J7b03UEtQD6rk/hrsest8WSJand
+	 V2uabS31PogVOwqHrbss4qO800rYI4xj/D6OL7UnFHksC/A5Qun8k/h8NdkRP6YC+Sg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796094860;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=e/uXeYSaxcOUT1FJ4OAWhkaf6Daua7GQxEZtnEpy6UM=;
+	b=NY7lk5/FaT3WewAcJ+hINjjYzQIJEWVzGMbxyKp37PxVYUE45d8N7zXGVZaNHHvf5akR
+	 Lf8SI7jnsbOi/kPtjbpudZNaUutT0sdu9XJ41bCK2wtVIXk68AVbNCBiX2PEe2wwdzzpX
+	 Ta5KTR54RyYMME/nEOXvcyA6KMdk4dEvhKRJxr2HH+BpIZMvTH39wzluUSLIkAp8cEsaL
+	 K5SiwdLM/hllPo0DCw8JV31sFJhrP0xGMvxFxHDMlJ0dKoWL/cdQ+dDWRjBEaIRv0bBVS
+	 DxRdOkrpJA/EYJUxXRM3GPlAHfLUDLsjSTfefqslFyT2g65xXpIXAVZzd7FfPFcfGVA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 049001F0089C;
+	Tue,  1 Dec 2026 03:14:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796094860;
+	bh=e/uXeYSaxcOUT1FJ4OAWhkaf6Daua7GQxEZtnEpy6UM=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=bOJE8A57hP+V1Wq73t3ikTuEPQHgoJLg0VCog0AeRFjbfNgiqYtlVM+jgJ62Zn9ce
+	 8zuw32tiTMxLR3i8u2Pmm2oChXUk5CtUM0ZmJThPiLnwZ1QDY+8dK6KopS4Y+9AB+I
+	 9UokIZUNqlRmutogf/RI4o62LtVft4rD/kSVDAhpj7KeibtxZXK6mh3PXuXrh4qQyU
+	 1U3CYYpUEg6WXPiw9+eiaRJlgAHPV2eiwRnYZRWR0jvnRzZIQyCaEXobdzuR9Jotz7
+	 SBiF6KlIx/WmCcz7ZH9DPRJxq4JBMe9wgmpqaXFAdQ1RfPQgXGktTBsn/guoAYDd9d
+	 KTSztkhsjBi4Q==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 852304EB78;
+	Tue,  1 Dec 2026 03:14:14 +0000 (UTC)
+From: Jiebing Chen via B4 Relay <devnull+jiebing.chen.amlogic.com@kernel.org>
+Date: Tue, 01 Dec 2026 11:14:04 +0800
+Subject: [PATCH v9 2/2] dt-bindings: clock: meson: Add audio power domain
+ for S4 soc
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: TYZPR03MB6896:EE_|SEYPR03MB8580:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 23475220-5ed8-41ea-aa3b-44bcd782cb84
-request-id: 12b07824-b832-46d1-129a-08df4f584936
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|1800799024|376014|10067099003|56012099006|261026121527099003|261102123227099003|261026140227099003|261022105027099003|261021121427099003|261028144727099003|22082099003|18002099003|4143699003|5023799004|11063799006|3023799007;
-X-Microsoft-Antispam-Message-Info: OIMnY38NzsWou5E8+9ikwzviYWBlvpUsgXjywMVJj6LdC257nFyXjLZpBHA9yIE7rOyXbzQRySTCsdbrxPReY/DHlOKvIrh4m+Fz3imQwLN/MjYJhK1Qsje9UQ7wEj5i+0aJRjUjoBZOWN6vwIBfHgfxVhF4uYPOYyl9IMSW/JpmW/fRTLY5mbzLiLeZ1+WuCvSGxngUcZQL5I6lSOsTM9aYFGiDQt/J69VymfJP7DB4pP+UXjzkg4rXywKwAdU+97ITZjdV5BMgVHlxWyz5JhQKfb99iDOmt9tD2hgcNP7u6IFDmiUNACtzhbHG3AVScJNbJjr7mOTYhDp81ZYcqYLDVpQKah1I5UEywHA+YqVdKYBj0EZR+Kp6FV7Ts1zwgvPk6Ro/7K613bVcubvpDFaSJF6Fs+2QPLPa0E+QrKLoA+p59uEhyBM2hcSBxzw/YEFIf0aOEfYPZbHDQdh/EcyoM5NpUQfvug5cMxeWvhwBQdkT6GF8rUZwp78cFXcJ1CmFYXOWzciDcldckazfFSARlO0s4oM+jDAsgD4KjsOmNhwRv245xOmg3vtWAXbNbgby5y2/bRBf7lbnJ72mk8i9/T1N+0onir1pK7NnI4gLcvIifzaZQ8BRrjLKZsHlbpPo1NCneJGKX6XjcaHfOjgrnmgAVXqt/ACQJX6XqqU=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(376014)(10067099003)(56012099006)(261026121527099003)(261102123227099003)(261026140227099003)(261022105027099003)(261021121427099003)(261028144727099003)(22082099003)(18002099003)(4143699003)(5023799004)(11063799006)(3023799007);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?QmlsMlRvRWx2OHFGN1lBV3dXUHZ4SlE1WnJrZ3pBUnFIR0dKWkRGbWl1aFNE?=
- =?utf-8?B?UXE1LzhLMTRCTzc2azhDemtiZmZGVUR5dzhNUlVmK0cwSi9YU25VWnRDU2RI?=
- =?utf-8?B?bmVMZ1RKaks3V1JoTzFoM0pRRk9LTVZYbFNsRTFEYllXeXd2OEdEMTFrNGdX?=
- =?utf-8?B?dVBGQksrakYrRU5rVXlaNUVSTkNncGN3WVBkSitkNnA0dEV1bW5zUjJ0c3VE?=
- =?utf-8?B?Uml6TURlV1BwbFdFR1RVRVBLRUdyOEs5a0FMK1ZXb3BOcmZ6MXluQ2NDends?=
- =?utf-8?B?NlE2WlVQT3J3UDVMVDlJeWVwUWVnelNOQy91MmRZeEFQR3Y4M003TmhUUEx1?=
- =?utf-8?B?ZHlGWEtRTjUxUkZ0bWJHMHp1c1dEY21aeFR1VktHVnAwVFFibGRkQ0N2MlVw?=
- =?utf-8?B?empHTzlLNDZFNzlFanc2WDF2aUl5SjkyTVBvWXJtWS83UXFwQ2FQM2FFMnJi?=
- =?utf-8?B?aHR6MndvRVFIR0ZaSnVMUnJVT0xJU0lESjR4VXRCK2pPdFhmVG9BY3lQS3Rj?=
- =?utf-8?B?eTlpYWc0VEhnYWo0R2J6RU1QRFUvYlJKYVhFbVlnVGc3RFR4eHB1Tk1aR3lX?=
- =?utf-8?B?UHVpUGMzK2tkL2xsdXVUUDhKbVBJL3ROYWNYbE9qN1hwTTlCdkwxd2F1aG9M?=
- =?utf-8?B?OHgxbE1BV0Q5UzkxcW5NelNIeEFhRzNHVU5mM0szOEdQVEY2N0xZc2JhaWEw?=
- =?utf-8?B?WUF6clRkRFRnanRPemViaTFobXJVcEFLaG9JOGh6M3lRRU1ZVlJrS1VTSnUr?=
- =?utf-8?B?UFhZOTR6bWh0T0UxOXYzSFVuaXo1SGdiRWxSOUhWeUc1bGptVFNGTi93ZzVa?=
- =?utf-8?B?U2xFM1ZhRUpnNGJCRXU2bHBnbWVuRS96RWFnd0NuelJGa2JUa0ZUVWpPZ1pY?=
- =?utf-8?B?N1dhbEo3cjVZNHZRU3k2Y0tlWEg5eksrZGNwS2liT2dIdi9WY3RGbEwvcW4z?=
- =?utf-8?B?YXRJK2VVQjFURUNkSFd4STQySTJtVDZyVlVOVmI0R3VIOE52cEZEc0hEY0tO?=
- =?utf-8?B?dWFET3hISk1uVWpodkZxY2pNL1lhRE1VMDRGdmY3bWpJSG9yK3pmL3lEM21Y?=
- =?utf-8?B?RW9JS0pTcUNrR3NsR0dqK3Y3OW1BQUQ4ckw3WjBaRFdGemZxYXdUakVqTkMz?=
- =?utf-8?B?VXh3SXN5S0V5eVFweGZDYmZjMXlvNlZ6TFZUV0tkdldaT0gvNW92UTg0cmIz?=
- =?utf-8?B?bFluaEdWWXl5WmtMeDVxZmM3N2JTN215SWpNT0IyaTZHanVqNmJ6NE4xeW1K?=
- =?utf-8?B?ek5YREM4dEc1UDY4VEhMWGhtNk9EMzBSZ1lpSDFiTHRFMDBXSWgvMlVhZnBD?=
- =?utf-8?B?TEhjdWxxcmpzTkFDYUt2M0poUnVZZy9TMUxLOVAvWDIzTnZaak1TRW1rMkl3?=
- =?utf-8?B?QWM4VldnUmIrZm1DM09QYk5lUG9aWWhWS3lsNGZkL2U1Q0trdWd1WXl0MDVr?=
- =?utf-8?B?dVdnS3BMZ0ptakZ2TU1Tb3FPUTNuOW1WelczZFFRak5GVldjb005V2JlU0N1?=
- =?utf-8?B?enMzQUJPdUp5ZENVN2VzTWVyd2k5Sm9sdkxUUXpzRTJXQmJTNGoxbjhFOGpr?=
- =?utf-8?B?bGNrbHQ0R1ZkUlIxMUQrNWo1d2VZN0FxaHZMazc5dmN5WlY0RTVtZGIrZEtG?=
- =?utf-8?B?aFVIVXR2dVV1cS8yNEpabFpmMzQvUmFuQlI2a3Vib1pJS2hIeEkwZzNKbDR3?=
- =?utf-8?B?REh5WlovNFhBOUY4UXZrM0VtNjhCcHlLaHFlSEV1MWpCdk8vZFRtUFNKV2ZT?=
- =?utf-8?B?bC9GMVhWbG5oa3VnVUp6TndEeUtaOS96V2k4Uk90WndVSzNZNGRIUDdEWVk5?=
- =?utf-8?B?QitwZnVST3N0cjFwSkc1QjVYSFVXSUFPKzJsQW5HQkJxSlVYQTJZS21kS1ZR?=
- =?utf-8?B?ekp5TlI3a093U2JKQjl3OG5JRWRhbnZjYlFZYlVTUW1FL01CVUd6cENlNTF5?=
- =?utf-8?B?TXFYRkRTc1haQkdNZ1NleHBQdUZIODNHT1RsOHVjb2cvRmg1Uno0amZ3MVo2?=
- =?utf-8?B?ZXA1bytudnNVWExvU2JXbW1nM3cyQ2RKWXRJL3VXaUFIY1V2UFMwUGpvOXpn?=
- =?utf-8?B?UVoyUEMrN2IyWEVmbmhhMjRBMkxzcFRQVkZMNk54bDdvWnRPcE5hZkFQUjNL?=
- =?utf-8?B?K25VMFRDd2M3OFkrdHczUFIrb2dreVB1QmxDbUY5amp0QWtSUFdRY2xnWkpC?=
- =?utf-8?B?WXZiOHRPQ1BJZHVDVU81dUVKRkRIbWNXbWUyUTMvWHd2OW1RM0hUY1dNQTRp?=
- =?utf-8?B?aCs3cUZ0a1ZHQmpXRHNoRFJqSStINUdMTGJ1cjJBY2tvZ00vOGtVWmFNclRl?=
- =?utf-8?B?amJRbytMVENEaVVXNDVRNlRQOW5Oc0FxWjhtbmxRSDNacGEvVEg2WXp0MmNv?=
- =?utf-8?Q?OIc+xaiXDlUQELSo=3D?=
-X-OriginatorOrg: amlogic.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 12b07824-b832-46d1-129a-08df4f584936
-X-MS-Exchange-CrossTenant-AuthSource: TYZPR03MB6896.apcprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 01 Dec 2026 03:07:51.5197
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 0df2add9-25ca-4b3a-acb4-c99ddf0b1114
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: jyuhgHVjH3UDfM4eLL/nHK2Jfu6JMIVhEAZdny8uQIJSdrPmu27zh4mJl7kPmKt6Ah9Hhsem32AMCTHx4KlSdx88vJLjFxQbYMq+Vitjq+o=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SEYPR03MB8580
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261130_190758_232042_D8084A92 
-X-CRM114-Status: GOOD (  11.79  )
-X-Spam-Score: -2.1 (--)
+Message-Id: <20261201-audio_drvier-v9-2-cab2614f3807@amlogic.com>
+References: <20261201-audio_drvier-v9-0-cab2614f3807@amlogic.com>
+In-Reply-To: <20261201-audio_drvier-v9-0-cab2614f3807@amlogic.com>
+To: Jerome Brunet <jbrunet@baylibre.com>, 
+ Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Jaroslav Kysela <perex@perex.cz>, 
+ Takashi Iwai <tiwai@suse.com>, Neil Armstrong <neil.armstrong@linaro.org>, 
+ Kevin Hilman <khilman@baylibre.com>, 
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
+ Michael Turquette <mturquette@baylibre.com>, 
+ Stephen Boyd <sboyd@kernel.org>
+Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-amlogic@lists.infradead.org, linux-clk@vger.kernel.org, 
+ jian.xu@amlogic.com, shuai.li@amlogic.com, zhe.wang@amlogic.com, 
+ jiebing chen <jiebing.chen@amlogic.com>, 
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796094853; l=1692;
+ i=jiebing.chen@amlogic.com; s=20250110; h=from:subject:message-id;
+ bh=BW/1bhJRBKJ+S+HnCcBUVMZVn/6fLAm2uHf+E+YrLB4=;
+ b=wHpeayly3isKwm8AFGXiN19MePyh6s1aWZ89m4c07iGMvAuHGqXMwiN54v5XznBSv6L4Evv++
+ TknjRukyBLsBAxg8fCicIr0osYJUer1Zp5llI0drHEfEpRe+jo3SLnf
+X-Developer-Key: i=jiebing.chen@amlogic.com; a=ed25519;
+ pk=6rFvvF45A84pLNRy03hfUHeROxHCnZ+1KAGw/DoqKic=
+X-Endpoint-Received: by B4 Relay for jiebing.chen@amlogic.com/20250110 with
+ auth_id=316
+X-Original-From: Jiebing Chen <jiebing.chen@amlogic.com>
 X-BeenThere: linux-amlogic@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -145,39 +116,84 @@ List-Post: <mailto:linux-amlogic@lists.infradead.org>
 List-Help: <mailto:linux-amlogic-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-amlogic>,
  <mailto:linux-amlogic-request@lists.infradead.org?subject=subscribe>
-Content-Transfer-Encoding: base64
-Content-Type: text/plain; charset="utf-8"; Format="flowed"
+Reply-To: jiebing.chen@amlogic.com
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "linux-amlogic" <linux-amlogic-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-10.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-SGkgVXdlLAogICAgVGhhbmtzIGZvciB5b3VyIHJldmlldy4KCk9uIDIwMjYvMTEvMzAgMjE6NDUs
-IFV3ZSBLbGVpbmUtS8O2bmlnIHdyb3RlOgo+IEhlbGxvLAo+IAo+IE9uIE1vbiwgTm92IDMwLCAy
-MDI2IGF0IDAyOjQyOjEwUE0gKzAxMDAsIFV3ZSBLbGVpbmUtS8O2bmlnIHdyb3RlOgo+PiBPbiBN
-b24sIE5vdiAzMCwgMjAyNiBhdCAxMjowNjo0NFBNICswMDAwLHNhc2hpa28tYm90QGtlcm5lbC5v
-cmcgIHdyb3RlOgo+Pj4+IHB3bTogbWVzb246IGFkZCB0aGUgUFdNIGNvdW50IGRyaXZlciBkYXRh
-Cj4+Pj4KPj4+PiBUbyBwcmVwYXJlIGFkZGluZyBzdXBwb3J0IGZvciBYWVogd2hpY2ggZG9lc24n
-dCBoYXZlIDIgYnV0IDEKPj4+PiBQV00gb3V0cHV0cywgbWFrZSB0aGUgdmFyaW91cyBsb29wcyBp
-dGVyYXRlciB1c2luZyBjaGlwLT5ucHdtCj4+Pj4gaW5zdGVhZCBvZiB0aGUgY29uc3RhbnQgTUVT
-T05fTlVNX1BXTVMuCj4+Pj4KPj4+PiBSZXZpZXdlZC1ieTogQWxleGFuZHJlIE1lcmduYXQ8YW1l
-cmduYXRAYmF5bGlicmUuY29tPgo+Pj4+IFNpZ25lZC1vZmYtYnk6IFhpYW53ZWkgWmhhbzx4aWFu
-d2VpLnpoYW9AYW1sb2dpYy5jb20+Cj4+PiBbU2V2ZXJpdHk6IExvd10KPj4+IFRoZSBjb21taXQg
-bWVzc2FnZSBzdGlsbCBjb250YWlucyB0aGUgbGl0ZXJhbCBwbGFjZWhvbGRlciAiWFlaIiBpbnN0
-ZWFkIG9mCj4+PiBuYW1pbmcgdGhlIHRhcmdldCBBbWxvZ2ljIFNvQ3MgKFM2LCBTNyBhbmQgUzdE
-KSBhbmQgaGFzIGEgdHlwbyBpbgo+Pj4gIml0ZXJhdGVyIi4gIEl0IGFsc28gb21pdHMgdGhhdCB0
-aGlzIHBhdGNoIGFkZHMgbnB3bSB0byBzdHJ1Y3QKPj4+IG1lc29uX3B3bV9kYXRhLCBzZXRzIC5u
-cHdtID0gMiBmb3IgZXhpc3RpbmcgdmFyaWFudHMsIGFuZCBwYXNzZXMKPj4+IHBkYXRhLT5ucHdt
-IHRvIGRldm1fcHdtY2hpcF9hbGxvYygpIGluIG1lc29uX3B3bV9wcm9iZSgpLgo+PiBUaGUgdHlw
-byBpcyBtaW5lLCBwbGVhc2Ugc3RpbGwgZml4IGl0IPCfmYIKPiBJIGZvcmdvdCB0byBwb2ludCBv
-dXQ6IFBsZWFzZSBkb24ndCBkZXNjcmliZSBldmVyeSBpbXBsZW1lbnRhdGlvbiBkZXRhaWwKPiBv
-ZiB0aGUgcGF0Y2ggaW4gdGhlIGNvbW1pdCBsb2cuIFNvIG1lbnRpb25pbmcgdGhhdCBucHdtIGlz
-IGEgcGVyCj4gY29tcGF0aWJsZSBzZXR0aW5nIG5vdyBpcyBmaW5lLCBidXQgcGFzc2luZyBwZGF0
-YS0+bnB3bSB0bwo+IGRldm1fcHdtY2hpcF9hbGxvYygpIGlzIHRvbyBkZXRhaWxlZC4KPiAKCldp
-bGwgZG8uCgo+IEJlc3QgcmVnYXJkcwo+IFV3ZQoKX19fX19fX19fX19fX19fX19fX19fX19fX19f
-X19fX19fX19fX19fX19fX19fX18KbGludXgtYW1sb2dpYyBtYWlsaW5nIGxpc3QKbGludXgtYW1s
-b2dpY0BsaXN0cy5pbmZyYWRlYWQub3JnCmh0dHA6Ly9saXN0cy5pbmZyYWRlYWQub3JnL21haWxt
-YW4vbGlzdGluZm8vbGludXgtYW1sb2dpYwo=
+From: Jiebing Chen <jiebing.chen@amlogic.com>
+
+The audio power domain has been found on S4 device.
+It must be enabled prior to audio operations.
+
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Signed-off-by: Jiebing Chen <jiebing.chen@amlogic.com>
+---
+ .../bindings/clock/amlogic,axg-audio-clkc.yaml          | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
+
+diff --git a/Documentation/devicetree/bindings/clock/amlogic,axg-audio-clkc.yaml b/Documentation/devicetree/bindings/clock/amlogic,axg-audio-clkc.yaml
+index fd7982dd4cea..75ddaf8d8091 100644
+--- a/Documentation/devicetree/bindings/clock/amlogic,axg-audio-clkc.yaml
++++ b/Documentation/devicetree/bindings/clock/amlogic,axg-audio-clkc.yaml
+@@ -20,6 +20,7 @@ properties:
+     enum:
+       - amlogic,axg-audio-clkc
+       - amlogic,g12a-audio-clkc
++      - amlogic,s4-audio-clkc
+       - amlogic,sm1-audio-clkc
+ 
+   '#clock-cells':
+@@ -100,6 +101,9 @@ properties:
+   resets:
+     description: internal reset line
+ 
++  power-domains:
++    maxItems: 1
++
+ required:
+   - compatible
+   - '#clock-cells'
+@@ -115,6 +119,7 @@ allOf:
+           contains:
+             enum:
+               - amlogic,g12a-audio-clkc
++              - amlogic,s4-audio-clkc
+               - amlogic,sm1-audio-clkc
+     then:
+       required:
+@@ -122,6 +127,18 @@ allOf:
+     else:
+       properties:
+         '#reset-cells': false
++  - if:
++      properties:
++        compatible:
++          contains:
++            enum:
++              - amlogic,s4-audio-clkc
++    then:
++      required:
++        - power-domains
++    else:
++      properties:
++        power-domains: false
+ 
+ additionalProperties: false
+ 
+
+-- 
+2.52.0
+
+
+
+_______________________________________________
+linux-amlogic mailing list
+linux-amlogic@lists.infradead.org
+http://lists.infradead.org/mailman/listinfo/linux-amlogic
