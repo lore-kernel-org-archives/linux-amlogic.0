@@ -2,12 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40ECE60A3801
-	for <linux-amlogic@archiver.kernel.org>; Wed,  2 Dec 2026 10:07:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C211360A3816
+	for <linux-amlogic@archiver.kernel.org>; Wed,  2 Dec 2026 10:07:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=gD0aA77Z;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=TnAR9zXF;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bi9Bif/g
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=EKfA30TD;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iPAtSVal
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -15,80 +14,65 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=3SZBPCvzdUn7dGU63R8OXwAapaM4rFl2U7DPB0pwu5I=; b=gD0aA77Zi0smMPdmwoBJVW46GG
-	5C4JB0gNSomQoGUdikQePhncnLr2rdN1X/NYEUtl2+NQYEBdtnZRRKsgbaButwRY51JvRBlMJZVUH
-	CSp1aoWGi7gnyVHFtKJ5879O3xEujD5kMcBZ2bx72n4gUmeOZA8YTYGO5BPAJpT42vsVzVdzwI7QP
-	DbBE+YOxyIKzKoqnwOUT4QHg9QXvmrUa1lxm3kkT5VFkFmbkA9cq80WoDpNv/NX6NVEzdepAp8USe
-	Zn4+TQ1ha0pzgbU7pKXjWAv82yTpyM8JNxQBhn8fq/URyBBkmWZ6wZEp8T2I+/RK+1ltK3C87lkm/
-	U5U35geA==;
+	bh=cDBrpbmaT5/nrl4e2CZ0ib6Q6Kc10ybH/V9UYYPXMTg=; b=EKfA30TDaC24E+oWAWEVwgCU7S
+	30j7+az0uRHu1WfGxUnRCyQfMjqijc2pdP8nL7xsNNXLomG53JBKc9xZA2Y5fmA5DuLVdZ/WhBYmx
+	Ne1/IwsEE/yMj+PqeEMEHGf2704dQZAnnmH7eAwArDpY02RHXg9Qpvp7TTg3f+6AkzNvj60wDz9Wk
+	AFKrH5LXjO+tLL5kscqJgvtGWgURDf04b8XFgaDk7QfCUkEBla/g32Qynn8yI236yRQDKCv76SzAu
+	sIUCiexv9DbFyE4qDfPHeI2cXSh8+t5OkjKCMt8ucuQnaEW5ZzIqV9QtdAvBuvH4vlAGiQNdp/u41
+	saEA0p6Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYhFW-0000000B0tf-2xge;
-	Wed, 02 Dec 2026 10:07:42 +0000
-Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
+	id 1xYhFY-0000000B0yE-43Go;
+	Wed, 02 Dec 2026 10:07:45 +0000
+Received: from mail-wr1-x430.google.com ([2a00:1450:4864:20::430])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYhFU-0000000B0o4-3A9A
-	for linux-amlogic@bombadil.infradead.org;
-	Wed, 02 Dec 2026 10:07:40 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=desiato.20200630; h=Content-Transfer-Encoding:MIME-Version
-	:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:
-	Content-Type:Content-ID:Content-Description;
-	bh=PdOxqoS3IkgTc/YWMViumYP5wfOQ117N2SViVjkY960=; b=TnAR9zXF2f6Cujws5sjSayZUir
-	hI6Um1C1pDpZxNH/0oXwZYBPmJXavFV7nePDzH5N8wBwAn96pnkrR1V4uoftjTiOv8ovcVI5shAkK
-	OyoLFnyIfTE8TQiTECpuWU3eDl6V9JetMa2zppW9bLJyXeo4fT1w5SiGuVxDSqrOmZpN8qUxISD4G
-	EqVGJgkBDjpeQ95FOHKxcyFUPb2AWxYwxPHP38a7Sojs2lOUno2cXSigs6XthW9987t+Ai+v1z0gr
-	3lDxAVJPJ1O79/rpBrcFgIPK7+NxV0WvjX1hh1mJOlSVG6CETGcpFGbYo7mkFx1vbawJssySUnqXa
-	UOTtguzQ==;
-Received: from mail-wr1-x42e.google.com ([2a00:1450:4864:20::42e])
-	by desiato.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYhFQ-0000000C89c-1gLT
+	id 1xYhFU-0000000B0nn-43oT
 	for linux-amlogic@lists.infradead.org;
-	Wed, 02 Dec 2026 10:07:39 +0000
-Received: by mail-wr1-x42e.google.com with SMTP id ffacd0b85a97d-498f5fa5103so7668750f8f.2
-        for <linux-amlogic@lists.infradead.org>; Wed, 02 Dec 2026 02:07:35 -0800 (PST)
+	Wed, 02 Dec 2026 10:07:42 +0000
+Received: by mail-wr1-x430.google.com with SMTP id ffacd0b85a97d-4a42b34e930so11387890f8f.2
+        for <linux-amlogic@lists.infradead.org>; Wed, 02 Dec 2026 02:07:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796206054; x=1796810854; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1796206059; x=1796810859; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=PdOxqoS3IkgTc/YWMViumYP5wfOQ117N2SViVjkY960=;
-        b=bi9Bif/giCvnUe8TUfm/WVRRj6wRiKA/68LLSfERCCYLXxYQVrNzNGqceEf2w3Y5cj
-         UiuFwDunp44ON3nJ+yjbYTCL+jnTony5WgVKTV9xJgmHAIbijTNFvLnZQ2F2CWx/R//S
-         DrYnot+eMaEUkTtlI5EjRknFwmr2cmxjIUE2FamJ9CfjK2pTV8zUWk921w2222EE1mqh
-         VlGbOcy42ULP3athlpMAs42T1FvnCS1DN+NHRwTWmqu0VNB4Of7unjfCkqOU074HwjbY
-         eCHXQKBRq/BF8ZRINH7bqjXtQ1UVqymyoV87iOM2OZ/CCSMYLrXLqUnkEDE8ZcaRn51J
-         6+CQ==
+        bh=j8LEjjPjffcOE4rSuLUh8Zas8X9bQil+uF33g62wc9Y=;
+        b=iPAtSVal8nrNIQmjY6zlf3ULMa73BHkXf1xUmWcjaGyvn5tQ+LqxFa4ztJ5Q+hd6mb
+         m3mq5x9iU2XGS9XfsFmVhxzZkyvA5fnXR4BxZ3PTgw98UVdaaP5ZGfoywqjalycmz8l1
+         i/k8arNL+24p8gxGPVtB4EIaf3EMewAxmtS2CDgRDQ15OIYYSjss9H+abNmnVrHu+KFi
+         rM/FzQltLRKGOWaTcfOi3Zt9Uz46OOM+35Y0zF9SpkGqmkcJRZtg0HuFPMl7Bb1E/571
+         B0HAXHRZXRcx0Y/B89RP+poWMtfJAyRWS3DSXULotjXjcl2RhAq+NlVYsbKNSoMfVgtT
+         dQzA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796206054; x=1796810854;
+        d=1e100.net; s=20260707; t=1796206059; x=1796810859;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=PdOxqoS3IkgTc/YWMViumYP5wfOQ117N2SViVjkY960=;
-        b=g1+FBIJggFsp5FUhrwjUBfTA9SmLxguoDaekg9iSa7ZjEkXkeF3OEMEXRDMaNNEpOd
-         3+rVTiV91a1ag2MKODw2aTFPCE1JYAAN0cCXM/bQGoJyupzzVXk6r+HFRPB5CPzr0gBq
-         xXodzjYQbMj0CcsfD+15neOEegcE2xoa+DTQ/HcHjgVKfvMNpz9WnlrGWJFA2p7BIwzm
-         D5TwTzG5AtAMn6iDpGigZTjJA3dnZ5wJAdQb2YmweKPM3DPEWCKLHO5gX/wyze71wXG9
-         YsAl7d8B2CHRq/nhJpJnRepS0DIbV7xkjHim4ehVJHrm9anUMv5Kw8WQX0k8S2yyGeoz
-         Dl0A==
-X-Forwarded-Encrypted: i=1; AL+hErGgcMeu1U1V8TllXgj83+648YkBOmYOBifypfzZmghG9JUo0rXyA4W3d0PhL/sN2aNMg9/vmgPKON6ZzJHy@lists.infradead.org
-X-Gm-Message-State: APuU4Z9ygi7PFvedTO+k6YBz0xA0r4EXvmnhQD6wKm4JaB5UbbeQc4iu
-	SMfdwI8wnMVnDs8lRYiufCoIP3AiYslFLiOMYUa7B05XPO0hIXWYcNpJ
-X-Gm-Gg: AZFdTZdmAwBjnX1T/u8zQ3AbxgdGkceGOZVbO3Ubu9xccTZH1QOC/dxdr4gjV4ChBTM
-	7mnFAhuS0cYkPiiXZAiay1+7Fkt7Zoi8yhOHS2cXE5HaYt4dnlU2yPl45mR2etci9iTH63m//df
-	3PbL0Em/wkEjlFqvWor++2FVyMI87fpKDP2Z+xKffb0xsGbCOdivD3xRJpABXTRFhtS3pVP1WaT
-	Es146o4M1Tb2ZZry1hBzHlXkL2scGfgJs3HvEKSyDRmf6HZ2ytadtH7qhTqAvDR7m5t/OvQe+mF
-	gNU9ixAnHyNkt+52AMU3WQCUdX5L01/u9j5UG64Kx55M3OvLyZLt0uIsSopjCDE7Htb1t9uYODy
-	SFRbIY8TCQTzdHNfdSBopPEEEiGrowrq2K702XcZHsASFh8avMjteXLWimd/PAehJ+XRi/dNSPe
-	+eDcGFJkbP9hIfsdowCkxnQjdWe/vkhUX1kogi9Azq1528xuS0gIgOkAoVwFY3StRfJKk7A/7l0
-	zqTjHcUiZCXQd4v3p9cAPkd5uJX10eWGlt8oCJ7t2iOrfBW1IhTrjq44BHnTDEsloZN0yabA5Xr
-	DLmVfNFT7qWy5eb7PxfXNC0bjwRHQ908yZBFs8e0TT8ABQ==
-X-Received: by 2002:a05:6000:616:b0:4a6:e1ed:771 with SMTP id ffacd0b85a97d-4abb5db73c9mr88423500f8f.34.1796206054207;
-        Wed, 02 Dec 2026 02:07:34 -0800 (PST)
+        bh=j8LEjjPjffcOE4rSuLUh8Zas8X9bQil+uF33g62wc9Y=;
+        b=o2Zoha0creJmAuxUR7y396z71VH7JsyzRt9oSITGVxpCV+oaIWAKWXxZJMqDBJLI3N
+         QihMTYHUWinWwBycnzedNQxEwQimD07x9YlL+9vWZY3Jy8bqISvXm7X/cCxFWjLPOpLL
+         Qrq1xQycyYU1c/EJmgQYIOoberVXbyLqOKrP6vKwiy1ygnvOfdoQDaUKUBJT4TclEru+
+         pyWN3McZMewBYja49X9kmuAD063z5cRTORgCBMfw5FqpbAOXMjUxVO+aeqBXjFf44GZ7
+         TLNxkGl1ukWUclybL6Iu1wpLH2mWDmOAzSFUy+ITqTGJgZ2lGO269mp900F7wh/zCAwn
+         BvtQ==
+X-Forwarded-Encrypted: i=1; AL+hErFaLxagCTt+ZmYZp6IrG5NDwaBbVWZnO1I6fwoVJidbuJMJh08UZeqxbwxZYqGWOf6DNyYlZqmeNTTIb3MO@lists.infradead.org
+X-Gm-Message-State: APuU4Z8zuW1HFAgGqiOB7Nnh5z568GIJE+Q5/+dOx5di0wKaHdkAth6T
+	v3cEoataxgsGZHguPfHSl6uJ5hRWwZeg2BDV3j00l8RQvbdmDyWTkVg3
+X-Gm-Gg: AZFdTZdkObhyF01ziySL4vw7w5tGcVDtf1pF7ZgeqZurIK2KCw9z7lkCOa4O5yvswTs
+	cfAjFzpjuQJHYPdwGApAskdsdBgxAO6rCgMnPtQwhZoEtre4X/hTnhJPV0g+pOQqxdaCGivXg6H
+	EPrdi+jbbzg0ICqc3wWivEfjMC3yN4QqIcYteSJ5nVkQGbkROpWQLwgyxhiGow9Yyzz2t+0Gnxh
+	N1vXr61jRV0rJgmU3R8MGKtRywyeEvBBXs0hmzwh2sWLq288unUgPlmxsZTdmYSjHGlVod9s9PF
+	NGgqJSBdu4S/JcKYqr7hdLQYyTYV41e1XfJXkWfAXGgik+TOq/6aC/dq7DLR4wxF32U/d84M44i
+	Totbst+RnID8hLbDSbhTVIYSrJz3oFIIuwGp7zSYvaaAsaTGAaP1NoYwb8G+gURfOOxFk5tRjVa
+	8ByoFzbY9cBFgJkZS44BPMmQ0O8ENCliDYCMM1FyJoM1eAzfG3azrXgBZAanWv989nqnM0Tbui4
+	Gk2HQVvH9C789JokCZsIkVfhOVeFw3jG0Z4Ar2D55SZLvJMFFI8PS2JoqfNcLCzOkBwQUP3Fu1B
+	Eg2eqzbYCMoNq9GgXQkAl9e5kNEuvQqFgAa1QRKmJku+WA==
+X-Received: by 2002:a05:600c:4e02:b0:4a4:4d57:8462 with SMTP id 5b1f17b1804b1-4bb88812b1cmr777508415e9.24.1796206059018;
+        Wed, 02 Dec 2026 02:07:39 -0800 (PST)
 Received: from localhost.localdomain ([79.117.198.103])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6a67fe75sm87617495f8f.24.2026.12.02.02.07.32
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6a67fe75sm87617495f8f.24.2026.12.02.02.07.37
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 02:07:33 -0800 (PST)
+        Wed, 02 Dec 2026 02:07:38 -0800 (PST)
 From: Jose Nieto <jnieto.alaber@gmail.com>
 To: Corentin Labbe <clabbe@baylibre.com>,
 	Herbert Xu <herbert@gondor.apana.org.au>,
@@ -107,18 +91,18 @@ Cc: linux-crypto@vger.kernel.org,
 	Conor Dooley <conor+dt@kernel.org>,
 	Alexey Romanov <romanov.alexey2000@gmail.com>,
 	Jose Nieto <jnieto.alaber@gmail.com>
-Subject: [PATCH v15 06/35] crypto: amlogic - Add MMIO helpers
-Date: Wed,  2 Dec 2026 11:06:45 +0100
-Message-ID: <20261202100714.115460-7-jnieto.alaber@gmail.com>
+Subject: [PATCH v15 09/35] crypto: amlogic - Move algs definition and cipher API to cipher.c
+Date: Wed,  2 Dec 2026 11:06:48 +0100
+Message-ID: <20261202100714.115460-10-jnieto.alaber@gmail.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261202100714.115460-1-jnieto.alaber@gmail.com>
 References: <20261202100714.115460-1-jnieto.alaber@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_100737_553360_98F7303F 
-X-CRM114-Status: GOOD (  15.45  )
-X-Spam-Score: -0.2 (/)
+X-CRM114-CacheID: sfid-20261202_020741_102275_9BDC3C2F 
+X-CRM114-Status: GOOD (  18.68  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-amlogic@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -141,85 +125,358 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Alexey Romanov <romanov.alexey2000@gmail.com>
 
-Add MMIO access helpers: meson_dma_start() and meson_dma_ready().
+Because that is proper place for them. In particular,
+it takes less of exported symbol between compiling entities.
 
 Signed-off-by: Alexey Romanov <romanov.alexey2000@gmail.com>
 Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
 Signed-off-by: Jose Nieto <jnieto.alaber@gmail.com>
 ---
- drivers/crypto/amlogic/amlogic-gxl-cipher.c |  2 +-
- drivers/crypto/amlogic/amlogic-gxl-core.c   | 24 ++++++++++++++++-----
- drivers/crypto/amlogic/amlogic-gxl.h        |  2 ++
- 3 files changed, 22 insertions(+), 6 deletions(-)
+ drivers/crypto/amlogic/amlogic-gxl-cipher.c |  98 +++++++++++++++--
+ drivers/crypto/amlogic/amlogic-gxl-core.c   | 111 ++++----------------
+ drivers/crypto/amlogic/amlogic-gxl.h        |  14 +--
+ 3 files changed, 120 insertions(+), 103 deletions(-)
 
 diff --git a/drivers/crypto/amlogic/amlogic-gxl-cipher.c b/drivers/crypto/amlogic/amlogic-gxl-cipher.c
-index c458548f29b2..62aa82e1cb5d 100644
+index cd94296e4d9a..00d3247ebea1 100644
 --- a/drivers/crypto/amlogic/amlogic-gxl-cipher.c
 +++ b/drivers/crypto/amlogic/amlogic-gxl-cipher.c
-@@ -234,7 +234,7 @@ static int meson_cipher(struct skcipher_request *areq)
+@@ -286,7 +286,7 @@ int meson_handle_cipher_request(struct crypto_engine *engine, void *areq)
+ 	return 0;
+ }
  
- 	reinit_completion(&mc->chanlist[flow].complete);
- 	mc->chanlist[flow].status = 0;
--	writel(mc->chanlist[flow].t_phy | 2, mc->base + ((mc->pdata->descs_reg + flow) << 2));
-+	meson_dma_start(mc, flow);
- 	wait_for_completion_interruptible_timeout(&mc->chanlist[flow].complete,
- 						  msecs_to_jiffies(500));
- 	if (mc->chanlist[flow].status == 0) {
+-int meson_skdecrypt(struct skcipher_request *areq)
++static int meson_skdecrypt(struct skcipher_request *areq)
+ {
+ 	struct crypto_skcipher *tfm = crypto_skcipher_reqtfm(areq);
+ 	struct meson_cipher_tfm_ctx *op = crypto_skcipher_ctx(tfm);
+@@ -304,7 +304,7 @@ int meson_skdecrypt(struct skcipher_request *areq)
+ 	return crypto_transfer_skcipher_request_to_engine(engine, areq);
+ }
+ 
+-int meson_skencrypt(struct skcipher_request *areq)
++static int meson_skencrypt(struct skcipher_request *areq)
+ {
+ 	struct crypto_skcipher *tfm = crypto_skcipher_reqtfm(areq);
+ 	struct meson_cipher_tfm_ctx *op = crypto_skcipher_ctx(tfm);
+@@ -322,7 +322,7 @@ int meson_skencrypt(struct skcipher_request *areq)
+ 	return crypto_transfer_skcipher_request_to_engine(engine, areq);
+ }
+ 
+-int meson_cipher_init(struct crypto_tfm *tfm)
++static int meson_cipher_init(struct crypto_tfm *tfm)
+ {
+ 	struct meson_cipher_tfm_ctx *op = crypto_tfm_ctx(tfm);
+ 	struct meson_alg_template *algt;
+@@ -348,7 +348,7 @@ int meson_cipher_init(struct crypto_tfm *tfm)
+ 	return 0;
+ }
+ 
+-void meson_cipher_exit(struct crypto_tfm *tfm)
++static void meson_cipher_exit(struct crypto_tfm *tfm)
+ {
+ 	struct meson_cipher_tfm_ctx *op = crypto_tfm_ctx(tfm);
+ 
+@@ -356,8 +356,8 @@ void meson_cipher_exit(struct crypto_tfm *tfm)
+ 	crypto_free_skcipher(op->fallback_tfm);
+ }
+ 
+-int meson_aes_setkey(struct crypto_skcipher *tfm, const u8 *key,
+-		     unsigned int keylen)
++static int meson_aes_setkey(struct crypto_skcipher *tfm, const u8 *key,
++			    unsigned int keylen)
+ {
+ 	struct meson_cipher_tfm_ctx *op = crypto_skcipher_ctx(tfm);
+ 	struct meson_dev *mc = op->mc;
+@@ -384,3 +384,89 @@ int meson_aes_setkey(struct crypto_skcipher *tfm, const u8 *key,
+ 
+ 	return crypto_skcipher_setkey(op->fallback_tfm, key, keylen);
+ }
++
++static struct meson_alg_template algs[] = {
++{
++	.type = CRYPTO_ALG_TYPE_SKCIPHER,
++	.blockmode = MESON_OPMODE_CBC,
++	.alg.skcipher.base = {
++		.base = {
++			.cra_name = "cbc(aes)",
++			.cra_driver_name = "cbc-aes-gxl",
++			.cra_priority = 400,
++			.cra_blocksize = AES_BLOCK_SIZE,
++			.cra_flags = CRYPTO_ALG_TYPE_SKCIPHER |
++				CRYPTO_ALG_ASYNC | CRYPTO_ALG_ALLOCATES_MEMORY |
++				CRYPTO_ALG_NEED_FALLBACK,
++			.cra_ctxsize = sizeof(struct meson_cipher_tfm_ctx),
++			.cra_module = THIS_MODULE,
++			.cra_alignmask = 0xf,
++			.cra_init = meson_cipher_init,
++			.cra_exit = meson_cipher_exit,
++		},
++		.min_keysize	= AES_MIN_KEY_SIZE,
++		.max_keysize	= AES_MAX_KEY_SIZE,
++		.ivsize		= AES_BLOCK_SIZE,
++		.setkey		= meson_aes_setkey,
++		.encrypt	= meson_skencrypt,
++		.decrypt	= meson_skdecrypt,
++	},
++	.alg.skcipher.op = {
++		.do_one_request = meson_handle_cipher_request,
++	},
++},
++{
++	.type = CRYPTO_ALG_TYPE_SKCIPHER,
++	.blockmode = MESON_OPMODE_ECB,
++	.alg.skcipher.base = {
++		.base = {
++			.cra_name = "ecb(aes)",
++			.cra_driver_name = "ecb-aes-gxl",
++			.cra_priority = 400,
++			.cra_blocksize = AES_BLOCK_SIZE,
++			.cra_flags = CRYPTO_ALG_TYPE_SKCIPHER |
++				CRYPTO_ALG_ASYNC | CRYPTO_ALG_ALLOCATES_MEMORY |
++				CRYPTO_ALG_NEED_FALLBACK,
++			.cra_ctxsize = sizeof(struct meson_cipher_tfm_ctx),
++			.cra_module = THIS_MODULE,
++			.cra_alignmask = 0xf,
++			.cra_init = meson_cipher_init,
++			.cra_exit = meson_cipher_exit,
++		},
++		.min_keysize	= AES_MIN_KEY_SIZE,
++		.max_keysize	= AES_MAX_KEY_SIZE,
++		.setkey		= meson_aes_setkey,
++		.encrypt	= meson_skencrypt,
++		.decrypt	= meson_skdecrypt,
++	},
++	.alg.skcipher.op = {
++		.do_one_request = meson_handle_cipher_request,
++	},
++},
++};
++
++int meson_cipher_register(struct meson_dev *mc)
++{
++	return meson_register_algs(mc, algs, ARRAY_SIZE(algs));
++}
++
++void meson_cipher_unregister(struct meson_dev *mc)
++{
++	meson_unregister_algs(mc, algs, ARRAY_SIZE(algs));
++}
++
++void meson_cipher_debugfs_show(struct seq_file *seq, void *v)
++{
++	int i;
++
++	for (i = 0; i < ARRAY_SIZE(algs); i++) {
++		seq_printf(seq, "%s %s %lu %lu\n",
++			   algs[i].alg.skcipher.base.base.cra_driver_name,
++			   algs[i].alg.skcipher.base.base.cra_name,
++#ifdef CONFIG_CRYPTO_DEV_AMLOGIC_GXL_DEBUG
++			   algs[i].stat_req, algs[i].stat_fb);
++#else
++			   0ul, 0ul);
++#endif
++	}
++}
 diff --git a/drivers/crypto/amlogic/amlogic-gxl-core.c b/drivers/crypto/amlogic/amlogic-gxl-core.c
-index 37224d75edfb..b972df44e8b5 100644
+index 81d0e8731ab1..68d394e90f66 100644
 --- a/drivers/crypto/amlogic/amlogic-gxl-core.c
 +++ b/drivers/crypto/amlogic/amlogic-gxl-core.c
-@@ -22,18 +22,32 @@
+@@ -65,66 +65,6 @@ static irqreturn_t meson_irq_handler(int irq, void *data)
+ 	return IRQ_NONE;
+ }
  
- #include "amlogic-gxl.h"
- 
-+void meson_dma_start(struct meson_dev *mc, int flow)
-+{
-+	u32 offset = (mc->pdata->descs_reg + flow) << 2;
-+
-+	writel(mc->chanlist[flow].t_phy | 2, mc->base + offset);
-+}
-+
-+static bool meson_dma_ready(struct meson_dev *mc, int flow)
-+{
-+	u32 offset = (mc->pdata->status_reg + flow) << 2;
-+	u32 data = readl(mc->base + offset);
-+
-+	if (data)
-+		writel_relaxed(0xF, mc->base + offset);
-+
-+	return data;
-+}
-+
- static irqreturn_t meson_irq_handler(int irq, void *data)
+-static struct meson_alg_template mc_algs[] = {
+-{
+-	.type = CRYPTO_ALG_TYPE_SKCIPHER,
+-	.blockmode = MESON_OPMODE_CBC,
+-	.alg.skcipher.base = {
+-		.base = {
+-			.cra_name = "cbc(aes)",
+-			.cra_driver_name = "cbc-aes-gxl",
+-			.cra_priority = 400,
+-			.cra_blocksize = AES_BLOCK_SIZE,
+-			.cra_flags = CRYPTO_ALG_TYPE_SKCIPHER |
+-				CRYPTO_ALG_ASYNC | CRYPTO_ALG_ALLOCATES_MEMORY |
+-				CRYPTO_ALG_NEED_FALLBACK,
+-			.cra_ctxsize = sizeof(struct meson_cipher_tfm_ctx),
+-			.cra_module = THIS_MODULE,
+-			.cra_alignmask = 0xf,
+-			.cra_init = meson_cipher_init,
+-			.cra_exit = meson_cipher_exit,
+-		},
+-		.min_keysize	= AES_MIN_KEY_SIZE,
+-		.max_keysize	= AES_MAX_KEY_SIZE,
+-		.ivsize		= AES_BLOCK_SIZE,
+-		.setkey		= meson_aes_setkey,
+-		.encrypt	= meson_skencrypt,
+-		.decrypt	= meson_skdecrypt,
+-	},
+-	.alg.skcipher.op = {
+-		.do_one_request = meson_handle_cipher_request,
+-	},
+-},
+-{
+-	.type = CRYPTO_ALG_TYPE_SKCIPHER,
+-	.blockmode = MESON_OPMODE_ECB,
+-	.alg.skcipher.base = {
+-		.base = {
+-			.cra_name = "ecb(aes)",
+-			.cra_driver_name = "ecb-aes-gxl",
+-			.cra_priority = 400,
+-			.cra_blocksize = AES_BLOCK_SIZE,
+-			.cra_flags = CRYPTO_ALG_TYPE_SKCIPHER |
+-				CRYPTO_ALG_ASYNC | CRYPTO_ALG_ALLOCATES_MEMORY |
+-				CRYPTO_ALG_NEED_FALLBACK,
+-			.cra_ctxsize = sizeof(struct meson_cipher_tfm_ctx),
+-			.cra_module = THIS_MODULE,
+-			.cra_alignmask = 0xf,
+-			.cra_init = meson_cipher_init,
+-			.cra_exit = meson_cipher_exit,
+-		},
+-		.min_keysize	= AES_MIN_KEY_SIZE,
+-		.max_keysize	= AES_MAX_KEY_SIZE,
+-		.setkey		= meson_aes_setkey,
+-		.encrypt	= meson_skencrypt,
+-		.decrypt	= meson_skdecrypt,
+-	},
+-	.alg.skcipher.op = {
+-		.do_one_request = meson_handle_cipher_request,
+-	},
+-},
+-};
+-
+ static int meson_debugfs_show(struct seq_file *seq, void *v)
  {
- 	struct meson_dev *mc = (struct meson_dev *)data;
- 	int flow;
--	u32 p;
+ 	struct meson_dev *mc __maybe_unused = seq->private;
+@@ -138,20 +78,8 @@ static int meson_debugfs_show(struct seq_file *seq, void *v)
+ 			   0ul);
+ #endif
  
- 	for (flow = 0; flow < mc->flow_cnt; flow++) {
- 		if (mc->chanlist[flow].irq == irq) {
--			p = readl(mc->base + ((mc->pdata->status_reg + flow) << 2));
--			if (p) {
--				writel_relaxed(0xF, mc->base +
--					      ((mc->pdata->status_reg + flow) << 2));
-+			if (meson_dma_ready(mc, flow)) {
- 				mc->chanlist[flow].status = 1;
- 				complete(&mc->chanlist[flow].complete);
- 				return IRQ_HANDLED;
+-	for (i = 0; i < ARRAY_SIZE(mc_algs); i++) {
+-		switch (mc_algs[i].type) {
+-		case CRYPTO_ALG_TYPE_SKCIPHER:
+-			seq_printf(seq, "%s %s %lu %lu\n",
+-				   mc_algs[i].alg.skcipher.base.base.cra_driver_name,
+-				   mc_algs[i].alg.skcipher.base.base.cra_name,
+-#ifdef CONFIG_CRYPTO_DEV_AMLOGIC_GXL_DEBUG
+-				   mc_algs[i].stat_req, mc_algs[i].stat_fb);
+-#else
+-				   0ul, 0ul);
+-#endif
+-			break;
+-		}
+-	}
++	meson_cipher_debugfs_show(seq, v);
++
+ 	return 0;
+ }
+ DEFINE_SHOW_ATTRIBUTE(meson_debugfs);
+@@ -227,19 +155,20 @@ static int meson_allocate_chanlist(struct meson_dev *mc)
+ 	return err;
+ }
+ 
+-static int meson_register_algs(struct meson_dev *mc)
++int meson_register_algs(struct meson_dev *mc, struct meson_alg_template *algs,
++			unsigned int count)
+ {
+ 	int err, i;
+ 
+-	for (i = 0; i < ARRAY_SIZE(mc_algs); i++) {
+-		mc_algs[i].mc = mc;
+-		switch (mc_algs[i].type) {
++	for (i = 0; i < count; i++) {
++		algs[i].mc = mc;
++		switch (algs[i].type) {
+ 		case CRYPTO_ALG_TYPE_SKCIPHER:
+-			err = crypto_engine_register_skcipher(&mc_algs[i].alg.skcipher);
++			err = crypto_engine_register_skcipher(&algs[i].alg.skcipher);
+ 			if (err) {
+ 				dev_err(mc->dev, "Fail to register %s\n",
+-					mc_algs[i].alg.skcipher.base.base.cra_name);
+-				mc_algs[i].mc = NULL;
++					algs[i].alg.skcipher.base.base.cra_name);
++				meson_unregister_algs(mc, algs, count);
+ 				return err;
+ 			}
+ 			break;
+@@ -249,16 +178,17 @@ static int meson_register_algs(struct meson_dev *mc)
+ 	return 0;
+ }
+ 
+-static void meson_unregister_algs(struct meson_dev *mc)
++void meson_unregister_algs(struct meson_dev *mc, struct meson_alg_template *algs,
++			   unsigned int count)
+ {
+ 	int i;
+ 
+-	for (i = 0; i < ARRAY_SIZE(mc_algs); i++) {
+-		if (!mc_algs[i].mc)
++	for (i = 0; i < count; i++) {
++		if (!algs[i].mc)
+ 			continue;
+-		switch (mc_algs[i].type) {
++		switch (algs[i].type) {
+ 		case CRYPTO_ALG_TYPE_SKCIPHER:
+-			crypto_engine_unregister_skcipher(&mc_algs[i].alg.skcipher);
++			crypto_engine_unregister_skcipher(&algs[i].alg.skcipher);
+ 			break;
+ 		}
+ 	}
+@@ -288,9 +218,9 @@ static int meson_crypto_probe(struct platform_device *pdev)
+ 	if (err)
+ 		return err;
+ 
+-	err = meson_register_algs(mc);
++	err = meson_cipher_register(mc);
+ 	if (err)
+-		goto error_alg;
++		goto error_flow;
+ 
+ 	if (IS_ENABLED(CONFIG_CRYPTO_DEV_AMLOGIC_GXL_DEBUG)) {
+ 		struct dentry *dbgfs_dir;
+@@ -304,8 +234,7 @@ static int meson_crypto_probe(struct platform_device *pdev)
+ 	}
+ 
+ 	return 0;
+-error_alg:
+-	meson_unregister_algs(mc);
++error_flow:
+ 	meson_free_chanlist(mc, mc->flow_cnt - 1);
+ 	return err;
+ }
+@@ -318,7 +247,7 @@ static void meson_crypto_remove(struct platform_device *pdev)
+ 	debugfs_remove_recursive(mc->dbgfs_dir);
+ #endif
+ 
+-	meson_unregister_algs(mc);
++	meson_cipher_unregister(mc);
+ 
+ 	meson_free_chanlist(mc, mc->flow_cnt - 1);
+ }
 diff --git a/drivers/crypto/amlogic/amlogic-gxl.h b/drivers/crypto/amlogic/amlogic-gxl.h
-index 5149dc6e9f60..64f2f0e63f12 100644
+index cf07c5fbc5bf..608ce75f027a 100644
 --- a/drivers/crypto/amlogic/amlogic-gxl.h
 +++ b/drivers/crypto/amlogic/amlogic-gxl.h
-@@ -159,6 +159,8 @@ struct meson_alg_template {
- #endif
- };
+@@ -161,10 +161,12 @@ int meson_get_engine_number(struct meson_dev *mc);
  
-+void meson_dma_start(struct meson_dev *mc, int flow);
+ void meson_dma_start(struct meson_dev *mc, int flow);
+ 
+-int meson_aes_setkey(struct crypto_skcipher *tfm, const u8 *key,
+-		     unsigned int keylen);
+-int meson_cipher_init(struct crypto_tfm *tfm);
+-void meson_cipher_exit(struct crypto_tfm *tfm);
+-int meson_skdecrypt(struct skcipher_request *areq);
+-int meson_skencrypt(struct skcipher_request *areq);
++int meson_register_algs(struct meson_dev *mc, struct meson_alg_template *algs,
++			unsigned int count);
++void meson_unregister_algs(struct meson_dev *mc, struct meson_alg_template *algs,
++			   unsigned int count);
 +
- int meson_aes_setkey(struct crypto_skcipher *tfm, const u8 *key,
- 		     unsigned int keylen);
- int meson_cipher_init(struct crypto_tfm *tfm);
++int meson_cipher_register(struct meson_dev *mc);
++void meson_cipher_unregister(struct meson_dev *mc);
++void meson_cipher_debugfs_show(struct seq_file *seq, void *v);
+ int meson_handle_cipher_request(struct crypto_engine *engine, void *areq);
 -- 
 2.47.3
 
