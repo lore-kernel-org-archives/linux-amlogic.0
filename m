@@ -2,11 +2,12 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7D5F60A2610
-	for <linux-amlogic@archiver.kernel.org>; Wed,  2 Dec 2026 10:07:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C74760A5BE9
+	for <linux-amlogic@archiver.kernel.org>; Wed,  2 Dec 2026 10:07:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qYuMB5KU;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=alGsI/DY
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Wb0565SG;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=nGgWp+i+;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xxqgK1J9
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,65 +15,80 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=4LX40NGj4AS5uMu9+Q//NhT+S3v/tnRHyztXztueswE=; b=qYuMB5KU6YhS/4XpUDo0oGMlNO
-	ZTw4Pu02noTlSBNJoj8oqn59WH2p6MUK/jrLJbysPmY47QMN0CNJsUpOsRgMT4iq89dn8exzNL/yu
-	SGnQLl2PXQuU31bEmQV/K27pTslFoP/uw2eZfjVlrKH5fQZvyBsDMRoAuQSCBbiwTl7ORX0vlFamE
-	3bCECmfwCrEVWt0gkqCClA6TcFgmOyqBI1+uav3p8kQivoYNMvR2cCtd1aUmED9liPUkfG0auoAUj
-	c6+zMmG5jb/eunpKZqlHCcAuNZpbgvmicycCNOqbGSEk9WrAt1U+4nnNOU3mMAKVw3LWsKU3lxhej
-	uHBNmQzg==;
+	bh=wNxLoCnBa+nELmEWi3sQw1b+XNC3O6JlQXI8UG6tH7M=; b=Wb0565SGmqvXGB6Y7P2SkbzXnM
+	ikK/ZzlHxyr5rji92TykZJw1pnKq1ctRgBKhBIDi2Du2G0Z1gMPV92IgHbmmIkt3i3y8LaoNaDiXQ
+	Llmt6X4iMBOM6RAuWD0DbULoLClIA1Gzs8fck8JY/sa4l1hq2xmBK/S0hRR7UwUUa9Ut+thbYOrxZ
+	UVCp4iSCWbbIOCxAMgcshbXAtoiPCgmQ9beNkQylDPEkEJGs1ZqBtZMk9tdegPSYQ9q638MzdyOQq
+	ltE2eUkBi868QMy6oLsGnjdK6GizKuOoKtM4ETGsoBZz2Bh/ha3o9z0XAN1ErJ6txHodjQrLtCNOT
+	825fz0jg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYhFh-0000000B1EL-0Tie;
-	Wed, 02 Dec 2026 10:07:53 +0000
-Received: from mail-wm1-x32d.google.com ([2a00:1450:4864:20::32d])
+	id 1xYhFm-0000000B1Pb-1HvE;
+	Wed, 02 Dec 2026 10:07:58 +0000
+Received: from casper.infradead.org ([2001:8b0:10b:1236::1])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYhFY-0000000B0v3-2zvP
+	id 1xYhFj-0000000B1J9-46Xo
+	for linux-amlogic@bombadil.infradead.org;
+	Wed, 02 Dec 2026 10:07:56 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=casper.20170209; h=Content-Transfer-Encoding:MIME-Version:
+	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:
+	Content-Type:Content-ID:Content-Description;
+	bh=McSCLgG34fjqUgUq0Of1oRwaU+Cet+m0jPchuaVDHMI=; b=nGgWp+i++Bkwj/eUTPYVGK1roO
+	rdG4nIGH83LagVoxZ1c3syxrTgjyg4cmcVX4djb40ftHM7lLzeXFrX2TvJ2N97NeA6AOADL3IIo0q
+	sryhsR9n78sPoHiLT+28/VRmaUKu8INGi1O7wSc8LYlDfQJ1xcGy5kOpobhHDWlr8CYaOvuk4Uw5e
+	MiGQ+H5g95Onm0iWk6L0tjZhgpuY+z9ktKexHwoyk/Lurr09kRQSy6UQUDSKkenWnNLe9kODkN/M6
+	BGNjfscFenM51WFJx3mkqH6XfhDrbxE1/8TMv26nIv2JOq5Ay80H/RBex1Y+sB0/N9RKLT/SXoQLI
+	CPmpyXEg==;
+Received: from mail-wm1-x32a.google.com ([2a00:1450:4864:20::32a])
+	by casper.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xYhFb-00000006SEL-33Mk
 	for linux-amlogic@lists.infradead.org;
-	Wed, 02 Dec 2026 10:07:51 +0000
-Received: by mail-wm1-x32d.google.com with SMTP id 5b1f17b1804b1-4bb72b44a97so111215115e9.0
-        for <linux-amlogic@lists.infradead.org>; Wed, 02 Dec 2026 02:07:43 -0800 (PST)
+	Wed, 02 Dec 2026 10:07:54 +0000
+Received: by mail-wm1-x32a.google.com with SMTP id 5b1f17b1804b1-4bb6ba3b244so132116875e9.3
+        for <linux-amlogic@lists.infradead.org>; Wed, 02 Dec 2026 02:07:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796206063; x=1796810863; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1796206066; x=1796810866; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=4lVNqHwDOrh8+iIggXxi6IoJHJNBoHi7DeLa8+oc1hI=;
-        b=alGsI/DYD4zcWDkZWwccXme0+SFELd4PS1FhmQxNT67AZQ4/JtoAgmw6NO+o9jiy+E
-         8puVt8a9fsI1n62SSwOQhtzcb8VirwwnGovABUyG617cKqAS2OnHqbCVhMn4qhffDG4M
-         s/uE2RYBiWbEadSSJJT90+rw89byZlt7Wlrg8vgthPavHl5aXdha9bOM+wPkhz+L3t0Y
-         z5NcBRhyNmRhN1JhdZ4CZBIPxu39UKv0F8TMWl0pQpFuib57lE2Ac2+bcazBZgHLLJXb
-         5xdIcOgZ5fFMmglvnX7AYz19+3Z0M3+ei/Ozn2nx4huAiswsyqRgoCfj7EaxUzp3Rip3
-         BzLQ==
+        bh=McSCLgG34fjqUgUq0Of1oRwaU+Cet+m0jPchuaVDHMI=;
+        b=xxqgK1J9jx3bRbzgaxfLNUuGXM4s1PI+2tx9NfIFePh+iWPYSr71aYqrxGU7n6v03B
+         XP6fvEvRlb6dSP33pWPupq68ChQ3A/isbkTeYTkNyQLBgahFGhe9m502jxCTzqtqSgVW
+         6KWvh6ySIvNBl04/nTYPaIg+XweWeq0apSO/T7XzDjYsjSXY1K08P6ZdszX281BOuVX1
+         TTzUyRasCCfNgF5t1olGfO4gfIA2Yoyku4MqQH5KSHEdWl6Mnpds8d1nBrpgZU5mR0mY
+         QXdThIpwhgk8vGE2QNFSPWG88CK1Uz/XivdAomAroDbxTvTPs6w8RcifqDbjEMyXCqHp
+         eviQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796206063; x=1796810863;
+        d=1e100.net; s=20260707; t=1796206066; x=1796810866;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=4lVNqHwDOrh8+iIggXxi6IoJHJNBoHi7DeLa8+oc1hI=;
-        b=ZkynBjtscPXc1/Zt/VX92VVZEYllPqJEhlAtp6/I+2cHCt5X3+UQQAnPNO3LnPIpsf
-         8rOi8s2OqCy2qRskvKa93dy72xnWxqdOJ5gk5X+o11Uq4n+RgNPP77vSBmLzi04OQHu7
-         BT0hzRAeKs+xoW37r2JZbSsnFbrYQsj1F8G1I68ZYlcBHAtxh3OFSPGx48TVNnhBehVJ
-         sXAwUpztRlXbYiw55TO8Fe0RioB0ZEehUni19TGG/1JnKQAHenbqyXO66MaAqa3Kv7v1
-         UAFHbzruAXpg8mRl6ZkvOYKhCLfcAIr4Kha8zm+B6yE+vQ4HdmSTJxHjo2vuDE2ZAxr2
-         LUoA==
-X-Forwarded-Encrypted: i=1; AL+hErGzHXR4moCVD+REt8ZnzGWOLSADFw4EonAPfxXlWWHWM2EnyQb2pvGS50znWjpK0h0rd5OnVEboDcG8DSws@lists.infradead.org
-X-Gm-Message-State: APuU4Z+SeSeZGwKn3dswmL9s+2qmB4webmVq8n3Iv1kWasWbbshuTsSy
-	v8Zo8Kaq/PJNfPDRyolcNGF2+pJ8wdB2hAYPA0+QtskIcMVGIP63psG9
-X-Gm-Gg: AZFdTZdTXFekGXWo5BlKy3xYWGu/znKs/52UyP9x/NwOgl0FWZg+0SIYivBlUiP6lDP
-	Vllwnc7TS4bL3JiJ9l9c7pH9bL6ji/MiStxObg7ASQ8NJA6Myke+W7/gaLkFLIyWw8HS8gYg3FP
-	W7p0w4SCPepLQPFH/V5Ojtv3IpuQN0nHCMCrsYwP7hgmotEffx6psDIsVNa/NmBCju1B5PB1eOn
-	ldrijJ6rdm6bo/NJbcDQiQhwtRnXqVJStsbZCN58nVaG3jrZoRvvyN7z3ktQ/NNI9Sz3wUMtmqR
-	dWDxpVpi4ek//o6LgDN5tWTjj7PfnIhzEYPjxTzZF5Gog9huuegTvqad0La2Oq9UrBdc0kovvSs
-	dlwnZuxmd15o//NPYamkagA0ldIF39Ruio1hzOOBvKjhU1tX7oc3iFVeE2L7Lne1PYqqdosDEWX
-	ZU8YqHg69GqZG1pp1cu3Z5WBiAUKIxnLA0mH2rJNKMKG3fhCHKBOwFWjMci29Bz278ftFNV3zuO
-	LC/OPC5BhGwFgR9+IBrBmtu0AqUsmY3kIvO1yqWN4zoYkN2dIGW+WR6wXACXA3tJ/fPvSMUpyzi
-	OBWddqkmVdfcRZ091IJeH2W+4VBLvJwmk5Dryic5lwFbzQ==
-X-Received: by 2002:a05:600c:3b1d:b0:4bb:6991:2330 with SMTP id 5b1f17b1804b1-4bb8881a890mr821082615e9.22.1796206062473;
-        Wed, 02 Dec 2026 02:07:42 -0800 (PST)
+        bh=McSCLgG34fjqUgUq0Of1oRwaU+Cet+m0jPchuaVDHMI=;
+        b=2qGx/7nE+8fJy4eSPwzwSY+KeDvSSiQy/KzcvrMqQr6yWS0I0aBb+F4o8nnX7gbCDt
+         W8Wo99vnlYi+CSLbvRNFGL/q8F44AVsfAKak0xnLwsOGGoNc6UcMdThZWBEqQgDUgCBR
+         iYwZih6wbp3VpQeGbhVi1AmhoUmZKRUZTdF3MFwIAJndiD8uraBkP0j0oZaU4VmQWDVX
+         uYXf3Y2FdCE68xRKiozc7iHpK1e38AQv5CCxEg8RYFyqbnKZUEyV8KBP1tu4kaksJ2kk
+         Xi7RYZ8kWxOEEcKVSrsbKEsAS4dc48LdBdI6yPB1sF7K+v7YMes21LncYJ8VTwn5mzne
+         yiZg==
+X-Forwarded-Encrypted: i=1; AL+hErG6HlufAtHRIXAMeIxtvdB14SSyT6OafGSHZwZsO+m32TcL+PwiZnaJtEv3i+Lu3bKDM3Y9qC3CgUyKWva7@lists.infradead.org
+X-Gm-Message-State: APuU4Z8ODLTYVgfKChCvUa2GmQdyvv4E/wFg2FOQgV+i7iMDiOQs8yhz
+	ZxFb1CV8uJyv8tmuQzCAtAnsR3f4hRrLn4rTBfhxG5b8kJlfGrVlmdTh
+X-Gm-Gg: AZFdTZekEi31itxhVItMGtYQuGcFd0Lj8vYsRReqwJOgA/db1B3WSjCvg6uAl1ZUPgo
+	Kz5suaKm/PXP26voIjINnnlJW5Oq3izrzpV/RuNxLtyTnOz7m5XK/PWAnqQCFsO++j0MxCMUwJq
+	eYFwdCCxcqx9ajXLGtmXIxQoVPGBzAf89ZmfazErCc6lHjFYmYyhVAXuHyq3Pa+jHFxIbhqcuvD
+	FFTylV2asuDbc0+25wmtGypMTvPsYgh4lRWoQVY/ZYoUb1kUSZFuY/u+IyqfKXgjOra+Zd1OBtl
+	ZXq6ROpns+Rrq7pADAs4GBhxW1nyGPZKg+uPi8Gto42K8T0JH7vMC8BAudQXqGyXckA5gnZjAQ4
+	qdsFgAkH1/lh3K/OELEmMcWEPwFIwVMB07+Ukys4A+TwkqgXerCHdOVv+g6ZYWPd6WEuZM107B4
+	152myJb71sAmx6tmNbMCwWykuO8Jq/OqBef2L81KiRvV7INLDR8qNjvl0/m40QyrrGlFLP92KOB
+	JavEFqT13JGn5d7GTvPfaHIbFrrFv36MDhNAd2kNQ+R+i9k0MN0wte76vM0TJQh4bDwsLpeSbY7
+	dGn4Vhez8S8zYFuAgFhHGAeYoAZlnY/RvAEYxX2ytUVpmPjpbtwlt9M7+AIbKQwrhv9U
+X-Received: by 2002:a05:600c:6219:b0:4bb:60b1:4409 with SMTP id 5b1f17b1804b1-4bb88816525mr786392095e9.19.1796206065808;
+        Wed, 02 Dec 2026 02:07:45 -0800 (PST)
 Received: from localhost.localdomain ([79.117.198.103])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6a67fe75sm87617495f8f.24.2026.12.02.02.07.40
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6a67fe75sm87617495f8f.24.2026.12.02.02.07.44
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 02:07:41 -0800 (PST)
+        Wed, 02 Dec 2026 02:07:44 -0800 (PST)
 From: Jose Nieto <jnieto.alaber@gmail.com>
 To: Corentin Labbe <clabbe@baylibre.com>,
 	Herbert Xu <herbert@gondor.apana.org.au>,
@@ -91,17 +107,17 @@ Cc: linux-crypto@vger.kernel.org,
 	Conor Dooley <conor+dt@kernel.org>,
 	Alexey Romanov <romanov.alexey2000@gmail.com>,
 	Jose Nieto <jnieto.alaber@gmail.com>
-Subject: [PATCH v15 11/35] crypto: amlogic - Process more than MAXDESCS descriptors
-Date: Wed,  2 Dec 2026 11:06:50 +0100
-Message-ID: <20261202100714.115460-12-jnieto.alaber@gmail.com>
+Subject: [PATCH v15 13/35] crypto: amlogic - Introduce hasher
+Date: Wed,  2 Dec 2026 11:06:52 +0100
+Message-ID: <20261202100714.115460-14-jnieto.alaber@gmail.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261202100714.115460-1-jnieto.alaber@gmail.com>
 References: <20261202100714.115460-1-jnieto.alaber@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261202_020745_148313_A0063C8D 
-X-CRM114-Status: GOOD (  22.25  )
+X-CRM114-CacheID: sfid-20261202_100747_817115_BFBABAE3 
+X-CRM114-Status: GOOD (  22.80  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-amlogic@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -125,291 +141,313 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Alexey Romanov <romanov.alexey2000@gmail.com>
 
-1. The old alhorithm was not designed to process a large
-amount of memory, and therefore gave incorrect results.
-
-2. Not all Amlogic SoC's use 3 KEY/IV descriptors.
-Add keyiv descriptors count parameter to platform data.
+Introduce support for SHA1/SHA224/SHA256 hash algos.
+Tested via tcrypt and custom tests.
 
 Signed-off-by: Alexey Romanov <romanov.alexey2000@gmail.com>
 Signed-off-by: Jose Nieto <jnieto.alaber@gmail.com>
 ---
- drivers/crypto/amlogic/amlogic-gxl-cipher.c | 459 ++++++++++++--------
- drivers/crypto/amlogic/amlogic-gxl-core.c   |   1 +
- drivers/crypto/amlogic/amlogic-gxl.h        |   2 +
- 3 files changed, 283 insertions(+), 179 deletions(-)
+ drivers/crypto/amlogic/Makefile             |   2 +-
+ drivers/crypto/amlogic/amlogic-gxl-core.c   |  25 +-
+ drivers/crypto/amlogic/amlogic-gxl-hasher.c | 485 ++++++++++++++++++++
+ drivers/crypto/amlogic/amlogic-gxl.h        |  48 ++
+ 4 files changed, 558 insertions(+), 2 deletions(-)
+ create mode 100644 drivers/crypto/amlogic/amlogic-gxl-hasher.c
 
-diff --git a/drivers/crypto/amlogic/amlogic-gxl-cipher.c b/drivers/crypto/amlogic/amlogic-gxl-cipher.c
-index c17ce5cc70a8..cb6b959bb1f9 100644
---- a/drivers/crypto/amlogic/amlogic-gxl-cipher.c
-+++ b/drivers/crypto/amlogic/amlogic-gxl-cipher.c
-@@ -17,35 +17,41 @@
- #include <crypto/internal/skcipher.h>
+diff --git a/drivers/crypto/amlogic/Makefile b/drivers/crypto/amlogic/Makefile
+index 39057e62c13e..4b6b388b7880 100644
+--- a/drivers/crypto/amlogic/Makefile
++++ b/drivers/crypto/amlogic/Makefile
+@@ -1,2 +1,2 @@
+ obj-$(CONFIG_CRYPTO_DEV_AMLOGIC_GXL) += amlogic-gxl-crypto.o
+-amlogic-gxl-crypto-y := amlogic-gxl-core.o amlogic-gxl-cipher.o
++amlogic-gxl-crypto-y := amlogic-gxl-core.o amlogic-gxl-cipher.o amlogic-gxl-hasher.o
+diff --git a/drivers/crypto/amlogic/amlogic-gxl-core.c b/drivers/crypto/amlogic/amlogic-gxl-core.c
+index 0e17105520df..9676b86a5089 100644
+--- a/drivers/crypto/amlogic/amlogic-gxl-core.c
++++ b/drivers/crypto/amlogic/amlogic-gxl-core.c
+@@ -19,6 +19,9 @@
+ #include <linux/of.h>
+ #include <linux/of_device.h>
+ #include <linux/platform_device.h>
++#include <crypto/internal/skcipher.h>
++#include <crypto/internal/hash.h>
++#include <linux/dma-mapping.h>
+ 
  #include "amlogic-gxl.h"
  
--static bool meson_cipher_need_fallback(struct skcipher_request *areq)
-+static bool meson_cipher_need_fallback_sg(struct skcipher_request *areq,
-+					  struct scatterlist *sg)
- {
--	struct scatterlist *src_sg = areq->src;
--	struct scatterlist *dst_sg = areq->dst;
-+	struct crypto_skcipher *tfm = crypto_skcipher_reqtfm(areq);
-+	unsigned int blocksize = crypto_skcipher_blocksize(tfm);
-+	unsigned int cryptlen = areq->cryptlen;
-+
-+	while (cryptlen) {
-+		unsigned int len = min(cryptlen, sg->length);
-+
-+		if (!IS_ALIGNED(sg->offset, sizeof(u32)))
-+			return true;
-+		if (len % blocksize != 0)
-+			return true;
-+
-+		cryptlen -= len;
-+		sg = sg_next(sg);
-+	}
-+
-+	return false;
-+}
+@@ -172,6 +175,15 @@ int meson_register_algs(struct meson_dev *mc, struct meson_alg_template *algs,
+ 				return err;
+ 			}
+ 			break;
++		case CRYPTO_ALG_TYPE_AHASH:
++			err = crypto_engine_register_ahash(&algs[i].alg.ahash);
++			if (err) {
++				dev_err(mc->dev, "Fail to register %s\n",
++					algs[i].alg.ahash.base.halg.base.cra_name);
++				meson_unregister_algs(mc, algs, count);
++				return err;
++			}
++			break;
+ 		}
+ 	}
  
-+static bool meson_cipher_need_fallback(struct skcipher_request *areq)
-+{
- 	if (areq->cryptlen == 0)
- 		return true;
- 
--	if (sg_nents(src_sg) != sg_nents(dst_sg))
-+	if (meson_cipher_need_fallback_sg(areq, areq->src))
- 		return true;
- 
--	/* KEY/IV descriptors use 3 desc */
--	if (sg_nents(src_sg) > MAXDESC - 3 || sg_nents(dst_sg) > MAXDESC - 3)
--		return true;
-+	if (areq->dst == areq->src)
-+		return false;
- 
--	while (src_sg && dst_sg) {
--		if ((src_sg->length % 16) != 0)
--			return true;
--		if ((dst_sg->length % 16) != 0)
--			return true;
--		if (src_sg->length != dst_sg->length)
--			return true;
--		if (!IS_ALIGNED(src_sg->offset, sizeof(u32)))
--			return true;
--		if (!IS_ALIGNED(dst_sg->offset, sizeof(u32)))
--			return true;
--		src_sg = sg_next(src_sg);
--		dst_sg = sg_next(dst_sg);
--	}
-+	if (meson_cipher_need_fallback_sg(areq, areq->dst))
-+		return true;
- 
- 	return false;
+@@ -190,6 +202,9 @@ void meson_unregister_algs(struct meson_dev *mc, struct meson_alg_template *algs
+ 		case CRYPTO_ALG_TYPE_SKCIPHER:
+ 			crypto_engine_unregister_skcipher(&algs[i].alg.skcipher);
+ 			break;
++		case CRYPTO_ALG_TYPE_AHASH:
++			crypto_engine_unregister_ahash(&algs[i].alg.ahash);
++			break;
+ 		}
+ 	}
  }
-@@ -76,6 +82,213 @@ static int meson_cipher_do_fallback(struct skcipher_request *areq)
+@@ -227,13 +242,20 @@ static int meson_crypto_probe(struct platform_device *pdev)
+ 
+ 		dbgfs_dir = debugfs_create_dir("gxl-crypto", NULL);
+ 		debugfs_create_file("stats", 0444, dbgfs_dir, mc, &meson_debugfs_fops);
+-
+ #ifdef CONFIG_CRYPTO_DEV_AMLOGIC_GXL_DEBUG
+ 		mc->dbgfs_dir = dbgfs_dir;
+ #endif
+ 	}
+ 
++	err = meson_hasher_register(mc);
++	if (err)
++		goto error_hasher;
++
+ 	return 0;
++
++error_hasher:
++	meson_cipher_unregister(mc);
++
+ error_flow:
+ 	meson_free_chanlist(mc, mc->flow_cnt - 1);
  	return err;
- }
+@@ -256,6 +278,7 @@ static const struct meson_pdata meson_gxl_pdata = {
+ 	.descs_reg = 0x0,
+ 	.status_reg = 0x4,
+ 	.setup_desc_cnt = 3,
++	.hasher_supported = false,
+ };
  
-+struct cipher_ctx {
-+	struct {
-+		dma_addr_t addr;
-+		unsigned int len;
-+	} keyiv;
+ static const struct of_device_id meson_crypto_of_match_table[] = {
+diff --git a/drivers/crypto/amlogic/amlogic-gxl-hasher.c b/drivers/crypto/amlogic/amlogic-gxl-hasher.c
+new file mode 100644
+index 000000000000..c83739ec3456
+--- /dev/null
++++ b/drivers/crypto/amlogic/amlogic-gxl-hasher.c
+@@ -0,0 +1,485 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * Hardware asynchronous hasher for Amlogic SoC's.
++ *
++ * Author: Alexey Romanov <romanov.alexey2000@gmail.com>
++ */
 +
-+	struct skcipher_request *areq;
-+	struct scatterlist *src_sg;
-+	struct scatterlist *dst_sg;
-+	void *bkeyiv;
++#include <linux/crypto.h>
++#include <linux/device.h>
++#include <linux/dma-mapping.h>
++#include <linux/err.h>
++#include <crypto/internal/hash.h>
++#include <crypto/sha1.h>
++#include <crypto/sha2.h>
 +
-+	unsigned int src_offset;
-+	unsigned int dst_offset;
-+	unsigned int cryptlen;
-+	unsigned int tloffset;
-+};
++#include "amlogic-gxl.h"
 +
-+static int meson_map_scatterlist(struct skcipher_request *areq, struct meson_dev *mc)
++static int meson_sha_init(struct ahash_request *req)
 +{
-+	int nr_sgs, nr_sgd;
++	struct crypto_ahash *tfm = crypto_ahash_reqtfm(req);
++	struct meson_hasher_tfm_ctx *tctx = crypto_ahash_ctx_dma(tfm);
++	struct meson_hasher_req_ctx *rctx = ahash_request_ctx(req);
 +
-+	if (areq->src == areq->dst) {
-+		nr_sgs = dma_map_sg(mc->dev, areq->src, sg_nents(areq->src),
-+				    DMA_BIDIRECTIONAL);
-+		if (!nr_sgs) {
-+			dev_err(mc->dev, "Invalid SG count %d\n", nr_sgs);
-+			return -EINVAL;
-+		}
-+	} else {
-+		nr_sgs = dma_map_sg(mc->dev, areq->src, sg_nents(areq->src),
-+				    DMA_TO_DEVICE);
-+		if (!nr_sgs) {
-+			dev_err(mc->dev, "Invalid SG count %d\n", nr_sgs);
-+			return -EINVAL;
-+		}
++	memset(rctx, 0, sizeof(struct meson_hasher_req_ctx));
 +
-+		nr_sgd = dma_map_sg(mc->dev, areq->dst, sg_nents(areq->dst),
-+				    DMA_FROM_DEVICE);
-+		if (!nr_sgd) {
-+			dma_unmap_sg(mc->dev, areq->src, sg_nents(areq->src), DMA_TO_DEVICE);
-+			dev_err(mc->dev, "Invalid SG count %d\n", nr_sgd);
-+			return -EINVAL;
-+		}
++	rctx->flow = meson_get_engine_number(tctx->mc);
++	rctx->begin_req = true;
++
++	return 0;
++}
++
++static int meson_sha_update(struct ahash_request *req)
++{
++	struct crypto_ahash *tfm = crypto_ahash_reqtfm(req);
++	struct meson_hasher_tfm_ctx *tctx = crypto_ahash_ctx_dma(tfm);
++	struct meson_hasher_req_ctx *rctx = ahash_request_ctx(req);
++	struct crypto_engine *engine = tctx->mc->chanlist[rctx->flow].engine;
++
++	return crypto_transfer_hash_request_to_engine(engine, req);
++}
++
++static int meson_sha_final(struct ahash_request *req)
++{
++	struct crypto_ahash *tfm = crypto_ahash_reqtfm(req);
++	struct meson_hasher_tfm_ctx *tctx = crypto_ahash_ctx_dma(tfm);
++	struct meson_hasher_req_ctx *rctx = ahash_request_ctx(req);
++	struct crypto_engine *engine = tctx->mc->chanlist[rctx->flow].engine;
++
++	rctx->final_req = true;
++
++	return crypto_transfer_hash_request_to_engine(engine, req);
++}
++
++static int meson_hasher_req_map(struct ahash_request *req)
++{
++	struct crypto_ahash *tfm = crypto_ahash_reqtfm(req);
++	struct meson_hasher_tfm_ctx *tctx = crypto_ahash_ctx_dma(tfm);
++	struct meson_dev *mc = tctx->mc;
++	int ret;
++
++	if (!req->nbytes)
++		return 0;
++
++	ret = dma_map_sg(mc->dev, req->src, sg_nents(req->src), DMA_TO_DEVICE);
++	if (!ret) {
++		dev_err(mc->dev, "Cannot DMA MAP request data\n");
++		return -ENOMEM;
 +	}
 +
 +	return 0;
 +}
 +
-+static void meson_unmap_scatterlist(struct skcipher_request *areq, struct meson_dev *mc)
++static void meson_hasher_req_unmap(struct ahash_request *req)
 +{
-+	if (areq->src == areq->dst) {
-+		dma_unmap_sg(mc->dev, areq->src, sg_nents(areq->src), DMA_BIDIRECTIONAL);
-+	} else {
-+		dma_unmap_sg(mc->dev, areq->src, sg_nents(areq->src), DMA_TO_DEVICE);
-+		dma_unmap_sg(mc->dev, areq->dst, sg_nents(areq->dst), DMA_FROM_DEVICE);
-+	}
-+}
++	struct crypto_ahash *tfm = crypto_ahash_reqtfm(req);
++	struct meson_hasher_tfm_ctx *tctx = crypto_ahash_ctx_dma(tfm);
++	struct meson_dev *mc = tctx->mc;
 +
-+static void meson_setup_keyiv_descs(struct cipher_ctx *ctx)
-+{
-+	struct meson_cipher_req_ctx *rctx = skcipher_request_ctx(ctx->areq);
-+	struct crypto_skcipher *tfm = crypto_skcipher_reqtfm(ctx->areq);
-+	struct skcipher_alg *alg = crypto_skcipher_alg(tfm);
-+	struct meson_alg_template *algt = container_of(alg,
-+		struct meson_alg_template, alg.skcipher.base);
-+	struct meson_cipher_tfm_ctx *op = crypto_skcipher_ctx(tfm);
-+	struct meson_dev *mc = op->mc;
-+	unsigned int ivsize = crypto_skcipher_ivsize(tfm);
-+	unsigned int blockmode = algt->blockmode;
-+	int i;
-+
-+	if (ctx->tloffset)
++	if (!req->nbytes)
 +		return;
 +
-+	if (blockmode == DESC_OPMODE_CBC) {
-+		memcpy(ctx->bkeyiv + AES_MAX_KEY_SIZE, ctx->areq->iv, ivsize);
-+		dma_sync_single_for_device(mc->dev, ctx->keyiv.addr,
-+					   ctx->keyiv.len, DMA_TO_DEVICE);
-+	}
-+
-+	for (i = 0; i < mc->pdata->setup_desc_cnt; i++) {
-+		struct meson_desc *desc =
-+			&mc->chanlist[rctx->flow].tl[ctx->tloffset];
-+		int offset = i * 16;
-+
-+		desc->t_src = cpu_to_le32(ctx->keyiv.addr + offset);
-+		desc->t_dst = cpu_to_le32(offset);
-+		desc->t_status = cpu_to_le32(DESC_OWN | DESC_MODE_KEY | ctx->keyiv.len);
-+
-+		ctx->tloffset++;
-+	}
++	dma_unmap_sg(mc->dev, req->src, sg_nents(req->src), DMA_TO_DEVICE);
 +}
 +
-+static bool meson_setup_data_descs(struct cipher_ctx *ctx)
-+{
-+	struct meson_cipher_req_ctx *rctx = skcipher_request_ctx(ctx->areq);
-+	struct crypto_skcipher *tfm = crypto_skcipher_reqtfm(ctx->areq);
-+	struct meson_cipher_tfm_ctx *op = crypto_skcipher_ctx(tfm);
-+	struct skcipher_alg *alg = crypto_skcipher_alg(tfm);
-+	struct meson_alg_template *algt = container_of(alg,
-+						       struct meson_alg_template,
-+						       alg.skcipher.base);
-+	struct meson_dev *mc = op->mc;
-+	struct meson_desc *desc = &mc->chanlist[rctx->flow].tl[ctx->tloffset];
-+	unsigned int blocksize = crypto_skcipher_blocksize(tfm);
-+	unsigned int blockmode = algt->blockmode;
-+	unsigned int maxlen = rounddown(DESC_MAXLEN, blocksize);
++struct hasher_ctx {
++	struct crypto_async_request *areq;
++
++	unsigned int tloffset;
++	unsigned int nbytes;
 +	unsigned int todo;
++
++	dma_addr_t state_addr;
++	dma_addr_t src_addr;
++	unsigned int src_offset;
++	struct scatterlist *src_sg;
++};
++
++static bool meson_final(struct hasher_ctx *ctx)
++{
++	struct ahash_request *req = ahash_request_cast(ctx->areq);
++	struct meson_hasher_req_ctx *rctx = ahash_request_ctx(req);
++
++	return !ctx->nbytes && rctx->final_req;
++}
++
++static int meson_fill_partial_buffer(struct hasher_ctx *ctx, unsigned int len)
++{
++	struct ahash_request *req = ahash_request_cast(ctx->areq);
++	struct crypto_ahash *tfm = crypto_ahash_reqtfm(req);
++	struct meson_hasher_tfm_ctx *tctx = crypto_ahash_ctx_dma(tfm);
++	struct meson_hasher_req_ctx *rctx = ahash_request_ctx(req);
++	struct meson_dev *mc = tctx->mc;
++	unsigned int blocksize = crypto_ahash_blocksize(tfm);
++	unsigned int copy;
++
++	if (len) {
++		copy = min(blocksize - rctx->partial_size, len);
++		memcpy(rctx->partial + rctx->partial_size,
++		       sg_virt(ctx->src_sg) + ctx->src_offset, copy);
++
++		rctx->partial_size += copy;
++		ctx->nbytes -= copy;
++		ctx->src_offset += copy;
++	}
++
++	if (rctx->partial_size == blocksize || meson_final(ctx)) {
++		rctx->partial_addr = dma_map_single(mc->dev,
++						    rctx->partial,
++						    rctx->partial_size,
++						    DMA_TO_DEVICE);
++		if (dma_mapping_error(mc->dev, rctx->partial_addr)) {
++			dev_err(mc->dev, "Cannot DMA MAP SHA partial buffer\n");
++			return -ENOMEM;
++		}
++
++		rctx->partial_mapped = true;
++		ctx->todo = rctx->partial_size;
++		ctx->src_addr = rctx->partial_addr;
++	}
++
++	return 0;
++}
++
++static unsigned int meson_setup_data_descs(struct hasher_ctx *ctx)
++{
++	struct ahash_request *req = ahash_request_cast(ctx->areq);
++	struct meson_hasher_req_ctx *rctx = ahash_request_ctx(req);
++	struct crypto_ahash *tfm = crypto_ahash_reqtfm(req);
++	struct meson_hasher_tfm_ctx *tctx = crypto_ahash_ctx_dma(tfm);
++	struct meson_dev *mc = tctx->mc;
++	struct meson_flow *flow = &mc->chanlist[rctx->flow];
++	struct hash_alg_common *alg = crypto_hash_alg_common(tfm);
++	struct meson_alg_template *algt = container_of(alg,
++		struct meson_alg_template, alg.ahash.base.halg);
++	struct meson_desc *desc = &flow->tl[ctx->tloffset];
 +	u32 v;
 +
 +	ctx->tloffset++;
 +
-+	todo = min(ctx->cryptlen, maxlen);
-+	todo = min(todo, ctx->cryptlen);
-+	todo = min(todo, sg_dma_len(ctx->src_sg) - ctx->src_offset);
-+	todo = min(todo, sg_dma_len(ctx->dst_sg) - ctx->dst_offset);
++	v = DESC_OWN | DESC_ENCRYPTION | DESC_OPMODE_SHA |
++	    ctx->todo | algt->blockmode;
++	if (rctx->begin_req) {
++		rctx->begin_req = false;
++		v |= DESC_BEGIN;
++	}
 +
-+	desc->t_src = cpu_to_le32(sg_dma_address(ctx->src_sg) + ctx->src_offset);
-+	desc->t_dst = cpu_to_le32(sg_dma_address(ctx->dst_sg) + ctx->dst_offset);
++	if (!ctx->nbytes && rctx->final_req) {
++		rctx->final_req = false;
++		v |= DESC_END;
++	}
 +
-+	ctx->cryptlen -= todo;
-+	ctx->src_offset += todo;
-+	ctx->dst_offset += todo;
-+
-+	v = DESC_OWN | blockmode | op->keymode | todo;
-+	if (rctx->op_dir == MESON_ENCRYPT)
-+		v |= DESC_ENCRYPTION;
-+
-+	if (!ctx->cryptlen || ctx->tloffset == MAXDESC)
++	if (!ctx->nbytes || ctx->tloffset == MAXDESC || rctx->partial_mapped)
 +		v |= DESC_LAST;
 +
++	desc->t_src = cpu_to_le32(ctx->src_addr);
++	desc->t_dst = cpu_to_le32(ctx->state_addr);
 +	desc->t_status = cpu_to_le32(v);
 +
 +	return v & DESC_LAST;
 +}
 +
-+static int meson_kick_hardware(struct cipher_ctx *ctx)
++static int meson_kick_hardware(struct hasher_ctx *ctx)
 +{
-+	struct meson_cipher_req_ctx *rctx = skcipher_request_ctx(ctx->areq);
-+	struct crypto_skcipher *tfm = crypto_skcipher_reqtfm(ctx->areq);
-+	struct meson_cipher_tfm_ctx *op = crypto_skcipher_ctx(tfm);
-+	struct skcipher_alg *alg = crypto_skcipher_alg(tfm);
-+	struct meson_alg_template *algt = container_of(alg,
-+						       struct meson_alg_template,
-+						       alg.skcipher.base);
-+	struct meson_dev *mc = op->mc;
-+	unsigned int ivsize = crypto_skcipher_ivsize(tfm);
-+	unsigned int blockmode = algt->blockmode;
-+	enum dma_data_direction new_iv_dir;
-+	struct scatterlist *sg_head;
-+	void *new_iv;
-+	int err;
++	struct ahash_request *req = ahash_request_cast(ctx->areq);
++	struct crypto_ahash *tfm = crypto_ahash_reqtfm(req);
++	struct meson_hasher_req_ctx *rctx = ahash_request_ctx(req);
++	struct meson_hasher_tfm_ctx *tctx = crypto_ahash_ctx_dma(tfm);
++	struct meson_dev *mc = tctx->mc;
++	struct meson_flow *flow = &mc->chanlist[rctx->flow];
++	int ret;
 +
-+	if (blockmode == DESC_OPMODE_CBC) {
-+		struct scatterlist *sg_current;
-+		unsigned int offset;
-+
-+		if (rctx->op_dir == MESON_ENCRYPT) {
-+			sg_current = ctx->dst_sg;
-+			sg_head = ctx->areq->dst;
-+			offset = ctx->dst_offset;
-+			new_iv_dir = DMA_FROM_DEVICE;
-+		} else {
-+			sg_current = ctx->src_sg;
-+			sg_head = ctx->areq->src;
-+			offset = ctx->src_offset;
-+			new_iv_dir = DMA_TO_DEVICE;
-+		}
-+
-+		if (ctx->areq->src == ctx->areq->dst)
-+			new_iv_dir = DMA_BIDIRECTIONAL;
-+
-+		offset -= ivsize;
-+		new_iv = sg_virt(sg_current) + offset;
-+	}
-+
-+	if (blockmode == DESC_OPMODE_CBC &&
-+	    rctx->op_dir == MESON_DECRYPT) {
-+		dma_sync_sg_for_cpu(mc->dev, sg_head,
-+				    sg_nents(sg_head), new_iv_dir);
-+		memcpy(ctx->areq->iv, new_iv, ivsize);
-+	}
-+
-+	reinit_completion(&mc->chanlist[rctx->flow].complete);
++	reinit_completion(&flow->complete);
 +	meson_dma_start(mc, rctx->flow);
-+	err = wait_for_completion_interruptible_timeout(&mc->chanlist[rctx->flow].complete,
-+							msecs_to_jiffies(500));
-+	if (err == 0) {
++
++	ret = wait_for_completion_timeout(&flow->complete,
++					  msecs_to_jiffies(500));
++	if (ret == 0) {
 +		dev_err(mc->dev, "DMA timeout for flow %d\n", rctx->flow);
 +		return -EINVAL;
-+	} else if (err < 0) {
-+		dev_err(mc->dev, "Waiting for DMA completion is failed (%d)\n", err);
-+		return err;
++	} else if (ret < 0) {
++		dev_err(mc->dev, "Waiting for DMA completion is failed (%d)\n", ret);
++		return ret;
 +	}
 +
-+	if (blockmode == DESC_OPMODE_CBC &&
-+	    rctx->op_dir == MESON_ENCRYPT) {
-+		dma_sync_sg_for_cpu(mc->dev, sg_head,
-+				    sg_nents(sg_head), new_iv_dir);
-+		memcpy(ctx->areq->iv, new_iv, ivsize);
++	if (rctx->partial_mapped) {
++		dma_unmap_single(mc->dev, rctx->partial_addr,
++				 rctx->partial_size,
++				 DMA_TO_DEVICE);
++		rctx->partial_size = 0;
++		rctx->partial_mapped = false;
 +	}
 +
 +	ctx->tloffset = 0;
@@ -417,276 +455,377 @@ index c17ce5cc70a8..cb6b959bb1f9 100644
 +	return 0;
 +}
 +
- static int meson_cipher(struct skcipher_request *areq)
- {
- 	struct crypto_skcipher *tfm = crypto_skcipher_reqtfm(areq);
-@@ -84,191 +297,79 @@ static int meson_cipher(struct skcipher_request *areq)
- 	struct meson_dev *mc = op->mc;
- 	struct skcipher_alg *alg = crypto_skcipher_alg(tfm);
- 	struct meson_alg_template *algt;
--	int flow = rctx->flow;
--	unsigned int todo, eat, len;
--	struct scatterlist *src_sg = areq->src;
--	struct scatterlist *dst_sg = areq->dst;
--	struct meson_desc *desc;
--	int nr_sgs, nr_sgd;
--	int i, err = 0;
--	unsigned int keyivlen, ivsize, offset, tloffset;
--	dma_addr_t phykeyiv;
--	void *backup_iv = NULL, *bkeyiv;
--	u32 v;
--
--	algt = container_of(alg, struct meson_alg_template, alg.skcipher.base);
-+	struct cipher_ctx ctx = {
-+		.areq = areq,
-+		.src_offset = 0,
-+		.dst_offset = 0,
-+		.src_sg = areq->src,
-+		.dst_sg = areq->dst,
-+		.cryptlen = areq->cryptlen,
-+	};
-+	int err;
- 
--	dev_dbg(mc->dev, "%s %s %u %x IV(%u) key=%u flow=%d\n", __func__,
-+	dev_dbg(mc->dev, "%s %s %u %x IV(%u) key=%u ctx.flow=%d\n", __func__,
- 		crypto_tfm_alg_name(areq->base.tfm),
- 		areq->cryptlen,
- 		rctx->op_dir, crypto_skcipher_ivsize(tfm),
--		op->keylen, flow);
-+		op->keylen, rctx->flow);
++static void meson_setup_state_descs(struct hasher_ctx *ctx)
++{
++	struct ahash_request *req = ahash_request_cast(ctx->areq);
++	struct crypto_ahash *tfm = crypto_ahash_reqtfm(req);
++	struct meson_hasher_req_ctx *rctx = ahash_request_ctx(req);
++	struct meson_hasher_tfm_ctx *tctx = crypto_ahash_ctx_dma(tfm);
++	struct meson_dev *mc = tctx->mc;
++	struct meson_desc *desc;
++	int i;
 +
-+	algt = container_of(alg, struct meson_alg_template, alg.skcipher.base);
- 
- #ifdef CONFIG_CRYPTO_DEV_AMLOGIC_GXL_DEBUG
- 	algt->stat_req++;
--	mc->chanlist[flow].stat_req++;
-+	mc->chanlist[rctx->flow].stat_req++;
- #endif
- 
--	/*
--	 * The hardware expect a list of meson_desc structures.
--	 * The 2 first structures store key
--	 * The third stores IV
--	 */
--	bkeyiv = kzalloc(48, GFP_KERNEL | GFP_DMA);
--	if (!bkeyiv)
-+	ctx.bkeyiv = kzalloc(48, GFP_KERNEL | GFP_DMA);
-+	if (!ctx.bkeyiv)
- 		return -ENOMEM;
- 
--	memcpy(bkeyiv, op->key, op->keylen);
--	keyivlen = op->keylen;
--
--	ivsize = crypto_skcipher_ivsize(tfm);
--	if (areq->iv && ivsize > 0) {
--		if (ivsize > areq->cryptlen) {
--			dev_err(mc->dev, "invalid ivsize=%d vs len=%d\n", ivsize, areq->cryptlen);
--			err = -EINVAL;
--			goto theend;
--		}
--		memcpy(bkeyiv + 32, areq->iv, ivsize);
--		keyivlen = 48;
--		if (rctx->op_dir == MESON_DECRYPT) {
--			backup_iv = kzalloc(ivsize, GFP_KERNEL);
--			if (!backup_iv) {
--				err = -ENOMEM;
--				goto theend;
--			}
--			offset = areq->cryptlen - ivsize;
--			scatterwalk_map_and_copy(backup_iv, areq->src, offset,
--						 ivsize, 0);
--		}
--	}
--	if (keyivlen == AES_KEYSIZE_192)
--		keyivlen = AES_MAX_KEY_SIZE;
-+	memcpy(ctx.bkeyiv, op->key, op->keylen);
-+	ctx.keyiv.len = op->keylen;
-+	if (ctx.keyiv.len == AES_KEYSIZE_192)
-+		ctx.keyiv.len = AES_MAX_KEY_SIZE;
- 
--	phykeyiv = dma_map_single(mc->dev, bkeyiv, keyivlen,
--				  DMA_TO_DEVICE);
--	err = dma_mapping_error(mc->dev, phykeyiv);
-+	ctx.keyiv.addr = dma_map_single(mc->dev, ctx.bkeyiv, ctx.keyiv.len,
-+					DMA_TO_DEVICE);
-+	err = dma_mapping_error(mc->dev, ctx.keyiv.addr);
- 	if (err) {
- 		dev_err(mc->dev, "Cannot DMA MAP KEY IV\n");
--		goto theend;
-+		goto free_keyiv;
- 	}
- 
--	tloffset = 0;
--	eat = 0;
--	i = 0;
--	while (keyivlen > eat) {
--		desc = &mc->chanlist[flow].tl[tloffset];
--		memset(desc, 0, sizeof(struct meson_desc));
--		todo = min(keyivlen - eat, 16u);
--		desc->t_src = cpu_to_le32(phykeyiv + i * 16);
--		desc->t_dst = cpu_to_le32(i * 16);
--		v = DESC_MODE_KEY | DESC_OWN | 16;
--		desc->t_status = cpu_to_le32(v);
--
--		eat += todo;
--		i++;
--		tloffset++;
--	}
-+	err = meson_map_scatterlist(areq, mc);
-+	if (err)
-+		goto unmap_keyiv;
- 
--	if (areq->src == areq->dst) {
--		nr_sgs = dma_map_sg(mc->dev, areq->src, sg_nents(areq->src),
--				    DMA_BIDIRECTIONAL);
--		if (!nr_sgs || nr_sgs > MAXDESC - 3) {
--			dev_err(mc->dev, "Invalid BIDIR SG count %d\n", nr_sgs);
--			err = -EINVAL;
-+	ctx.tloffset = 0;
- 
--			if (nr_sgs)
--				dma_unmap_sg(mc->dev, areq->src, sg_nents(areq->src), DMA_BIDIRECTIONAL);
--			goto error_keyiv;
--		}
--		nr_sgd = nr_sgs;
--	} else {
--		nr_sgs = dma_map_sg(mc->dev, areq->src, sg_nents(areq->src),
--				    DMA_TO_DEVICE);
--		if (!nr_sgs || nr_sgs > MAXDESC - 3) {
--			dev_err(mc->dev, "Invalid SG count %d\n", nr_sgs);
--			err = -EINVAL;
-+	while (ctx.cryptlen) {
-+		meson_setup_keyiv_descs(&ctx);
- 
--			if (nr_sgs)
--				dma_unmap_sg(mc->dev, areq->src, sg_nents(areq->src), DMA_TO_DEVICE);
--			goto error_keyiv;
-+		if (meson_setup_data_descs(&ctx)) {
-+			err = meson_kick_hardware(&ctx);
-+			if (err)
-+				break;
- 		}
--		nr_sgd = dma_map_sg(mc->dev, areq->dst, sg_nents(areq->dst),
--				    DMA_FROM_DEVICE);
--		if (!nr_sgd || nr_sgd > MAXDESC - 3) {
--			dev_err(mc->dev, "Invalid SG count %d\n", nr_sgd);
--			err = -EINVAL;
- 
--			if (nr_sgd)
--				dma_unmap_sg(mc->dev, areq->dst, sg_nents(areq->dst), DMA_FROM_DEVICE);
--			goto error_src;
-+		if (ctx.src_offset == sg_dma_len(ctx.src_sg)) {
++	if (ctx->tloffset || rctx->begin_req)
++		return;
++
++	for (i = 0; i < mc->pdata->setup_desc_cnt; i++) {
++		int offset = i * 16;
++
++		desc = &mc->chanlist[rctx->flow].tl[ctx->tloffset];
++		desc->t_src = cpu_to_le32(ctx->state_addr + offset);
++		desc->t_dst = cpu_to_le32(offset);
++		desc->t_status = cpu_to_le32(MESON_SHA_BUFFER_SIZE |
++					     DESC_MODE_KEY | DESC_OWN);
++
++		ctx->tloffset++;
++	}
++}
++
++static int meson_hasher_do_one_request(struct crypto_engine *engine, void *areq)
++{
++	struct ahash_request *req = ahash_request_cast(areq);
++	struct crypto_ahash *tfm = crypto_ahash_reqtfm(req);
++	struct meson_hasher_tfm_ctx *tctx = crypto_ahash_ctx_dma(tfm);
++	struct meson_hasher_req_ctx *rctx = ahash_request_ctx(req);
++	struct meson_dev *mc = tctx->mc;
++	struct hasher_ctx ctx = {
++		.tloffset = 0,
++		.src_offset = 0,
++		.nbytes = rctx->final_req ? 0 : req->nbytes,
++		.src_sg = req->src,
++		.areq = areq,
++	};
++	unsigned int blocksize = crypto_ahash_blocksize(tfm);
++	unsigned int digest_size = crypto_ahash_digestsize(tfm);
++	bool final_req = rctx->final_req;
++	int ret;
++
++	ctx.state_addr = dma_map_single(mc->dev, rctx->state,
++					sizeof(rctx->state), DMA_BIDIRECTIONAL);
++	ret = dma_mapping_error(mc->dev, ctx.state_addr);
++	if (ret) {
++		dev_err(mc->dev, "Cannot DMA MAP SHA state buffer");
++		goto fail_map_single;
++	}
++
++	ret = meson_hasher_req_map(req);
++	if (ret)
++		goto fail_map_req;
++
++	for (;;) {
++		unsigned int len = ctx.src_sg ?
++			min(sg_dma_len(ctx.src_sg) - ctx.src_offset, ctx.nbytes) : 0;
++
++		ctx.src_addr = 0;
++		ctx.todo = 0;
++
++		if (!rctx->final_req && !ctx.nbytes)
++			break;
++
++		meson_setup_state_descs(&ctx);
++
++		if (rctx->partial_size && rctx->partial_size < blocksize) {
++			ret = meson_fill_partial_buffer(&ctx, len);
++			if (ret)
++				goto fail;
++		} else if (len && len < blocksize) {
++			memcpy(rctx->partial, sg_virt(ctx.src_sg) + ctx.src_offset, len);
++
++			rctx->partial_size = len;
++			ctx.nbytes -= len;
++			ctx.src_offset += len;
++		} else if (len) {
++			ctx.src_addr = sg_dma_address(ctx.src_sg) + ctx.src_offset;
++			ctx.todo = min(rounddown(DESC_MAXLEN, blocksize),
++				       rounddown(len, blocksize));
++			ctx.nbytes -= ctx.todo;
++			ctx.src_offset += ctx.todo;
++		}
++
++		if (ctx.src_sg && ctx.src_offset == sg_dma_len(ctx.src_sg)) {
 +			ctx.src_offset = 0;
 +			ctx.src_sg = sg_next(ctx.src_sg);
- 		}
--	}
- 
--	src_sg = areq->src;
--	dst_sg = areq->dst;
--	len = areq->cryptlen;
--	while (src_sg) {
--		desc = &mc->chanlist[flow].tl[tloffset];
--		memset(desc, 0, sizeof(struct meson_desc));
--
--		desc->t_src = cpu_to_le32(sg_dma_address(src_sg));
--		desc->t_dst = cpu_to_le32(sg_dma_address(dst_sg));
--		todo = min(len, sg_dma_len(src_sg));
--		v = op->keymode | DESC_OWN | todo | algt->blockmode;
--		if (rctx->op_dir)
--			v |= DESC_ENCRYPTION;
--		len -= todo;
--
--		if (!sg_next(src_sg))
--			v |= DESC_LAST;
--		desc->t_status = cpu_to_le32(v);
--		tloffset++;
--		src_sg = sg_next(src_sg);
--		dst_sg = sg_next(dst_sg);
-+		if (ctx.dst_offset == sg_dma_len(ctx.dst_sg)) {
-+			ctx.dst_offset = 0;
-+			ctx.dst_sg = sg_next(ctx.dst_sg);
 +		}
- 	}
- 
--	reinit_completion(&mc->chanlist[flow].complete);
--	meson_dma_start(mc, flow);
--
--	err = wait_for_completion_interruptible_timeout(&mc->chanlist[flow].complete,
--							msecs_to_jiffies(500));
--	if (err == 0) {
--		dev_err(mc->dev, "DMA timeout for flow %d\n", flow);
--		err = -EINVAL;
--	} else if (err < 0) {
--		dev_err(mc->dev, "Waiting for DMA completion is failed (%d)\n", err);
--	} else {
--		/* No error */
--		err = 0;
--	}
-+	meson_unmap_scatterlist(areq, mc);
- 
--	dma_unmap_single(mc->dev, phykeyiv, keyivlen, DMA_TO_DEVICE);
-+unmap_keyiv:
-+	dma_unmap_single(mc->dev, ctx.keyiv.addr, ctx.keyiv.len, DMA_TO_DEVICE);
- 
--	if (areq->src == areq->dst) {
--		dma_unmap_sg(mc->dev, areq->src, sg_nents(areq->src), DMA_BIDIRECTIONAL);
--	} else {
--		dma_unmap_sg(mc->dev, areq->src, sg_nents(areq->src), DMA_TO_DEVICE);
--		dma_unmap_sg(mc->dev, areq->dst, sg_nents(areq->dst), DMA_FROM_DEVICE);
--	}
--
--	if (areq->iv && ivsize > 0) {
--		if (rctx->op_dir == MESON_DECRYPT) {
--			memcpy(areq->iv, backup_iv, ivsize);
--		} else {
--			scatterwalk_map_and_copy(areq->iv, areq->dst,
--						 areq->cryptlen - ivsize,
--						 ivsize, 0);
--		}
--	}
--	goto theend;
--
--error_src:
--	dma_unmap_sg(mc->dev, areq->src, sg_nents(areq->src), DMA_TO_DEVICE);
--error_keyiv:
--	dma_unmap_single(mc->dev, phykeyiv, keyivlen, DMA_TO_DEVICE);
--theend:
--	kfree_sensitive(bkeyiv);
--	kfree_sensitive(backup_iv);
-+free_keyiv:
-+	kfree_sensitive(ctx.bkeyiv);
- 
- 	return err;
- }
-diff --git a/drivers/crypto/amlogic/amlogic-gxl-core.c b/drivers/crypto/amlogic/amlogic-gxl-core.c
-index 68d394e90f66..0e17105520df 100644
---- a/drivers/crypto/amlogic/amlogic-gxl-core.c
-+++ b/drivers/crypto/amlogic/amlogic-gxl-core.c
-@@ -255,6 +255,7 @@ static void meson_crypto_remove(struct platform_device *pdev)
- static const struct meson_pdata meson_gxl_pdata = {
- 	.descs_reg = 0x0,
- 	.status_reg = 0x4,
-+	.setup_desc_cnt = 3,
- };
- 
- static const struct of_device_id meson_crypto_of_match_table[] = {
++
++		if (!ctx.todo && ctx.nbytes)
++			continue;
++
++		if (!ctx.todo && !rctx->final_req && !ctx.tloffset)
++			continue;
++
++		if (meson_setup_data_descs(&ctx)) {
++			ret = meson_kick_hardware(&ctx);
++			if (ret)
++				goto fail;
++		}
++	}
++
++fail:
++	meson_hasher_req_unmap(req);
++
++fail_map_req:
++	dma_unmap_single(mc->dev, ctx.state_addr, sizeof(rctx->state),
++			 DMA_BIDIRECTIONAL);
++
++fail_map_single:
++	if (final_req && ret == 0)
++		memcpy(req->result, rctx->state, digest_size);
++
++	local_bh_disable();
++	crypto_finalize_hash_request(engine, req, ret);
++	local_bh_enable();
++
++	return ret;
++}
++
++static int meson_hasher_export(struct ahash_request *req, void *out)
++{
++	struct meson_hasher_req_ctx *rctx = ahash_request_ctx(req);
++
++	memcpy(out, rctx, sizeof(*rctx));
++	return 0;
++}
++
++static int meson_hasher_import(struct ahash_request *req, const void *in)
++{
++	struct meson_hasher_req_ctx *rctx = ahash_request_ctx(req);
++
++	memcpy(rctx, in, sizeof(*rctx));
++	return 0;
++}
++
++static int meson_hasher_init(struct crypto_tfm *tfm)
++{
++	struct meson_hasher_tfm_ctx *tctx = crypto_tfm_ctx_dma(tfm);
++	struct crypto_ahash *atfm = __crypto_ahash_cast(tfm);
++	struct hash_alg_common *alg = crypto_hash_alg_common(atfm);
++	struct meson_alg_template *algt = container_of(alg,
++		struct meson_alg_template, alg.ahash.base.halg);
++
++	crypto_ahash_set_reqsize_dma(atfm, crypto_ahash_statesize(atfm));
++
++	memset(tctx, 0, sizeof(struct meson_hasher_tfm_ctx));
++
++	tctx->mc = algt->mc;
++
++	return 0;
++}
++
++static struct meson_alg_template mc_algs[] = {
++{
++	.type = CRYPTO_ALG_TYPE_AHASH,
++	.blockmode = DESC_MODE_SHA1,
++	.alg.ahash.base = {
++		.halg = {
++			.base = {
++				.cra_name = "sha1",
++				.cra_driver_name = "sha1-gxl",
++				.cra_priority = 400,
++				.cra_blocksize = SHA1_BLOCK_SIZE,
++				.cra_flags = CRYPTO_ALG_ASYNC,
++				.cra_module = THIS_MODULE,
++				.cra_alignmask = 0,
++				.cra_init = meson_hasher_init,
++			},
++			.digestsize = SHA1_DIGEST_SIZE,
++			.statesize = sizeof(struct meson_hasher_req_ctx),
++		},
++		.init = meson_sha_init,
++		.update = meson_sha_update,
++		.final = meson_sha_final,
++		.export = meson_hasher_export,
++		.import = meson_hasher_import,
++	},
++	.alg.ahash.op = {
++		.do_one_request = meson_hasher_do_one_request,
++	},
++},
++{
++	.type = CRYPTO_ALG_TYPE_AHASH,
++	.blockmode = DESC_MODE_SHA224,
++	.alg.ahash.base = {
++		.halg = {
++			.base = {
++				.cra_name = "sha224",
++				.cra_driver_name = "sha224-gxl",
++				.cra_priority = 400,
++				.cra_blocksize = SHA224_BLOCK_SIZE,
++				.cra_flags = CRYPTO_ALG_ASYNC,
++				.cra_module = THIS_MODULE,
++				.cra_alignmask = 0,
++				.cra_init = meson_hasher_init,
++			},
++			.digestsize = SHA224_DIGEST_SIZE,
++			.statesize = sizeof(struct meson_hasher_req_ctx),
++		},
++		.init = meson_sha_init,
++		.update = meson_sha_update,
++		.final = meson_sha_final,
++		.export = meson_hasher_export,
++		.import = meson_hasher_import,
++	},
++	.alg.ahash.op = {
++		.do_one_request = meson_hasher_do_one_request,
++	},
++},
++{
++	.type = CRYPTO_ALG_TYPE_AHASH,
++	.blockmode = DESC_MODE_SHA256,
++	.alg.ahash.base = {
++		.halg = {
++			.base = {
++				.cra_name = "sha256",
++				.cra_driver_name = "sha256-gxl",
++				.cra_priority = 400,
++				.cra_blocksize = SHA256_BLOCK_SIZE,
++				.cra_flags = CRYPTO_ALG_ASYNC,
++				.cra_module = THIS_MODULE,
++				.cra_alignmask = 0,
++				.cra_init = meson_hasher_init,
++			},
++			.digestsize = SHA256_DIGEST_SIZE,
++			.statesize = sizeof(struct meson_hasher_req_ctx),
++		},
++		.init = meson_sha_init,
++		.update = meson_sha_update,
++		.final = meson_sha_final,
++		.export = meson_hasher_export,
++		.import = meson_hasher_import,
++	},
++	.alg.ahash.op = {
++		.do_one_request = meson_hasher_do_one_request,
++	},
++},
++};
++
++int meson_hasher_register(struct meson_dev *mc)
++{
++	int i;
++
++	if (!mc->pdata->hasher_supported) {
++		pr_info("amlogic-gxl-hasher: hasher not supported at current platform");
++		return 0;
++	}
++
++	for (i = 0; i < ARRAY_SIZE(mc_algs); i++) {
++		struct hash_alg_common *alg = &mc_algs[i].alg.ahash.base.halg;
++
++		alg->base.cra_ctxsize = sizeof(struct meson_hasher_tfm_ctx) + crypto_dma_padding();
++	}
++
++	return meson_register_algs(mc, mc_algs, ARRAY_SIZE(mc_algs));
++}
++
++void meson_hasher_unregister(struct meson_dev *mc)
++{
++	if (!mc->pdata->hasher_supported)
++		return;
++
++	meson_unregister_algs(mc, mc_algs, ARRAY_SIZE(mc_algs));
++}
 diff --git a/drivers/crypto/amlogic/amlogic-gxl.h b/drivers/crypto/amlogic/amlogic-gxl.h
-index 15b4335942d5..6797b44905d3 100644
+index c401cbbadaa3..b092d0c89cd8 100644
 --- a/drivers/crypto/amlogic/amlogic-gxl.h
 +++ b/drivers/crypto/amlogic/amlogic-gxl.h
-@@ -82,10 +82,12 @@ struct meson_flow {
-  * struct meson_pdata - SoC series dependent data.
+@@ -5,6 +5,7 @@
+  * Copyright (C) 2018-2019 Corentin LABBE <clabbe@baylibre.com>
+  */
+ #include <crypto/aes.h>
++#include <crypto/sha2.h>
+ #include <crypto/engine.h>
+ #include <crypto/skcipher.h>
+ #include <linux/debugfs.h>
+@@ -23,13 +24,22 @@
+ 
+ #define DESC_OPMODE_ECB (0 << 26)
+ #define DESC_OPMODE_CBC (1 << 26)
++#define DESC_OPMODE_SHA (0 << 26)
+ 
+ #define DESC_MAXLEN GENMASK(16, 0)
+ 
++#define DESC_MODE_SHA1   (0x5 << 20)
++#define DESC_MODE_SHA224 (0x7 << 20)
++#define DESC_MODE_SHA256 (0x6 << 20)
++
+ #define DESC_LAST BIT(18)
++#define DESC_BEGIN BIT(24)
++#define DESC_END BIT(25)
+ #define DESC_ENCRYPTION BIT(28)
+ #define DESC_OWN BIT(31)
+ 
++#define MESON_SHA_BUFFER_SIZE (SHA256_DIGEST_SIZE + 16)
++
+ /*
+  * struct meson_desc - Descriptor for DMA operations
+  * Note that without datasheet, some are unknown
+@@ -83,11 +93,13 @@ struct meson_flow {
   * @reg_descs:	offset to descriptors register
   * @reg_status:	offset to status register
-+ * @setup_desc_cnt:	number of setup descriptor to configure.
+  * @setup_desc_cnt:	number of setup descriptor to configure.
++ * @hasher_supported:	indecates whether hasher is supported.
   */
  struct meson_pdata {
  	u32 descs_reg;
  	u32 status_reg;
-+	u32 setup_desc_cnt;
+ 	u32 setup_desc_cnt;
++	bool hasher_supported;
  };
  
  /*
+@@ -139,6 +151,38 @@ struct meson_cipher_tfm_ctx {
+ 	struct crypto_skcipher *fallback_tfm;
+ };
+ 
++/*
++ * struct meson_hasher_req_ctx - context for a hasher request
++ * @state:		state data
++ * @partial:		partial buffer data. Contains sent data which
++ *			size < blocksize
++ * @partial_size:	size of the partial buffer
++ * @partial_addr:	physical address of partial buffer
++ * @partial_mapped:	indicates is partial buffer currently mapped or not
++ * @flags:		request flags (for example, is this final req or not)
++ * @flow:		the flow to use for this request
++ */
++struct meson_hasher_req_ctx {
++	u8 state[SHA256_DIGEST_SIZE + 16] ____cacheline_aligned;
++	u8 partial[SHA256_BLOCK_SIZE] ____cacheline_aligned;
++	unsigned int partial_size ____cacheline_aligned;
++	dma_addr_t partial_addr;
++	bool partial_mapped;
++
++	bool begin_req;
++	bool final_req;
++	int flow;
++};
++
++/*
++ * struct meson_hasher_tfm_ctx - context for a hasher TFM
++ * @enginectx:		crypto_engine used by this TFM
++ * @mc:			pointer to the private data of driver handling this TFM
++ */
++struct meson_hasher_tfm_ctx {
++	struct meson_dev *mc;
++};
++
+ /*
+  * struct meson_alg_template - crypto_alg template
+  * @type:		the CRYPTO_ALG_TYPE for this template
+@@ -153,6 +197,7 @@ struct meson_alg_template {
+ 	u32 blockmode;
+ 	union {
+ 		struct skcipher_engine_alg skcipher;
++		struct ahash_engine_alg ahash;
+ 	} alg;
+ 	struct meson_dev *mc;
+ #ifdef CONFIG_CRYPTO_DEV_AMLOGIC_GXL_DEBUG
+@@ -174,3 +219,6 @@ int meson_cipher_register(struct meson_dev *mc);
+ void meson_cipher_unregister(struct meson_dev *mc);
+ void meson_cipher_debugfs_show(struct seq_file *seq, void *v);
+ int meson_handle_cipher_request(struct crypto_engine *engine, void *areq);
++
++int meson_hasher_register(struct meson_dev *mc);
++void meson_hasher_unregister(struct meson_dev *mc);
 -- 
 2.47.3
 
