@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7924606A688
-	for <linux-amlogic@archiver.kernel.org>; Thu,  3 Dec 2026 15:31:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D1A9606A322
+	for <linux-amlogic@archiver.kernel.org>; Thu,  3 Dec 2026 15:34:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=SONmlgRi;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=QeOlvc/E
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=wqsY21DY;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=nq2dcmCy
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,99 +14,95 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Cc:To:From:Subject:MIME-Version:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=KhS6qTeTbrJ245uTj8mkENsPyhZF0ERpUJeEePyQjhs=; b=SONmlgRigp5y26O79sGsbhAYJh
-	i6uHwpgCXV9i0hH7I84FpLrC4YJz7nL39s7IIPI/H3sNA+OkweRPDcsOIuJbNk9vuPpityR7NoJxb
-	XS787TPGFQtTY3XBo+I5MGdqoJNyzujoFksCSoApDTV6Kk0wttKWdpL2IQi4iViUCgUhCGX42PZHU
-	tGS8vrQJqiaIIEGhnBQhbCVA5quzdZ5fiI0nSeVJLsNCA8l6eI1HLGyI+SsrFtB8lPucP4PH2EXOF
-	dOPX/E53chgcG+hkY8U4/uLFm24hdgxxwSzTCMke7ro+lYcqweqCVv4daJWySVaTeT5LPH4LRkU9t
-	geUyqbpQ==;
+	bh=yGmxK/iGGYlBT0hmfSXgN41+m3iFCSmuWR2KpWvCWBg=; b=wqsY21DYChFYuioJ4khFmq0YDr
+	INgZ+JvxuOv5vVrUyJfbAHDCbqpjHBG4FUqZaSLBajwcgFjGztGS2eP3YgpW5TlcKYhVPgTiwTsGD
+	waM9lgh3TWCptVFTLIQEnt2ObfcSx9bnuoICx8oEDpeGVVu6TEYbwBBMBgZQsTAJVxAlnkJxvTThi
+	hZFnoVF++kqNJTV53wSJPyBLehv2ldFZ0DZ2F4DunURVTXTBfiw1Z1H7DTqsH5xyvv+IlIEn9HelY
+	ZR+aPqIjFHW17iJHzBVH1Ss2K4Fdnc/IKOg01F9KuUXrNxyQclj7JM3zazOshuM6TBDWDRwI7xY3X
+	9tXDDhoA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ8mS-0000000F8xz-1Yka;
-	Thu, 03 Dec 2026 15:31:32 +0000
-Received: from mail-wm1-x32f.google.com ([2a00:1450:4864:20::32f])
+	id 1xZ8pF-0000000F9pq-0uKp;
+	Thu, 03 Dec 2026 15:34:25 +0000
+Received: from mail-wm1-x334.google.com ([2a00:1450:4864:20::334])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ8mG-0000000F8eg-2nWV
+	id 1xZ8pD-0000000F9p3-2Anm
 	for linux-amlogic@lists.infradead.org;
-	Thu, 03 Dec 2026 15:31:23 +0000
-Received: by mail-wm1-x32f.google.com with SMTP id 5b1f17b1804b1-4bbd2c5931bso25532245e9.2
-        for <linux-amlogic@lists.infradead.org>; Thu, 03 Dec 2026 07:31:20 -0800 (PST)
+	Thu, 03 Dec 2026 15:34:24 +0000
+Received: by mail-wm1-x334.google.com with SMTP id 5b1f17b1804b1-4a2000d5fb1so86470765e9.1
+        for <linux-amlogic@lists.infradead.org>; Thu, 03 Dec 2026 07:34:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1796311879; x=1796916679; darn=lists.infradead.org;
+        d=baylibre.com; s=google; t=1796312062; x=1796916862; darn=lists.infradead.org;
         h=message-id:date:references:in-reply-to:cc:to:from:subject
          :content-transfer-encoding:content-type:mime-version:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=pAZjrA7vaDdz4nx9smaFEHsoU1cheUAeYFstoC9Ea3g=;
-        b=QeOlvc/EDvH98YHF5pwlDYY8b+XSHTVhFx4X/Dc0XZXZuF8/XJ4J5wkyh9F/nwMHHG
-         WBP8OhvZ/PzqWjL0pny81L/CMr6QS2QWe55QxnUj6YdZXsMC+PEed6kjgoAuaTNbewOJ
-         JaHwkX/jJ6kyrcJ4Bio63AWswc5LCYEjhuGm48mydZnq12XZr7U/219P8asYWq5ZPvKQ
-         oVcLdAsYP1AtI9seDT0dB7R1fk1pJ/x20XTDVNH8XZ5UWfiREdA2UCpeTbaq5idE30TM
-         pjKTWwHiWlunLwIQo2Wdh9TxUCocK98dI4xnoU61gmpVMMAJ6zL7a0ZbJl+dBInXLZlU
-         743Q==
+        bh=Spf1p470WXTrhF+cnWi8UW9HrKNdiXEelvT4xSUmCwA=;
+        b=nq2dcmCyygHDFk5Ou+I8/0Z03xB8354AwKV/DBJkh3GkNz38RhY9V1fYF4R7D+YhC+
+         Oxd/2l1CbaSU257J/rqdAQylxDy0CNBrvbfuvQVggBbOUWzKpZzR6+15M31tWtF68K9I
+         PQ7Rlnu269SMFf69ik784wjNaUBB0+rIqUwqhpLg5Pta719b8Yqh8R4f/P10uNLcrPAg
+         +tDVWNOvOQahNNSy1HDC8PsNklOIa6jJqOjODe57aloSw5bG0tLap2S54LByYWa/POnR
+         FVpkUTlq1qi9ohkQxw9t0zY38PfTt4gP4addetqRd1kqFoz/EBjLktdP3PqrchYDw98m
+         qtgg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796311879; x=1796916679;
+        d=1e100.net; s=20260707; t=1796312062; x=1796916862;
         h=message-id:date:references:in-reply-to:cc:to:from:subject
          :content-transfer-encoding:content-type:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=pAZjrA7vaDdz4nx9smaFEHsoU1cheUAeYFstoC9Ea3g=;
-        b=SwSk98edqSFWBwspRIsszEsC/iGyBdkKsW8hYhoU++a01I/PijVVaMWp8SBZgb9i/9
-         Da3C+Qfn2sKc50V7taO/hYuxIKUwEJSGyvJRKq6Pugyh99HnTUJux90+hqnf+7eIoBWh
-         E68B4OT8EK7Ur1YPYMhtfpqdasyE3fAUV7IuNX82pLYjGPSc5kUgUUjvpQ2U2Ca7hMxE
-         glp44uawVBj8PEglgIxV/B3aGexr3o58ZtpNgG6lIehccDbL2unGGXewEjmhB/yyRweX
-         NNuA/NRzr9RSGrjcP7IUSebRAOFUbqkGS2gqEMGLMqNRps3wrrImza3i5oTp5REAFFpd
-         MGBA==
-X-Forwarded-Encrypted: i=1; AL+hErE6EWu7G2bsJSHv2fPHyL8uTjc2c+dN1oWAz72XnoH/RUnDePJaMSyQ8GY2SrgF9xn1gqd7MeGZ6ZqbMYOV@lists.infradead.org
-X-Gm-Message-State: APuU4Z8jKKvMDGvNL7Hyo5NrWi1gZusyFaExIJp2WhkO8alURhkV8GCK
-	vM5yCftgdHLVyGUEWilYsUIeur9QL6LsjzB81UxawfLekVvvBpmEESGq/j7ve1cPwMg=
-X-Gm-Gg: AZFdTZcFNCo2YLIayYYOCaWw3GdUblE/XEE0zaZ9bQikqDeV/o4Rr8Re9S2TKRyzX62
-	O746e5csQ+jJc5GOURsyMOklBcFFJGux6KTTP50R6lWMwLDnJRbwSUnDGwMM1/pVZIXuiRgqQAc
-	YksfaEtnnsy0fuZx4V+gq0+DfypEqvLB9W8XaKoj+H5Q0ldPanNq44JeG9uBE+crtRQPWbFSLpL
-	2J8OtUdvC9es59zG67XUTKp13daQE7+qyo0mewilmrTqR9jedqCBYuCdsnDtq0i+P7XyBH1gwSm
-	VrEcvCS79Rl4vQ1NrXoJthmrx5esRKMYcgv90YSxQhPih25lL9ek9SylrVwS7L+KZi0FdwGzpR2
-	eraV2ClqRLoyzRnpu1PCia8FPw18dvdsq3WKViNRz9SPpceAk7LBZx3Qmf8iK6WHWWYVIaLQvyl
-	GxQFtfldCuhXojCnAoC5VxQgGDZYR7ELSpuIVBmLTgF0rHYYltbFAk6+K1rOefjEfIjg0kbcdlM
-	UYXiahxKj+injy1CohL/2PPwYrKdn6mcTkxRvd3AugfJqeu7BRpmSsE6mq9yPvcvQB2GGcJ9DsC
-	NotK6TIAiflgzQ2Ikc6kHtJJQY+1cs+zSyYkdel1d9JtWyGH
-X-Received: by 2002:a05:600c:a085:b0:4bb:7bee:5496 with SMTP id 5b1f17b1804b1-4bb8880f04dmr907379125e9.13.1796311878747;
-        Thu, 03 Dec 2026 07:31:18 -0800 (PST)
+        bh=Spf1p470WXTrhF+cnWi8UW9HrKNdiXEelvT4xSUmCwA=;
+        b=bYthAOnL/wnRxTWuQVHWdcDHtHAQlb+WrlNgURUAvzoVC9d1eQiZHpRl6xu1701grj
+         Er/fMuZSKAFxNimuM02xy2qXCF9kvyqLHpezVt+5/gbz/qOy42OV4aKvjlBsJ1lihYx1
+         6PhDYGYbc2+VKJwstleLQMtRZQ1qK0XuDRnFQLFQ2mnfYKX1z5tIu0bWeFWoudxs1V9R
+         G8yF1ptNf+qtGr8x5xvPGYJnJiJVGz2s23Z2BnZJanHRtISFTSzXP/SuKb1j/ElESkg5
+         2rxrVOdjGRda2/g9OHU+sWs5Tj0ckEn61AXZaKed/4nAu5vR6JMDtgdBHznSmM+WpDBv
+         nUGQ==
+X-Forwarded-Encrypted: i=1; AL+hErFTgcCdLxcWzu/j15HF6vZSp86HQJEZSr1cGm/8CmMQEJto02XjAMDWtseXpjQaUs4lFNtSGj48rd46f/9C@lists.infradead.org
+X-Gm-Message-State: APuU4Z84ROhTOeFNVKNj2iioUuaeEIiVdUixTkYCrbzd1evftE1xOqsA
+	RrTv9bI215l8hy9CW0ZccizcK4ws7xh3l1MQa7yfMC3XcRCyqmu4+zgHf3piT4oEdEYIIdioX3o
+	nV8C2
+X-Gm-Gg: AZFdTZelb7LTUWoVSoJ49gR/VqObxyk3D2h1Jtsqw0PPIYCUaN7EdUJXSUM0Jb6f+HT
+	WNc1W4ABTIyiBkzYOUJWv6NgOUSbS56gdsjwtOpE57YkMRQ52vDDWusv8HE1dKsrgIUGyJ3j5lR
+	ToulhHUAeMln6mIGgvBqkIGsqNsapWq1xIvIXT7PYi7ZAjRAs41QbeYOWzQ6PThmoPlyWrf1b5E
+	sJhRNlhp7ErTxLny/hDQ2OQSHze0B3/NqlVI+sKWukcLMSzJihSa1Rg+Lxyj745WbGh8wSCDjiV
+	TXEtTMWtWDCjyXOR3vrURaKI4EUf/fHm3NkIFtV6AFhU8TFdCfn247U2oxVMp9O4REI1Q05mbP/
+	v4Vc6Qy2jCMTrMIhf19TicrWlM23g7K7B6PoPWvUUOweH0qekkCds4ZdL3Sszb0IFs9GJMBl1sG
+	HThGjGnmF8rO4FICWsbaEhGUK4iZQgoKDVxeHFvmKEFD/RS84UWEVdtMCEPa6wkyfKu/JNbyxGR
+	sHW++3IixG4Dyf23usx8qZR3h/KGpp8GgAHxAHL7SntsLATvBUAnfQN+hMVmB2typ1j2zXyxKZ1
+	QNqLowLTjoJff5BLGpVRAne9rqQsHIspEkUrWggNmwq4fKdU
+X-Received: by 2002:a05:600c:6298:b0:4bb:6375:aa41 with SMTP id 5b1f17b1804b1-4bb88934652mr857013255e9.27.1796312061848;
+        Thu, 03 Dec 2026 07:34:21 -0800 (PST)
 Received: from localhost (82-67-6-57.subs.proxad.net. [82.67.6.57])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe005fa80sm80284245e9.8.2026.12.03.07.31.18
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bba3d3679bsm315742045e9.2.2026.12.03.07.34.20
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 07:31:18 -0800 (PST)
+        Thu, 03 Dec 2026 07:34:21 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: Re: [PATCH RFC RFT v3 13/13] clk: meson: pll: Remove the dedicated
- n parameter
+Subject: Re: [PATCH RFC RFT v3 01/13] clk: divider: Add
+ CLK_DIVIDER_INVALID_ZERO flag
 From: Jerome Brunet <jbrunet@baylibre.com>
-To: Jian Hu <jian.hu@amlogic.com>
-Cc: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>, 
- Neil Armstrong <neil.armstrong@linaro.org>, 
- Jerome Brunet <jbrunet@baylibre.com>, Kevin Hilman <khilman@baylibre.com>, 
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Carlo Caione <ccaione@baylibre.com>, 
- linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-amlogic@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
- devicetree@vger.kernel.org
-In-Reply-To: <20261201-meson_refactor_n-v3-13-f85a4460fd80@amlogic.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: Jian Hu <jian.hu@amlogic.com>, linux-clk@vger.kernel.org, 
+ linux-amlogic@lists.infradead.org, devicetree@vger.kernel.org, 
+ robh@kernel.org, conor+dt@kernel.org, neil.armstrong@linaro.org, 
+ Jerome Brunet <jbrunet@baylibre.com>
+In-Reply-To: <sashiko-outbox-242919@kernel.org>
 References: <20261201-meson_refactor_n-v3-0-f85a4460fd80@amlogic.com>
- <20261201-meson_refactor_n-v3-13-f85a4460fd80@amlogic.com>
-Date: Thu, 03 Dec 2026 16:31:04 +0100
-Message-Id: <179631186464.3767986.17231959955084064873.b4-review@b4>
+ <20261201-meson_refactor_n-v3-1-f85a4460fd80@amlogic.com>
+ <sashiko-outbox-242919@kernel.org>
+Date: Thu, 03 Dec 2026 16:34:19 +0100
+Message-Id: <179631205956.3767986.11907283935334249760.b4-reply@b4>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=8234; i=jbrunet@baylibre.com;
- h=from:subject:message-id; bh=PWjFAtlKst5yjIqPkm7vxP/ShrQqNEFXa9TR42dUS1E=;
- b=owGbwMvMwCW2VtK+WnvWU3HG02pJDNmC3Va73v1mbzmzfP/12XPPrzAuqNfddL9xvzpnt9bdn
- q/3l/3v6yhlYRDjYpAVU2Sp4a4Wfyep9WXWdJ3bMHNYmUCGMHBxCsBEzq5lZNjC1lbId+ZDeHtt
- el33U/30Mqs/iyJuKTemmd0Nje5ZOoGRYaM92zX/HZs26H3e41yaz9V9onK+/ddVpY8YD8hJlrb
- 84gAA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1965; i=jbrunet@baylibre.com;
+ h=from:subject:message-id; bh=7y/yRgq+YKjUyrMRHfuRT81wLu3jMWYNlVyMDV3ihzc=;
+ b=owGbwMvMwCW2VtK+WnvWU3HG02pJDNmC3b+/ykRcfyi3cMUzjyxZm+Co269P3uVWucAYtvvNr
+ giJ+WekOkpZGMS4GGTFFFlquKvF30lqfZk1Xec2zBxWJpAhDFycAjCRQHaGf1pbn0cL3XeN271h
+ 7WlPk9ebZjT93KT7h1P4+IZrQjP8tj5iZJhnbnFIpOLtjakMbvv8Tqb03Z7js1kmd6W5MX/VUrd
+ nPVwA
 X-Developer-Key: i=jbrunet@baylibre.com; a=openpgp;
  fpr=F29F26CF27BAE1A9719AE6BDC3C92AAF3E60AED9
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261203_073120_787266_F728CFEB 
-X-CRM114-Status: GOOD (  35.17  )
+X-CRM114-CacheID: sfid-20261203_073423_595139_3C98FB67 
+X-CRM114-Status: GOOD (  15.30  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-amlogic@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -120,250 +116,60 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-amlogic>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-amlogic" <linux-amlogic-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-> The Meson PLL framework models the PLL pre-divider (N) using a dedicated
-> field in struct meson_clk_pll_data. Since the common clock framework
-> already provides a generic divider implementation, there is no need to
-> keep PLL-specific support for it.
+On 2026-12-01 09:10:14+00:00, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Medium] clk: divider: divider_ro_determine_rate() ignores
+>   CLK_DIVIDER_ALLOW_ZERO
+> --
 > 
-> Remove the dedicated n parameter from the framework and simplify the PLL
-> rate calculation accordingly.
+> commit 4e759b85217f16d179883cd2a607d512a8a7c0a5
+> Author: Jian Hu <jian.hu@amlogic.com>
 > 
-> The parent rate is now negotiated on every rate request: the middle of the
-> multiplier range is tried first, then the boundary the computed multiplier
-> overflowed, and the request is rejected if the multiplier still does not fit.
+> clk: divider: Add CLK_DIVIDER_INVALID_ZERO flag
 > 
-> The PLL tables are arrays of struct pll_params_table entries, which only
-> carry a multiplier now that the pre-divider is gone. Replace them with
-> 0-terminated arrays of unsigned int.
+> This commit adds the CLK_DIVIDER_INVALID_ZERO flag so divider_recalc_rate()
+> returns 0 instead of parent_rate when the decoded divisor is zero, and
+> makes divider_ro_determine_rate() return -EINVAL on a zero divisor.
 > 
-> Signed-off-by: Jian Hu <jian.hu@amlogic.com>
-> ---
->  drivers/clk/meson/axg.c     |  10 +-
->  drivers/clk/meson/clk-pll.c | 241 +++++++++++++++++++++++++-------------------
->  drivers/clk/meson/clk-pll.h |  14 +--
->  drivers/clk/meson/g12a.c    |   7 +-
->  drivers/clk/meson/meson8b.c |  58 ++---------
->  5 files changed, 150 insertions(+), 180 deletions(-)
->
-> diff --git a/drivers/clk/meson/axg.c b/drivers/clk/meson/axg.c
-> index 8c5a2640324c..55c0f4ffb075 100644
-> --- a/drivers/clk/meson/axg.c
-> +++ b/drivers/clk/meson/axg.c
-> @@ -838,13 +838,7 @@ static struct clk_regmap axg_pcie_prediv = {
->  	},
->  };
->  
-> -static const struct pll_params_table axg_pcie_pll_params_table[] = {
-> -	{
-> -		.m = 200,
-> -		.n = 3,
-> -	},
-> -	{ /* sentinel */ },
-> -};
-> +static const unsigned int axg_pcie_pll_mult_table[] = { 200, 0 };
->  
->  static const struct reg_sequence axg_pcie_pll_init_regs[] = {
->  	{ .reg = HHI_PCIE_PLL_CNTL1,	.def = 0x0084a2aa },
-> @@ -883,7 +877,7 @@ static struct clk_regmap axg_pcie_pll_dco = {
->  			.shift   = 29,
->  			.width   = 1,
->  		},
-> -		.table = axg_pcie_pll_params_table,
-> +		.table = axg_pcie_pll_mult_table,
->  		.init_regs = axg_pcie_pll_init_regs,
->  		.init_count = ARRAY_SIZE(axg_pcie_pll_init_regs),
->  	},
-> diff --git a/drivers/clk/meson/clk-pll.c b/drivers/clk/meson/clk-pll.c
-> index 29b5222983df..cbe1da6fe636 100644
-> --- a/drivers/clk/meson/clk-pll.c
-> +++ b/drivers/clk/meson/clk-pll.c
-> @@ -14,7 +14,7 @@
->   *        +--------------------------------+
->   *        |                                |
->   *        |             +--+               |
-> - *  in >>-----[ /N ]--->|  |      +-----+  |
-> + *  in >>-------------->|  |      +-----+  |
->   *        |             |  |------| DCO |---->> out
->   *        |  +--------->|  |      +--v--+  |
->   *        |  |          +--+         |     |
-> @@ -23,7 +23,7 @@
->   *        |                                |
->   *        +--------------------------------+
->   *
-> - * out = in * (m + frac / frac_max) / n
-> + * out = in * (m + frac / frac_max)
->   */
->  
->  #include <linux/clk-provider.h>
-> @@ -31,6 +31,7 @@
->  #include <linux/err.h>
->  #include <linux/io.h>
->  #include <linux/math64.h>
-> +#include <linux/minmax.h>
->  #include <linux/module.h>
->  
->  #include "clk-regmap.h"
-> @@ -52,8 +53,7 @@ static int __pll_round_closest_mult(struct meson_clk_pll_data *pll)
->  }
->  
->  static unsigned long __pll_params_to_rate(unsigned long parent_rate,
-> -					  unsigned int m, unsigned int n,
-> -					  unsigned int frac,
-> +					  unsigned int m, unsigned int frac,
->  					  struct meson_clk_pll_data *pll)
->  {
->  	u64 rate = (u64)parent_rate * m;
-> @@ -66,7 +66,7 @@ static unsigned long __pll_params_to_rate(unsigned long parent_rate,
->  		rate += DIV_ROUND_UP_ULL(frac_rate, frac_max);
->  	}
->  
-> -	return DIV_ROUND_UP_ULL(rate, n);
-> +	return rate;
->  }
->  
->  static unsigned long meson_clk_pll_recalc_rate(struct clk_hw *hw,
-> @@ -74,19 +74,7 @@ static unsigned long meson_clk_pll_recalc_rate(struct clk_hw *hw,
->  {
->  	struct clk_regmap *clk = to_clk_regmap(hw);
->  	struct meson_clk_pll_data *pll = meson_clk_pll_data(clk);
-> -	unsigned int m, n, frac;
-> -
-> -	n = MESON_PARM_APPLICABLE(&pll->n) ?
-> -		meson_parm_read(clk->map, &pll->n) :
-> -		1;
-> -
-> -	/*
-> -	 * On some HW, N is set to zero on init. This value is invalid as
-> -	 * it would result in a division by zero. The rate can't be
-> -	 * calculated in this case
-> -	 */
-> -	if (n == 0)
-> -		return 0;
-> +	unsigned int m, frac;
->  
->  	m = meson_parm_read(clk->map, &pll->m);
->  
-> @@ -94,21 +82,20 @@ static unsigned long meson_clk_pll_recalc_rate(struct clk_hw *hw,
->  		meson_parm_read(clk->map, &pll->frac) :
->  		0;
->  
-> -	return __pll_params_to_rate(parent_rate, m, n, frac, pll);
-> +	return __pll_params_to_rate(parent_rate, m, frac, pll);
->  }
->  
->  static unsigned int __pll_params_with_frac(unsigned long rate,
->  					   unsigned long parent_rate,
->  					   unsigned int m,
-> -					   unsigned int n,
->  					   struct meson_clk_pll_data *pll)
->  {
->  	unsigned int frac_max = pll->frac_max ? pll->frac_max :
->  						(1 << pll->frac.width);
-> -	u64 val = (u64)rate * n;
-> +	u64 val = (u64)rate;
->  
->  	/* Bail out if we are already over the requested rate */
-> -	if (rate < parent_rate * m / n)
-> +	if (rate < parent_rate * m)
->  		return 0;
->  
->  	if (pll->flags & CLK_MESON_PLL_ROUND_CLOSEST)
-> @@ -139,58 +126,77 @@ static bool meson_clk_pll_is_better(unsigned long rate,
->  	return false;
->  }
->  
-> -static int meson_clk_get_pll_table_index(unsigned int index,
-> -					 unsigned int *m,
-> -					 unsigned int *n,
-> -					 struct meson_clk_pll_data *pll)
-> +static unsigned int meson_clk_pll_min_mult(struct meson_clk_pll_data *pll)
->  {
-> -	if (!pll->table[index].n)
-> -		return -EINVAL;
-> +	unsigned int i, min_mult = UINT_MAX;
->  
-> -	*m = pll->table[index].m;
-> -	*n = pll->table[index].n;
-> +	if (pll->range)
-> +		return pll->range->min;
->  
-> -	return 0;
-> +	for (i = 0; pll->table && pll->table[i]; i++)
-> +		min_mult = min(min_mult, pll->table[i]);
-> +
-> +	return min_mult == UINT_MAX ? 0 : min_mult;
->  }
->  
-> -static unsigned int meson_clk_get_pll_range_m(unsigned long rate,
-> -					      unsigned long parent_rate,
-> -					      unsigned int n,
-> -					      struct meson_clk_pll_data *pll)
-> +static unsigned int meson_clk_pll_max_mult(struct meson_clk_pll_data *pll)
->  {
-> -	u64 val = (u64)rate * n;
-> +	unsigned int i, max_mult = 0;
-> +
-> +	if (pll->range)
-> +		return pll->range->max;
-> +
-> +	for (i = 0; pll->table && pll->table[i]; i++)
-> +		max_mult = max(max_mult, pll->table[i]);
-> +
-> +	return max_mult;
-> +}
->  
-> +static unsigned int meson_clk_pll_rate_to_mult(unsigned long rate,
-> +					       unsigned long parent_rate,
-> +					       struct meson_clk_pll_data *pll)
-> +{
->  	if (__pll_round_closest_mult(pll))
-> -		return DIV_ROUND_CLOSEST_ULL(val, parent_rate);
-> +		return DIV_ROUND_CLOSEST_ULL(rate, parent_rate);
->  
-> -	return div_u64(val,  parent_rate);
-> +	return div_u64(rate, parent_rate);
->  }
->  
-> -static int meson_clk_get_pll_range_index(unsigned long rate,
-> -					 unsigned long parent_rate,
-> -					 unsigned int index,
-> +/* m_hint must be non-zero */
-> +static int meson_clk_get_pll_parent_rate(struct clk_rate_request *req,
-> +					 unsigned int m_hint,
-> +					 unsigned long *parent_rate,
->  					 unsigned int *m,
-> -					 unsigned int *n,
->  					 struct meson_clk_pll_data *pll)
->  {
-> -	*n = index + 1;
-> +	unsigned long pr;
->  
-> -	/* Check the predivider range */
-> -	if (*n >= (MESON_PARM_APPLICABLE(&pll->n) ? 1 << pll->n.width : 2))
-> +	pr = clk_hw_round_rate(req->best_parent_hw,
-> +			       DIV_ROUND_UP_ULL(req->rate, m_hint));
-> +	if (!pr)
->  		return -EINVAL;
->  
-> -	if (*n == 1) {
-> -		/* Get the boundaries out the way */
-> -		if (rate <= pll->range->min * parent_rate) {
-> -			*m = pll->range->min;
-> -			return -ENODATA;
+> > diff --git a/drivers/clk/clk-divider.c b/drivers/clk/clk-divider.c
+> > index f68216c65d3df..74ae203e5ff8a 100644
+> > --- a/drivers/clk/clk-divider.c
+> > +++ b/drivers/clk/clk-divider.c
+> > @@ -143,6 +143,9 @@ unsigned long divider_recalc_rate(struct clk_hw *hw, unsigned long parent_rate,
+> >  
+> >  	div = _get_div(table, val, flags, width);
+> >  	if (!div) {
+> > +		if (flags & CLK_DIVIDER_INVALID_ZERO)
+> > +			return 0;
+> > +
+> >  		WARN(!(flags & CLK_DIVIDER_ALLOW_ZERO),
+> >  			"%s: Zero divisor and CLK_DIVIDER_ALLOW_ZERO not set\n",
+> >  			clk_hw_get_name(hw));
+> > @@ -380,6 +383,8 @@ int divider_ro_determine_rate(struct clk_hw *hw, struct clk_rate_request *req,
+> >  	int div;
+> >  
+> >  	div = _get_div(table, val, flags, width);
+> > +	if (!div)
+> > +		return -EINVAL;
+> 
+> [Severity: Medium]
+> Does returning -EINVAL here unconditionally break read-only dividers where
+> a zero divisor is a valid divide-by-one bypass (such as those using
+> CLK_DIVIDER_ONE_BASED | CLK_DIVIDER_ALLOW_ZERO, like DEFINE_SG2044_DIV_RO
+> in drivers/clk/sophgo/clk-sg2044.c)?
 
-The correct error would be EINVAL and what you are doing is incorrect
+Looks like a pre-existing issue (that needs fixing).
 
-CCF determine rate is a best effort operation so you don't error out
-on this. Simply compute the multiplication resquested and round it
-to the best the PLL can acheive according the tables, values, frac
-and boundary.
+It would have either ask the parent to round to zero is CLK_SET_PARENT_RATE is set
+or divided by zero. Probably need to check for ALLOW_ZERO is _get_div()
 
 -- 
 Jerome
