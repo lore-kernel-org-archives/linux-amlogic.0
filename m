@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 830D5606A335
-	for <linux-amlogic@archiver.kernel.org>; Thu,  3 Dec 2026 20:51:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E31F606A322
+	for <linux-amlogic@archiver.kernel.org>; Thu,  3 Dec 2026 20:51:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=W613JBPq;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=DFptfG3f
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=pBM05BlS;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=aUHSs8aV
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
 	Content-Transfer-Encoding:Reply-To:List-Subscribe:List-Help:List-Post:
@@ -14,76 +14,75 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	From:MIME-Version:Date:Message-ID:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=62UJfwnH21DNjybIT/n1tewI3O3xR2lqJlfUQk/cTdI=; b=W613JBPqvHdFKQadj02DQSRb0M
-	U8ZFM+Jn20zIGcOIQSYnIWWfEGpaAhrHodjZMP+ZeCbWNqNM4jDX0bE+xIHvZd7eYXG3LCLfg3DdC
-	HVrnroBqcdZ2u8VFA9l3MBGTSaW8jOH8eBncsZF5Vg8fF9zEXAfUdxean5+uXTLgOKQkxm+MuNR9T
-	NtlKZnjJabElx+3ppSeECU8R3WNCfuaX3veGAtFCZlzdok8hP34z1nyBIml/YfgQSFGr7gO/DMAuf
-	mEjwDwocGb0lrPCSo/1PgzjfyNqP7jHZwrRYFdfs9yjXr45nq5tsTGpm6ph+79ad4IKQkoMaHbDte
-	yVsHhmYw==;
+	bh=dtNMHTj5J3NpP23L/rPmC/cZgq1aqNQnY/TP3cD3sCA=; b=pBM05BlSOia6Swzh39sEIv4u2B
+	wv7udJ/HBNjGZysVuDy2188jxeZeDKijdum+mwuIxIedIdnxBS+MFZc5+tSSSxM1T/zgcd3W3R/Oh
+	7TGRC+b+ejpyymbSXqaXr0+7e0GHxKMEyufdwuk3+W3ivwhSoscIzCTNXB+6IE2FY2qmfK2PvEcSZ
+	cs8Rx3Iq1EEeKtH+Cuu0X81v91Eh9k6AS9ZS+89cFBhynLlgxoMuDpqLO5BVZVoaxJI/Tzzjonzk8
+	Oh+cpnoNLlAhZDep33ei9DQd5YFtJWQF90ClULS3JjJLGeV8BiT5szQt5EWC9m40pmsZNntTe4G5H
+	t8Pku6Gg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZCYj-0000000Fp3r-1xbm;
-	Thu, 03 Dec 2026 19:33:43 +0000
-Received: from mail-wr1-x42a.google.com ([2a00:1450:4864:20::42a])
+	id 1xZCZu-0000000FpUV-0i0z;
+	Thu, 03 Dec 2026 19:34:50 +0000
+Received: from mail-wm1-x335.google.com ([2a00:1450:4864:20::335])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZCYe-0000000Fp1N-0DoL
+	id 1xZCZr-0000000FpTP-3bA8
 	for linux-amlogic@lists.infradead.org;
-	Thu, 03 Dec 2026 19:33:35 +0000
-Received: by mail-wr1-x42a.google.com with SMTP id ffacd0b85a97d-4c4b8e58cfeso151014f8f.3
-        for <linux-amlogic@lists.infradead.org>; Thu, 03 Dec 2026 11:33:31 -0800 (PST)
+	Thu, 03 Dec 2026 19:34:49 +0000
+Received: by mail-wm1-x335.google.com with SMTP id 5b1f17b1804b1-4a9a8d6cea8so1721375e9.1
+        for <linux-amlogic@lists.infradead.org>; Thu, 03 Dec 2026 11:34:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796326410; x=1796931210; darn=lists.infradead.org;
+        d=linaro.org; s=google; t=1796326486; x=1796931286; darn=lists.infradead.org;
         h=content-transfer-encoding:content-type:in-reply-to:organization
          :autocrypt:content-language:references:cc:to:subject:reply-to:from
          :user-agent:mime-version:date:message-id:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=4n49K1U3TFJPrE4vrh2twLhBtj7Fg1cB4NCLWrpNVgU=;
-        b=DFptfG3fkcacFYjYpIkfhBEv1PSYO26+HiPhqxYEMQD9nTzpFGMXQoGmRHEbkTplxH
-         ut9Nxu3kdPtIEMQcWB2I+35GpSyLCqqJCS/FMk+SQhCgeS3IcBCa51R7kyUCXmtIVl1c
-         MFfAjZMWPstnNRLVHnSoeMjlJKzN/uLoeSjdM5fIvS4C0hXGL9FoxEYMgMTZmdHclSvT
-         ubkajv2qsJ8iiYN4utqawvsdYST/qA8AKlidORa7zj9a4gztdbb7IHmfM/eKqNlNWwue
-         bG52fvGOaRCZSRlKGqQ1oBM9TgLmKrBKH10VjugWG56aeyqAwxMc+c6wG6fvvrEqjTZ0
-         wyUQ==
+        bh=ri2lLzJNp+lH32hnFjshZks7IFRuGgy8uQ+fISlqQSM=;
+        b=aUHSs8aVDasm2vLkK6PtwtH/1KBJ4aazbcy7lNUPFp+EKUUhaSp/9k+03gKl+9N4cw
+         u9h7eh+ODfnlxpiEHOIKxOyUrxTVU/FHrElOl+g5oU/YBKiN3SD1ue7WeaQ7Tu+82Cno
+         a17Q3oCo4142DF80LgGhaAE9FBaApRvofepFw2dCn6eKmK8YAFMCunxZvPtvMwk6leKp
+         LMnEcVzzWH3HznTwHfuxK27cyyI1Rm0AUUdArBwFgyTktgPT/WPw/WbPvoXaq5Vff2of
+         N1ohWd1EBZg6NDkrLqjPztw0xvfbksrrPxMeq00y4Iw/6zUt/CH0UalKaOxv6hH1k0K+
+         J+Rw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796326410; x=1796931210;
+        d=1e100.net; s=20260707; t=1796326486; x=1796931286;
         h=content-transfer-encoding:content-type:in-reply-to:organization
          :autocrypt:content-language:references:cc:to:subject:reply-to:from
          :user-agent:mime-version:date:message-id:x-gm-gg:x-gm-message-state
          :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=4n49K1U3TFJPrE4vrh2twLhBtj7Fg1cB4NCLWrpNVgU=;
-        b=UwvJ54wS3G+5r4pl3IBjts0cuN3mhwKUIefELM3fsmHGhT9iU17TOgC9l+WlwrDHYQ
-         9WNCYRuZqzwvvl2Xas+OmjAhVK5AfAnSZgMDoFMg45bSjq/IHbWhlpnM6zQNXZI0ms5I
-         qfn8EfaD6eFXU326pwg6vbxyRp4HR40sHaWa9UUuJnnTRzfZPQwIrGS6hYhcpECS6v/q
-         TCYZQchEyLP3irmIUMtN8MvaAtnmHpN/UGBTeMy9YYyuW3Dwzrftk6QlFsdWUWBTLRGh
-         bHx9zumvFExyGFmXX9jt+i8yN7OzcAu+pQq6z47p3IL2mOdfopueH2wDKzQjgFUWVQhZ
-         srTA==
-X-Forwarded-Encrypted: i=1; AL+hErEO/NbkPBPBfdeHcRw7WCLGbRxFn3zrL1UHuZKjpn2/Jw1TgFTkUopwGk0r+OKGSCAd11HYg65IP+0yDRVY@lists.infradead.org
-X-Gm-Message-State: APuU4Z9rQKPJoI4Ly2XETjVw6XuzMa8xcuP77DpeTv6DnwSSXbFYC+Tt
-	ACUJl/4U+RDJUFp0fWzO5NZnvv0KHTwHMzeMCyiqNLb538mWRAkp3w5ZefdIJpXCuQk=
-X-Gm-Gg: AZFdTZck0z2ShqQ61eCuNCSt7Cp0t+fp+TPeelaNBmmZ8vELuVdhCFWZBOODUe/w7+T
-	rl21XpoJpuqK0pxr3hJYfgZZn6L3LDpaZ0fWwIuxRr45TovrFDB7RHmQcx0nbQG5sUNZCSkgbU4
-	EwEgoM7citiLWJzNl4ozojROsxvVN0Z4WiSJWpSLGgrXxQ8xZT9nwRkjFzjuwzPAhRKZMXOsUnJ
-	RbJ3EY5fBhGRaTIR2PyOYdUxg72duHZGW17brHHBqKVdX+blLED4cLUvVhTRNf8XhbovcEex3kB
-	rWl0o+hspxt6gP4SFutl18wZbbNWJ+VrCleSLG/WY2ZkMk93HS9XY6fYXLZK9weuWj2zRXV2nm3
-	grvBT6k3t9xazjtAzcZ+Wwgk5h6uFJN2UU08QxsgRhg1U3nV4LtKWxeDh1DaTT4FkWlHV8H2yx2
-	jjsg+1goSU+snMGhKgvaUhYVMRFuhn7/RN2qpT2qWhxboux++BXYPAIODjBnD8PFsdH/whwBlcT
-	aafTwPezdjiJP2xEgNJAOTOr6pjyI4EmC0eQ2DwaoCGW+xXeH83sLIz2Umnh8riR/CX4CkV/kBq
-	2bgdV/KFI8yJpe9KQgrnp3nMoJfaqSeTi0PHD9Z3jiPthYI07VEMqyEPuVH38rxjPZL+8E2tZHH
-	5MDeSsJOP
-X-Received: by 2002:a05:6000:29d3:b0:4a5:4367:dc84 with SMTP id ffacd0b85a97d-4abb400bcd6mr57837814f8f.18.1796326409781;
-        Thu, 03 Dec 2026 11:33:29 -0800 (PST)
+        bh=ri2lLzJNp+lH32hnFjshZks7IFRuGgy8uQ+fISlqQSM=;
+        b=iOzt/S79RjhJSJxftOGRqOi9VrTe2TvnrLWOPa9oJ6702ZUnptsl7zZj6A8OoO5n9c
+         GVBiWTXNXEEOerABJCsmf4tMXObD+IIQrMRRriBPNTZr3R2zTOTPfRxZswl3nrsH984s
+         cmGStnXtNX0MSw0KtFBkBa8V3HgBNvPC6a8lsGAQMTkt1+dqYTOQ9/rNzw1D7J6GwFXB
+         SBr1+EnvxInRXt4i4E+Dl7Zy1ERNGYLUA4xL8+7FQrflp1KxDQ8ZhjVfC2SIKKom0ILF
+         mdvoWMaUSH4k+1C2fbOg50WZYn7wTlURLyU2sxkPSpjJLcbp67SUclJfuS31t8VC9L1B
+         8Wmg==
+X-Forwarded-Encrypted: i=1; AL+hErESgguke4VdATB0YfS2hm0NJWhQqHRkMjCAvZrLL6FZzdJu5K/c7pUI/p2zCBg3x+1pRLzBZVT3jn4Wda3r@lists.infradead.org
+X-Gm-Message-State: APuU4Z/kXuxW9y5RB4ukiGtauK8e+13zK9LaoFVWOMU8ZChcLynss9CV
+	WiqOD5cnH+zsBOFGc1Tncg5ZQ8dbZ/f+CbV2Z1mYjXxi2XOXE/tirmk+pP1g/hyEsXA=
+X-Gm-Gg: AZFdTZdRrXmYiPuzZxc2uoMhqcDHVhJyKwksASsJXfNHemSG8iTli5YMJfa/Y4HyLCI
+	hM7+kqh8I1WXSr7ldujwRnl5JPObJxIEanwbikGnFQUK7wnFR+7TM13/4M0nabJsFaycawdosqJ
+	WAgdIfyQzQO8W+E/sFVIkQIWYQfa4xSyg0Voebpo33qCYrUMuTpghbWJvGfRGVo0u7K/Yzh8BhM
+	lGYdEDNedMUMsjkV2hG4W416QREjevOqeH0udg3tVnzGJ8TqNYFmUwrdlm2uPmT/YbK0q4baK5T
+	0AqI+DLoR38GxvveArWKjLkfmt8SKm4eP8RgA8l6iN6DHh/W0lywHWiRI5i1++YOMjD3RM4aNIo
+	3RZuTGVQ6NSzKKalehIGAmHo+x8OjlbiY0VqW/p1lcnLeK6jvE8ydsYdzSbZqOgObBWxd2vcnaG
+	bp07gib8DghuE59kJO6gJ2Wq9Do11maJp4BJa8NBZhIEiTvNDbE7wwWx16S/f1OV69dw0GjQSdK
+	p/wOgqfzRYI6F5SN2oEyIla07QN9N93jZzgiWiNXboLKF5yn4NyVxtW48X6iR7QaVD8eyOAzTq6
+	GxTvSgMLl9Q8ZrU7MK6BeM63gyY03hmCTWHE9gOkZ/Dzd5ButaFMnVly62Hgdy+gZ0sZmcGGRQs
+	tiP6TZZ/vBZxNLgjsJpuEWeBue1CP+A==
+X-Received: by 2002:a05:600c:8b31:b0:4bb:b796:66f5 with SMTP id 5b1f17b1804b1-4bbe1972225mr55823825e9.6.1796326485728;
+        Thu, 03 Dec 2026 11:34:45 -0800 (PST)
 Received: from ?IPV6:2a01:e0a:106d:1080:7de3:fcb2:e184:4e7b? ([2a01:e0a:106d:1080:7de3:fcb2:e184:4e7b])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1737db151sm892299f8f.34.2026.12.03.11.33.29
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe00792dasm100538565e9.5.2026.12.03.11.34.44
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 03 Dec 2026 11:33:29 -0800 (PST)
-Message-ID: <605cc69b-52e3-42be-8182-20347728ad0f@linaro.org>
-Date: Thu, 3 Dec 2026 20:33:28 +0100
+        Thu, 03 Dec 2026 11:34:45 -0800 (PST)
+Message-ID: <7de598cb-212e-42e8-bc48-f166ecf1b7cb@linaro.org>
+Date: Thu, 3 Dec 2026 20:34:44 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
 From: Neil Armstrong <neil.armstrong@linaro.org>
-Subject: Re: [PATCH v2 7/9] drm/meson: serialize OSD state updates with the
- IRQ
+Subject: Re: [PATCH v2 9/9] drm/meson: add a linear RGB overlay on G12A OSD2
 To: Guillaume La Roque <glaroque@baylibre.com>,
  Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
  Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
@@ -93,7 +92,7 @@ To: Guillaume La Roque <glaroque@baylibre.com>,
 Cc: dri-devel@lists.freedesktop.org, linux-amlogic@lists.infradead.org,
  linux-arm-kernel@lists.infradead.org, Simona Vetter <simona.vetter@ffwll.ch>
 References: <20261203-meson-g12a-osd2-v2-0-8a4a57d32e20@baylibre.com>
- <20261203-meson-g12a-osd2-v2-7-8a4a57d32e20@baylibre.com>
+ <20261203-meson-g12a-osd2-v2-9-8a4a57d32e20@baylibre.com>
 Content-Language: en-US, fr
 Autocrypt: addr=neil.armstrong@linaro.org; keydata=
  xsBNBE1ZBs8BCAD78xVLsXPwV/2qQx2FaO/7mhWL0Qodw8UcQJnkrWmgTFRobtTWxuRx8WWP
@@ -120,10 +119,10 @@ Autocrypt: addr=neil.armstrong@linaro.org; keydata=
  4zcsPWvwnXgfe5tk680fEKZVwOZKIEuJC3v+/yZpQzDvGYJvbyix0lHnrCzq43WefRHI5XTT
  QbM0WUIBIcGmq38+OgUsMYu4NzLu7uZFAcmp6h8g
 Organization: Linaro
-In-Reply-To: <20261203-meson-g12a-osd2-v2-7-8a4a57d32e20@baylibre.com>
+In-Reply-To: <20261203-meson-g12a-osd2-v2-9-8a4a57d32e20@baylibre.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261203_113334_543717_CCF793FE 
-X-CRM114-Status: GOOD (  16.68  )
+X-CRM114-CacheID: sfid-20261203_113448_132433_363062EC 
+X-CRM114-Status: GOOD (  23.19  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-amlogic@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -147,120 +146,608 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 On 12/3/26 20:21, Guillaume La Roque wrote:
-> Use event_lock when the IRQ consumes the cached OSD state and when atomic
-> flush publishes the commit flags, matching the lock held by plane update.
+> The VD1 overlay cannot scan out the RGB buffers used by the UI. Expose
+> OSD2 above the primary plane on G12A, G12B and SM1 to allow hardware
+> composition of another RGB layer.
 > 
-> Clear the cached enable state under the same lock before disabling the
-> primary hardware. This prevents the IRQ from programming it during
-> teardown and prepares the shared state handling for a second OSD.
+> The RGB-to-YUV CSC expects straight RGB. Enable the alpha divider for
+> premultiplied buffers and use straight alpha at postblend. Limit this
+> plane to linear buffers without scaling or interlace.
 > 
 > Signed-off-by: Guillaume La Roque <glaroque@baylibre.com>
 > ---
->   drivers/gpu/drm/meson/meson_crtc.c  | 13 +++++++++++++
->   drivers/gpu/drm/meson/meson_plane.c |  9 ++++++---
->   2 files changed, 19 insertions(+), 3 deletions(-)
+>   drivers/gpu/drm/meson/meson_crtc.c        |  68 ++++++++++++-
+>   drivers/gpu/drm/meson/meson_drv.c         |  17 +++-
+>   drivers/gpu/drm/meson/meson_drv.h         |   3 +
+>   drivers/gpu/drm/meson/meson_encoder_dsi.c |   2 +
+>   drivers/gpu/drm/meson/meson_plane.c       | 161 ++++++++++++++++++++++--------
+>   drivers/gpu/drm/meson/meson_registers.h   |   5 +
+>   drivers/gpu/drm/meson/meson_viu.c         |  16 +++
+>   7 files changed, 229 insertions(+), 43 deletions(-)
 > 
 > diff --git a/drivers/gpu/drm/meson/meson_crtc.c b/drivers/gpu/drm/meson/meson_crtc.c
-> index 71efaa58c183..70acb034b812 100644
+> index 19412d0d7432..38a813772c79 100644
 > --- a/drivers/gpu/drm/meson/meson_crtc.c
 > +++ b/drivers/gpu/drm/meson/meson_crtc.c
-> @@ -168,13 +168,16 @@ static void meson_g12a_crtc_atomic_disable(struct drm_crtc *crtc,
->   {
->   	struct meson_crtc *meson_crtc = to_meson_crtc(crtc);
->   	struct meson_drm *priv = meson_crtc->priv;
-> +	unsigned long flags;
+> @@ -12,6 +12,7 @@
+>   #include <linux/bitfield.h>
+>   #include <linux/soc/amlogic/meson-canvas.h>
 >   
->   	DRM_DEBUG_DRIVER("\n");
+> +#include <drm/drm_atomic.h>
+>   #include <drm/drm_atomic_helper.h>
+>   #include <drm/drm_device.h>
+>   #include <drm/drm_print.h>
+> @@ -154,6 +155,18 @@ static void meson_crtc_flush_osd(struct meson_drm *priv, unsigned int index)
+>   	u32 blk0_cfg4 = index ? VIU_OSD2_BLK0_CFG_W4 : VIU_OSD1_BLK0_CFG_W4;
+>   	unsigned int i;
 >   
->   	drm_crtc_vblank_off(crtc);
+> +	if (!osd->enabled) {
+> +		writel_bits_relaxed(OSD_ENABLE | OSD_BLK0_ENABLE, 0,
+> +				    priv->io_base + _REG(ctrl_stat));
+> +		if (index) {
+> +			writel_bits_relaxed(OSD_BLEND_POSTBLD_SRC_MASK, 0,
+> +					    priv->io_base + _REG(OSD2_BLEND_SRC_CTRL));
+> +			writel_bits_relaxed(VIU_OSD_BLEND_DIN_EN(8), 0,
+> +					    priv->io_base + _REG(VIU_OSD_BLEND_CTRL));
+> +		}
+> +		return;
+> +	}
+> +
+>   	writel_relaxed(osd->ctrl_stat, priv->io_base + _REG(ctrl_stat));
+>   	writel_relaxed(osd->ctrl_stat2, priv->io_base + _REG(ctrl_stat2));
+>   	for (i = 0; i < 4; i++)
+> @@ -161,6 +174,44 @@ static void meson_crtc_flush_osd(struct meson_drm *priv, unsigned int index)
+>   			       priv->io_base + _REG(blk0_cfg + i));
 >   
-> +	spin_lock_irqsave(&priv->drm->event_lock, flags);
+>   	writel_relaxed(osd->blk0_cfg[4], priv->io_base + _REG(blk0_cfg4));
+> +
+> +	if (!index)
+> +		return;
+> +
+> +	meson_canvas_config(priv->canvas, priv->canvas_id_osd[index],
+> +			    osd->addr, osd->stride, osd->height,
+> +			    MESON_CANVAS_WRAP_NONE,
+> +			    MESON_CANVAS_BLKMODE_LINEAR, 0);
+> +
+> +	writel_bits_relaxed(OSD_MALI_ALPHA_DIV_EN,
+> +			    osd->alpha_div ? OSD_MALI_ALPHA_DIV_EN : 0,
+> +			    priv->io_base + _REG(VIU_OSD2_MALI_UNPACK_CTRL));
+> +	writel_relaxed(osd->blk0_cfg[3],
+> +		       priv->io_base + _REG(VIU_OSD_BLEND_DIN3_SCOPE_H));
+> +	writel_relaxed(osd->blk0_cfg[4],
+> +		       priv->io_base + _REG(VIU_OSD_BLEND_DIN3_SCOPE_V));
+> +	/*
+> +	 * DIN0 and DIN3 feed DOUT0 and DOUT1 directly. The BLEND1-to-BLEND2
+> +	 * route stays configured but is outside both bypass paths. DIN3 and
+> +	 * VPP scopes stay in CRTC coordinates; BLEND1_SIZE is the clipped
+> +	 * OSD2 raster size without the CRTC offset.
+> +	 */
+> +	writel_relaxed(osd->blend_size,
+> +		       priv->io_base + _REG(VIU_OSD_BLEND_BLEND1_SIZE));
+> +	writel_relaxed((osd->blk0_cfg[3] << 16) | (osd->blk0_cfg[3] >> 16),
+> +		       priv->io_base + _REG(VPP_OSD2_BLD_H_SCOPE));
+> +	writel_relaxed((osd->blk0_cfg[4] << 16) | (osd->blk0_cfg[4] >> 16),
+> +		       priv->io_base + _REG(VPP_OSD2_BLD_V_SCOPE));
+> +	writel_bits_relaxed(VIU_OSD_BLEND_REORDER(3, 0xf) |
+> +			    VIU_OSD_BLEND_DIN_EN(8),
+> +			    VIU_OSD_BLEND_REORDER(3, 2) |
+> +			    VIU_OSD_BLEND_DIN_EN(8),
+> +			    priv->io_base + _REG(VIU_OSD_BLEND_CTRL));
+> +	/* DIN3 bypasses the OSD blender, so VPP receives straight alpha. */
+> +	writel_bits_relaxed(OSD_BLEND_POSTBLD_SRC_MASK |
+> +			    OSD_BLEND_POSTBLD_PREMULT_EN,
+> +			    OSD_BLEND_POSTBLD_SRC_OSD2,
+> +			    priv->io_base + _REG(OSD2_BLEND_SRC_CTRL));
+>   }
+>   
+>   static void meson_g12a_crtc_atomic_disable(struct drm_crtc *crtc,
+> @@ -177,6 +228,9 @@ static void meson_g12a_crtc_atomic_disable(struct drm_crtc *crtc,
+>   	spin_lock_irqsave(&priv->drm->event_lock, flags);
 >   	priv->viu.osd[0].enabled = false;
 >   	priv->viu.osd[0].commit = false;
-> +	spin_unlock_irqrestore(&priv->drm->event_lock, flags);
+> +	priv->viu.osd[1].enabled = false;
+> +	priv->viu.osd[1].commit = false;
+> +	meson_crtc_flush_osd(priv, 1);
+>   	spin_unlock_irqrestore(&priv->drm->event_lock, flags);
+>   
+>   	priv->viu.vd1_enabled = false;
+> @@ -205,6 +259,8 @@ static void meson_crtc_atomic_disable(struct drm_crtc *crtc,
+>   	spin_lock_irqsave(&priv->drm->event_lock, flags);
+>   	priv->viu.osd[0].enabled = false;
+>   	priv->viu.osd[0].commit = false;
+> +	priv->viu.osd[1].enabled = false;
+> +	priv->viu.osd[1].commit = false;
 >   
 >   	priv->viu.vd1_enabled = false;
 >   	priv->viu.vd1_commit = false;
-> @@ -193,11 +196,13 @@ static void meson_crtc_atomic_disable(struct drm_crtc *crtc,
->   {
->   	struct meson_crtc *meson_crtc = to_meson_crtc(crtc);
->   	struct meson_drm *priv = meson_crtc->priv;
-> +	unsigned long flags;
+> @@ -249,6 +305,9 @@ static void meson_crtc_atomic_flush(struct drm_crtc *crtc,
 >   
->   	DRM_DEBUG_DRIVER("\n");
->   
->   	drm_crtc_vblank_off(crtc);
->   
-> +	spin_lock_irqsave(&priv->drm->event_lock, flags);
->   	priv->viu.osd[0].enabled = false;
->   	priv->viu.osd[0].commit = false;
->   
-> @@ -208,6 +213,7 @@ static void meson_crtc_atomic_disable(struct drm_crtc *crtc,
->   	writel_bits_relaxed(VPP_OSD1_POSTBLEND | VPP_VD1_POSTBLEND |
->   			    VPP_VD1_PREBLEND | VPP_POSTBLEND_ENABLE, 0,
->   			    priv->io_base + _REG(VPP_MISC));
-> +	spin_unlock_irqrestore(&priv->drm->event_lock, flags);
->   
->   	if (crtc->state->event && !crtc->state->active) {
->   		spin_lock_irq(&crtc->dev->event_lock);
-> @@ -239,9 +245,12 @@ static void meson_crtc_atomic_flush(struct drm_crtc *crtc,
->   {
->   	struct meson_crtc *meson_crtc = to_meson_crtc(crtc);
->   	struct meson_drm *priv = meson_crtc->priv;
-> +	unsigned long flags;
->   
-> +	spin_lock_irqsave(&priv->drm->event_lock, flags);
+>   	spin_lock_irqsave(&priv->drm->event_lock, flags);
 >   	priv->viu.osd[0].commit = true;
+> +	if (priv->osd2_plane &&
+> +	    drm_atomic_get_new_plane_state(state, priv->osd2_plane))
+> +		priv->viu.osd[1].commit = true;
 >   	priv->viu.vd1_commit = true;
-> +	spin_unlock_irqrestore(&priv->drm->event_lock, flags);
+>   	spin_unlock_irqrestore(&priv->drm->event_lock, flags);
 >   }
+> @@ -304,7 +363,8 @@ static void meson_g12a_crtc_enable_osd1(struct meson_drm *priv)
+>   	writel_relaxed(priv->viu.osd[0].blend_size,
+>   		       priv->io_base +
+>   		       _REG(VIU_OSD_BLEND_BLEND0_SIZE));
+> -	writel_relaxed(priv->viu.osd[0].blend_size,
+> +	writel_relaxed(priv->viu.osd[1].enabled ? priv->viu.osd[1].blend_size :
+> +		       priv->viu.osd[0].blend_size,
+>   		       priv->io_base +
+>   		       _REG(VIU_OSD_BLEND_BLEND1_SIZE));
+>   	writel_bits_relaxed(3 << 8, 3 << 8,
+> @@ -344,6 +404,12 @@ void meson_crtc_irq(struct meson_drm *priv)
 >   
->   static const struct drm_crtc_helper_funcs meson_crtc_helper_funcs = {
-> @@ -333,6 +342,8 @@ void meson_crtc_irq(struct meson_drm *priv)
->   	struct meson_crtc *meson_crtc = to_meson_crtc(priv->crtc);
->   	unsigned long flags;
+>   	spin_lock_irqsave(&priv->drm->event_lock, flags);
 >   
-> +	spin_lock_irqsave(&priv->drm->event_lock, flags);
+> +	if (meson_vpu_is_compatible(priv, VPU_COMPATIBLE_G12A) &&
+> +	    priv->viu.osd[1].commit) {
+> +		meson_crtc_flush_osd(priv, 1);
+> +		priv->viu.osd[1].commit = false;
+> +	}
 > +
 >   	/* Update the OSD registers */
 >   	if (priv->viu.osd[0].enabled && priv->viu.osd[0].commit) {
 >   		meson_crtc_flush_osd(priv, 0);
-> @@ -393,6 +404,8 @@ void meson_crtc_irq(struct meson_drm *priv)
->   		priv->viu.osd[0].commit = false;
->   	}
+> diff --git a/drivers/gpu/drm/meson/meson_drv.c b/drivers/gpu/drm/meson/meson_drv.c
+> index 1a3215bf239c..ab4d8420bbaf 100644
+> --- a/drivers/gpu/drm/meson/meson_drv.c
+> +++ b/drivers/gpu/drm/meson/meson_drv.c
+> @@ -250,9 +250,14 @@ static int meson_drv_bind_master(struct device *dev, bool has_components)
+>   	ret = meson_canvas_alloc(priv->canvas, &priv->canvas_id_osd[0]);
+>   	if (ret)
+>   		goto free_drm;
+> +	if (meson_vpu_is_compatible(priv, VPU_COMPATIBLE_G12A)) {
+> +		ret = meson_canvas_alloc(priv->canvas, &priv->canvas_id_osd[1]);
+> +		if (ret)
+> +			goto free_canvas_osd1;
+> +	}
+>   	ret = meson_canvas_alloc(priv->canvas, &priv->canvas_id_vd1_0);
+>   	if (ret)
+> -		goto free_canvas_osd1;
+> +		goto free_canvas_osd2;
+>   	ret = meson_canvas_alloc(priv->canvas, &priv->canvas_id_vd1_1);
+>   	if (ret)
+>   		goto free_canvas_vd1_0;
+> @@ -335,6 +340,11 @@ static int meson_drv_bind_master(struct device *dev, bool has_components)
+>   	ret = meson_overlay_create(priv);
+>   	if (ret)
+>   		goto exit_afbcd;
+> +	if (meson_vpu_is_compatible(priv, VPU_COMPATIBLE_G12A)) {
+> +		ret = meson_plane_create(priv, 1);
+> +		if (ret)
+> +			goto exit_afbcd;
+> +	}
 >   
-> +	spin_unlock_irqrestore(&priv->drm->event_lock, flags);
-> +
->   	/* Update the VD1 registers */
->   	if (priv->viu.vd1_enabled && priv->viu.vd1_commit) {
+>   	ret = meson_crtc_create(priv);
+>   	if (ret)
+> @@ -369,6 +379,9 @@ static int meson_drv_bind_master(struct device *dev, bool has_components)
+>   	meson_canvas_free(priv->canvas, priv->canvas_id_vd1_1);
+>   free_canvas_vd1_0:
+>   	meson_canvas_free(priv->canvas, priv->canvas_id_vd1_0);
+> +free_canvas_osd2:
+> +	if (meson_vpu_is_compatible(priv, VPU_COMPATIBLE_G12A))
+> +		meson_canvas_free(priv->canvas, priv->canvas_id_osd[1]);
+>   free_canvas_osd1:
+>   	meson_canvas_free(priv->canvas, priv->canvas_id_osd[0]);
+>   free_drm:
+> @@ -396,6 +409,8 @@ static void meson_drv_unbind(struct device *dev)
 >   
-> diff --git a/drivers/gpu/drm/meson/meson_plane.c b/drivers/gpu/drm/meson/meson_plane.c
-> index 4d8580263d36..ea198582ebbc 100644
-> --- a/drivers/gpu/drm/meson/meson_plane.c
-> +++ b/drivers/gpu/drm/meson/meson_plane.c
-> @@ -413,6 +413,12 @@ static void meson_plane_atomic_disable(struct drm_plane *plane,
->   {
->   	struct meson_plane *meson_plane = to_meson_plane(plane);
->   	struct meson_drm *priv = meson_plane->priv;
-> +	unsigned long flags;
-> +
-> +	spin_lock_irqsave(&priv->drm->event_lock, flags);
-> +	meson_plane->enabled = false;
-> +	priv->viu.osd[meson_plane->index].enabled = false;
-> +	spin_unlock_irqrestore(&priv->drm->event_lock, flags);
+>   	if (priv->canvas) {
+>   		meson_canvas_free(priv->canvas, priv->canvas_id_osd[0]);
+> +		if (meson_vpu_is_compatible(priv, VPU_COMPATIBLE_G12A))
+> +			meson_canvas_free(priv->canvas, priv->canvas_id_osd[1]);
+>   		meson_canvas_free(priv->canvas, priv->canvas_id_vd1_0);
+>   		meson_canvas_free(priv->canvas, priv->canvas_id_vd1_1);
+>   		meson_canvas_free(priv->canvas, priv->canvas_id_vd1_2);
+> diff --git a/drivers/gpu/drm/meson/meson_drv.h b/drivers/gpu/drm/meson/meson_drv.h
+> index 77a5c5e792e9..0f2dcf9755b2 100644
+> --- a/drivers/gpu/drm/meson/meson_drv.h
+> +++ b/drivers/gpu/drm/meson/meson_drv.h
+> @@ -44,6 +44,7 @@ struct meson_drm_soc_limits {
+>    * struct meson_osd_state - RGB plane registers applied at vblank
+>    * @enabled: Whether the plane is visible
+>    * @commit: Whether the register cache is ready to be applied
+> + * @alpha_div: Convert premultiplied RGB to straight RGB before the CSC
+>    * @ctrl_stat: OSD control and global alpha
+>    * @ctrl_stat2: Pixel alpha replacement control
+>    * @blk0_cfg: Format and source/destination rectangles
+> @@ -56,6 +57,7 @@ struct meson_drm_soc_limits {
+>   struct meson_osd_state {
+>   	bool enabled;
+>   	bool commit;
+> +	bool alpha_div;
+>   	u32 ctrl_stat;
+>   	u32 ctrl_stat2;
+>   	u32 blk0_cfg[5];
+> @@ -82,6 +84,7 @@ struct meson_drm {
+>   	struct drm_device *drm;
+>   	struct drm_crtc *crtc;
+>   	struct drm_plane *primary_plane;
+> +	struct drm_plane *osd2_plane;
+>   	struct drm_plane *overlay_plane;
+>   	void *encoders[MESON_ENC_LAST];
 >   
->   	if (priv->afbcd.ops) {
->   		priv->afbcd.ops->reset(priv);
-> @@ -426,9 +432,6 @@ static void meson_plane_atomic_disable(struct drm_plane *plane,
->   	else
->   		writel_bits_relaxed(VPP_OSD1_POSTBLEND, 0,
->   				    priv->io_base + _REG(VPP_MISC));
-> -
-> -	meson_plane->enabled = false;
-> -	priv->viu.osd[meson_plane->index].enabled = false;
+> diff --git a/drivers/gpu/drm/meson/meson_encoder_dsi.c b/drivers/gpu/drm/meson/meson_encoder_dsi.c
+> index 912cd676bbe2..e61a2248504b 100644
+> --- a/drivers/gpu/drm/meson/meson_encoder_dsi.c
+> +++ b/drivers/gpu/drm/meson/meson_encoder_dsi.c
+> @@ -74,6 +74,7 @@ static void meson_encoder_dsi_atomic_enable(struct drm_bridge *bridge,
+>   	writel_relaxed(0, priv->io_base + _REG(ENCL_TST_EN));
+>   
+>   	writel_bits_relaxed(BIT(0), 0, priv->io_base + _REG(VPP_WRAP_OSD1_MATRIX_EN_CTRL));
+> +	writel_bits_relaxed(BIT(0), 0, priv->io_base + _REG(VPP_WRAP_OSD2_MATRIX_EN_CTRL));
+>   
+>   	writel_relaxed(1, priv->io_base + _REG(ENCL_VIDEO_EN));
+>   }
+> @@ -88,6 +89,7 @@ static void meson_encoder_dsi_atomic_disable(struct drm_bridge *bridge,
+>   	writel_relaxed(0, priv->io_base + _REG(ENCL_VIDEO_EN));
+>   
+>   	writel_bits_relaxed(BIT(0), BIT(0), priv->io_base + _REG(VPP_WRAP_OSD1_MATRIX_EN_CTRL));
+> +	writel_bits_relaxed(BIT(0), BIT(0), priv->io_base + _REG(VPP_WRAP_OSD2_MATRIX_EN_CTRL));
 >   }
 >   
->   static const struct drm_plane_helper_funcs meson_plane_helper_funcs = {
+>   static const struct drm_bridge_funcs meson_encoder_dsi_bridge_funcs = {
+> diff --git a/drivers/gpu/drm/meson/meson_plane.c b/drivers/gpu/drm/meson/meson_plane.c
+> index ea198582ebbc..cf45a33ea5f9 100644
+> --- a/drivers/gpu/drm/meson/meson_plane.c
+> +++ b/drivers/gpu/drm/meson/meson_plane.c
+> @@ -10,6 +10,7 @@
+>    */
+>   
+>   #include <linux/bitfield.h>
+> +#include <linux/sizes.h>
+>   
+>   #include <drm/drm_atomic.h>
+>   #include <drm/drm_atomic_helper.h>
+> @@ -78,7 +79,11 @@ static int meson_plane_atomic_check(struct drm_plane *plane,
+>   {
+>   	struct drm_plane_state *new_plane_state = drm_atomic_get_new_plane_state(state,
+>   										 plane);
+> +	struct meson_plane *meson_plane = to_meson_plane(plane);
+> +	struct drm_framebuffer *fb = new_plane_state->fb;
+> +	struct drm_gem_dma_object *gem;
+>   	struct drm_crtc_state *crtc_state;
+> +	int ret;
+>   
+>   	if (!new_plane_state->crtc)
+>   		return 0;
+> @@ -88,16 +93,33 @@ static int meson_plane_atomic_check(struct drm_plane *plane,
+>   	if (IS_ERR(crtc_state))
+>   		return PTR_ERR(crtc_state);
+>   
+> -	/*
+> -	 * Only allow :
+> -	 * - Upscaling up to 5x, vertical and horizontal
+> -	 * - Final coordinates must match crtc size
+> -	 */
+> -	return drm_atomic_helper_check_plane_state(new_plane_state,
+> -						   crtc_state,
+> -						   FRAC_16_16(1, 5),
+> -						   DRM_PLANE_NO_SCALING,
+> -						   false, true);
+> +	if (meson_plane->index &&
+> +	    crtc_state->adjusted_mode.flags & DRM_MODE_FLAG_INTERLACE)
+> +		return -EINVAL;
+> +
+> +	/* OSD1 can upscale up to 5x; OSD2 is positioned without scaling. */
+> +	ret = drm_atomic_helper_check_plane_state(new_plane_state, crtc_state,
+> +						  meson_plane->index ?
+> +						  DRM_PLANE_NO_SCALING : FRAC_16_16(1, 5),
+> +						  DRM_PLANE_NO_SCALING,
+> +						  meson_plane->index != 0, true);
+> +	if (ret || !meson_plane->index || !new_plane_state->visible)
+> +		return ret;
+> +
+> +	if ((new_plane_state->src.x1 | new_plane_state->src.y1 |
+> +	     new_plane_state->src.x2 | new_plane_state->src.y2) & 0xffff)
+> +		return -EINVAL;
+> +
+> +	/* The canvas stride is a 12-bit field in units of eight bytes. */
+> +	if (fb->pitches[0] >= SZ_32K)
+> +		return -EINVAL;
+> +
+> +	gem = drm_fb_dma_get_gem_obj(fb, 0);
+> +	if (!IS_ALIGNED(gem->dma_addr + fb->offsets[0], 8) ||
+> +	    !IS_ALIGNED(fb->pitches[0], 8))
+> +		return -EINVAL;
+> +
+> +	return 0;
+>   }
+>   
+>   #define MESON_MOD_AFBC_VALID_BITS (AFBC_FORMAT_MOD_BLOCK_SIZE_16x16 |	\
+> @@ -257,6 +279,7 @@ static void meson_plane_atomic_update(struct drm_plane *plane,
+>   	unsigned long flags;
+>   	unsigned int index = meson_plane->index;
+>   	struct meson_osd_state *osd = &priv->viu.osd[index];
+> +	bool afbcd = false;
+>   
+>   	/*
+>   	 * Update Coordinates
+> @@ -266,18 +289,27 @@ static void meson_plane_atomic_update(struct drm_plane *plane,
+>   	 */
+>   	spin_lock_irqsave(&priv->drm->event_lock, flags);
+>   
+> -	/* Check if AFBC decoder is required for this buffer */
+> -	if ((meson_vpu_is_compatible(priv, VPU_COMPATIBLE_GXM) ||
+> -	     meson_vpu_is_compatible(priv, VPU_COMPATIBLE_G12A)) &&
+> -	    fb->modifier & DRM_FORMAT_MOD_ARM_AFBC(MESON_MOD_AFBC_VALID_BITS))
+> -		priv->viu.osd1_afbcd = true;
+> -	else
+> -		priv->viu.osd1_afbcd = false;
+> +	if (index && !new_state->visible) {
+> +		osd->enabled = false;
+> +		spin_unlock_irqrestore(&priv->drm->event_lock, flags);
+> +		return;
+> +	}
+>   
+> -	/* Enable OSD and BLK0, set max global alpha */
+> -	osd->ctrl_stat = OSD_ENABLE |
+> -				   (0x100 << OSD_GLOBAL_ALPHA_SHIFT) |
+> -				   OSD_BLK0_ENABLE;
+> +	if (index) {
+> +		dest = new_state->dst;
+> +	} else {
+> +		/* Only OSD1 has an AFBC decoder in this pipeline. */
+> +		if ((meson_vpu_is_compatible(priv, VPU_COMPATIBLE_GXM) ||
+> +		     meson_vpu_is_compatible(priv, VPU_COMPATIBLE_G12A)) &&
+> +		    fb->modifier & DRM_FORMAT_MOD_ARM_AFBC(MESON_MOD_AFBC_VALID_BITS))
+> +			afbcd = true;
+> +		priv->viu.osd1_afbcd = afbcd;
+> +	}
+> +
+> +	/* Enable OSD and BLK0. */
+> +	osd->ctrl_stat = OSD_ENABLE | OSD_BLK0_ENABLE |
+> +		((index ? DIV_ROUND_CLOSEST(new_state->alpha * 256, 0xffff) :
+> +		  0x100) << OSD_GLOBAL_ALPHA_SHIFT);
+>   
+>   	osd->ctrl_stat2 = readl(priv->io_base +
+>   					  _REG(index ? VIU_OSD2_CTRL_STAT2 : VIU_OSD1_CTRL_STAT2));
+> @@ -285,7 +317,7 @@ static void meson_plane_atomic_update(struct drm_plane *plane,
+>   	/* Set up BLK0 to point to the right canvas */
+>   	osd->blk0_cfg[0] = priv->canvas_id_osd[index] << OSD_CANVAS_SEL;
+>   
+> -	if (priv->viu.osd1_afbcd) {
+> +	if (afbcd) {
+>   		if (meson_vpu_is_compatible(priv, VPU_COMPATIBLE_G12A)) {
+>   			/* This is the internal decoding memory address */
+>   			priv->viu.osd1_blk1_cfg4 = MESON_G12A_AFBCD_OUT_ADDR;
+> @@ -309,7 +341,7 @@ static void meson_plane_atomic_update(struct drm_plane *plane,
+>   	if (meson_vpu_is_compatible(priv, VPU_COMPATIBLE_GXBB))
+>   		osd->blk0_cfg[0] |= OSD_OUTPUT_COLOR_RGB;
+>   
+> -	if (priv->viu.osd1_afbcd &&
+> +	if (afbcd &&
+>   	    meson_vpu_is_compatible(priv, VPU_COMPATIBLE_G12A)) {
+>   		osd->blk0_cfg[0] |= OSD_MALI_SRC_EN |
+>   			priv->afbcd.ops->fmt_to_blk_mode(fb->modifier,
+> @@ -350,7 +382,17 @@ static void meson_plane_atomic_update(struct drm_plane *plane,
+>   		break;
+>   	}
+>   
+> -	meson_plane_setup_scaler(priv, new_state, &dest);
+> +	if (index) {
+> +		if (new_state->pixel_blend_mode == DRM_MODE_BLEND_PIXEL_NONE)
+> +			osd->ctrl_stat2 |= OSD_REPLACE_EN;
+> +
+> +		/* The RGB-to-YUV CSC requires straight RGB components. */
+> +		osd->alpha_div = fb->format->has_alpha &&
+> +			new_state->pixel_blend_mode == DRM_MODE_BLEND_PREMULTI;
+> +	}
+> +
+> +	if (!index)
+> +		meson_plane_setup_scaler(priv, new_state, &dest);
+>   
+>   	/*
+>   	 * The format of these registers is (x2 << 16 | x1),
+> @@ -370,8 +412,12 @@ static void meson_plane_atomic_update(struct drm_plane *plane,
+>   		int dst_w = new_state->crtc_w;
+>   		int dst_h = new_state->crtc_h;
+>   
+> -		if (new_state->crtc->mode.flags & DRM_MODE_FLAG_INTERLACE)
+> +		if (index) {
+> +			dst_w = drm_rect_width(&dest);
+> +			dst_h = drm_rect_height(&dest);
+> +		} else if (new_state->crtc->mode.flags & DRM_MODE_FLAG_INTERLACE) {
+>   			dst_h /= 2;
+> +		}
+>   
+>   		osd->blend_size = dst_h << 16 | dst_w;
+>   	}
+> @@ -384,7 +430,7 @@ static void meson_plane_atomic_update(struct drm_plane *plane,
+>   	osd->height = fb->height;
+>   	osd->width = fb->width;
+>   
+> -	if (priv->viu.osd1_afbcd) {
+> +	if (afbcd) {
+>   		priv->afbcd.modifier = fb->modifier;
+>   		priv->afbcd.format = fb->format->format;
+>   
+> @@ -394,7 +440,7 @@ static void meson_plane_atomic_update(struct drm_plane *plane,
+>   				meson_g12a_afbcd_line_stride(priv);
+>   	}
+>   
+> -	if (!meson_plane->enabled) {
+> +	if (!index && !meson_plane->enabled) {
+>   		/* Reset OSD1 before enabling it on GXL+ SoCs */
+>   		if (meson_vpu_is_compatible(priv, VPU_COMPATIBLE_GXM) ||
+>   		    meson_vpu_is_compatible(priv, VPU_COMPATIBLE_GXL))
+> @@ -420,6 +466,9 @@ static void meson_plane_atomic_disable(struct drm_plane *plane,
+>   	priv->viu.osd[meson_plane->index].enabled = false;
+>   	spin_unlock_irqrestore(&priv->drm->event_lock, flags);
+>   
+> +	if (meson_plane->index)
+> +		return;
+> +
+>   	if (priv->afbcd.ops) {
+>   		priv->afbcd.ops->reset(priv);
+>   		priv->afbcd.ops->disable(priv);
+> @@ -453,6 +502,9 @@ static bool meson_plane_format_mod_supported(struct drm_plane *plane,
+>   	if (modifier == DRM_FORMAT_MOD_LINEAR)
+>   		return true;
+>   
+> +	if (meson_plane->index)
+> +		return false;
+> +
+>   	if (!meson_vpu_is_compatible(priv, VPU_COMPATIBLE_GXM) &&
+>   	    !meson_vpu_is_compatible(priv, VPU_COMPATIBLE_G12A))
+>   		return false;
+> @@ -495,6 +547,13 @@ static const uint32_t supported_drm_formats[] = {
+>   	DRM_FORMAT_RGB565,
+>   };
+>   
+> +static const u32 supported_drm_formats_osd2[] = {
+> +	DRM_FORMAT_ARGB8888,
+> +	DRM_FORMAT_ABGR8888,
+> +	DRM_FORMAT_XRGB8888,
+> +	DRM_FORMAT_XBGR8888,
+> +};
+> +
+>   static const uint64_t format_modifiers_afbc_gxm[] = {
+>   	DRM_FORMAT_MOD_ARM_AFBC(AFBC_FORMAT_MOD_BLOCK_SIZE_16x16 |
+>   				AFBC_FORMAT_MOD_SPARSE |
+> @@ -547,7 +606,7 @@ static const uint64_t format_modifiers_default[] = {
+>   /**
+>    * meson_plane_create - Register an RGB plane
+>    * @priv: Meson DRM device
+> - * @index: Zero-based OSD index
+> + * @index: OSD index, 0 for the primary plane or 1 for the G12A overlay
+>    *
+>    * Return: 0 on success or a negative error code.
+>    */
+> @@ -566,17 +625,21 @@ int meson_plane_create(struct meson_drm *priv, unsigned int index)
+>   	meson_plane->index = index;
+>   	plane = &meson_plane->base;
+>   
+> -	if (meson_vpu_is_compatible(priv, VPU_COMPATIBLE_GXM))
+> -		format_modifiers = format_modifiers_afbc_gxm;
+> -	else if (meson_vpu_is_compatible(priv, VPU_COMPATIBLE_G12A))
+> -		format_modifiers = format_modifiers_afbc_g12a;
+> +	if (!index) {
+> +		if (meson_vpu_is_compatible(priv, VPU_COMPATIBLE_GXM))
+> +			format_modifiers = format_modifiers_afbc_gxm;
+> +		else if (meson_vpu_is_compatible(priv, VPU_COMPATIBLE_G12A))
+> +			format_modifiers = format_modifiers_afbc_g12a;
+> +	}
+>   
+>   	ret = drm_universal_plane_init(priv->drm, plane, 0xFF,
+>   					&meson_plane_funcs,
+> -					supported_drm_formats,
+> -					ARRAY_SIZE(supported_drm_formats),
+> +					index ? supported_drm_formats_osd2 : supported_drm_formats,
+> +					index ? ARRAY_SIZE(supported_drm_formats_osd2) :
+> +						ARRAY_SIZE(supported_drm_formats),
+>   					format_modifiers,
+> -					DRM_PLANE_TYPE_PRIMARY, "meson_primary_plane");
+> +					index ? DRM_PLANE_TYPE_OVERLAY : DRM_PLANE_TYPE_PRIMARY,
+> +					index ? "meson_osd2_plane" : "meson_primary_plane");
+>   	if (ret) {
+>   		devm_kfree(priv->drm->dev, meson_plane);
+>   		return ret;
+> @@ -584,14 +647,30 @@ int meson_plane_create(struct meson_drm *priv, unsigned int index)
+>   
+>   	drm_plane_helper_add(plane, &meson_plane_helper_funcs);
+>   
+> -	/* For now, OSD Primary plane is always on the front */
+>   	ret = drm_plane_create_zpos_immutable_property(plane, index + 1);
+> -	if (ret) {
+> -		drm_plane_cleanup(plane);
+> -		return ret;
+> +	if (ret)
+> +		goto cleanup;
+> +
+> +	if (index) {
+> +		ret = drm_plane_create_alpha_property(plane);
+> +		if (ret)
+> +			goto cleanup;
+> +
+> +		ret = drm_plane_create_blend_mode_property(plane,
+> +							   BIT(DRM_MODE_BLEND_PIXEL_NONE) |
+> +							   BIT(DRM_MODE_BLEND_PREMULTI) |
+> +							   BIT(DRM_MODE_BLEND_COVERAGE));
+> +		if (ret)
+> +			goto cleanup;
+> +
+> +		priv->osd2_plane = plane;
+> +	} else {
+> +		priv->primary_plane = plane;
+>   	}
+>   
+> -	priv->primary_plane = plane;
+> -
+>   	return 0;
+> +
+> +cleanup:
+> +	drm_plane_cleanup(plane);
+> +	return ret;
+>   }
+> diff --git a/drivers/gpu/drm/meson/meson_registers.h b/drivers/gpu/drm/meson/meson_registers.h
+> index 3d73d00a1f4c..4b882d628192 100644
+> --- a/drivers/gpu/drm/meson/meson_registers.h
+> +++ b/drivers/gpu/drm/meson/meson_registers.h
+> @@ -238,6 +238,9 @@
+>   #define VIU_OSD2_TEST_RDDATA 0x1a4c
+>   #define VIU_OSD2_PROT_CTRL 0x1a4e
+>   #define VIU_OSD2_MALI_UNPACK_CTRL 0x1abd
+> +#define		OSD_MALI_ALPHA_DIV_EN		BIT(28)
+> +#define		OSD_MALI_ALPHA_DIV_CLK_GATE	GENMASK(27, 26)
+> +#define		OSD_MALI_ALPHA_MAPPING		GENMASK(25, 24)
+>   #define VIU_OSD2_DIMM_CTRL 0x1acf
+>   
+>   #define VIU_OSD3_CTRL_STAT 0x3d80
+> @@ -1896,6 +1899,8 @@
+>   #define		VD_BLEND_POSTBLD_PREMULT_EN     BIT(16)
+>   #define OSD1_BLEND_SRC_CTRL 0x1dfd
+>   #define OSD2_BLEND_SRC_CTRL 0x1dfe
+> +#define		OSD_BLEND_POSTBLD_PREMULT_EN    BIT(16)
+> +#define		OSD_BLEND_POSTBLD_SRC_MASK      GENMASK(11, 8)
+>   #define		OSD_BLEND_POSTBLD_SRC_VD1       (1 << 8)
+>   #define		OSD_BLEND_POSTBLD_SRC_VD2       (2 << 8)
+>   #define		OSD_BLEND_POSTBLD_SRC_OSD1      (3 << 8)
+> diff --git a/drivers/gpu/drm/meson/meson_viu.c b/drivers/gpu/drm/meson/meson_viu.c
+> index f618e6ba4731..9d10766c8bca 100644
+> --- a/drivers/gpu/drm/meson/meson_viu.c
+> +++ b/drivers/gpu/drm/meson/meson_viu.c
+> @@ -428,6 +428,7 @@ void meson_viu_init(struct meson_drm *priv)
+>   		meson_viu_load_matrix(priv);
+>   	else if (meson_vpu_is_compatible(priv, VPU_COMPATIBLE_G12A)) {
+>   		meson_viu_set_g12a_osd_matrix(priv, 0, RGB709_to_YUV709l_coeff);
+> +		meson_viu_set_g12a_osd_matrix(priv, 1, RGB709_to_YUV709l_coeff);
+>   		/* fix green/pink color distortion from vendor u-boot */
+>   		writel_bits_relaxed(OSD1_HDR2_CTRL_REG_ONLY_MAT |
+>   				OSD1_HDR2_CTRL_VDIN0_HDR2_TOP_EN, 0,
+> @@ -495,6 +496,19 @@ void meson_viu_init(struct meson_drm *priv)
+>   				    priv->io_base + _REG(DOLBY_PATH_CTRL));
+>   
+>   		meson_viu_g12a_disable_osd1_afbc(priv);
+> +
+> +		/* OSD2 uses the canvas path without its scaler or AFBC decoder. */
+> +		writel_relaxed(0, priv->io_base + _REG(OSD2_SC_CTRL0));
+> +		writel_relaxed(0, priv->io_base + _REG(OSD2_VSC_CTRL0));
+> +		writel_relaxed(0, priv->io_base + _REG(OSD2_HSC_CTRL0));
+> +		writel_relaxed(0, priv->io_base + _REG(VIU_OSD2_DIMM_CTRL));
+> +		writel_bits_relaxed(OSD_PATH_OSD_AXI_SEL_OSD2_AFBCD, 0,
+> +				    priv->io_base + _REG(OSD_PATH_MISC_CTRL));
+> +		writel_bits_relaxed(VIU_OSD1_MALI_UNPACK_EN |
+> +				    OSD_MALI_ALPHA_DIV_EN |
+> +				    OSD_MALI_ALPHA_DIV_CLK_GATE |
+> +				    OSD_MALI_ALPHA_MAPPING, 0,
+> +				    priv->io_base + _REG(VIU_OSD2_MALI_UNPACK_CTRL));
+>   	}
+>   
+>   	if (meson_vpu_is_compatible(priv, VPU_COMPATIBLE_GXM))
+> @@ -502,5 +516,7 @@ void meson_viu_init(struct meson_drm *priv)
+>   
+>   	priv->viu.osd[0].enabled = false;
+>   	priv->viu.osd[0].commit = false;
+> +	priv->viu.osd[1].enabled = false;
+> +	priv->viu.osd[1].commit = false;
+>   	priv->viu.osd1_interlace = false;
+>   }
 > 
 
 Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
