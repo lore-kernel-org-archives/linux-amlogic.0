@@ -2,58 +2,62 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3009F606A31F
-	for <linux-amlogic@archiver.kernel.org>; Mon,  7 Dec 2026 10:01:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 070F4606A321
+	for <linux-amlogic@archiver.kernel.org>; Mon,  7 Dec 2026 11:27:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=u/YtvzcJ;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QtlquNdo
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=uy9F07fL;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K+dbp6Ts
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Date:References:
-	In-Reply-To:Cc:To:Subject:From:Message-ID:Content-ID:Content-Description:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Date:Message-Id:Subject:
+	References:In-Reply-To:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=LUNS4qeuS9dTjYbUNyRwVkRcLfqG+xe2rAFEK1GeBg0=; b=u/YtvzcJzQZjMFGOM84LyprbGv
-	HtEwJQIutAGYxO4fvp8ctQfWmOc+Y3WzYyefFWjtxhRyWhrVDSOwv0+NbgipxlvRR5RWjLU9R5qp6
-	n+l+DDJJxwnl7Iz17TmKyKJCsiiwACbB2gAsqTRr3u8VIhhI5mu2Upq0yp3KgwHaRdQA+BkfS85GO
-	S2OpIu1LtEzAQprd64MuEU1Pa54b0HSFV7VBhEtHg6dob3rp+TA+dsAHOmPXnufBLMeLTjcrJnUb2
-	E5m2Zgq7lhLCedSjdXDzISvxQaUFa0NwHTgBQJe4rqd6MQrkdXDxMB/bPafPZxNRBF99nixB/X9AR
-	jCQN71LA==;
+	bh=qoYg7HoOeSJ8X8kn3VEaIK9DFhJBONQqGGkhAH4hrWM=; b=uy9F07fLa6m+xQSu9TB+nSHMcR
+	hAANXliRkqTOtewT75yjth8ArXBQrb+3V6cLne/xEqBi4tjzCh/QDURvgZo4aecOw34JE76sA8xFp
+	RT0Ao8bz5UOyXpIEIcbC5V+GjFHf71C8p7BHT7mmpxJA3lq69fQIWp70itXV1JV2MyfYemBoM6jeR
+	6Dxp0Yg/2EvEG5XjdOdVSuqKqB2ckq9LRqIoPBLNEY1TbahpJ3punexbOQRfyD2XDt1Qvkgdd/YYE
+	QjLf+cSBcd8p5e5F49Ip1AIcmnATOcn7XeaY9943kTlFKHKfQ6Pf0NP/Z+x0mSfUVU9qfHmCJMskt
+	T3shNxSA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaVWj-00000005AzO-27bU;
-	Mon, 07 Dec 2026 10:00:57 +0000
+	id 1xaWsf-00000005NWF-0aQd;
+	Mon, 07 Dec 2026 11:27:41 +0000
 Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaVWi-00000005Ayz-1aLY
-	for linux-amlogic@lists.infradead.org;
-	Mon, 07 Dec 2026 10:00:56 +0000
+	id 1xaWsd-00000005NUW-230L;
+	Mon, 07 Dec 2026 11:27:39 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id CE10361F0B;
-	Mon,  7 Dec 2026 10:00:55 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4433D1F00936;
-	Mon,  7 Dec 2026 10:00:55 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 9785C618E5;
+	Mon,  7 Dec 2026 11:27:38 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CC8F91F00A12;
+	Mon,  7 Dec 2026 11:27:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796637655;
-	bh=QCE27JP77H6UVz6w399seKhDJfzH14GHeZaeilQN7t0=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=QtlquNdoFFPWRtkAtAWxZzDEwo6GKPcNgJpe/dYzLlLA62a7dDaDkOtSUl0EN3WTQ
-	 lUrJ4mF/gvR8qjYLGcDwMc+0r04xblgxCRENzVWpDQxCENmleKIDQoQQARpMbSMH7a
-	 rTblRfpAVsPRzxPIa0xhICEOXZWdXx8TuLeA7OmHHQw3bAQnchr9epTmEdgIx1g4Gg
-	 R2UCkwnEmza9vnzZ1lQCRpI7L59nDGcrDVNoyVOUtTqnhciH00/0h/0/AkVqiQf8fa
-	 24IlmpggfAKLkRndqUEHAmiyYzKJF8Qc8ecSlGoDUQPmCN4eTyISjER7VASG/+skqo
-	 hcZVEnS95cIiQ==
-Message-ID: <sashiko-outbox-253750@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH RESEND v4 1/2] dt-bindings: media: meson6-ir: Add
- Amlogic A9 IR compatible
-To: "Xianwei Zhao" <xianwei.zhao@amlogic.com>
-Cc: devicetree@vger.kernel.org, linux-amlogic@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org, neil.armstrong@linaro.org, media-ci@linuxtv.org
-In-Reply-To: <20261207-a9-ir-v4-1-59697b0e7109@amlogic.com>
-References: <20261207-a9-ir-v4-0-59697b0e7109@amlogic.com>
- <20261207-a9-ir-v4-1-59697b0e7109@amlogic.com>
-Date: Mon, 07 Dec 2026 10:00:54 +0000
+	s=k20260515; t=1796642858;
+	bh=FtaR6H06DI5g4XM9uAcUZ/pnKf9S+9nuF49YeX007K0=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=K+dbp6Ts8zagN/t7jlZsp0zb3qPXSi7kr0/L0gf9CIPaiQugP4cBnotEa9QCiJHtD
+	 iz7bij5svvSEyL9AY/L92VPLx4N+/9Z4fxsSB85DXCn9pt424icT9OHtHSkyfVgsXN
+	 JQZqbW10v4pWaTPMKilHEiuJPuazwYVwWfRm6MYnY8c3LcpK95fZDAVoXQFagu6/Iv
+	 lMSFCX/NC7NPvrS0XOdiBzUiiWENQJq5hdkR1gHw9jMGh8ZkEVFCoJQAPcSaR8Yh+n
+	 Ib/isQ+DvLq7vY8IXUPUu18vxpBC1OhFX5BSXKw/SyU2fFU1ApC9ugJiRUKqF/r7tU
+	 GFIsmZef9+51g==
+From: Mark Brown <broonie@kernel.org>
+To: Neil Armstrong <neil.armstrong@linaro.org>, 
+ Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
+ Igor Velkov <iav@iav.lv>
+Cc: linux-spi@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-amlogic@lists.infradead.org
+In-Reply-To: <20261127-b4-meson-spifc-div-round-up-v1-1-e927ca0d0c8a@iav.lv>
+References: <20261127-b4-meson-spifc-div-round-up-v1-1-e927ca0d0c8a@iav.lv>
+Subject: Re: [PATCH] spi: meson-spifc: round the clock divider up
+Message-Id: <179639399161.164407.342091453224860828.b4-ty@b4>
+Date: Fri, 04 Dec 2026 14:19:51 +0000
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+X-Mailer: b4 0.17-dev
 X-BeenThere: linux-amlogic@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -63,63 +67,50 @@ List-Post: <mailto:linux-amlogic@lists.infradead.org>
 List-Help: <mailto:linux-amlogic-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-amlogic>,
  <mailto:linux-amlogic-request@lists.infradead.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "linux-amlogic" <linux-amlogic-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-9.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DATE_IN_PAST_48_96,
+	DKIMWL_WL_HIGH,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-VGhhbmsgeW91IGZvciB5b3VyIGNvbnRyaWJ1dGlvbiEgU2FzaGlrbyBBSSByZXZpZXcgZm91bmQg
-MiBwb3RlbnRpYWwKaXNzdWVzIHRvIGNvbnNpZGVyOgotIFtNZWRpdW1dIGR0LWJpbmRpbmdzOiBt
-ZWRpYTogbWVzb242LWlyOiBtaXNzaW5nIHBvd2VyLWRvbWFpbnMgZm9yCiAgYW1sb2dpYyxhOS1p
-cgotIFtNZWRpdW1dIGR0LWJpbmRpbmdzOiBtZWRpYTogbWVzb242LWlyOiBtaXNzaW5nIGNsb2Nr
-cyBwcm9wZXJ0eSBmb3IKICBhbWxvZ2ljLGE5LWlyCi0tCgpjb21taXQgNjZjZmQ3YjJmODllMDRj
-MzY1ZTg4MzgxOGUzNGU1NTk2ZTAwMWM2OQpBdXRob3I6IFhpYW53ZWkgWmhhbyA8eGlhbndlaS56
-aGFvQGFtbG9naWMuY29tPgoKZHQtYmluZGluZ3M6IG1lZGlhOiBtZXNvbjYtaXI6IEFkZCBBbWxv
-Z2ljIEE5IElSIGNvbXBhdGlibGUKClRoaXMgY29tbWl0IGFkZHMgdGhlIGFtbG9naWMsYTktaXIg
-Y29tcGF0aWJsZSBzdHJpbmcgd2l0aAphbWxvZ2ljLG1lc29uLXM0LWlyIGFzIGEgZmFsbGJhY2sg
-dG8gdGhlIE1lc29uIElSIERUIGJpbmRpbmcuCgo+IGRpZmYgLS1naXQgYS9Eb2N1bWVudGF0aW9u
-L2RldmljZXRyZWUvYmluZGluZ3MvbWVkaWEvYW1sb2dpYyxtZXNvbjYtaXIueWFtbCBiL0RvY3Vt
-ZW50YXRpb24vZGV2aWNldHJlZS9iaW5kaW5ncy9tZWRpYS9hbWxvZ2ljLG1lc29uNi1pci55YW1s
-Cj4gaW5kZXggMGY5NWZlOGRkOWFjNy4uZGI5Mzg3ZTQzZWZmMSAxMDA2NDQKPiAtLS0gYS9Eb2N1
-bWVudGF0aW9uL2RldmljZXRyZWUvYmluZGluZ3MvbWVkaWEvYW1sb2dpYyxtZXNvbjYtaXIueWFt
-bAo+ICsrKyBiL0RvY3VtZW50YXRpb24vZGV2aWNldHJlZS9iaW5kaW5ncy9tZWRpYS9hbWxvZ2lj
-LG1lc29uNi1pci55YW1sCj4gQEAgLTIzLDYgKzIzLDEwIEBAIHByb3BlcnRpZXM6Cj4gICAgICAg
-IC0gaXRlbXM6Cj4gICAgICAgICAgICAtIGNvbnN0OiBhbWxvZ2ljLG1lc29uLWd4LWlyCj4gICAg
-ICAgICAgICAtIGNvbnN0OiBhbWxvZ2ljLG1lc29uLWd4YmItaXIKPiArICAgICAgLSBpdGVtczoK
-PiArICAgICAgICAgIC0gZW51bToKPiArICAgICAgICAgICAgICAtIGFtbG9naWMsYTktaXIKPiAr
-ICAgICAgICAgIC0gY29uc3Q6IGFtbG9naWMsbWVzb24tczQtaXIKCltTZXZlcml0eTogTWVkaXVt
-XQpTaG91bGQgdGhpcyBiaW5kaW5nIGFsc28gZGVjbGFyZSBwb3dlci1kb21haW5zIGZvciBhbWxv
-Z2ljLGE5LWlyPwoKVGhpcyBzY2hlbWEgc2V0cyB1bmV2YWx1YXRlZFByb3BlcnRpZXM6IGZhbHNl
-LCB3aGljaCByZWplY3RzIHBvd2VyLWRvbWFpbnMKaW4gQTkgRFQgbm9kZXMuICBJbiBkcml2ZXJz
-L3BtZG9tYWluL2FtbG9naWMvbWVzb24tc2VjdXJlLXB3cmMuYywKYTlfcHdyY19kb21haW5zW10g
-cmVnaXN0ZXJzIFNFQ19QRChBOV9BT19JUiwgMCkgd2l0aG91dApHRU5QRF9GTEFHX0FMV0FZU19P
-TiAoZXhwb3NlZCBhcyBQV1JDX0E5X0FPX0lSX0lEKS4KCk9uY2UgYW1sb2dpYyxhOS1wd3JjIGlz
-IGluc3RhbnRpYXRlZCBpbiB0aGUgQTkgZGV2aWNldHJlZSwKZ2VucGRfcG93ZXJfb2ZmX3VudXNl
-ZCgpIHdpbGwgcG93ZXIgb2ZmIEE5X0FPX0lSIHVubGVzcyB0aGUgSVIgbm9kZSBjbGFpbXMKaXQs
-IGxlYXZpbmcgbWVzb24taXIgYWNjZXNzaW5nIGEgcG93ZXJlZC1vZmYgYmxvY2suICBEZWNsYXJp
-bmcgcG93ZXItZG9tYWlucwoobWF4SXRlbXM6IDEsIGFmdGVyIGludGVycnVwdHMpIGxldHMgQTkg
-bm9kZXMgYXR0YWNoIFBXUkNfQTlfQU9fSVJfSUQgbm93LgoKW1NldmVyaXR5OiBNZWRpdW1dCkRv
-ZXMgYW1sb2dpYyxhOS1pciBhbHNvIG5lZWQgYSBjbG9ja3MgcHJvcGVydHkgaW4gdGhpcyBzY2hl
-bWE/CgpCZWNhdXNlIHVuZXZhbHVhdGVkUHJvcGVydGllczogZmFsc2UgcmVqZWN0cyBjbG9ja3Ms
-IEE5IERUIG5vZGVzIGNhbm5vdApyZWZlcmVuY2UgQ0xLSURfQU9fU1lTX0lSX0NUUkwuICBVbmxp
-a2UgczRfaXJfY3RybCBpbiBzNC1wZXJpcGhlcmFscy5jCih3aGljaCBzZXRzIENMS19JR05PUkVf
-VU5VU0VEKSwgZHJpdmVycy9jbGsvbWVzb24vYTktYW9jbGsuYyByZWdpc3RlcnMKYTlfYW9fc3lz
-X2lyX2N0cmwgd2l0aCBmbGFncyAwIHZpYSBBOV9BT19QQ0xLKGlyX2N0cmwsIDIwLCAwKS4KCk9u
-Y2UgYW1sb2dpYyxhOS1hb2Nsa2MgaXMgaW5zdGFudGlhdGVkIGluIHRoZSBBOSBkZXZpY2V0cmVl
-LApjbGtfZGlzYWJsZV91bnVzZWQoKSB3aWxsIGdhdGUgb2ZmIHRoZSBJUiBidXMgY2xvY2sgYmVj
-YXVzZSBtZXNvbi1pciBuZXZlcgpyZXF1ZXN0cyBpdCwgY2F1c2luZyBNTUlPIGFjY2Vzc2VzIHRv
-IGFuIHVuY2xvY2tlZCBwZXJpcGhlcmFsLiAgRGVjbGFyaW5nCmNsb2NrcyAobWF4SXRlbXM6IDEs
-IGJldHdlZW4gcmVnIGFuZCBpbnRlcnJ1cHRzKSBsZXRzIEE5IG5vZGVzIGRlc2NyaWJlIGl0LgoK
-LS0gClNhc2hpa28gQUkgcmV2aWV3IMK3IGh0dHBzOi8vc2FzaGlrby5kZXYvIy9wYXRjaHNldC8y
-MDI2MTIwNy1hOS1pci12NC0wLTU5Njk3YjBlNzEwOUBhbWxvZ2ljLmNvbT9wYXJ0PTEKCl9fX19f
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fCmxpbnV4LWFtbG9naWMg
-bWFpbGluZyBsaXN0CmxpbnV4LWFtbG9naWNAbGlzdHMuaW5mcmFkZWFkLm9yZwpodHRwOi8vbGlz
-dHMuaW5mcmFkZWFkLm9yZy9tYWlsbWFuL2xpc3RpbmZvL2xpbnV4LWFtbG9naWMK
+On Fri, 27 Nov 2026 04:55:38 +0200, Igor Velkov wrote:
+> spi: meson-spifc: round the clock divider up
+
+Applied to
+
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/spi.git for-7.5
+
+Thanks!
+
+[1/1] spi: meson-spifc: round the clock divider up
+      https://git.kernel.org/broonie/spi/c/e547ac8cabe6
+
+All being well this means that it will be integrated into the linux-next
+tree (usually sometime in the next 24 hours) and sent to Linus during
+the next merge window (or sooner if it is a bug fix), however if
+problems are discovered then the patch may be dropped or reverted.
+
+You may get further e-mails resulting from automated or manual testing
+and review of the tree, please engage with people reporting problems and
+send followup patches addressing any issues that are reported if needed.
+
+If any updates are required or you are submitting further changes they
+should be sent as incremental updates against current git, existing
+patches will not be replaced.
+
+Please add any relevant lists and maintainers to the CCs when replying
+to this mail.
+
+Thanks,
+Mark
+
+
+_______________________________________________
+linux-amlogic mailing list
+linux-amlogic@lists.infradead.org
+http://lists.infradead.org/mailman/listinfo/linux-amlogic
