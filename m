@@ -2,58 +2,69 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43CDF606A322
-	for <linux-amlogic@archiver.kernel.org>; Thu,  3 Dec 2026 22:21:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84764606A334
+	for <linux-amlogic@archiver.kernel.org>; Fri,  4 Dec 2026 01:52:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=18ZuJNuW;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BNFRrSHN
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=BWon16iW;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=R1LuJ8h1
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Date:References:
-	In-Reply-To:Cc:To:Subject:From:Message-ID:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=wnhQSJLimdnLuBC7vkVag3H1MAmo44cmDkn1RD5TDDQ=; b=18ZuJNuWLGG5XTjNQDDxgd4YKm
-	5Df7XkFh0MJNpmFb4fhW20w+SFiZwk503FSFJGrwiI71KEVuIK8VqLyHHmJBHUx+1UtZVJQ5y0QUD
-	LAadZgDfYNrRAJpbKS4tAgg9r1shINWuPK166v98NC9uFhKfLBwLEkVf+Zg94Hva7Nj1EkmNBnbck
-	pXFgz8BWaeh8ZECTBOByPxR8hHu6JKybEJNQ8iQTzZik5WzwZR53WCOwEzD3G4A81gHI6JT+VPxvu
-	9ya4X3MckQ8A2Y4iziUGbo5ICWt/TQ3NuMB29OTplCxY6hBaoJ/c9iaFxuSOg18J068HfWmhhKJDU
-	qXf5zXPg==;
+	bh=zk5O0IkSn2NeJfdIiGstR/KXZ8AykXHwt/MqPAT1xnA=; b=BWon16iW3nc5TiINPn8Mmzs1/x
+	jBygmubepHKvS1K0/SoNkL7iRwqOIIirpen32/NStCG7NRMjNXxt+zkLZ1DGSGKjQAbL0KRaRAzjA
+	j1b+FOcqTQCErZND82Yz5JG4z29ChNp7SZZnU4PTvGg6M/DnsAteRFTZG+X/L362jVAlDbeBwEvX7
+	5sZ6j7oD4oJfBwLDSi9+e+kcCSkuZNKwZ+QujUnnD9pWfFWmHKkjSCRHF0ZlYpNyDwfiW59p5K3Ub
+	SWTLgSmBwMAte5UNpNd4tAHMRruFq2j8zXH+l7D8DdS3QqgTYq0ffu8z5kIDrc4+E+GENriZvoyJo
+	oEpXeDEg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZFBV-0000000G6kc-1DsK;
-	Thu, 03 Dec 2026 22:21:49 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xZITa-0000000GN7U-2Q8c;
+	Fri, 04 Dec 2026 01:52:42 +0000
+Received: from m16.mail.163.com ([220.197.31.4])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZFBU-0000000G6kW-0E4c
-	for linux-amlogic@lists.infradead.org;
-	Thu, 03 Dec 2026 22:21:48 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 8018E4457E;
-	Thu,  3 Dec 2026 22:21:47 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 27D441F000C2;
-	Thu,  3 Dec 2026 22:21:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796336507;
-	bh=x3qQQCC2DttjMM3mR39NaXZwVgG1lABISditHszmPCE=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=BNFRrSHNHD/tsC4skU6t8hGKaji04Exm4912O0f3tQ/CbeVAF4LqGOgPyQK1E1DQv
-	 4j/jOljFCzFn4n0g7aeZmufKUv2hgnYyB4jaF6IY3o/yy6xsv9nI9wcZJDdIK1kiip
-	 Y4vMCIJTLHrsOvGQVHhkKjzhRsBFkT8VlI89Zby7VLQ+0tayVIt2PVGz2WT/1XC0mt
-	 4By6/hNqx9mEEagESc+3sHvnPFayAcLCdPyv3IggU0gPvFjV7AIu1PzgbzwRpFEmZH
-	 B1xjgSuxE26VoR5zrYf3RlyY6j/mYyo8FmezptLsvBacOiDfoVNSIkyvPBBAVloe9+
-	 ysLhgPOgWyMcg==
-Message-ID: <sashiko-outbox-248738@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 2/2] arm64: dts: amlogic: meson-sm1-khadas-vim3l: Enable
- NPU
-To: "Daniel Drake" <ddrake@baylibre.com>
-Cc: devicetree@vger.kernel.org, linux-amlogic@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org, neil.armstrong@linaro.org
-In-Reply-To: <20261203-vim3l-npu-dts-v1-2-66070d7ff83e@baylibre.com>
-References: <20261203-vim3l-npu-dts-v1-0-66070d7ff83e@baylibre.com>
- <20261203-vim3l-npu-dts-v1-2-66070d7ff83e@baylibre.com>
-Date: Thu, 03 Dec 2026 22:21:46 +0000
+	id 1xZITV-0000000GN5Q-4B5l;
+	Fri, 04 Dec 2026 01:52:40 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=2/
+	pI6CW9KHIrMn18e1qa65WaA9usFohTxTN0SSUUKnc=; b=R1LuJ8h1inL7kMEdWQ
+	esYHAZFgnbvo8T9tFyFAv6yuVZhn9NOpellS6cXbHr5+Y86lpvWrspzSbEBCNq+Z
+	pzbXa9CF3bmZWjcaJZIO0xGuQoaBUU9UU/1OLmlkMN+I2y+5akAv2WdNxFcZwaNt
+	1QwpqrnsZz0L7xaUOXnQLN+z8=
+Received: from localhost.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wD3TxLEHBJrVNXmMA--.45366S2;
+	Fri, 04 Dec 2026 09:52:05 +0800 (CST)
+From: Pengpeng Hou <hppiscas@163.com>
+To: Linus Walleij <linusw@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Kevin Hilman <khilman@baylibre.com>
+Cc: Jerome Brunet <jbrunet@baylibre.com>,
+	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+	linux-gpio@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-amlogic@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Pengpeng Hou <hppiscas@163.com>
+Subject: [PATCH] pinctrl: meson: require PINCTRL_MESON=y for Meson8/8b
+Date: Fri,  4 Dec 2026 09:52:02 +0800
+Message-ID: <179634912215.74470.18270513836413876412@163.com>
+X-Mailer: git-send-email 2.50.1
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+X-CM-TRANSID: _____wD3TxLEHBJrVNXmMA--.45366S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7Zw1kZryktry7Zr4kKr48Zwb_yoW8Ww1fpF
+	Z3KFyUKr1UJF48JF4UXFn7urWrGwn3JFW2gFZ8J3srZFWfCFykXrnrtr1DA34UC397CF47
+	Xa98W342qFy3ArUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0JUU8n5UUUUU=
+X-CM-SenderInfo: 5kssx2xfdvqiywtou0bp/xtbC7QWXYGsSHMU9RQAA3H
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261203_175238_468747_F6CDFACF 
+X-CRM114-Status: UNSURE (   8.60  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-amlogic@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -63,54 +74,63 @@ List-Post: <mailto:linux-amlogic@lists.infradead.org>
 List-Help: <mailto:linux-amlogic-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-amlogic>,
  <mailto:linux-amlogic-request@lists.infradead.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "linux-amlogic" <linux-amlogic-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-8.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,DKIM_SIGNED,
+	DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,UNPARSEABLE_RELAY,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-VGhhbmsgeW91IGZvciB5b3VyIGNvbnRyaWJ1dGlvbiEgU2FzaGlrbyBBSSByZXZpZXcgZm91bmQg
-MSBwb3RlbnRpYWwKaXNzdWUgdG8gY29uc2lkZXI6Ci0gW01lZGl1bV0gcG1kb21haW46IG1lc29u
-LWVlLXB3cmM6IHNtMV9wd3JjX21lbV9ubmEgb25seSBtYXNrcyAweGZmIGluCiAgTkFOT1EgcmVn
-cwotLQoKY29tbWl0IGEzMDQ0Nzg4Y2U1NTU0MmMyMGJmYWFkODgyN2M3ZGQ3ODA1NmNjOTIKQXV0
-aG9yOiBEYW5pZWwgRHJha2UgPGRkcmFrZUBiYXlsaWJyZS5jb20+Cgphcm02NDogZHRzOiBhbWxv
-Z2ljOiBtZXNvbi1zbTEta2hhZGFzLXZpbTNsOiBFbmFibGUgTlBVCgpUaGlzIGNvbW1pdCBlbmFi
-bGVzIHRoZSBWSVBQaWNvIHYzIE5QVSBub2RlIG9uIHRoZSBLaGFkYXMgVklNM0wgYm9hcmQuCgo+
-IGRpZmYgLS1naXQgYS9hcmNoL2FybTY0L2Jvb3QvZHRzL2FtbG9naWMvbWVzb24tc20xLWtoYWRh
-cy12aW0zbC5kdHMgYi9hcmNoL2FybTY0L2Jvb3QvZHRzL2FtbG9naWMvbWVzb24tc20xLWtoYWRh
-cy12aW0zbC5kdHMKPiBpbmRleCA0ZTFlOWE1MDI2NjY2Li5mYmY1MTM2YzU2MzExIDEwMDY0NAo+
-IC0tLSBhL2FyY2gvYXJtNjQvYm9vdC9kdHMvYW1sb2dpYy9tZXNvbi1zbTEta2hhZGFzLXZpbTNs
-LmR0cwo+ICsrKyBiL2FyY2gvYXJtNjQvYm9vdC9kdHMvYW1sb2dpYy9tZXNvbi1zbTEta2hhZGFz
-LXZpbTNsLmR0cwo+IEBAIC05NywzICs5Nyw3IEBAICZ1c2Igewo+ICAmc2RfZW1tY19hIHsKPiAg
-CXNkLXVocy1zZHI1MDsKPiAgfTsKPiArCj4gKyZucHUgewo+ICsJc3RhdHVzID0gIm9rYXkiOwo+
-ICt9OwoKW1NldmVyaXR5OiBNZWRpdW1dCkFyZSB0aGUgMHhmZiBtYXNrcyBpbiBzbTFfcHdyY19t
-ZW1fbm5hIHN1ZmZpY2llbnQgZm9yIHRoZSBTOTA1RDMgTlBVPwoKRW5hYmxpbmcgbnB1IG9uIEto
-YWRhcyBWSU0zTCBpcyB0aGUgZmlyc3QgaW4tdHJlZSBTTTEgdXNlciBvZgpQV1JDX1NNMV9OTkFf
-SUQuICBVbmxpa2UgZXZlcnkgb3RoZXIgdGFibGUgZW50cnkgaW4KZHJpdmVycy9wbWRvbWFpbi9h
-bWxvZ2ljL21lc29uLWVlLXB3cmMuYywgc20xX3B3cmNfbWVtX25uYSB1c2VzIHJhdyAweGZmCm1h
-c2tzIGluc3RlYWQgb2YgR0VOTUFTSygpOgoKZHJpdmVycy9wbWRvbWFpbi9hbWxvZ2ljL21lc29u
-LWVlLXB3cmMuYzoKc3RhdGljIGNvbnN0IHN0cnVjdCBtZXNvbl9lZV9wd3JjX21lbV9kb21haW4g
-c20xX3B3cmNfbWVtX25uYVtdID0gewoJeyBISElfTkFOT1FfTUVNX1BEX1JFRzAsIDB4ZmYgfSwK
-CXsgSEhJX05BTk9RX01FTV9QRF9SRUcxLCAweGZmIH0sCn07CgptZXNvbl9lZV9wd3JjX29uKCkg
-YW5kIG1lc29uX2VlX3B3cmNfb2ZmKCkgb25seSB0b3VjaCB0aGUgbWFza2VkIGJpdHMsCmxlYXZp
-bmcgYml0cyAzMTo4IHVuY2hhbmdlZC4gIE9uIGcxMmFfcHdyY19tZW1fbm5hLCBsZWF2aW5nIHVw
-cGVyIGJpdHMKdW5tYXNrZWQgY2F1c2VkIE5QVSBoYW5ncyB1bnRpbCBjb21taXQgYjEzMTMyOWI5
-YmZiICgicG1kb21haW46IGFtbG9naWM6CkZpeCBtYXNrIGZvciB0aGUgc2Vjb25kIE5OQSBtZW0g
-UEQgZG9tYWluIikgc2V0IGJvdGggdG8gR0VOTUFTSygzMSwgMCkuCgpJZiBTOTA1RDMgdXNlcyBi
-aXRzIDMxOjggZm9yIE5OQSBTUkFNIHBvd2VyLWRvd24sIG1lc29uX2VlX3B3cmNfb24oKSB3aWxs
-CmxlYXZlIHRob3NlIGJhbmtzIHBvd2VyZWQgZG93biBhbmQgY2F1c2UgTlBVIGhhbmdzIG9yIGZh
-dWx0cywgd2hpbGUKbWVzb25fZWVfcHdyY19vZmYoKSB3aWxsIGZhaWwgdG8gcG93ZXIgdGhlbSBk
-b3duLiAgU2hvdWxkIHRoZSBtYXNrcyBiZQp2ZXJpZmllZCBhZ2FpbnN0IHRoZSBTOTA1RDMgZG9j
-dW1lbnRhdGlvbiBvciB2ZW5kb3IgQlNQPwoKLS0gClNhc2hpa28gQUkgcmV2aWV3IMK3IGh0dHBz
-Oi8vc2FzaGlrby5kZXYvIy9wYXRjaHNldC8yMDI2MTIwMy12aW0zbC1ucHUtZHRzLXYxLTAtNjYw
-NzBkN2ZmODNlQGJheWxpYnJlLmNvbT9wYXJ0PTIKCl9fX19fX19fX19fX19fX19fX19fX19fX19f
-X19fX19fX19fX19fX19fX19fX19fCmxpbnV4LWFtbG9naWMgbWFpbGluZyBsaXN0CmxpbnV4LWFt
-bG9naWNAbGlzdHMuaW5mcmFkZWFkLm9yZwpodHRwOi8vbGlzdHMuaW5mcmFkZWFkLm9yZy9tYWls
-bWFuL2xpc3RpbmZvL2xpbnV4LWFtbG9naWMK
+The Meson8 and Meson8b options select built-in driver objects under
+PINCTRL_MESON. If the containing directory is entered for modules,
+selecting these boolean options does not build the intended objects.
+
+Require a built-in Meson core for these two built-in drivers. This does
+not add module support to either one.
+
+The issue was found by our static-analysis tool and manually reviewed.
+
+Fixes: 9c65441ec823 ("pinctrl/meson: enable building as modules")
+Signed-off-by: Pengpeng Hou <hppiscas@163.com>
+---
+The original patch was prepared with Gemini. Codex assisted with this
+review and revision (Assisted-by: gpt 5).
+On x86-64 with COMPILE_TEST, Kconfig accepted both Meson8 options with
+PINCTRL_MESON=m before the change, rejected both afterwards, and kept
+both available with PINCTRL_MESON=y. This was a configuration test; no
+target binary was built.
+
+ drivers/pinctrl/meson/Kconfig | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/drivers/pinctrl/meson/Kconfig b/drivers/pinctrl/meson/Kconfig
+index 1af4fc320f42bb893ba9f42f4bb0b6d7e034e512..9f5937ca4171b78078153116e934290dff4319b6 100644
+--- a/drivers/pinctrl/meson/Kconfig
++++ b/drivers/pinctrl/meson/Kconfig
+@@ -14,12 +14,14 @@ if PINCTRL_MESON
+ 
+ config PINCTRL_MESON8
+ 	bool "Meson 8 SoC pinctrl driver"
++	depends on PINCTRL_MESON=y
+ 	depends on ARM || COMPILE_TEST
+ 	select PINCTRL_MESON8_PMX
+ 	default ARCH_MESON
+ 
+ config PINCTRL_MESON8B
+ 	bool "Meson 8b SoC pinctrl driver"
++	depends on PINCTRL_MESON=y
+ 	depends on ARM || COMPILE_TEST
+ 	select PINCTRL_MESON8_PMX
+ 	default ARCH_MESON
+
+base-commit: d06ce6f1eb5eeffd4ebcfde345dc34a98131d106
+
+
+_______________________________________________
+linux-amlogic mailing list
+linux-amlogic@lists.infradead.org
+http://lists.infradead.org/mailman/listinfo/linux-amlogic
