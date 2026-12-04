@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EAE9606A32C
-	for <linux-amlogic@archiver.kernel.org>; Fri,  4 Dec 2026 08:20:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7FB2606A322
+	for <linux-amlogic@archiver.kernel.org>; Fri,  4 Dec 2026 08:22:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=wWJYLQc8;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=PPdDh4a/
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=JXZCRvfS;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=NmMn5ovz
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
 	Content-Transfer-Encoding:Reply-To:List-Subscribe:List-Help:List-Post:
@@ -14,74 +14,74 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=2rDNBQ3Be8cwqpy3O2QHugYOdHxMS0oD2rmmtjg59Oo=; b=wWJYLQc80w8kEFB61Y96XWP8A/
-	JqTRCM4TI8i3LCYyTdhxeejJc8Z/Vpe5kbuOz2wVPF6jIez+mJLPvKYZDGd7oZJmTvS6HhUrWa9lG
-	AavCSJnMlkHXO8DIhHXs7Azpd/iZGt/AZ90pjPbRR5vogpbzcN217xzT53FaD7zxYvBnVNIWGZkUw
-	/W4SKZxDkUOwJMGXmlgCh9yeu4Akh8WVB9qHVaVqQ9pz2P/5o1PiGfmVwS52oDfTe/kQTYzbB9+RR
-	OJ9+Kuign3ESWvVWkAy9Hh4psDAlmjWa1V1q1Z+YeRb+QUrqoded5r/60dXiXXrcAWVBEkwz1rbuV
-	SND7PyMg==;
+	bh=/yJUZ90pp62H1/wC5r4rjj8UjWTxspXBP3QjeHmdPjQ=; b=JXZCRvfSUTuXMuCz+iDDI7oY3W
+	QJqM9SFEhrjloDVOlnaZHNWNon9H9VTRgS1Flvr+90sIHKWnHgDNjUAlqXFK1QQQv2dgiQYEZvfzT
+	p3hKmtHVNfxWGwrEuU5Dpc6mLOyRgS6d/FsiTwMPkfdWQz3VmOhYNyDNyKg7vO3A3gBMOOgFtnUCY
+	rD1on2J50T53/Z4ovyw/wZhXuJhdmYtLIRyyZLZ4PcSldGB9+q+a0KQV5utqHrNmuWx4MVn4wSOt9
+	AEpcLexgZWTngFGeDB8Vb6qzd8AANCsiC0fgO+G1Aj28SzOtNDEPCEm863JffXEtSNhNob6C3ekHf
+	RcKcQbxA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZOX6-0000000H5o0-1TUV;
-	Fri, 04 Dec 2026 08:20:44 +0000
-Received: from mail-wr1-x42b.google.com ([2a00:1450:4864:20::42b])
+	id 1xZOYL-0000000H6Mj-3Mls;
+	Fri, 04 Dec 2026 08:22:01 +0000
+Received: from mail-wr1-x434.google.com ([2a00:1450:4864:20::434])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZOX3-0000000H5mg-2HAX
+	id 1xZOY8-0000000H6H2-3dmp
 	for linux-amlogic@lists.infradead.org;
-	Fri, 04 Dec 2026 08:20:44 +0000
-Received: by mail-wr1-x42b.google.com with SMTP id ffacd0b85a97d-4a32576da88so348150f8f.3
-        for <linux-amlogic@lists.infradead.org>; Fri, 04 Dec 2026 00:20:40 -0800 (PST)
+	Fri, 04 Dec 2026 08:22:00 +0000
+Received: by mail-wr1-x434.google.com with SMTP id ffacd0b85a97d-498f5fa4f70so604442f8f.0
+        for <linux-amlogic@lists.infradead.org>; Fri, 04 Dec 2026 00:21:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796372439; x=1796977239; darn=lists.infradead.org;
+        d=linaro.org; s=google; t=1796372507; x=1796977307; darn=lists.infradead.org;
         h=content-transfer-encoding:content-type:organization:autocrypt
          :content-language:cc:to:reply-to:subject:from:user-agent
          :mime-version:date:message-id:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=Q3CvazDQlm+MoR5EaNpn62UNgSVt7XTEwJyjShv7gLM=;
-        b=PPdDh4a/qsF0eTwFS7Ec5rZwBdbtCDnmQXrWZ7z1vn6DyG10QN62tt4aLP491UdiCd
-         km9JuQWqXxAjWJykPHLmclrAOI/VbV3T8cE9lFDzcCz+lwm0ozQDlVAoZDzyeuRqG6ho
-         NZWZce21UF2Q8bxn2aQPznFdrTzd3P+6R+RH8oxPr++feeTm3MwCou9mDtpDHLhlLTl8
-         IkuT4bPau2yKTu5JtaPgZHfeSnhcDwKavdRM97GL4f/8cDd9BTm/iFLkv19O5SxmY94L
-         lO4wa/ud7FBmkxvkAMQjvVK1mocQ5jr9KUXoj9YIcxyjQnxIdRRhaJ1SKoo/v8ZwDE4R
-         yAYQ==
+        bh=FhmGyyFv0iS+yz1WaMjQF8NsRLyuVtS6XlXEPFoYhDs=;
+        b=NmMn5ovzvRat3Rh57cebEDRbuoyxSdnoH9n4SHELcYDr9DX4NzWZArdRN7Ods+Yuq2
+         B20FQZ7crGtQIkID1xTi1NyckYLoTrY/fgQRlyfugzuaY5Bc6eMtCIBNKduPtsw5MUe/
+         Vwi2l56R4Y9KYJi8c9jmjcpTzswtdfCfws6H3sieuOhp8OBS3AEjLG57LLfMoyV0pCbj
+         SLZctKQZM/3ZWP2zi2h3l7eKXthRrpCQjPF8bJxzDWIFOKzaqGnNP2/xk06WLn5uuk8O
+         0QtlS1I+CXcIm1FgNcc7n25QYKmlVBZLO+uvPYl2xk7CHwNlzaw4RHo3AX6w/Vd9TSW+
+         OWsQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796372439; x=1796977239;
+        d=1e100.net; s=20260707; t=1796372507; x=1796977307;
         h=content-transfer-encoding:content-type:organization:autocrypt
          :content-language:cc:to:reply-to:subject:from:user-agent
          :mime-version:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=Q3CvazDQlm+MoR5EaNpn62UNgSVt7XTEwJyjShv7gLM=;
-        b=wFLWHBbzXi2STvZ0Nw9Jalz8M1MzS0V5tpjyay82D5S74Hml8HI77HTh1LoiAAwtpn
-         Yb7cqN1hy9Q6Taog8c6HKCshOXnNG4icqs5O9f/SJVR3soOrElXLuWVAKqUgire8Xtxo
-         IOpe3jM5FhUArIEE6x4YNhb/vdACmot+lFtrjQZpxFMitY4IXufJMNyy7mT8vReQTiXC
-         Q38AOn/0sk0WMfEUaPyYTav6zSAwEqLKGIWYAD8asgBbk1qtnhYeDwpLvdRM2XwPqvcv
-         UeZuvBZTaB+Kyd3vpfnJDgsSje/oa4ns0ffMWZT6nQytkavBV+OGq0S/kXY6rqH3v0R1
-         sIwQ==
-X-Gm-Message-State: APuU4Z8PlXZRCE/m/twfkXu60x23DLCp752jKOSvapcriB5urqmW7z/0
-	ZHElVzPHVpcrkBm63RREqhL0o4qaw7PTvHj00eleR+EeRy6SSw5XjCm3y3rsDalndyY=
-X-Gm-Gg: AZFdTZes8/fXxNuvrjbjS3Mvt5hIerK7c9cJFJiOu8lb1OaHUi+X6Y7dZVtiNRsIZ+5
-	cgbRl+4K9lK+APfaHuSQs6XSXBRqRQugsxJERNP4z23hrQJGJCIC8GQTfESwtSYGM+jqRqOneIE
-	VhWifoxzJOibGBoNSnF0QDZY3u8hNgGldbtKIIfex11PcD6Swsfz0xcfKqHk7FrpNlBTjM7nYRt
-	djRc7WsDbzHJPeyiHavWk1IoWXvTjF7jHVszcRpqGYvPv/67+hMpS1JDg6+JjTFSrxrOJ7zfPnB
-	IFzrGKmk7C9HuRNAgwQ2m3Py0bSlTkjBYgofH46CTeWWr2mIt+XyAwewDXT1PR2jKjJVNFIcFvW
-	Tw3VqKFZA1/j7uYSisBe5oJn6qwQgAK/DUDO8/82+q8TGdWXNBI91GU24tvgm1im/Yogez6pIo1
-	HQ3PI+mrqEn0VnZVVnP7db7d867Frxlv175HWHpjAsN/NEzF1U+ekOJwYwxu7Kow5NzLc1bKf7t
-	I9x4E5rMGlVcqNsaU/3DPVGwKpSwatsP3tSX4/aiZ3+avQsT84PIu6WWhS+O6TdlYJsGFPcGZva
-	xIi1Lh6YgwxfwrO1EJ0qdKgGRSOdzbU7K9TuiBgHzbLRqMNbQkkuiPmiSHTEJ93X/bw7ggbft7O
-	SL1a8BSI=
-X-Received: by 2002:a05:600c:3ac5:b0:4a6:44b:2593 with SMTP id 5b1f17b1804b1-4bbeb8fa34dmr18609845e9.29.1796372439459;
-        Fri, 04 Dec 2026 00:20:39 -0800 (PST)
+        bh=FhmGyyFv0iS+yz1WaMjQF8NsRLyuVtS6XlXEPFoYhDs=;
+        b=hJANdBAgw6OsS0T68oo3QHbsFbjCV4AJl7A4DEd23NP8aIbgtmX4tNhG15GBgrIS5b
+         af5xrTi97B2USy3qay2ad62fPQJXYxcMmPSlkiGBdHgy+sM+FFz2O0uqKRpwqxVyhrgF
+         7kr7jjW/B5NREcbk+pXvNlRukC3fGF6V2bOEjUfWn6CCaUh8C0LC5IA3b6xUM+7PQpIa
+         JA+qa5OBuECIzHu6HU/0IZ9yhRcJfjThJeNd7TxcGLNF6oe+uoAiaPIVUQEWDVThW/Kh
+         KoidiAP1US7Y1edazOpiu+akSlXtwNYnqqJAWPoyJ9lzmY32j9zHS62ApAWhbDjD7JAK
+         an3w==
+X-Gm-Message-State: APuU4Z/PbKjhi7+rhjzn7FWJ2qBqDQIKFrocfQJ5NPxGe+5WbLeM+efK
+	ZjiKV7gPCnfSga2m2dXvN6iuyBGQ2+LEoj24CY2wNPukkxIytfg2RrCzifRLFgRXYKg=
+X-Gm-Gg: AZFdTZdHjy8LxOGs9/m+gWrzsPoleGpPNIbjj0HkCymp0g1H7QN4yXwGw8YFceHg7EI
+	dBdBZKRlDd+LHVvECzDgQgxz7YJ1SUrJZYs2isbtORYdGHNWY4eBDL6Y0wFotEchI1HoVx+APcL
+	GJ9A2WAuvEOLeXq96b0E0amy8R9c1URMEaMblERbjPIp7aZyMxU4evfKnhCIRkFlQ8aBZH6STT4
+	6AS8knp3f6vg9rAeyWm+Q5PLiOLwCiW1bnN1CIEsXUdPc2Wb1dY8ZSVeyK1U60wQjSKIgShwUR/
+	KLQxDG/qfOnZbEuz9aslAwJugKtMum7E4JV9QfAkYqUDbNw/0B89M2oxfOFCIegDynIszSVBZC1
+	hMTOiY35tdGzdznVMgj0DL1iRaz5gEkeiqDk6YYLx/u7sF2yoJgAqI2AKUFZuL6K1DxdL51JTig
+	IBw3rPkkbt6pddk1NP1VkEn9yohD5ekZfnyXhAWQ+txGBWrovc6Z4YV8ogCG9qFAf269/1yGCXx
+	rxLtS2pQATcy4rcPkV7cL3LUtKJy1Dei6t9wvtvs/2/0zPwI8VqtO8IghiWVkY1Z6Gk8VKKS8ye
+	uMc7F97v0h+TZ8EdxsCqQ1/OdW0SVTD5tAzzDWlFM0834njU2cI1sKf0vDriHSSCPXEd52sdeer
+	LVIDBfd6N
+X-Received: by 2002:a05:6000:26cb:b0:4ce:31be:15d with SMTP id ffacd0b85a97d-4d1e8db7990mr2613290f8f.11.1796372506855;
+        Fri, 04 Dec 2026 00:21:46 -0800 (PST)
 Received: from ?IPV6:2a01:e0a:106d:1080:493e:6a41:27d9:9f19? ([2a01:e0a:106d:1080:493e:6a41:27d9:9f19])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbeb6fb7casm21874845e9.4.2026.12.04.00.20.38
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d173ab8d87sm3704878f8f.40.2026.12.04.00.21.46
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Fri, 04 Dec 2026 00:20:39 -0800 (PST)
-Message-ID: <beb42add-31de-4391-8a3c-572576942979@linaro.org>
-Date: Fri, 4 Dec 2026 09:20:38 +0100
+        Fri, 04 Dec 2026 00:21:46 -0800 (PST)
+Message-ID: <c2f3d02f-a10c-4fd9-8045-0a559a2d4c4f@linaro.org>
+Date: Fri, 4 Dec 2026 09:21:46 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
 From: Neil Armstrong <neil.armstrong@linaro.org>
-Subject: [GIT PULL] Amlogic drivers updates for v7.5
+Subject: [GIT PULL] amlogic ARM DT updates for v7.5
 To: soc@kernel.org, arm@kernel.org
 Cc: linux-amlogic@lists.infradead.org, linux-arm-kernel@lists.infradead.org
 Content-Language: en-US, fr
@@ -111,8 +111,8 @@ Autocrypt: addr=neil.armstrong@linaro.org; keydata=
  QbM0WUIBIcGmq38+OgUsMYu4NzLu7uZFAcmp6h8g
 Organization: Linaro
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261204_002041_609919_08A7E53E 
-X-CRM114-Status: UNSURE (   6.52  )
+X-CRM114-CacheID: sfid-20261204_002149_403318_77B70622 
+X-CRM114-Status: UNSURE (   6.05  )
 X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-amlogic@lists.infradead.org
@@ -138,9 +138,8 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 Hi,
 
-Here's drivers updates for Amlogic SoCs for v7.5, single fix for clk-measure
-and support loading the video decoder firmware via the secure monitor for the
-upcoming stateless video decoder driver.
+Here's a single Amlogic ARM DT changes for v7.5, adding the proper compatible
+for the dwmac IP present in the meson8m2 SoC.
 
 Thanks,
 Neil
@@ -151,29 +150,22 @@ The following changes since commit 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4:
 
 are available in the Git repository at:
 
-   https://git.kernel.org/pub/scm/linux/kernel/git/amlogic/linux.git tags/amlogic-drivers-for-v7.5
+   https://git.kernel.org/pub/scm/linux/kernel/git/amlogic/linux.git tags/amlogic-arm-dt-for-v7.5
 
-for you to fetch changes up to e2165b989db0ec9077201870610b7e15cba74f8d:
+for you to fetch changes up to 88da0c14921c8def2775d5238ecaa5934e603da0:
 
-   soc: amlogic: clk-measure: Fix AXG HIFI PLL name (2026-12-03 20:40:47 +0100)
-
-----------------------------------------------------------------
-Amlogic Drivers for v7.5:
-- secure-monitor: add video firmware loading for the new stateless video driver
-- clk-measure: Fix AXG HIFI PLL name
+   arm: dts: meson8m2: add dwmac 3.70a compatible (2026-11-03 10:18:18 +0100)
 
 ----------------------------------------------------------------
-Jian Hu (1):
-       soc: amlogic: clk-measure: Fix AXG HIFI PLL name
+Amlogic ARM DT for v7.5:
+- meson8m2: add dwmac 3.70a compatible
 
-Zhentao Guo (2):
-       firmware: meson: sm: video firmware loading via secure monitor
-       firmware: meson: sm: Add video firmware loading SMC call
+----------------------------------------------------------------
+Martin Blumenstingl (1):
+       arm: dts: meson8m2: add dwmac 3.70a compatible
 
-  drivers/firmware/meson/meson_sm.c       | 1 +
-  drivers/soc/amlogic/meson-clk-measure.c | 2 +-
-  include/linux/firmware/meson/meson_sm.h | 1 +
-  3 files changed, 3 insertions(+), 1 deletion(-)
+  arch/arm/boot/dts/amlogic/meson8m2.dtsi | 2 +-
+  1 file changed, 1 insertion(+), 1 deletion(-)
 
 _______________________________________________
 linux-amlogic mailing list
