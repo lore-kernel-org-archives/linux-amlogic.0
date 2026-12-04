@@ -2,12 +2,12 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DB19606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FC4E606A32C
 	for <linux-amlogic@archiver.kernel.org>; Fri,  4 Dec 2026 08:11:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=J/nrip/K;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=JMFv+Ntb;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=ASE8OHoL
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=k2fOyy+P;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=Sdl63Zy2;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=cIsZfHz7
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -15,87 +15,88 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=d1yPL2+8T51LSPQ8guOQGdzigMUYgyd/XaLRECKSyRQ=; b=J/nrip/K9Kf6x0HDhppCgSQJYw
-	TolWbkOkaevOBm+FjQb1q3EyBoBWK2Z8aNdob880JJNW3lAa8Giq54yU9zIrcemVITzIt8/l9kA4S
-	lLbZR6wxDocxxSYWHzU70V5+uLxExgzbeAkNaXb29mstrkIP/UnVu39rrtPv5MHpziPRsd1T+pINU
-	u5obohP2aCElVnLx8NvNtKcg5m3rJdkhgabSIknjYpSUSRImQ8OwPM2i8aSBwdNympFC3c/w3DiLF
-	o6mxmOwK83q54li9fIHvVAuWmOzd2m+HX5FaksX11G3lM7atqvxsbP5JK3QZoG5VbU8qFQIGYcC3R
-	k62sbS7g==;
+	bh=qK3ouna7nyo1RYE5v1H9ch9c/L1pQQSdhmtpVRlGJIU=; b=k2fOyy+Pn6Uh4zs0VdlqsOsKsv
+	i2hLJEc122GJv/VhrvxmySpeQcq5ML8Yu6+NzR4rdh3xE86QGec0gszMd9Odf4TOjkbwiRfNMXQ26
+	P8ABZ7PE3yMgCQg3d1J/Jh8lGbQFAQcXxDuw7GFnTG8cXTfS8U4AopNSA8gwon8GLK2EUXuLq8mVy
+	cLOjAAzpvnAmgob5OMXy/ZsH3a4s/QnLIm+zEljFhxFNbudI1N9xP+cP6AeZn75SIvsS/ZC0tuVSv
+	Chg8qHZtaOv/LGcH2XfdiM+WUqeAR8fETQaZtwNcTdcuoMFgmY6MVuqRb6f6kGtKNT6eJGUp99R2L
+	rPlc191g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZOOL-0000000H3US-2yqi;
+	id 1xZOOL-0000000H3Tz-1bkn;
 	Fri, 04 Dec 2026 08:11:41 +0000
 Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZOO3-0000000H3Jk-1RIH
+	id 1xZONw-0000000H3Hn-1mFY
 	for linux-amlogic@bombadil.infradead.org;
-	Fri, 04 Dec 2026 08:11:23 +0000
+	Fri, 04 Dec 2026 08:11:21 +0000
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=infradead.org; s=desiato.20200630; h=Cc:To:In-Reply-To:References:
 	Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
 	From:Sender:Reply-To:Content-ID:Content-Description;
-	bh=+Xd4fQvSga4/DbC87tLnppfp4teZwlUDOfHv9OpUU+M=; b=JMFv+NtbukLP5r//7Ie5HejXi4
-	IlrPVV8uUNFO6lvszrixB3PlJr3GBFOc6+rsQdqLw/AgU4CWRFP9Ad3CAVBqs9uUPB76nNbxP7ale
-	0CP58VmVNObPdBGNnIE98x+XehHgU57ceIGKJelwbGraN2k1XGY9pK4dEQdHgOqD6SS62CR1qLvZb
-	Y6h1pe8hWz5740tOksPzm4wbsUs2hjlJHnhbBvOEpX5klmNf9b6Qe4fFeEBRf0hBKhqUTO2mH5dFo
-	lL557rOxafKF03MG1KR0CwXBY1vqI2PpN8+I/W/Ithxlep/XAn7ogl6phGcN0OHLrvOpKNcBCpidC
-	Y1z8xteA==;
-Received: from mail-wr1-x42e.google.com ([2a00:1450:4864:20::42e])
+	bh=zgljJlON4X8udBo5qQ5mH8uIc+jLIazzC+CjfgoIp1A=; b=Sdl63Zy24DWm5DFtSxN9xjav1r
+	Ggdzu4vsopGgeHQwNYon7NUNIEXohjiO0gZK+uKgElmYo1sbHeQt8yl3lMnlDwVR5EI0+gfHjrjFb
+	OtKmo1vDq4pFULXRQMQI12gIU8G0lhA+3GlHPuqUVq7OQHEoj6BHgmVzH+ABz4qEzblPOsY8Yzdqx
+	Ydybx+G4pkD91Vxkj0ldggMRL3S2vkT/YCF/IakVgnhB5HlCYtiFq2GzI46dwExz5BoPmGVANGyPz
+	wI2HlkhLiGDYgRCPnydxE8870Q7paw+frL3cSUfUHGpN/kk2nV33k/B2Zb7Q3qmK7TSfkwAdpWQSy
+	B9oIR7GA==;
+Received: from mail-wr1-x431.google.com ([2a00:1450:4864:20::431])
 	by desiato.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZOO0-0000000E9RB-0Wb4
+	id 1xZONs-0000000E9Oc-3Dp1
 	for linux-amlogic@lists.infradead.org;
-	Fri, 04 Dec 2026 08:11:22 +0000
-Received: by mail-wr1-x42e.google.com with SMTP id ffacd0b85a97d-4aa5833c263so487499f8f.2
-        for <linux-amlogic@lists.infradead.org>; Fri, 04 Dec 2026 00:11:19 -0800 (PST)
+	Fri, 04 Dec 2026 08:11:15 +0000
+Received: by mail-wr1-x431.google.com with SMTP id ffacd0b85a97d-4c3f0acc1easo413798f8f.0
+        for <linux-amlogic@lists.infradead.org>; Fri, 04 Dec 2026 00:11:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1796371869; x=1796976669; darn=lists.infradead.org;
+        d=baylibre.com; s=google; t=1796371870; x=1796976670; darn=lists.infradead.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=+Xd4fQvSga4/DbC87tLnppfp4teZwlUDOfHv9OpUU+M=;
-        b=ASE8OHoLvXc/kPcopK66mZzOOR+sh5prXcjy/E8VjBfkoeDq5BGCAzhN7kdn8VdbZP
-         67ZMP5GZQ0it86q5yKs6WHqXzBMXCYi188tDxpBfndEz0P7PxpheozTyxUrytfx6XHV6
-         J2E9srFJXBcUV0oc0JL9E0E8K/1LX0bHVLrwhg4JFDgUy3F+Vv7kaRWJRit36C93YOgm
-         5TPfTdRX2qQY7CppUp7gwqHyRZ2hZTzkJ7nF1tlssbEu2mDQMI3uvCjST2BsWpp7HWNA
-         lVZd/2zgcs+NgIROrpKlu8Ec/2glM43aSkBzJpOGxpAH/s4AfOk6NXUAqJhbF44Xult4
-         U+EA==
+        bh=zgljJlON4X8udBo5qQ5mH8uIc+jLIazzC+CjfgoIp1A=;
+        b=cIsZfHz7NyJeSG/YGE2/z+neVitcFL2e+qI9QfT2emQVoWRuwEL7MNDJ4AIHVQ8yAE
+         6IuYx+AxZWBfQvJPHmjXHb3Nk/VJhMASfPHFBKev7ut457utkP7f62TID7nnFhV4X473
+         XD+nfp5s9+L+ldm7PfQDxuMEXFe2cRRAIbRjCFErRQEyAFEhVzA/k56OE/loxqt6ybrW
+         YFKL3SfPbv4AOdiySaeN4TEGe5c8zSoUJF5x+j/F75yoKcC4hExlNOjARlfbRbeaKCLo
+         o2JEDGlg9wcBA4PJvIxYcraPEqy6SxrNdot1SX+DlTnO3tzY5DYjolaYR2FGMOOvkXY5
+         qUpw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796371869; x=1796976669;
+        d=1e100.net; s=20260707; t=1796371870; x=1796976670;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=+Xd4fQvSga4/DbC87tLnppfp4teZwlUDOfHv9OpUU+M=;
-        b=X6QIKF3ARbuDcqiztPDXgGjGtXiHeUEACP5Ry0bcAx8fOuGHB15j2u0aPMxCg8VBgO
-         lP1A5NyFuGbW75K+RdqWcDXgjkHO47NeIq1i/ojFcre1SVllas9foKJn6mZyWSLo9Chl
-         YqNXX0F6U+FM7HGJZt8eIlBVhmCs53NlaTKtH8chZnpIsRoFLVb9GC8zTe7Yv7epjzps
-         AIct6qCB+5H+zUiTsWhzDMLL++vEmmdcz8uh3d5yEOV3wPcFN2rCpS2zBMKuA8DMUTKM
-         W57ySfa2fs6HAyStTxk4seyYliIo8e8lOwsuFVWK3ePVwaaccwNFyoRYeBeGb+RZ9JNC
-         6UxQ==
-X-Forwarded-Encrypted: i=1; AL+hErHrqat22cdsZDMUi5DZvqTeSKceK1x/99Tr0kf4MCc8PjX2Z9sBakzHVOM5Pk6NPBQ1JzjRLkmFL4qUX5h6@lists.infradead.org
-X-Gm-Message-State: APuU4Z/XbGy9jL917bgNcWku5II8IjJWqyBQXsxj0hTufxQnDigw10i6
-	pzomDyfW5HnsrkkX18UL8kTeelNvQzXgTU1+5KCMuDsBJyfbDq+CkpSUl0NnYFh+lXA=
-X-Gm-Gg: AZFdTZfSiN4Mn3TMsT2Gi/nDmOunXDdxaEmR2eoXGeWBjhbYrpLz49dSxyFocX6Hrx5
-	IL/Alk8giTxZp/4zcb2LCamp7o2oFAogarA/oJ8Xk4oIPNykG/ZshGDLfRlCF6bQ65Z75x+3MFI
-	ntuN2uPr9Kg2aDz4FhjyPiGdUTD623uYLuVDFxobr+fFIcrve+VEc7pV9QIElI0REawopMTP+GE
-	pprCQFBrvtpcZ9/PVYgaA/gXfJA6PUsJyJPbWVTITvmNj3Dy2GI6vKtu+uk1FdhcIQUUaldvRR/
-	qB8IY0lbgAWGsn+VY1esSNZvXOA5ePnXdItdH0EenRwio4dwHTzJrx7iZMeWMJorvi5pNZHyR5f
-	6232UY47iCQ6YhC+QaHNUr9Kyur0jf2h6ssLgrun6H7PTE4fLU6lnsBivioTHJggtnUc0G0k9L0
-	jKhIVs7nLQ5WdYtDxItLcSLa0maladgiysoxubB8VnOaekDb1qMnvpaYiu/Pyg4eGFrj5h7kh5o
-	Whx5wR0jhIudaSTXq+8RQWwsLXWUt9S/zfD0btP3g7ezKFQ6Gfh0ioCLYcIZWJ5dGHQuAziubOQ
-	m4esCtwsm90MpAizfNN6QCRF7F5pppazV+4586kzcd7MAbtjrxc=
-X-Received: by 2002:adf:e013:0:20b0:48d:f99d:a0d2 with SMTP id ffacd0b85a97d-4d1e8fa5e76mr1784897f8f.15.1796371869110;
+        bh=zgljJlON4X8udBo5qQ5mH8uIc+jLIazzC+CjfgoIp1A=;
+        b=jvalp7umFPwsxd8p3sPyoG0GQ1QFOgYZaDeVuIoUvcDb374xirUwAsPF/JWpr6e78A
+         IUBUOLEZMisr7kX6p8PQE+a9wV4KVD0vkfrUvlJcwnAATw3mSnRb/KKBZhWgdgLauhkv
+         I9iqaSpVBMaUGAPQDZ9KmPtkcENUkXfNyhFLshpMPLtR+PYDRYJQmto1v1NGwwykmgXy
+         h0CK5qDwD4AqbcIWJ3hZgJ4QDV4YzKwlBk+FLj1n1/qmgghszgfTgIwEivgd5FdFQcMb
+         +WYk0a6bL1RqXAQ8Ui8494w6jj4LPue8U816HW54Tn4LsbBNfx1a/gBeTW2P0Jpup5K9
+         ptRA==
+X-Forwarded-Encrypted: i=1; AL+hErGW8bJ3vlN1vZXiyvY1cWxxH99vi/A0PrBH5VHEK13LAn72NwEqLmhW04Ey4m8xT79mdQfFN1gtwpBUIkfA@lists.infradead.org
+X-Gm-Message-State: APuU4Z+8Pv6kRoN49avNqrPDJwuN+9r/Xa3LEMW2RZpsmgkCAry9YaLD
+	ijBkWwOqvaM+4PJRAh9c/CRv0iJDChR318sS+R3ayDPyjBgiUE7i8594G1rqO4vgl24=
+X-Gm-Gg: AZFdTZd09uPgRIIFJYvESGS6KyVNgH0XzNRxzLjSFjd8fUibM50ECnkKdrqdxHy2Pjp
+	+TYuZNV3d3K0JRyJVHUgNy4z9FUC2wexGzdIdjCbKjMT9cd8A7f6O7+5OBel60boVPLEyCx+jNz
+	gcwfFPngjPqkU02kJuNWZ8NO6Grr61atIUAyxa238F262ZCs72b9L9Tm/NhQVwICqRTZjdnxVDE
+	KVezGH3e6vXo/fC+PYkDes1tSBehD2xtK9m7sUkMb/0PFAqOvX8nz5s44mKpGR7oyHBCLu4x8d9
+	YqvVswvI9KKILlKVRRemATlPtnnD85R/h7UGnj61hkABCnd63JQP07Q5yxTmn24vx2a7IoHoefq
+	4gygHsYXJ864MLR10+Yxo9siNxu6ZqlKTyXPySLcFmmJv0wujBj+aRv0pxQ59WsA21A7MLOHtf/
+	XcmFmtpmwSNjWb9CNY7hL4DHlJw5rP2KJkSs+js0IMWZAEw2vCDFJpvEGKXJn44tMWX7m0abnlA
+	WzTXw/m/CQX5ZNxBgESWfgTYIUx+nFcXl1CnKuUzoY/Ua2EUlnXaN9ZKCEId/wCihsQAe8Owpdw
+	cWi56UkycBmvD75kihCDqwQDsjvy+rmrvaN5ftDEzEnli7PgrMmTRPYZEd2FkjJnILvgrXA+
+X-Received: by 2002:a05:6000:27c9:10b0:491:cd7:e96b with SMTP id ffacd0b85a97d-4cf498bbb1dmr6779648f8f.15.1796371869888;
         Fri, 04 Dec 2026 00:11:09 -0800 (PST)
 Received: from [127.0.1.1] ([2a01:e0a:e50:3860::e1d1:d182])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d17445284esm4107729f8f.44.2026.12.04.00.11.08
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d17445284esm4107729f8f.44.2026.12.04.00.11.09
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 04 Dec 2026 00:11:08 -0800 (PST)
+        Fri, 04 Dec 2026 00:11:09 -0800 (PST)
 From: Guillaume La Roque <glaroque@baylibre.com>
-Date: Fri, 04 Dec 2026 09:08:08 +0100
-Subject: [PATCH v4 7/9] drm/meson: serialize OSD state updates with the IRQ
+Date: Fri, 04 Dec 2026 09:08:09 +0100
+Subject: [PATCH v4 8/9] drm/meson: publish pending OSD updates with the
+ flip event
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261204-meson-g12a-osd2-v4-7-ad356340dbd6@baylibre.com>
+Message-Id: <20261204-meson-g12a-osd2-v4-8-ad356340dbd6@baylibre.com>
 References: <20261204-meson-g12a-osd2-v4-0-ad356340dbd6@baylibre.com>
 In-Reply-To: <20261204-meson-g12a-osd2-v4-0-ad356340dbd6@baylibre.com>
 To: Neil Armstrong <neil.armstrong@linaro.org>, 
@@ -109,16 +110,16 @@ Cc: dri-devel@lists.freedesktop.org, linux-amlogic@lists.infradead.org,
  Simona Vetter <simona.vetter@ffwll.ch>, linux-kernel@vger.kernel.org, 
  Guillaume La Roque <glaroque@baylibre.com>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796371859; l=4291;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796371859; l=4705;
  i=glaroque@baylibre.com; s=20261019; h=from:subject:message-id;
- bh=OkbhxHlf+Jp8Kqct4lS5d8MBTAj4TJfp5cI39TCVA8I=;
- b=VRL4kev5CCgVrl1zi8Rao/sjXq5cjjv2M6BoHHYNPHlgT3meQiJThdAhF+wY48wst3LXsWA8P
- AhB/dHL+2d+BlPVvNPkwaJzVSCbRvMSR+eq8oUfGEorSNb/Kl6ZwBR6
+ bh=zxopF4ffN/KXbc2T+gkwxEKZPAtYCpPg0kfm8pzekG4=;
+ b=LhayPKykLAJ39lnVCopl0GgFmKQdjAjArpZwSHqYIu62eS1ni/2iDveBW0nilTuiWfG9Sw7gt
+ JP6LsWqWjqpBhXtDFINeEqhhrFJ7A2Xpz33bLCcmUL2YdDxHTA2smJL
 X-Developer-Key: i=glaroque@baylibre.com; a=ed25519;
  pk=nMpSg4NT6M6q143E089emouMc+MXpHO9CWmnEUfjhjI=
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261204_081120_376549_75A60ED6 
-X-CRM114-Status: GOOD (  12.83  )
+X-CRM114-CacheID: sfid-20261204_081112_743090_5C766849 
+X-CRM114-Status: GOOD (  15.90  )
 X-Spam-Score: -0.2 (/)
 X-BeenThere: linux-amlogic@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -139,120 +140,126 @@ X-Spam-Status: No, score=-17.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Use event_lock when the IRQ consumes the cached OSD state and when atomic
-flush publishes the commit flags, matching the lock held by plane update.
+atomic_begin exposes the flip event before atomic_flush publishes the
+plane updates. An IRQ can complete the commit early and leave a pending
+OSD1 update behind while the plane is disabled.
 
-Clear the cached enable state under the same lock before disabling the
-primary hardware. This prevents the IRQ from programming it during
-teardown and prepares the shared state handling for a second OSD.
+Publish the event and pending updates together under event_lock. Take
+the matching event when the IRQ consumes the register cache, so an event
+published later waits for the next IRQ. Clear the primary pending flag
+on disable and leave it clear while the plane is disabled.
 
+Fixes: cc0c43a0450c ("drm/meson: Use crtc_state for hdisplay and fix atomic flush/enable sync for vsync commit")
 Signed-off-by: Guillaume La Roque <glaroque@baylibre.com>
 ---
- drivers/gpu/drm/meson/meson_crtc.c  | 13 +++++++++++++
- drivers/gpu/drm/meson/meson_plane.c |  9 ++++++---
- 2 files changed, 19 insertions(+), 3 deletions(-)
+ drivers/gpu/drm/meson/meson_crtc.c  | 38 ++++++++++++++++---------------------
+ drivers/gpu/drm/meson/meson_plane.c |  1 +
+ 2 files changed, 17 insertions(+), 22 deletions(-)
 
 diff --git a/drivers/gpu/drm/meson/meson_crtc.c b/drivers/gpu/drm/meson/meson_crtc.c
-index 71efaa58c183..70acb034b812 100644
+index 70acb034b812..6fefae538766 100644
 --- a/drivers/gpu/drm/meson/meson_crtc.c
 +++ b/drivers/gpu/drm/meson/meson_crtc.c
-@@ -168,13 +168,16 @@ static void meson_g12a_crtc_atomic_disable(struct drm_crtc *crtc,
+@@ -224,44 +224,33 @@ static void meson_crtc_atomic_disable(struct drm_crtc *crtc,
+ 	}
+ }
+ 
+-static void meson_crtc_atomic_begin(struct drm_crtc *crtc,
++static void meson_crtc_atomic_flush(struct drm_crtc *crtc,
+ 				    struct drm_atomic_commit *state)
  {
  	struct meson_crtc *meson_crtc = to_meson_crtc(crtc);
- 	struct meson_drm *priv = meson_crtc->priv;
-+	unsigned long flags;
++	struct meson_drm *priv = meson_crtc->priv;
+ 	unsigned long flags;
  
- 	DRM_DEBUG_DRIVER("\n");
+-	if (crtc->state->event) {
++	if (crtc->state->event)
+ 		WARN_ON(drm_crtc_vblank_get(crtc) != 0);
  
- 	drm_crtc_vblank_off(crtc);
- 
+-		spin_lock_irqsave(&crtc->dev->event_lock, flags);
 +	spin_lock_irqsave(&priv->drm->event_lock, flags);
- 	priv->viu.osd[0].enabled = false;
- 	priv->viu.osd[0].commit = false;
-+	spin_unlock_irqrestore(&priv->drm->event_lock, flags);
- 
- 	priv->viu.vd1_enabled = false;
- 	priv->viu.vd1_commit = false;
-@@ -193,11 +196,13 @@ static void meson_crtc_atomic_disable(struct drm_crtc *crtc,
- {
- 	struct meson_crtc *meson_crtc = to_meson_crtc(crtc);
- 	struct meson_drm *priv = meson_crtc->priv;
-+	unsigned long flags;
- 
- 	DRM_DEBUG_DRIVER("\n");
- 
- 	drm_crtc_vblank_off(crtc);
- 
-+	spin_lock_irqsave(&priv->drm->event_lock, flags);
- 	priv->viu.osd[0].enabled = false;
- 	priv->viu.osd[0].commit = false;
- 
-@@ -208,6 +213,7 @@ static void meson_crtc_atomic_disable(struct drm_crtc *crtc,
- 	writel_bits_relaxed(VPP_OSD1_POSTBLEND | VPP_VD1_POSTBLEND |
- 			    VPP_VD1_PREBLEND | VPP_POSTBLEND_ENABLE, 0,
- 			    priv->io_base + _REG(VPP_MISC));
-+	spin_unlock_irqrestore(&priv->drm->event_lock, flags);
- 
- 	if (crtc->state->event && !crtc->state->active) {
- 		spin_lock_irq(&crtc->dev->event_lock);
-@@ -239,9 +245,12 @@ static void meson_crtc_atomic_flush(struct drm_crtc *crtc,
- {
- 	struct meson_crtc *meson_crtc = to_meson_crtc(crtc);
- 	struct meson_drm *priv = meson_crtc->priv;
-+	unsigned long flags;
- 
-+	spin_lock_irqsave(&priv->drm->event_lock, flags);
- 	priv->viu.osd[0].commit = true;
- 	priv->viu.vd1_commit = true;
-+	spin_unlock_irqrestore(&priv->drm->event_lock, flags);
++	priv->viu.osd[0].commit = priv->viu.osd[0].enabled;
++	priv->viu.vd1_commit = true;
++	if (crtc->state->event) {
+ 		meson_crtc->event = crtc->state->event;
+-		spin_unlock_irqrestore(&crtc->dev->event_lock, flags);
+ 		crtc->state->event = NULL;
+ 	}
+-}
+-
+-static void meson_crtc_atomic_flush(struct drm_crtc *crtc,
+-				    struct drm_atomic_commit *state)
+-{
+-	struct meson_crtc *meson_crtc = to_meson_crtc(crtc);
+-	struct meson_drm *priv = meson_crtc->priv;
+-	unsigned long flags;
+-
+-	spin_lock_irqsave(&priv->drm->event_lock, flags);
+-	priv->viu.osd[0].commit = true;
+-	priv->viu.vd1_commit = true;
+ 	spin_unlock_irqrestore(&priv->drm->event_lock, flags);
  }
  
  static const struct drm_crtc_helper_funcs meson_crtc_helper_funcs = {
-@@ -333,6 +342,8 @@ void meson_crtc_irq(struct meson_drm *priv)
+-	.atomic_begin	= meson_crtc_atomic_begin,
+ 	.atomic_flush	= meson_crtc_atomic_flush,
+ 	.atomic_enable	= meson_crtc_atomic_enable,
+ 	.atomic_disable	= meson_crtc_atomic_disable,
+ };
+ 
+ static const struct drm_crtc_helper_funcs meson_g12a_crtc_helper_funcs = {
+-	.atomic_begin	= meson_crtc_atomic_begin,
+ 	.atomic_flush	= meson_crtc_atomic_flush,
+ 	.atomic_enable	= meson_g12a_crtc_atomic_enable,
+ 	.atomic_disable	= meson_g12a_crtc_atomic_disable,
+@@ -340,6 +329,7 @@ static void meson_g12a_crtc_enable_vd1(struct meson_drm *priv)
+ void meson_crtc_irq(struct meson_drm *priv)
+ {
  	struct meson_crtc *meson_crtc = to_meson_crtc(priv->crtc);
++	struct drm_pending_vblank_event *event = NULL;
  	unsigned long flags;
  
-+	spin_lock_irqsave(&priv->drm->event_lock, flags);
-+
- 	/* Update the OSD registers */
- 	if (priv->viu.osd[0].enabled && priv->viu.osd[0].commit) {
- 		meson_crtc_flush_osd(priv, 0);
-@@ -393,6 +404,8 @@ void meson_crtc_irq(struct meson_drm *priv)
- 		priv->viu.osd[0].commit = false;
+ 	spin_lock_irqsave(&priv->drm->event_lock, flags);
+@@ -400,8 +390,13 @@ void meson_crtc_irq(struct meson_drm *priv)
+ 			priv->afbcd.ops->enable(priv);
+ 			meson_crtc->vsync_forced = true;
+ 		}
++	}
++	priv->viu.osd[0].commit = false;
+ 
+-		priv->viu.osd[0].commit = false;
++	/* Complete only the event associated with the updates just applied. */
++	if (!meson_crtc->vsync_disabled) {
++		event = meson_crtc->event;
++		meson_crtc->event = NULL;
  	}
  
-+	spin_unlock_irqrestore(&priv->drm->event_lock, flags);
-+
- 	/* Update the VD1 registers */
- 	if (priv->viu.vd1_enabled && priv->viu.vd1_commit) {
+ 	spin_unlock_irqrestore(&priv->drm->event_lock, flags);
+@@ -681,10 +676,9 @@ void meson_crtc_irq(struct meson_drm *priv)
+ 	drm_crtc_handle_vblank(priv->crtc);
  
+ 	spin_lock_irqsave(&priv->drm->event_lock, flags);
+-	if (meson_crtc->event) {
+-		drm_crtc_send_vblank_event(priv->crtc, meson_crtc->event);
++	if (event) {
++		drm_crtc_send_vblank_event(priv->crtc, event);
+ 		drm_crtc_vblank_put(priv->crtc);
+-		meson_crtc->event = NULL;
+ 	}
+ 	spin_unlock_irqrestore(&priv->drm->event_lock, flags);
+ }
 diff --git a/drivers/gpu/drm/meson/meson_plane.c b/drivers/gpu/drm/meson/meson_plane.c
-index 7e8b87382fff..2a45f5653f48 100644
+index 2a45f5653f48..694c54fa52d8 100644
 --- a/drivers/gpu/drm/meson/meson_plane.c
 +++ b/drivers/gpu/drm/meson/meson_plane.c
-@@ -425,6 +425,12 @@ static void meson_plane_atomic_disable(struct drm_plane *plane,
- {
- 	struct meson_plane *meson_plane = to_meson_plane(plane);
- 	struct meson_drm *priv = meson_plane->priv;
-+	unsigned long flags;
-+
-+	spin_lock_irqsave(&priv->drm->event_lock, flags);
-+	meson_plane->enabled = false;
-+	priv->viu.osd[meson_plane->index].enabled = false;
-+	spin_unlock_irqrestore(&priv->drm->event_lock, flags);
+@@ -430,6 +430,7 @@ static void meson_plane_atomic_disable(struct drm_plane *plane,
+ 	spin_lock_irqsave(&priv->drm->event_lock, flags);
+ 	meson_plane->enabled = false;
+ 	priv->viu.osd[meson_plane->index].enabled = false;
++	priv->viu.osd[meson_plane->index].commit = false;
+ 	spin_unlock_irqrestore(&priv->drm->event_lock, flags);
  
  	if (priv->afbcd.ops) {
- 		priv->afbcd.ops->reset(priv);
-@@ -438,9 +444,6 @@ static void meson_plane_atomic_disable(struct drm_plane *plane,
- 	else
- 		writel_bits_relaxed(VPP_OSD1_POSTBLEND, 0,
- 				    priv->io_base + _REG(VPP_MISC));
--
--	meson_plane->enabled = false;
--	priv->viu.osd[meson_plane->index].enabled = false;
- }
- 
- static const struct drm_plane_helper_funcs meson_plane_helper_funcs = {
 
 -- 
 2.34.1
