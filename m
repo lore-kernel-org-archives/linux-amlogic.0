@@ -2,74 +2,80 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBC2F606A336
-	for <linux-amlogic@archiver.kernel.org>; Sat,  5 Dec 2026 14:51:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E1A8606A322
+	for <linux-amlogic@archiver.kernel.org>; Sat,  5 Dec 2026 15:13:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=LqwUYahc;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=mieulab.com header.i=@mieulab.com header.a=rsa-sha256 header.s=key1 header.b=rMpxFuOx
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=UgzfaZEF;
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=mieulab.com header.i=@mieulab.com header.a=rsa-sha256 header.s=key1 header.b=0KRCl3LX
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=ovMD2PiO4IoRoWMxtS3OddDnt5jb0Mt1lrRRHWFNll8=; b=LqwUYahcZjFM0GLZWkLPsi7FKn
-	KuFlEEZ/xE8rmsR9a9tv5gf5M6kWNS92yXYq9l8U4eibYvXs7Gi7b21Dd0eDI2y3nQjEO5ZvYOLDs
-	MbMEgZ3gah4U2FQ4K3dMmC2tNoqYP/1fBnMbG2rv2yuXmblds3YN1IAygxcWCK7h7fyi0a5twQeJ8
-	jaYEW3KhencAcyX/SRfOZ68n+/pW+eKRaJlORxWQ556bnQ7OnfYI1KWSmIA8o/nZceC3V71sC+rIi
-	uKtVjNBJAxJbcW4plP1oFSNIh+dkda+p8HjwgL8UEfOlK0oML8MLXgNK2X0Mcrc+6eF0t52bw5fjZ
-	dntcXm5g==;
+	bh=Odmy9TgM8JMgRac0v09VmZx7H1k4QOdSvlEeOp0W7Uk=; b=UgzfaZEFzkwiPejjumJU35O3oQ
+	dbzV3ZSZNIc1MWmci+6fmeYjY2gGgQunaNnjdXwaLfBRlwrDAGS9a0uR2uV55Ud+Z/8KT+6/pnycw
+	PTBHo37HLhSXoPE82ebU57Kf8Gl8bJxgfJiQhJ8nyHbda2ZZ9+Ao10LahmaGiUnNjZ1/3m0WKKlcd
+	nULbAtMZoMvNLR9dh8XMJ9JGny3pTLJAxyFm/yw/iuJHFpmcEKrgW9Ryy9N17CcoRz9aM3ggXzp9M
+	uRKoG2tYaSFVoXw5mEjfezVsmTW/gaSBHVKhrjxOnuj/tXEHSfLZYJIwLVTOqoXVD/mgz2bghmolr
+	09wbLD8Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZr6Y-00000002Ykp-0n8D;
-	Sat, 05 Dec 2026 14:51:14 +0000
-Received: from out-41.mta0.migadu.com ([2001:41d0:1004:224b::29] helo=mta0.migadu.com)
+	id 1xZrSS-00000002ZkT-069T;
+	Sat, 05 Dec 2026 15:13:52 +0000
+Received: from out-53.mta0.migadu.com ([2001:41d0:1004:224b::35] helo=mta0.migadu.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZr6S-00000002Yid-2DmI
+	id 1xZrSO-00000002ZjZ-2omn
 	for linux-amlogic@lists.infradead.org;
-	Sat, 05 Dec 2026 14:51:12 +0000
+	Sat, 05 Dec 2026 15:13:50 +0000
 X-Envelope-To: linux-amlogic@lists.infradead.org
-DKIM-Signature: a=rsa-sha256; bh=lRss5jtpCR0qYaZDZMLVUWUxyUMM4iQxcazrB/+G+kI=;
+DKIM-Signature: a=rsa-sha256; bh=Ubxs3QCk06CjWQ0wPUVYzljx8W5MGPzReteclOU6Jb8=;
  c=simple/simple; d=mieulab.com;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796482262; v=1; x=1797087062;
- b=rMpxFuOxM/R8s4JgITeOkzF5oYohstVclsev1oyxFmSsvt3qScN9WREfHGPjTvOANhzjI3jt
- KBsuE0E/AKItd8JN1Oe36cfCU+kJcplg4vrc4V6XCKDEAvg6lAbkrqJHi97yRx3eyhsujoLlie+
- +jhoafLmwhtjv2/T4yoG3nzd/rvXgf7w4FMfyeYIZ5YZqAtde/fxj1vqmUkSFaeUkN5PRcK1sFI
- GZbJMzEl5pv2M0L5l2fT1s448EekKPx4Zb8W3ti6zqoeOJXtDkkHjAScEZ5dCCh6DBSUZMPvt99
- M7Lz7YkwX4/BR/HrIH31cTG6TwzKidZIbIKNPl2vmiMzQ==
+ t=1796483625; v=1; x=1797088425;
+ b=0KRCl3LXCAgtto8a0DqIKvjNAMWsUbEVTnhxQcx3IgBQPYi7Mg+K4RFJMZZbcrxiFFHUHfIf
+ oi8LeJTVqmZIueGGEdaYuZi9rTJ709+VjizMEWwD4/FVuyySLjK0I3r5SsP9B4De4lpvzZ0i+Ma
+ tb6odYAOwjrdBfKX5GDjRWpYObY8hOLp6S1J/dTryCyByfb4g4/m+XOULrZpEt8Gmv1GaNT3z4w
+ jeBgnpiXtjp3sVYK40v2SGwq+HicBDn2JGTQGya1XxJDeZJ7I+B8ZvbQSOo104iWOOznU8xRGtz
+ kqdzO7cGLBlI4JPEZiXZUPDxhtXLZ4x/kCHzvhJ4WQ1LQ==
 X-Envelope-To: linux-amlogic@lists.infradead.org
-Received: by smtp.migadu.com with ESMTPS id 3aacc78b248695bb;
-	Sat, 05 Dec 2026 14:51:02 +0000
-X-Mizu-Trace-ID: 3aacc78b248695bb
+Received: by smtp.migadu.com with ESMTPS id 9d7478db39c02602;
+	Sat, 05 Dec 2026 15:13:45 +0000
+X-Mizu-Trace-ID: 9d7478db39c02602
 X-Migadu-Flow: FLOW_OUT
 From: Zinan Zhou <zinan@mieulab.com>
 To: Neil Armstrong <neil.armstrong@linaro.org>
 Cc: Zinan Zhou <zinan@mieulab.com>,
+	Ronald Claveau <linux-kernel-dev@aliel.fr>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
 	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
 	Maxime Ripard <mripard@kernel.org>,
 	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
 	Kevin Hilman <khilman@baylibre.com>,
 	Jerome Brunet <jbrunet@baylibre.com>,
 	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+	Vinod Koul <vkoul@kernel.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
 	dri-devel@lists.freedesktop.org,
 	linux-amlogic@lists.infradead.org,
+	devicetree@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] drm/meson: constrain the DW-HDMI regmap range
-Date: Sat,  5 Dec 2026 23:50:51 +0900
-Message-ID: <20261205145051.3998619-1-zinan@mieulab.com>
+	linux-kernel@vger.kernel.org,
+	linux-phy@lists.infradead.org
+Subject: [RFC PATCH v2 0/3] drm/meson: add HDMI support for GXLX2
+Date: Sun,  6 Dec 2026 00:13:14 +0900
+Message-ID: <20261205151317.4017910-1-zinan@mieulab.com>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20260718090710.70534-1-zinan@mieulab.com>
-References: <20260718090710.70534-1-zinan@mieulab.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261205_065108_942959_2972833C 
-X-CRM114-Status: UNSURE (   4.47  )
+X-CRM114-CacheID: sfid-20261205_071349_068862_D710B306 
+X-CRM114-Status: UNSURE (   6.06  )
 X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-amlogic@lists.infradead.org
@@ -91,12 +97,32 @@ X-Spam-Status: No, score=-7.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Neil,
+Hi Neil and Ronald,
 
-Could you take a look at this DW-HDMI regmap range fix?
-I checked that the July patch still applies cleanly to drm-misc-fixes
-and drm-misc-next. It can be applied independently of the GXLX2 HDMI
-support series.
+Following Neil's rebase request, I ported the July GXLX2 HDMI RFC to
+Ronald's v6 HDMI TX PHY series [1]. GXLX2 (S905L3) combines a GXL-like
+display pipeline with a directly mapped HDMI controller and TOP block.
+
+Changes since the July RFC [2]:
+- Describe the GXLX2 HHI PHY provider alongside the HDMI TX binding.
+- Move the PHY rate table and provider matching into the dedicated PHY
+  and HHI drivers. Keep the DRM changes focused on controller access.
+
+I built and booted this stack on a FiberHome HG680-LC with a local board
+DT. The binding and board DTB checks passed. The HDMI console worked at
+1080p60. XFCE worked at 1080p75 and at 2560x1440 at both 59.95 and
+74.97 Hz. The latter mode has a 304.250 MHz pixel clock and exercises
+the GXLX2-specific 297 MHz PHY table entry. At 1440p59.95 I also heard
+both channels over HDMI with 48 kHz, 16-bit ALSA playback. 4K output
+remains unverified on this stack.
+
+To reproduce the tested stack, start at linux-next commit
+6d582d78fad9d828e575ca0cdcff8ea47a77220b, apply Ronald's v6 [1] and
+the independent DW-HDMI regmap range fix [3], then apply this series.
+
+[1] https://lore.kernel.org/all/20261201-meson-drm-create-hdmitx-phy-v6-0-5ccdf57a6cf5@aliel.fr/
+[2] https://lore.kernel.org/all/20260718111527.119231-1-zinan@mieulab.com/
+[3] https://lore.kernel.org/all/20260718090710.70534-1-zinan@mieulab.com/
 
 Thanks,
 Zinan
