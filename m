@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 759C3606A687
-	for <linux-amlogic@archiver.kernel.org>; Sun,  6 Dec 2026 23:05:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E229D606A31F
+	for <linux-amlogic@archiver.kernel.org>; Sun,  6 Dec 2026 23:13:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=u1kH4O40;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z3jifOw4
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=nkDgLiQ5;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PUkWlXoh
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,35 +14,35 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:In-Reply-To:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=Nj6xP/gwm3T8SO3GYtSSw1olod4OQ0XbMCcAWf7+NQU=; b=u1kH4O40KokpxKJ/PWarvFFVk7
-	nSAP62wLXxGuVMKAAtXLBIB8cfxzCj5VUtDvZU2TmSlRafUI28xNphhNeHAkXKYov0pmMDpmt9WJg
-	SOCdDa1UM+5xpHidVXIlsr8obvP+2ikDNV74cannMUYfosi6EX77nf+IBzwfcZcj0MzyNx9Ijwu1y
-	py9iOSy2ZukcBWhn2dWldnF/pj5ONtYc30OSACPX3Axj1YS9T3qFq0YnQhrVWS/gcs7hiPQ7XmgB5
-	C4g6aVf6ZiSCa51MVCO4kfcI02qDhaY3BSXyG4rd77WZCDoOPxCVIvDDeoCHMg0HugIHcupb55Sav
-	B2fjkfhQ==;
+	bh=HDdrOYlVHeNJBRnCqPRR0unBSw11Q63lFJP64Wu32Dg=; b=nkDgLiQ5Pfo45VgoaMfi5gv2AO
+	ZZdVqTYUFB4eeDo0G1yV4gEAI55DGDbENdX4iaS1sP+AwVKeCjxtgGol50yftp2M4c4jvdZlxhHl4
+	MuStPqDI8m3Gn4KTBzp3vdaEXNT0q+ga25QVAUrN6JLDsx12vLpFyEOkIf/aPFUs/97SYNGUk+bUC
+	R9vBe+NQvDqnnUUFw+UPwXLFhIPPIXfibTowlLiUZjKCJ2rpq3+7oSFDz3nTqeSXS/E5c+b4CWUDy
+	f/VIyQR2DizqMB4lhmH9FMImOP1XW69FfDjZnRjuxLhuVoku6z7Fu2CG605hXQ6IaBo8tBjzV+ZzR
+	r55NHyXA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaLIZ-00000004Dgv-2JGN;
-	Sun, 06 Dec 2026 23:05:39 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xaLQZ-00000004Epo-0xUY;
+	Sun, 06 Dec 2026 23:13:55 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaLIW-00000004DaN-3AJd;
-	Sun, 06 Dec 2026 23:05:36 +0000
+	id 1xaLQX-00000004EpY-0JqT;
+	Sun, 06 Dec 2026 23:13:53 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 19B804194D;
-	Sun,  6 Dec 2026 23:05:36 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B67A1F00A2D;
-	Sun,  6 Dec 2026 23:05:35 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 2AE1160F84;
+	Sun,  6 Dec 2026 23:13:52 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 313AD1F0092B;
+	Sun,  6 Dec 2026 23:13:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796598336;
-	bh=+BqBtdWos3Sl+/c2NqwK0wOQGBj1WSlxyEE4u+2t2UA=;
+	s=k20260515; t=1796598831;
+	bh=NBuPKXt0laVJGOh1aSqA+6T6b/IUT69Fiw3sStz5Hus=;
 	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=Z3jifOw4MBB+EmoK0c0N7ABl63brl5YfSvqDFTFs66I7P496iZVCjXeWbYl4AK/qy
-	 JoXtLahDdkOqW516IH7ryo1jPMYrXRopo9AojvbYC3QH7FkCdI99zFBVjv4gjPSZK0
-	 GqFsYHYC4uKYj2OF1azhspmPkvfgZKOeeFbYvdBljxgu1eR0ClHov5Q/C0zbKs6Miv
-	 rXs8JK86PuQL83IK+JBaqFBxI75P0DajoEIOgdA1lzd2E3Ts5MHYDGE3I//0vcLZhh
-	 DGEur97HLYkMwYA5Ks/q998xrIGcZgzkcrF0+KT8Ft7XXbD/CdiKtnCJZWs+iyRgRG
-	 KXODvZ94LLqvA==
+	b=PUkWlXohCj9t2zCcIfQulp8AS4FIa5k2ILcXtv1A5Q7BETu2QSzsDMYqNSaF/pHY8
+	 dMuozmCTLU71Yxv/2F0sWgcYYXMOQVkOZFOZ7YcUYhng9ul7Y09o7HM5K1pRPC/pD8
+	 nBGsvlx/yzsNH8JJHr6kxki3G6myokbA/xreoNX1nk+L5jruA9Qpl6RoKMdO97NsoJ
+	 J08dt0Mf55hRFc20QCBbRZFtc3YCN2IksYw5WUlJcO2P7p0nNhUif8AA+A7WRQ9Pgi
+	 G1Z0P572mITHifFrrgALH/E3XiWUEZYisT6+qiDmNYQbV7h/zhGyBKky4n6vx4wbjV
+	 IU4FYMYWjeJ/w==
 From: Thomas Gleixner <tglx@kernel.org>
 To: Igor Velkov via B4 Relay <devnull+iav.iav.lv@kernel.org>, John Stultz
  <jstultz@google.com>, Alexandre Belloni <alexandre.belloni@bootlin.com>,
@@ -55,13 +55,12 @@ Cc: Stephen Boyd <sboyd@kernel.org>, Miroslav Lichvar <mlichvar@redhat.com>,
  devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
  linux-amlogic@lists.infradead.org, linux-kernel@vger.kernel.org, Igor
  Velkov <iav@iav.lv>
-Subject: Re: [PATCH v2 4/8] alarmtimer: Register the platform device without
- a parent
-In-Reply-To: <20261116-b4-alarmtimer-rtc-priority-v2-4-b2c69721e489@iav.lv>
+Subject: Re: [PATCH v2 5/8] alarmtimer: Keep an RTC per suspend state
+In-Reply-To: <20261116-b4-alarmtimer-rtc-priority-v2-5-b2c69721e489@iav.lv>
 References: <20261116-b4-alarmtimer-rtc-priority-v2-0-b2c69721e489@iav.lv>
- <20261116-b4-alarmtimer-rtc-priority-v2-4-b2c69721e489@iav.lv>
-Date: Mon, 07 Dec 2026 00:05:32 +0100
-Message-ID: <87fqwako1v.ffs@fw13>
+ <20261116-b4-alarmtimer-rtc-priority-v2-5-b2c69721e489@iav.lv>
+Date: Mon, 07 Dec 2026 00:13:48 +0100
+Message-ID: <87cxrekno3.ffs@fw13>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-BeenThere: linux-amlogic@lists.infradead.org
@@ -84,87 +83,67 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 On Mon, Nov 16 2026 at 00:25, Igor Velkov via wrote:
->  
->  #ifdef CONFIG_RTC_CLASS
-> +/* Suspend state names as in /sys/power/mem_sleep */
-> +static const char * const alarmtimer_state_names[PM_SUSPEND_MAX] = {
-> +	[PM_SUSPEND_TO_IDLE]	= "s2idle",
-> +	[PM_SUSPEND_STANDBY]	= "shallow",
-> +	[PM_SUSPEND_MEM]	= "deep",
-> +};
+>  struct rtc_wakeup {
+> -	struct rtc_device	*rtc;
+> +	struct rtc_device	*rtc[PM_SUSPEND_MAX];
 
-Why has this to be copied from kernel/power/suspend.c? Just make the
-array public there and avoid creating the link when CONFIG_SUSPEND=n.
+  rtcs[PM...]
 
-The links are useless when suspend is disabled. No?
-
-Actually the whole platform device along with the PM ops for the driver
-are useless if SUSPEND=n. 
-
-> +/* Bounds of suspend_state_t as integers for loops, bit masks and indices */
-> +#define ALARMTIMER_STATE_MIN	((__force int)PM_SUSPEND_MIN)
-> +#define ALARMTIMER_STATE_MAX	((__force int)PM_SUSPEND_MAX)
-
-What's wrong with using the actual type for the iterator?
-
-	for (suspend_state_t i = PM_SUSPEND_MIN; i < PM_SUSPEND_MAX; i++)
-  
 >  static int alarmtimer_rtc_add_device(struct device *dev)
 >  {
 >  	struct rtc_device *rtc = to_rtc_device(dev);
 >  	struct platform_device *pdev;
-> +	int state;
+> +	unsigned long states;
+>  	int state;
 >  
->  	if (wakeup_ctl.rtc)
->  		return -EBUSY;
-> @@ -96,22 +119,30 @@ static int alarmtimer_rtc_add_device(struct device *dev)
+> -	if (wakeup_ctl.rtc)
+> -		return -EBUSY;
+> -
+>  	if (!test_bit(RTC_FEATURE_ALARM, rtc->features))
+>  		return -1;
 >  	if (!device_may_wakeup(rtc->dev.parent))
 >  		return -1;
 >  
-> -	pdev = platform_device_register_data(dev, "alarmtimer",
-> +	if (!try_module_get(rtc->owner))
-> +		return -1;
+> +	/* The first RTC for a suspend state wakes the system from it */
+
+This comment is confusing at best. Something like:
+
+        Check whether the RTC wakes up from an unassigned suspend state
+
+perhaps?
+        
+> +	states = alarmtimer_wakeup_states(rtc->dev.parent) & ~wakeup_ctl.assigned;
+> +	if (!states)
+> +		return -EBUSY;
 > +
-> +	pdev = platform_device_register_data(NULL, "alarmtimer",
->  					     PLATFORM_DEVID_AUTO, NULL, 0);
-> -	if (IS_ERR(pdev))
-> +	if (IS_ERR(pdev)) {
-> +		module_put(rtc->owner);
->  		return PTR_ERR(pdev);
-> -
-> -	device_init_wakeup(&pdev->dev, true);
-> -
-> -	if (!try_module_get(rtc->owner)) {
-> +	}
-> +	/* Keep the device after the RTC in dpm_list, so it suspends first */
-> +	if (!device_link_add(&pdev->dev, dev, DL_FLAG_STATELESS)) {
->  		platform_device_unregister(pdev);
-> -		return -1;
-> +		module_put(rtc->owner);
-> +		return -ENODEV;
->  	}
-> +	device_init_wakeup(&pdev->dev, true);
-> +	wakeup_ctl.pdev = pdev;
+> @@ -255,11 +278,6 @@ static int alarmtimer_suspend(struct device *dev)
+>  	int i, ret, type = 0;
+>  	struct rtc_time tm;
 >  
->  	WRITE_ONCE(wakeup_ctl.rtc, rtc);
->  	/* Hold a reference so it doesn't go away */
->  	get_device(dev);
+> -	rtc = READ_ONCE(wakeup_ctl.rtc);
+> -	/* If we have no rtcdev, just return */
+> -	if (!rtc)
+> -		return 0;
+> -
+
+Why not keeping the quick check
+
+        if (!alarm_has_rtcdev())
+        	return 0;
+
+and avoid the extra work for nothing?
+
+>  	/* Find the soonest timer to expire, frozen clock_nanosleep() included */
+>  	for (i = 0; i < ALARM_NUMTYPE; i++) {
+>  		struct alarm_base *base = &alarm_bases[i];
+> @@ -293,6 +311,13 @@ static int alarmtimer_suspend(struct device *dev)
+>  	if (min == KTIME_MAX)
+>  		return 0;
 >  
-> +	for (state = ALARMTIMER_STATE_MIN; state < ALARMTIMER_STATE_MAX; state++)
-> +		alarmtimer_link_state(state, dev);
->  	return 0;
->  }
+> +	/* No RTC wakes the system from this state for the pending alarm */
+> +	rtc = wakeup_ctl.rtc[(__force int)pm_suspend_target_state];
 
-Instead of cramming this all into this function, the whole pdev
-management wants to be moved into a helper.
-
-But it's going to go there due to the SUSPEND=n cleanup.
-
-Thanks,
-
-        tglx
-
-
+These force casts are completely pointless.
 
 _______________________________________________
 linux-amlogic mailing list
