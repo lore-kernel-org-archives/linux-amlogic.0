@@ -2,72 +2,56 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46C4E606A31D
-	for <linux-amlogic@archiver.kernel.org>; Mon,  7 Dec 2026 07:16:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6923606A31D
+	for <linux-amlogic@archiver.kernel.org>; Mon,  7 Dec 2026 07:28:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4BzWbNXb;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=mail.zgclab.edu.cn header.i=@mail.zgclab.edu.cn header.a=rsa-sha256 header.s=dkim header.b=SCPrlJYU
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=o4b3AP67;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KkS2wNTk
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
-	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Reply-To:List-Subscribe:
+	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Date:References:
+	In-Reply-To:Cc:To:Subject:From:Message-ID:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=55YZlPy1XOq6QIsfBjZwjnmNkTnU/B0AUCEIBzDBFas=; b=4BzWbNXbmMoGW81F+XR4Pfb7QA
-	oyv8+bg0mKNFof0Gn/nxKDuQyprpW8i97gZmcAYHLbLhHDUapqfVeBhCXBC2Im66LqdnEehocFNyk
-	qC3qttME8V8OUiGlymR51F139VqzaWz0dcTeakEuP32eMyZ/5cEYqQUc3anOiUOJCX4O2u++gbh1G
-	lsq6Lr3cnf+qLgHXX8w1I3JTL3BYJydZUFwiSZTSVpk4d4v9qBOrdPG1Gvcrn0CKPB4DTYiGk9W1u
-	ugH1DJOVAcapd6SuqxvcSJO9/Fs0Zcbsx258UqA9+F+FlgsLnU4qsaoxuWTJEBn5VxAm/2JBWgECg
-	fBTucmtg==;
+	bh=Cj9AtsujNysfnwYeFQEqkvHqxYv4/JROk6j4gdkCZVk=; b=o4b3AP67D+tnCWLujb0X6Wz5ys
+	4M6vKoh3/6n02xeE8d7iigygh2MpftTBtZ6z8hDNZBbjnAWS2oReoOLmyHmYcgSLphDKTa2/BwVD1
+	nL5e72rNJEIxTyUDRONNIYbFNsfi7Gd7vMJDYurhf4i1k5wfp2fclP7vedbCQY8ClSl6mBeAYKdBW
+	Uwc0Yrz5UALwqq/tjJuhOhS/g0Phslme3svGd9waFZcHnszBjlpQLtzx45BMt01++EnZLr+jbsJf9
+	jR/YcoC9abXm8TuVZGbdRJvKK5TVN+dOuUaV1r/bnPWzjcL+FjibQbAuUbYpHDWnyZ/xTVVCQn9eP
+	7jB9ZeiQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaSxs-00000004kuR-0xTZ;
-	Mon, 07 Dec 2026 07:16:48 +0000
-Received: from zg8tmja2lje4os43os4xodqa.icoremail.net ([206.189.79.184])
-	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaSxe-00000004koP-1C8d;
-	Mon, 07 Dec 2026 07:16:45 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=mail.zgclab.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=nbwd4nK70uBfCqKnRyaV96yHGeTfr+yXSuR/g21Kb6s=; b=SCPrlJYUU1XH1
-	TBkTQYXjvk8OnPaYYtZHkUvTcYIjOFnqa0LOEKV8ypxlDsEYuzB6Luq2iinme2SB
-	R8aVxw+rmLMuSwkGmM8gYQl4bCSztb1OmIstltVRqCICG+zb9c6C/WirJXogMERr
-	G7r0ZAGG3gXTe+pGTW1NSG/qTmuU2g=
-Received: from dwc3_v2_final.eml (unknown [58.206.202.11])
-	by web1 (Coremail) with SMTP id yAQGZQC3Lj88XRZrbVQpAw--.58836S2;
-	Mon, 07 Dec 2026 15:16:12 +0800 (CST)
-From: Haoran Wang <wanghr2026@mail.zgclab.edu.cn>
-To: Thinh Nguyen <Thinh.Nguyen@synopsys.com>, Neil Armstrong <neil.armstrong@linaro.org>, Kevin Hilman <khilman@baylibre.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Jerome Brunet <jbrunet@baylibre.com>, Martin Blumenstingl <martin.blumenstingl@googlemail.com>, linux-usb@vger.kernel.org, linux-amlogic@lists.infradead.org, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: [PATCH v2] usb: dwc3: meson: g12a: disable vbus on removal
-Date: Mon, 07 Dec 2026 15:16:05 +0800
-Message-ID: <179662776564.26756.1941470675185888587@mail.zgclab.edu.cn>
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-X-CM-TRANSID: yAQGZQC3Lj88XRZrbVQpAw--.58836S2
-X-Coremail-Antispam: 1UD129KBjvJXoW7WFW7CrW3uw43uw18AF45trb_yoW8ZrWkpw
-	4jgrWkKw1kZF92va1DC3WUuFyrtwsxG34kGF97K3WDWw13GF1UJrWxGa45XF1kJrs5twnY
-	yrZ5tw4UuF4DJaDanT9S1TB71UUUUUDqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUBmb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVWxJVW8Jr1l84ACjcxK6I
-	8E87Iv6xkF7I0E14v26r4UJVWxJr1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8I
-	j28IcVAaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jrv_JF
-	1lYx0Ex4A2jsIE14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrwAC
-	I402YVCY1x02628vn2kIc2xKxwCY1x0262kKe7AKxVWUtVW8ZwCY02Avz4vE14v_GF4l42
-	xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWU
-	GwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI4
-	8JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r4j6F4U
-	MIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I
-	8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjxUgF__UUUUU
-X-CM-SenderInfo: pzdqwxbusqjlo62juzldeovvfxof0/1tbiAgIOD2sV4tH6AQABs2
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261206_231635_005890_FBAE0CA8 
-X-CRM114-Status: GOOD (  12.19  )
-X-Spam-Score: -3.1 (---)
+	id 1xaT9E-00000004n1Q-3Sdw;
+	Mon, 07 Dec 2026 07:28:32 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xaT9C-00000004myS-3jF8
+	for linux-amlogic@lists.infradead.org;
+	Mon, 07 Dec 2026 07:28:31 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 2D04961177;
+	Mon,  7 Dec 2026 07:28:30 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 144F31F00936;
+	Mon,  7 Dec 2026 07:28:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796628509;
+	bh=ynrfImECA/FVw3NUvmjIJ2CkKU7Qyvzt/xvx2+2+K1Y=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=KkS2wNTkHmVCL2E+ZvBpjMOG7WNSJaNqG1Tuhz6n6fpUf1ZNybvxHVh4XIKC+jHur
+	 O7KOOYxq8l2sbCySHJ7ul6iO699FmjLByJm45ORxdnqT0zkTUIiFJyPfdOmJa1g7vg
+	 13AhCnlss66ZK+P1z4tKfMElZt10r6S+A4jGqLctq/lFGdUGD/ds/qxBYE/g49KHPs
+	 gUIzjFYk3qyQBJH45MNg1jpOc7WhtTGZytrQuzPV/ZxSYeeYN9n/lARPjwDbQChX9M
+	 SgM8MdwJzy5tRum0VG9FiDEzqKNTLsjtPDJUI6+gbehGI/agPON4rElGqSqSZZXrZZ
+	 4ZRADgvFEiIUw==
+Message-ID: <sashiko-outbox-253491@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v2] usb: dwc3: meson: g12a: disable vbus on removal
+To: "Haoran Wang" <wanghr2026@mail.zgclab.edu.cn>
+Cc: linux-usb@vger.kernel.org, linux-amlogic@lists.infradead.org, neil.armstrong@linaro.org
+In-Reply-To: <179662776564.26756.1941470675185888587@mail.zgclab.edu.cn>
+References: <179662776564.26756.1941470675185888587@mail.zgclab.edu.cn>
+Date: Mon, 07 Dec 2026 07:28:28 +0000
 X-BeenThere: linux-amlogic@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -77,61 +61,83 @@ List-Post: <mailto:linux-amlogic@lists.infradead.org>
 List-Help: <mailto:linux-amlogic-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-amlogic>,
  <mailto:linux-amlogic-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Reply-To: sashiko-reviews@lists.linux.dev
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Sender: "linux-amlogic" <linux-amlogic-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-9.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-dwc3_meson_g12a_probe() enables the vbus regulator, but the remove path
-neither disables it nor runs the suspend callback (pm_runtime_disable()
-and pm_runtime_set_suspended() short-circuit it), so VBUS stays powered
-after the driver is unbound. The probe error path already unwinds the
-regulator, but remove() is the missing counterpart, leaving 5 V on an
-attached device after the glue driver is detached.
-
-Only disable vbus when the controller is in host mode, matching
-dwc3_meson_g12a_suspend(): dwc3_meson_g12a_otg_mode_set() already
-disables the regulator when switching to device mode, so an unconditional
-disable would drop the reference count a second time in that case.
-
-Fixes: c99993376f72 ("usb: dwc3: Add Amlogic G12A DWC3 glue")
-Signed-off-by: Haoran Wang <wanghr2026@mail.zgclab.edu.cn>
----
-Changes in v2:
-- Guard regulator_disable() with priv->otg_phy_mode == PHY_MODE_USB_HOST,
-  matching dwc3_meson_g12a_suspend(), so the remove path does not disable
-  vbus a second time after dwc3_meson_g12a_otg_mode_set() already disabled
-  it when switching to device mode (Sashiko AI review).
-
-The unclocked register access in dwc3_meson_g12a_irq_thread() during
-removal that the review also reported is pre-existing and independent of
-this change, so it is left for a separate patch.
-
- drivers/usb/dwc3/dwc3-meson-g12a.c | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/drivers/usb/dwc3/dwc3-meson-g12a.c b/drivers/usb/dwc3/dwc3-meson-g12a.c
-index ca07e813fd64..1b5bd088427a 100644
---- a/drivers/usb/dwc3/dwc3-meson-g12a.c
-+++ b/drivers/usb/dwc3/dwc3-meson-g12a.c
-@@ -847,6 +847,9 @@ static void dwc3_meson_g12a_remove(struct platform_device *pdev)
- 		phy_exit(priv->phys[i]);
- 	}
-
-+	if (priv->vbus && priv->otg_phy_mode == PHY_MODE_USB_HOST)
-+		regulator_disable(priv->vbus);
-+
- 	pm_runtime_disable(dev);
- 	pm_runtime_put_noidle(dev);
- 	pm_runtime_set_suspended(dev);
-
-
-_______________________________________________
-linux-amlogic mailing list
-linux-amlogic@lists.infradead.org
-http://lists.infradead.org/mailman/listinfo/linux-amlogic
+VGhhbmsgeW91IGZvciB5b3VyIGNvbnRyaWJ1dGlvbiEgU2FzaGlrbyBBSSByZXZpZXcgZm91bmQg
+MiBwb3RlbnRpYWwKaXNzdWVzIHRvIGNvbnNpZGVyOgotIFtNZWRpdW1dIHVzYjogZHdjMzogbWVz
+b24tZzEyYTogdmJ1cyBkaXNhYmxlIGluIHJlbW92ZSgpIHJhY2VzIHdpdGgKICBPVEcgSVJRIHRo
+cmVhZAotIFtNZWRpdW1dIHVzYjogZHdjMzogbWVzb24tZzEyYTogdmJ1cyBsZWFrZWQgb24gcmVt
+b3ZlKCkgaW4gcGVyaXBoZXJhbAogIGRyX21vZGUKLS0KCmNvbW1pdCA2MzU0OGExMGY5NGJlZmM4
+NDA4ZGY4MWJjYTA0YzgzNTQwZTRjZmIwCkF1dGhvcjogSGFvcmFuIFdhbmcgPHdhbmdocjIwMjZA
+bWFpbC56Z2NsYWIuZWR1LmNuPgoKdXNiOiBkd2MzOiBtZXNvbjogZzEyYTogZGlzYWJsZSB2YnVz
+IG9uIHJlbW92YWwKClRoaXMgY29tbWl0IGRpc2FibGVzIHByaXYtPnZidXMgaW4gZHdjM19tZXNv
+bl9nMTJhX3JlbW92ZSgpIHdoZW4KcHJpdi0+b3RnX3BoeV9tb2RlIGlzIFBIWV9NT0RFX1VTQl9I
+T1NULgoKPiBkaWZmIC0tZ2l0IGEvZHJpdmVycy91c2IvZHdjMy9kd2MzLW1lc29uLWcxMmEuYyBi
+L2RyaXZlcnMvdXNiL2R3YzMvZHdjMy1tZXNvbi1nMTJhLmMKPiBpbmRleCBjYTA3ZTgxM2ZkNjRm
+Li4xYjViZDA4ODQyN2FlIDEwMDY0NAo+IC0tLSBhL2RyaXZlcnMvdXNiL2R3YzMvZHdjMy1tZXNv
+bi1nMTJhLmMKPiArKysgYi9kcml2ZXJzL3VzYi9kd2MzL2R3YzMtbWVzb24tZzEyYS5jCj4gQEAg
+LTg0Nyw2ICs4NDcsOSBAQCBzdGF0aWMgdm9pZCBkd2MzX21lc29uX2cxMmFfcmVtb3ZlKHN0cnVj
+dCBwbGF0Zm9ybV9kZXZpY2UgKnBkZXYpCj4gIAkJcGh5X2V4aXQocHJpdi0+cGh5c1tpXSk7Cj4g
+IAl9Cj4gIAo+ICsJaWYgKHByaXYtPnZidXMgJiYgcHJpdi0+b3RnX3BoeV9tb2RlID09IFBIWV9N
+T0RFX1VTQl9IT1NUKQo+ICsJCXJlZ3VsYXRvcl9kaXNhYmxlKHByaXYtPnZidXMpOwoKW1NldmVy
+aXR5OiBNZWRpdW1dCkNhbiB0aGlzIHJlZ3VsYXRvcl9kaXNhYmxlKHByaXYtPnZidXMpIGNhbGwg
+cmFjZSB3aXRoCmR3YzNfbWVzb25fZzEyYV9pcnFfdGhyZWFkKCk/CgpJbiBVU0JfRFJfTU9ERV9P
+VEcsIGR3YzNfbWVzb25fZzEyYV9vdGdfaW5pdCgpIHJlZ2lzdGVycyB0aGUgSVJRIHdpdGgKZGV2
+bV9yZXF1ZXN0X3RocmVhZGVkX2lycSgpLCBzbyBpdCBzdGF5cyBhY3RpdmUgdW50aWwgZGV2cmVz
+X3JlbGVhc2VfYWxsKCkKcnVucyBhZnRlciByZW1vdmUoKSByZXR1cm5zLiAgV2l0aCBubyBzaGFy
+ZWQgbG9jayBhbmQgcHJpdi0+b3RnX3BoeV9tb2RlCmxlZnQgdW5jaGFuZ2VkLCBhbiBJRC1jaGFu
+Z2UgaW50ZXJydXB0IGNhbiBkaXNhYmxlIHByaXYtPnZidXMgdHdpY2U6CgpDUFUwICAgICAgICAg
+ICAgICAgICAgICAgICAgICAgICAgICBDUFUxCmR3YzNfbWVzb25fZzEyYV9yZW1vdmUoKQogIGlm
+IChwcml2LT5vdGdfcGh5X21vZGUgPT0KICAgICAgUEhZX01PREVfVVNCX0hPU1QpCiAgICByZWd1
+bGF0b3JfZGlzYWJsZShwcml2LT52YnVzKQogICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg
+ICAgICBkd2MzX21lc29uX2cxMmFfaXJxX3RocmVhZCgpCiAgICAgICAgICAgICAgICAgICAgICAg
+ICAgICAgICAgICAgICAgb3RnX2lkID0gZHdjM19tZXNvbl9nMTJhX2dldF9pZCgpCiAgICAgICAg
+ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgaWYgKG90Z19pZCAhPSBwcml2LT5vdGdfcGh5
+X21vZGUpCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBkd2MzX21lc29u
+X2cxMmFfb3RnX21vZGVfc2V0KC4uLikKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg
+ICAgICAgICAgcmVndWxhdG9yX2Rpc2FibGUocHJpdi0+dmJ1cykKICAgICAgICAgICAgICAgICAg
+ICAgICAgICAgICAgICAgICAgICAgICAgICA8LS0gdW5iYWxhbmNlZCBkaXNhYmxlCgpUaGlzIHRy
+aWdnZXJzIHRoZSB1bmJhbGFuY2VkIGRpc2FibGUgd2FybmluZyBpbiBfcmVndWxhdG9yX2Rpc2Fi
+bGUoKS4gIEluCmRldmljZSBtb2RlLCB0aGUgc2FtZSB3aW5kb3cgYWxsb3dzIHRoZSBJUlEgdGhy
+ZWFkIHRvIHJlLWVuYWJsZSBwcml2LT52YnVzCmFmdGVyIHJlbW92ZSgpIHNraXBzIHRoZSBkaXNh
+YmxlLCBsZWF2aW5nIGl0IHBvd2VyZWQgYW5kIGhpdHRpbmcKV0FSTl9PTihyZWd1bGF0b3ItPmVu
+YWJsZV9jb3VudCkgaW4gX3JlZ3VsYXRvcl9wdXQoKS4KCkRpc2FibGluZyBvciBmcmVlaW5nIHRo
+ZSBJUlEgYmVmb3JlIGNoZWNraW5nIHByaXYtPm90Z19waHlfbW9kZSBhbmQKZGlzYWJsaW5nIHBy
+aXYtPnZidXMgd291bGQgYXZvaWQgdGhlIHJhY2UuCgpbU2V2ZXJpdHk6IE1lZGl1bV0KRG9lcyBn
+dWFyZGluZyB0aGlzIHdpdGggcHJpdi0+b3RnX3BoeV9tb2RlID09IFBIWV9NT0RFX1VTQl9IT1NU
+IGxlYWsKcHJpdi0+dmJ1cyBpbiBVU0JfRFJfTU9ERV9QRVJJUEhFUkFMPwoKZHdjM19tZXNvbl9n
+MTJhX3Byb2JlKCkgZW5hYmxlcyBwcml2LT52YnVzIHVuY29uZGl0aW9uYWxseSBiZWZvcmUgcmVh
+ZGluZwpkcl9tb2RlIGFuZCBzZXR0aW5nIHByaXYtPm90Z19waHlfbW9kZToKCmRyaXZlcnMvdXNi
+L2R3YzMvZHdjMy1tZXNvbi1nMTJhLmM6ZHdjM19tZXNvbl9nMTJhX3Byb2JlKCkgewogICAgLi4u
+CglpZiAocHJpdi0+dmJ1cykgewoJCXJldCA9IHJlZ3VsYXRvcl9lbmFibGUocHJpdi0+dmJ1cyk7
+CgkJaWYgKHJldCkKCQkJZ290byBlcnJfcmVhcm07Cgl9CgoJLyogR2V0IGRyX21vZGUgKi8KCXBy
+aXYtPm90Z19tb2RlID0gdXNiX2dldF9kcl9tb2RlKGRldik7CgoJaWYgKHByaXYtPm90Z19tb2Rl
+ID09IFVTQl9EUl9NT0RFX1BFUklQSEVSQUwpCgkJcHJpdi0+b3RnX3BoeV9tb2RlID0gUEhZX01P
+REVfVVNCX0RFVklDRTsKCWVsc2UKCQlwcml2LT5vdGdfcGh5X21vZGUgPSBQSFlfTU9ERV9VU0Jf
+SE9TVDsKICAgIC4uLgp9CgpTaW5jZSBkd2MzX21lc29uX2cxMmFfb3RnX2luaXQoKSBvbmx5IHJ1
+bnMgZHdjM19tZXNvbl9nMTJhX290Z19tb2RlX3NldCgpCmZvciBVU0JfRFJfTU9ERV9PVEcsIHBl
+cmlwaGVyYWwgZHJfbW9kZSB3aXRoIHZidXMtc3VwcGx5IHN0YXlzIGVuYWJsZWQgaW4KUEhZX01P
+REVfVVNCX0RFVklDRS4gIHJlbW92ZSgpIHRoZW4gc2tpcHMgdGhlIGRpc2FibGUsIGxlYXZpbmcg
+cHJpdi0+dmJ1cwpwb3dlcmVkIGFuZCBoaXR0aW5nIFdBUk5fT04ocmVndWxhdG9yLT5lbmFibGVf
+Y291bnQpIGluIF9yZWd1bGF0b3JfcHV0KCkuCgpTd2l0Y2hpbmcgdG8gaG9zdCB2aWEgdXNlcnNw
+YWNlIHVzYl9yb2xlX3N3aXRjaCBhbHNvIGVuYWJsZXMgcHJpdi0+dmJ1cyBhCnNlY29uZCB0aW1l
+LCBzbyB1bmJpbmRpbmcgaW4gaG9zdCBtb2RlIHN0aWxsIGxlYWtzIGFuIGVuYWJsZSByZWZlcmVu
+Y2UuClJlYWRpbmcgZHJfbW9kZSBiZWZvcmUgZW5hYmxpbmcgcHJpdi0+dmJ1cyBpbiBkd2MzX21l
+c29uX2cxMmFfcHJvYmUoKSwgYW5kCm9ubHkgZW5hYmxpbmcgYW5kIHVud2luZGluZyBpdCBpbiBo
+b3N0IG1vZGUsIHdvdWxkIGtlZXAgdGhlIHBhdGhzIGJhbGFuY2VkLgoKLS0gClNhc2hpa28gQUkg
+cmV2aWV3IMK3IGh0dHBzOi8vc2FzaGlrby5kZXYvIy9wYXRjaHNldC8xNzk2NjI3NzY1NjQuMjY3
+NTYuMTk0MTQ3MDY3NTE4NTg4ODU4N0BtYWlsLnpnY2xhYi5lZHUuY24/cGFydD0xCgpfX19fX19f
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fXwpsaW51eC1hbWxvZ2ljIG1h
+aWxpbmcgbGlzdApsaW51eC1hbWxvZ2ljQGxpc3RzLmluZnJhZGVhZC5vcmcKaHR0cDovL2xpc3Rz
+LmluZnJhZGVhZC5vcmcvbWFpbG1hbi9saXN0aW5mby9saW51eC1hbWxvZ2ljCg==
