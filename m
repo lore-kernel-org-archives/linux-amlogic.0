@@ -2,58 +2,106 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F5E2606A697
-	for <linux-amlogic@archiver.kernel.org>; Mon,  7 Dec 2026 17:32:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEEEC606A336
+	for <linux-amlogic@archiver.kernel.org>; Mon,  7 Dec 2026 18:05:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ipJYc4G/;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Crom+ehF
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ePCndfsd;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=f10XA2Hv
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Reply-To:List-Subscribe:
-	List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:Date:References:
-	In-Reply-To:Cc:To:Subject:From:Message-ID:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
+	List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:Message-Id:MIME-Version
+	:Subject:Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=JfJZqx2mY//7xTWfvrPvOffQq+1u3/XfpKSR5/v56G0=; b=ipJYc4G/4iD9CuZJghvtPZ2Zeo
-	O3roXtqmoWB/8JmGR6JBjS8P37Akv72qRoqAV4IvL3k0vLk1eULPfrMXhNegxfJS7Lymz9QoZ0Ps2
-	za0AwcA4Nv9yKnXSP/8sDBQHu/ZLhzYm81G/6km6FVHm6qBDcFQWI56GQyTDJbCIFR/uunwSunwlD
-	PWxXmCZ7AlvbO2gMZofpa0ZL0C5SmONrYnQnVZTM7I+r+0b0XQ70j964I6nWaHagDNCh8uE9JlJIl
-	AUVigp3eqF1L1qfE031gvWP7tz1hBcxfnCIKNNLivtNy0aAcvWQWRFS+2oTZwq9Qv84k/2j1qSR0j
-	3v7q2neA==;
+	bh=DBMjppxHqulTMr3yotISjiTKPH3bs98VEa9nwNChrBc=; b=ePCndfsdm9E7CIWRcUPeMS/umx
+	PG0K4fTIBZ8ZeMfzcJj7xloXapqk+eAKfKQhExDjTobtKaFci2VEdvmctTCjcb4O5PswhUhrSNIuA
+	YhsI0LF6bd3w+IespHV1As3LXOfcmB0tSZ2XMYGvPZgqrcGmiwMs2F1cmKuhO6SQYSjZ0ogC8nrQJ
+	XGcAoNGV8MrHWZhC1Fzn+J7XWkm6plot7SS5Mxb2wzStkyqk3xjNkYvjna0wvCMukjNxjFSamUrYU
+	fUhDrBrVBtadSpCA6194fGo3QHB2Z+RIIpdfebxsu4z/akMC3SqN7f9jthSgv53b1WTNPg9kqJnwb
+	5cLh6GxQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xacZe-00000006hMd-2TEz;
-	Mon, 07 Dec 2026 17:32:26 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xad57-00000006pL1-1zZj;
+	Mon, 07 Dec 2026 18:04:57 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xacZd-00000006hMC-2kWk
-	for linux-amlogic@lists.infradead.org;
-	Mon, 07 Dec 2026 17:32:25 +0000
+	id 1xad56-00000006pKY-2h8n;
+	Mon, 07 Dec 2026 18:04:56 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 08F0441265;
-	Mon,  7 Dec 2026 17:32:25 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C2BC71F00936;
-	Mon,  7 Dec 2026 17:32:24 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id C7EBC6237B;
+	Mon,  7 Dec 2026 18:04:55 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796666695;
+	b=H5XvMtOtcT+S8K7HUfilfj2i+mDoCNxzavzy9tlWTm+VquX3cCbKKJkV/phJv2rzJlMH
+	 w82t1m4DUReSd+gYXFkknG+KB+l5U6CZiv8ApcPnuGHqEgVgoa6vfCldECRe40kTqb4aU
+	 Q/jZYxMAjm9tWi77zAopLdSOC8iWz5B/We9yD7a9MQNLzpOpZPbLTVKs9R5TgPvb1dHAr
+	 g/hQGumGZDELfEsU9SRIL1R73Efdwz/cxUwfZSBVY6ApJec/zjAv4ws0qpz+j3e9eUDJS
+	 TUtyXvQb2PcUidGKLBBIOJ5563jERDlOmj/q5VV3Vzq7lwIbaBZtLZ6FZBJvnhjOWEQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796666695;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
+	 Content-Transfer-Encoding;
+	bh=rMA/3KGwku8+9HNxpErkWhtxOAuYqhP2loBlpAIwTRQ=;
+	b=Z321TwkcgMswvL/gUk+zjZZbFhZTABAdlUdlmFudoRA2/v+gWC+O0l1zjIPZNNHn1T/S
+	 vhaq0YZ7tAooDviwndYHymN/E8aZ8znB/3YMYKltatoNLEvv5wwT1+U9Qloml5jX9rBhq
+	 OiciTVjCmcPRhOSRe8oXXYKpK/QaMfZHn1w0ferlrpCQsWSMC+t7DKmUGKf8/Gm7fhrkR
+	 HtZjbWaCyQROfnHkeJLjyniTNqHAbQaLKQewwL3zUG16W3dDDA4h72kOyLby8z2MmnPDl
+	 gLZZ6FsxP8gwKDA2uX67YIDuNui33MeEcR6H3spftXju2u3f9cucTxTYA/IDPHL/i9Q==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 0D1BD1F00A17;
+	Mon,  7 Dec 2026 18:04:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796664744;
-	bh=WsM4lX16gMHURZYRMVKIiDHv/vO/1FdCmmhJXIw7VCA=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=Crom+ehFfrSus7lqQbfKzcXdWziqS8lmhqyvgqP+u4gy4AkeWZTguOzcBVV0DN28p
-	 Q+SHavq4EdJfcJwkO59zNcEJ2AHK3DxbD8Wyx1M0SqYCee8ZK2x1ch5eSVhESyrryp
-	 mpVHycDw+ZXKvtZalDHJ3b9mEg0Qx1QYH3RfUPsA1oelH8b+namJoBxHJmjIA5/HP5
-	 Api6WOACp3TpcZutFhyh0uyZIf/qcArW+ZFZSZLYqEP3JkKRoqQXMVaQPRlbhfl68r
-	 VU2bOrreBQ73rYV4DJfbnhNshIegTjgOEMm9kYrtETY6JXbQ2Bzi0aqQAuPatDNDVf
-	 7iwfStufaZ7ZA==
-Message-ID: <sashiko-outbox-254617@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v5 01/11] drm/meson: honor framebuffer offsets for the
- primary plane
-To: "Guillaume La Roque" <glaroque@baylibre.com>
-Cc: dri-devel@lists.freedesktop.org, linux-amlogic@lists.infradead.org, neil.armstrong@linaro.org
-In-Reply-To: <20261207-meson-g12a-osd2-v5-1-b51b88720aa7@baylibre.com>
-References: <20261207-meson-g12a-osd2-v5-0-b51b88720aa7@baylibre.com>
- <20261207-meson-g12a-osd2-v5-1-b51b88720aa7@baylibre.com>
-Date: Mon, 07 Dec 2026 17:32:24 +0000
+	s=k20260515; t=1796666695;
+	bh=rMA/3KGwku8+9HNxpErkWhtxOAuYqhP2loBlpAIwTRQ=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=f10XA2HvlV1Qc7C0m69eRIZNbSOuFsIJmVYbZjkJ/Z885ixUeFAXw2KX1aoqnp6d/
+	 VJfatENlvca9M1KVIzHa6mGfIBQutT9qbHpfMix+QKVqoneLxPFv6mdcmE7uLedCgQ
+	 LoU5F/TJ7wDBcMiJnQ/RspJR72pQ849mCzVjQNSq4jowdH5cjHp82hz8fHq4MrpWOd
+	 k1abKrr13h4TBb78wUKSg0DrNcNpt1r8LAjQXcvFDsnmm/PKcYFF7FiW5WtY7SyUqz
+	 tf0XG4cz8zQIOPZA9Puns1T239NE0hxBy6N79UEPqdg0gBezbKb5Yj8NPo2a8b6t0F
+	 Vqdc2wAkFtZvg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 90EDB50E52;
+	Mon,  7 Dec 2026 18:04:54 +0000 (UTC)
+From: Igor Velkov via B4 Relay <devnull+iav.iav.lv@kernel.org>
+Date: Mon, 07 Dec 2026 18:04:52 +0000
+Subject: [PATCH] arm64: dts: amlogic: meson-g12b-odroid-n2: use FAST_READ
+ for the SPI NOR
+X-Archived-By: <archiver.kernel.org>
+MIME-Version: 1.0
+Message-Id: <20261207-b4-n2-spi-nor-fast-read-v1-1-43ca235e658c@iav.lv>
+X-B4-Tracking: v=1; b=H4sIAEP1FmsC/x3MwQqDMAyA4VeRnA20mXS4VxkeoqYulyrJGELx3
+ Vc8fof/r+BiKg6vroLJT1330hD7DpYPl01Q12agQClSeOI8YCH0Q7Hshpn9iya84jgknjNFHpc
+ HtPowyXre5/d0XX88q58jaQAAAA==
+To: Neil Armstrong <neil.armstrong@linaro.org>, 
+ Kevin Hilman <khilman@baylibre.com>
+Cc: Jerome Brunet <jbrunet@baylibre.com>, 
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-amlogic@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, Igor Velkov <iav@iav.lv>
+X-Mailer: b4 0.13.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1433; i=iav@iav.lv;
+ h=from:subject:message-id;
+ bh=SgvZJYRBt5btlzQS+F8nTAp3uClZhYdts9Q2y7VxPaA=;
+ b=owGbwMvMwCVmNH1q96v4SmbG02pJDNliX121CjIqAnd3sggkMG47/u/qsRfXE8+9YpixK67ZW
+ TjFZT9/RykLgxgXg6yYIsuEQxq3MpZc/evvYf4AZg4rE8gQBi5OAZiI/StGhj7FbUWCx+W2rrzK
+ tfj0jf93Kj6eubbg5RPeDbbSbNqT+qMYGZYv7LJbaD7rtavWTtWw8PJd12/NsJm3u13tm3kh43L
+ PjSwA
+X-Developer-Key: i=iav@iav.lv; a=openpgp;
+ fpr=90C228DA68A4D5FD4F4837E03297958BEA5F7903
+X-Endpoint-Received: by B4 Relay for iav@iav.lv/default with auth_id=1060
+X-Original-From: Igor Velkov <iav@iav.lv>
 X-BeenThere: linux-amlogic@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -63,59 +111,61 @@ List-Post: <mailto:linux-amlogic@lists.infradead.org>
 List-Help: <mailto:linux-amlogic-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-amlogic>,
  <mailto:linux-amlogic-request@lists.infradead.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
-X-Archived-By: <archiver.kernel.org>
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Reply-To: iav@iav.lv
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "linux-amlogic" <linux-amlogic-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-9.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-VGhhbmsgeW91IGZvciB5b3VyIGNvbnRyaWJ1dGlvbiEgU2FzaGlrbyBBSSByZXZpZXcgZm91bmQg
-MSBwb3RlbnRpYWwKaXNzdWUgdG8gY29uc2lkZXI6Ci0gW0xvd10gZHJtL21lc29uOiB1bmRvY3Vt
-ZW50ZWQgY29yZSBkcm1fZ2VtX2ZiX3ByZXBhcmUoKSBBUEkgYnVuZGxlZCBpbgogIGRyaXZlciBm
-aXgKLS0KCmNvbW1pdCBkMGMzNTEzMjZhZTEyYzdiOGRhMzMzZDViYjA5YjFjYzIzYWU0MzhkCkF1
-dGhvcjogR3VpbGxhdW1lIExhIFJvcXVlIDxnbGFyb3F1ZUBiYXlsaWJyZS5jb20+Cgpkcm0vbWVz
-b246IGhvbm9yIGZyYW1lYnVmZmVyIG9mZnNldHMgZm9yIHRoZSBwcmltYXJ5IHBsYW5lCgpUaGlz
-IGNvbW1pdCBhZGRzIGZyYW1lYnVmZmVyIG9mZnNldCBoYW5kbGluZyBhbmQgYWxpZ25tZW50IGNo
-ZWNrcyBmb3IgdGhlCk1lc29uIHByaW1hcnkgcGxhbmUsIHZhbGlkYXRlcyBBRkJDIGJ1ZmZlciBi
-b3VuZHMgYmVmb3JlIHJlZ2lzdGVyaW5nIHRoZQpmcmFtZWJ1ZmZlciwgYW5kIHByb2dyYW1zIHRo
-ZSBzdXBlcmJsb2NrLWFsaWduZWQgaGVpZ2h0IG9uIEcxMkEuCgo+IGRpZmYgLS1naXQgYS9kcml2
-ZXJzL2dwdS9kcm0vZHJtX2dlbV9mcmFtZWJ1ZmZlcl9oZWxwZXIuYyBiL2RyaXZlcnMvZ3B1L2Ry
-bS9kcm1fZ2VtX2ZyYW1lYnVmZmVyX2hlbHBlci5jCj4gaW5kZXggODg4MDhlOTcyY2MxNS4uNDQ2
-OGRlM2E5NDYwNCAxMDA2NDQKPiAtLS0gYS9kcml2ZXJzL2dwdS9kcm0vZHJtX2dlbV9mcmFtZWJ1
-ZmZlcl9oZWxwZXIuYwo+ICsrKyBiL2RyaXZlcnMvZ3B1L2RybS9kcm1fZ2VtX2ZyYW1lYnVmZmVy
-X2hlbHBlci5jCgpbIC4uLiBdCgo+IC1pbnQgZHJtX2dlbV9mYl9pbml0X3dpdGhfZnVuY3Moc3Ry
-dWN0IGRybV9kZXZpY2UgKmRldiwKPiAtCQkJICAgICAgIHN0cnVjdCBkcm1fZnJhbWVidWZmZXIg
-KmZiLAo+IC0JCQkgICAgICAgc3RydWN0IGRybV9maWxlICpmaWxlLAo+IC0JCQkgICAgICAgY29u
-c3Qgc3RydWN0IGRybV9mb3JtYXRfaW5mbyAqaW5mbywKPiAtCQkJICAgICAgIGNvbnN0IHN0cnVj
-dCBkcm1fbW9kZV9mYl9jbWQyICptb2RlX2NtZCwKPiAtCQkJICAgICAgIGNvbnN0IHN0cnVjdCBk
-cm1fZnJhbWVidWZmZXJfZnVuY3MgKmZ1bmNzKQo+ICtpbnQgZHJtX2dlbV9mYl9wcmVwYXJlKHN0
-cnVjdCBkcm1fZGV2aWNlICpkZXYsIHN0cnVjdCBkcm1fZnJhbWVidWZmZXIgKmZiLAo+ICsJCSAg
-ICAgICBzdHJ1Y3QgZHJtX2ZpbGUgKmZpbGUsIGNvbnN0IHN0cnVjdCBkcm1fZm9ybWF0X2luZm8g
-KmluZm8sCj4gKwkJICAgICAgIGNvbnN0IHN0cnVjdCBkcm1fbW9kZV9mYl9jbWQyICptb2RlX2Nt
-ZCkKClsgLi4uIF0KCj4gK0VYUE9SVF9TWU1CT0xfR1BMKGRybV9nZW1fZmJfcHJlcGFyZSk7Cgpb
-U2V2ZXJpdHk6IExvd10KU2hvdWxkIHRoZSBEUk0gY29yZSBoZWxwZXIgY2hhbmdlcyBiZSBzcGxp
-dCBpbnRvIGEgc2VwYXJhdGUgcHJlcmVxdWlzaXRlCmNvbW1pdD8KClRoaXMgcGF0Y2ggaXMgdGl0
-bGVkIGFzIGEgZHJtL21lc29uIGZpeCB3aXRoIEZpeGVzOiBiYmJlNzc1ZWM1YjUgKCJkcm06IEFk
-ZApzdXBwb3J0IGZvciBBbWxvZ2ljIE1lc29uIEdyYXBoaWMgQ29udHJvbGxlciIpLCB5ZXQgaXQg
-ZXhwb3J0cyB0aGUgbmV3CmRybV9nZW1fZmJfcHJlcGFyZSgpIGhlbHBlciBhbmQgY2hhbmdlcyBk
-cm1fZ2VtX2ZiX2FmYmNfaW5pdCgpIHByZWNvbmRpdGlvbnMKd2l0aG91dCBtZW50aW9uaW5nIGVp
-dGhlciBpbiB0aGUgY2hhbmdlbG9nLgoKQnVuZGxpbmcgYSBuZXcgZXhwb3J0ZWQgRFJNIGNvcmUg
-QVBJIGludG8gYSBkcml2ZXIgZml4IHJlZHVjZXMgY29yZSByZXZpZXcKdmlzaWJpbGl0eSBhbmQg
-Y29tcGxpY2F0ZXMgc3RhYmxlIGJhY2twb3J0cy4KCkFsc28sIG1lc29uX2ZiX2NyZWF0ZSgpIGNo
-ZWNrcyBhZmJjLT5vZmZzZXQgKyBhZmJjLT5hZmJjX3NpemUgbG9jYWxseSByYXRoZXIKdGhhbiBo
-YW5kbGluZyBhZmJjX2ZiLT5vZmZzZXQgaW4gZHJtX2dlbV9mYl9hZmJjX2luaXQoKS4gIEEgcHJl
-cmVxdWlzaXRlCmRybS9nZW0tZmItaGVscGVyIGNvbW1pdCBjb3VsZCBhZGQgZHJtX2dlbV9mYl9w
-cmVwYXJlKCkgYW5kIHRoYXQgb2Zmc2V0IGNoZWNrLAprZWVwaW5nIHRoZSBkcm0vbWVzb24gZml4
-IHNlbGYtY29udGFpbmVkLgoKLS0gClNhc2hpa28gQUkgcmV2aWV3IMK3IGh0dHBzOi8vc2FzaGlr
-by5kZXYvIy9wYXRjaHNldC8yMDI2MTIwNy1tZXNvbi1nMTJhLW9zZDItdjUtMC1iNTFiODg3MjBh
-YTdAYmF5bGlicmUuY29tP3BhcnQ9MQoKX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
-X19fX19fX19fX19fX18KbGludXgtYW1sb2dpYyBtYWlsaW5nIGxpc3QKbGludXgtYW1sb2dpY0Bs
-aXN0cy5pbmZyYWRlYWQub3JnCmh0dHA6Ly9saXN0cy5pbmZyYWRlYWQub3JnL21haWxtYW4vbGlz
-dGluZm8vbGludXgtYW1sb2dpYwo=
+From: Igor Velkov <iav@iav.lv>
+
+The MX25U6435F is rated for 104 MHz with FAST_READ (0Bh) but 50 MHz
+with READ (03h). The node asks for 104 MHz without m25p,fast-read, so
+the SPI NOR core reads with 03h above its rating: on ODROID-N2+ at
+111 MHz, 36 of 50 4 KiB blocks read back wrong.
+
+Set m25p,fast-read. 0Bh read 200 of 200 blocks correctly at both
+111 MHz and 74 MHz, the rate spifc picks once its divider rounds up.
+
+Fixes: a084eaf3096c ("arm64: dts: meson-g12b-odroid-n2: add SPIFC controller node")
+Signed-off-by: Igor Velkov <iav@iav.lv>
+---
+Tested with an overlay enabling spifc (eMMC at 4 bits, SW1 at SPI).
+Divider fix: e547ac8cabe6, spi for-7.5. 03h at 74 MHz also passed but
+exceeds its 50 MHz rating.
+---
+ arch/arm64/boot/dts/amlogic/meson-g12b-odroid-n2.dtsi | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/arch/arm64/boot/dts/amlogic/meson-g12b-odroid-n2.dtsi b/arch/arm64/boot/dts/amlogic/meson-g12b-odroid-n2.dtsi
+index edb7ed6b0ec0..ada12e5ae0c3 100644
+--- a/arch/arm64/boot/dts/amlogic/meson-g12b-odroid-n2.dtsi
++++ b/arch/arm64/boot/dts/amlogic/meson-g12b-odroid-n2.dtsi
+@@ -300,6 +300,7 @@ mx25u64: flash@0 {
+ 		compatible = "mxicy,mx25u6435f", "jedec,spi-nor";
+ 		reg = <0>;
+ 		spi-max-frequency = <104000000>;
++		m25p,fast-read;
+ 	};
+ };
+ 
+
+---
+base-commit: 49db8ad2807a09ca535c26eaac1b4dfe13b8db9f
+change-id: 20261207-b4-n2-spi-nor-fast-read-946abf21a9c3
+
+Best regards,
+-- 
+Igor Velkov <iav@iav.lv>
+
+
+
+_______________________________________________
+linux-amlogic mailing list
+linux-amlogic@lists.infradead.org
+http://lists.infradead.org/mailman/listinfo/linux-amlogic
