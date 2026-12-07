@@ -2,67 +2,72 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E229D606A31F
-	for <linux-amlogic@archiver.kernel.org>; Sun,  6 Dec 2026 23:13:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46C4E606A31D
+	for <linux-amlogic@archiver.kernel.org>; Mon,  7 Dec 2026 07:16:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=nkDgLiQ5;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PUkWlXoh
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4BzWbNXb;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=mail.zgclab.edu.cn header.i=@mail.zgclab.edu.cn header.a=rsa-sha256 header.s=dkim header.b=SCPrlJYU
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:References
-	:In-Reply-To:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=HDdrOYlVHeNJBRnCqPRR0unBSw11Q63lFJP64Wu32Dg=; b=nkDgLiQ5Pfo45VgoaMfi5gv2AO
-	ZZdVqTYUFB4eeDo0G1yV4gEAI55DGDbENdX4iaS1sP+AwVKeCjxtgGol50yftp2M4c4jvdZlxhHl4
-	MuStPqDI8m3Gn4KTBzp3vdaEXNT0q+ga25QVAUrN6JLDsx12vLpFyEOkIf/aPFUs/97SYNGUk+bUC
-	R9vBe+NQvDqnnUUFw+UPwXLFhIPPIXfibTowlLiUZjKCJ2rpq3+7oSFDz3nTqeSXS/E5c+b4CWUDy
-	f/VIyQR2DizqMB4lhmH9FMImOP1XW69FfDjZnRjuxLhuVoku6z7Fu2CG605hXQ6IaBo8tBjzV+ZzR
-	r55NHyXA==;
+	bh=55YZlPy1XOq6QIsfBjZwjnmNkTnU/B0AUCEIBzDBFas=; b=4BzWbNXbmMoGW81F+XR4Pfb7QA
+	oyv8+bg0mKNFof0Gn/nxKDuQyprpW8i97gZmcAYHLbLhHDUapqfVeBhCXBC2Im66LqdnEehocFNyk
+	qC3qttME8V8OUiGlymR51F139VqzaWz0dcTeakEuP32eMyZ/5cEYqQUc3anOiUOJCX4O2u++gbh1G
+	lsq6Lr3cnf+qLgHXX8w1I3JTL3BYJydZUFwiSZTSVpk4d4v9qBOrdPG1Gvcrn0CKPB4DTYiGk9W1u
+	ugH1DJOVAcapd6SuqxvcSJO9/Fs0Zcbsx258UqA9+F+FlgsLnU4qsaoxuWTJEBn5VxAm/2JBWgECg
+	fBTucmtg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaLQZ-00000004Epo-0xUY;
-	Sun, 06 Dec 2026 23:13:55 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
-	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xaLQX-00000004EpY-0JqT;
-	Sun, 06 Dec 2026 23:13:53 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 2AE1160F84;
-	Sun,  6 Dec 2026 23:13:52 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 313AD1F0092B;
-	Sun,  6 Dec 2026 23:13:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796598831;
-	bh=NBuPKXt0laVJGOh1aSqA+6T6b/IUT69Fiw3sStz5Hus=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=PUkWlXohCj9t2zCcIfQulp8AS4FIa5k2ILcXtv1A5Q7BETu2QSzsDMYqNSaF/pHY8
-	 dMuozmCTLU71Yxv/2F0sWgcYYXMOQVkOZFOZ7YcUYhng9ul7Y09o7HM5K1pRPC/pD8
-	 nBGsvlx/yzsNH8JJHr6kxki3G6myokbA/xreoNX1nk+L5jruA9Qpl6RoKMdO97NsoJ
-	 J08dt0Mf55hRFc20QCBbRZFtc3YCN2IksYw5WUlJcO2P7p0nNhUif8AA+A7WRQ9Pgi
-	 G1Z0P572mITHifFrrgALH/E3XiWUEZYisT6+qiDmNYQbV7h/zhGyBKky4n6vx4wbjV
-	 IU4FYMYWjeJ/w==
-From: Thomas Gleixner <tglx@kernel.org>
-To: Igor Velkov via B4 Relay <devnull+iav.iav.lv@kernel.org>, John Stultz
- <jstultz@google.com>, Alexandre Belloni <alexandre.belloni@bootlin.com>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Neil Armstrong
- <neil.armstrong@linaro.org>, Kevin Hilman <khilman@baylibre.com>
-Cc: Stephen Boyd <sboyd@kernel.org>, Miroslav Lichvar <mlichvar@redhat.com>,
- Jerome Brunet <jbrunet@baylibre.com>, Martin Blumenstingl
- <martin.blumenstingl@googlemail.com>, linux-rtc@vger.kernel.org,
- devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-amlogic@lists.infradead.org, linux-kernel@vger.kernel.org, Igor
- Velkov <iav@iav.lv>
-Subject: Re: [PATCH v2 5/8] alarmtimer: Keep an RTC per suspend state
-In-Reply-To: <20261116-b4-alarmtimer-rtc-priority-v2-5-b2c69721e489@iav.lv>
-References: <20261116-b4-alarmtimer-rtc-priority-v2-0-b2c69721e489@iav.lv>
- <20261116-b4-alarmtimer-rtc-priority-v2-5-b2c69721e489@iav.lv>
-Date: Mon, 07 Dec 2026 00:13:48 +0100
-Message-ID: <87cxrekno3.ffs@fw13>
+	id 1xaSxs-00000004kuR-0xTZ;
+	Mon, 07 Dec 2026 07:16:48 +0000
+Received: from zg8tmja2lje4os43os4xodqa.icoremail.net ([206.189.79.184])
+	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xaSxe-00000004koP-1C8d;
+	Mon, 07 Dec 2026 07:16:45 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=mail.zgclab.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=nbwd4nK70uBfCqKnRyaV96yHGeTfr+yXSuR/g21Kb6s=; b=SCPrlJYUU1XH1
+	TBkTQYXjvk8OnPaYYtZHkUvTcYIjOFnqa0LOEKV8ypxlDsEYuzB6Luq2iinme2SB
+	R8aVxw+rmLMuSwkGmM8gYQl4bCSztb1OmIstltVRqCICG+zb9c6C/WirJXogMERr
+	G7r0ZAGG3gXTe+pGTW1NSG/qTmuU2g=
+Received: from dwc3_v2_final.eml (unknown [58.206.202.11])
+	by web1 (Coremail) with SMTP id yAQGZQC3Lj88XRZrbVQpAw--.58836S2;
+	Mon, 07 Dec 2026 15:16:12 +0800 (CST)
+From: Haoran Wang <wanghr2026@mail.zgclab.edu.cn>
+To: Thinh Nguyen <Thinh.Nguyen@synopsys.com>, Neil Armstrong <neil.armstrong@linaro.org>, Kevin Hilman <khilman@baylibre.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Jerome Brunet <jbrunet@baylibre.com>, Martin Blumenstingl <martin.blumenstingl@googlemail.com>, linux-usb@vger.kernel.org, linux-amlogic@lists.infradead.org, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: [PATCH v2] usb: dwc3: meson: g12a: disable vbus on removal
+Date: Mon, 07 Dec 2026 15:16:05 +0800
+Message-ID: <179662776564.26756.1941470675185888587@mail.zgclab.edu.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+X-CM-TRANSID: yAQGZQC3Lj88XRZrbVQpAw--.58836S2
+X-Coremail-Antispam: 1UD129KBjvJXoW7WFW7CrW3uw43uw18AF45trb_yoW8ZrWkpw
+	4jgrWkKw1kZF92va1DC3WUuFyrtwsxG34kGF97K3WDWw13GF1UJrWxGa45XF1kJrs5twnY
+	yrZ5tw4UuF4DJaDanT9S1TB71UUUUUDqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUBmb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVWxJVW8Jr1l84ACjcxK6I
+	8E87Iv6xkF7I0E14v26r4UJVWxJr1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8I
+	j28IcVAaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jrv_JF
+	1lYx0Ex4A2jsIE14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrwAC
+	I402YVCY1x02628vn2kIc2xKxwCY1x0262kKe7AKxVWUtVW8ZwCY02Avz4vE14v_GF4l42
+	xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWU
+	GwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI4
+	8JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r4j6F4U
+	MIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I
+	8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjxUgF__UUUUU
+X-CM-SenderInfo: pzdqwxbusqjlo62juzldeovvfxof0/1tbiAgIOD2sV4tH6AQABs2
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261206_231635_005890_FBAE0CA8 
+X-CRM114-Status: GOOD (  12.19  )
+X-Spam-Score: -3.1 (---)
 X-BeenThere: linux-amlogic@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -75,75 +80,56 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-amlogic>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-amlogic" <linux-amlogic-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-9.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, Nov 16 2026 at 00:25, Igor Velkov via wrote:
->  struct rtc_wakeup {
-> -	struct rtc_device	*rtc;
-> +	struct rtc_device	*rtc[PM_SUSPEND_MAX];
+dwc3_meson_g12a_probe() enables the vbus regulator, but the remove path
+neither disables it nor runs the suspend callback (pm_runtime_disable()
+and pm_runtime_set_suspended() short-circuit it), so VBUS stays powered
+after the driver is unbound. The probe error path already unwinds the
+regulator, but remove() is the missing counterpart, leaving 5 V on an
+attached device after the glue driver is detached.
 
-  rtcs[PM...]
+Only disable vbus when the controller is in host mode, matching
+dwc3_meson_g12a_suspend(): dwc3_meson_g12a_otg_mode_set() already
+disables the regulator when switching to device mode, so an unconditional
+disable would drop the reference count a second time in that case.
 
->  static int alarmtimer_rtc_add_device(struct device *dev)
->  {
->  	struct rtc_device *rtc = to_rtc_device(dev);
->  	struct platform_device *pdev;
-> +	unsigned long states;
->  	int state;
->  
-> -	if (wakeup_ctl.rtc)
-> -		return -EBUSY;
-> -
->  	if (!test_bit(RTC_FEATURE_ALARM, rtc->features))
->  		return -1;
->  	if (!device_may_wakeup(rtc->dev.parent))
->  		return -1;
->  
-> +	/* The first RTC for a suspend state wakes the system from it */
+Fixes: c99993376f72 ("usb: dwc3: Add Amlogic G12A DWC3 glue")
+Signed-off-by: Haoran Wang <wanghr2026@mail.zgclab.edu.cn>
+---
+Changes in v2:
+- Guard regulator_disable() with priv->otg_phy_mode == PHY_MODE_USB_HOST,
+  matching dwc3_meson_g12a_suspend(), so the remove path does not disable
+  vbus a second time after dwc3_meson_g12a_otg_mode_set() already disabled
+  it when switching to device mode (Sashiko AI review).
 
-This comment is confusing at best. Something like:
+The unclocked register access in dwc3_meson_g12a_irq_thread() during
+removal that the review also reported is pre-existing and independent of
+this change, so it is left for a separate patch.
 
-        Check whether the RTC wakes up from an unassigned suspend state
+ drivers/usb/dwc3/dwc3-meson-g12a.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-perhaps?
-        
-> +	states = alarmtimer_wakeup_states(rtc->dev.parent) & ~wakeup_ctl.assigned;
-> +	if (!states)
-> +		return -EBUSY;
-> +
-> @@ -255,11 +278,6 @@ static int alarmtimer_suspend(struct device *dev)
->  	int i, ret, type = 0;
->  	struct rtc_time tm;
->  
-> -	rtc = READ_ONCE(wakeup_ctl.rtc);
-> -	/* If we have no rtcdev, just return */
-> -	if (!rtc)
-> -		return 0;
-> -
+diff --git a/drivers/usb/dwc3/dwc3-meson-g12a.c b/drivers/usb/dwc3/dwc3-meson-g12a.c
+index ca07e813fd64..1b5bd088427a 100644
+--- a/drivers/usb/dwc3/dwc3-meson-g12a.c
++++ b/drivers/usb/dwc3/dwc3-meson-g12a.c
+@@ -847,6 +847,9 @@ static void dwc3_meson_g12a_remove(struct platform_device *pdev)
+ 		phy_exit(priv->phys[i]);
+ 	}
 
-Why not keeping the quick check
++	if (priv->vbus && priv->otg_phy_mode == PHY_MODE_USB_HOST)
++		regulator_disable(priv->vbus);
++
+ 	pm_runtime_disable(dev);
+ 	pm_runtime_put_noidle(dev);
+ 	pm_runtime_set_suspended(dev);
 
-        if (!alarm_has_rtcdev())
-        	return 0;
-
-and avoid the extra work for nothing?
-
->  	/* Find the soonest timer to expire, frozen clock_nanosleep() included */
->  	for (i = 0; i < ALARM_NUMTYPE; i++) {
->  		struct alarm_base *base = &alarm_bases[i];
-> @@ -293,6 +311,13 @@ static int alarmtimer_suspend(struct device *dev)
->  	if (min == KTIME_MAX)
->  		return 0;
->  
-> +	/* No RTC wakes the system from this state for the pending alarm */
-> +	rtc = wakeup_ctl.rtc[(__force int)pm_suspend_target_state];
-
-These force casts are completely pointless.
 
 _______________________________________________
 linux-amlogic mailing list
