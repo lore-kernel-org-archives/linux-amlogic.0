@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CC06606A31D
-	for <linux-amlogic@archiver.kernel.org>; Tue,  8 Dec 2026 16:28:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0B93606A687
+	for <linux-amlogic@archiver.kernel.org>; Tue,  8 Dec 2026 16:29:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=itVjtzSg;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=i1IkKpy1
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=iuSlvzqM;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=tHoxaAtg
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
 	Content-Transfer-Encoding:Reply-To:List-Subscribe:List-Help:List-Post:
@@ -14,82 +14,82 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	From:MIME-Version:Date:Message-ID:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=lMOIo/LgqjTXxTN/jfXcQ5l6AHhSmZ1xVzPRnlm/Bkk=; b=itVjtzSgoIp2g9B45uwXQq+a1+
-	DT6KdkhRUo8h4jObOxX+cyWTGhYHMZjWY0A/rhXnUSF2YAvfaJKXKh56Ley81geV3GxUyK91Rxu+4
-	cabDJvHSCgQyZrjL9QQFIeTmBqbffoWIA1XPkLJ+suGlWr0TJLt4eyQq5VgoVqdvmWlyBsI+Dn1Py
-	9cwKz4q1VU+ehxmdIvC049sIJexdlkISPqqLNxu8UWrdUz7IhIKCGFScH3ku2i6e4svLmUr9b75fm
-	gh9c+2FEDNnuRSaGJ869L5TuwlkIk/j5JBwfCJ76Yvo4hAGlpmnNy2R4LIBaX79BEZ+S0Kp7iFacl
-	N5xvCXOw==;
+	bh=f2z9gW/5zHHzobcHmrygtwmO1oAd7IoiR1vO6cbWijA=; b=iuSlvzqMIBoziY72VNd7KEzlTI
+	OYBWSUrcbWF7b3p1fGi1oGnrELwqzRmmy0lrzhstFNLcNeSu4NIuMTpsA6srCTpUZ3IshMUsSa27V
+	WBdYR/EQs4StgaQZGHXgQw/paYS7/xH8bDEOtnsotK/WD5/ACsaUNF5NRMFyLI5PJ6o3VxMYC0L55
+	ver54QM6lJfLAGOWE9ZX8U34zs/kISHvztOIWq+0wceDt3zCvUmgPKK/5KwRt992WeempRubsyzcA
+	CoLB5hDJCE42WZjUz0NQcL+gaPUAsIo5v2W1/X7IY+WPRVaa34435GdUy2F8WkysJmr0J+4NOgUMq
+	VPe9TQJQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xay3W-00000009bXH-0o2V;
-	Tue, 08 Dec 2026 16:28:42 +0000
-Received: from mail-wm1-x329.google.com ([2a00:1450:4864:20::329])
+	id 1xay3o-00000009bdZ-1LWK;
+	Tue, 08 Dec 2026 16:29:00 +0000
+Received: from mail-wm1-x32b.google.com ([2a00:1450:4864:20::32b])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xay3P-00000009bTP-3swz
+	id 1xay3e-00000009ba3-0goj
 	for linux-amlogic@lists.infradead.org;
-	Tue, 08 Dec 2026 16:28:41 +0000
-Received: by mail-wm1-x329.google.com with SMTP id 5b1f17b1804b1-4bb6adaf0f1so7844805e9.0
-        for <linux-amlogic@lists.infradead.org>; Tue, 08 Dec 2026 08:28:35 -0800 (PST)
+	Tue, 08 Dec 2026 16:28:59 +0000
+Received: by mail-wm1-x32b.google.com with SMTP id 5b1f17b1804b1-4bba60271d7so39885105e9.2
+        for <linux-amlogic@lists.infradead.org>; Tue, 08 Dec 2026 08:28:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796747313; x=1797352113; darn=lists.infradead.org;
+        d=linaro.org; s=google; t=1796747328; x=1797352128; darn=lists.infradead.org;
         h=content-transfer-encoding:content-type:in-reply-to:organization
          :autocrypt:content-language:references:cc:to:subject:reply-to:from
          :user-agent:mime-version:date:message-id:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=nTrvZKH/+LtLD4Etha03qe5+mq+tSYbcTHGydjMLKFE=;
-        b=i1IkKpy1+/o5CjhZFuKiGXVfZjC9CcqfB9R3l2ZCG0PNHjmJMLjP3xiq8aYUGZrgn5
-         FFhpzP7q3/0/Gw6EDV2Y6yDlMHWV1+be+FZgQFPc8BgAWJQPpD32sdbqwxZXIqzMRhsl
-         ihtuu8Aj0tmyxVFmrfZTskv7hUsRTyEr7TG+M4Fn1fgXr00N6PLWEGiFWHAzKoG8S6T1
-         PiJpP5yU6W9BR9zh2CejBp5lI6Tp3jTdQ3Bkx2UEq1GDoOQUyLI+LFD/5RN3qAQ7DhVB
-         XYqHX7lpm4/seHWDS+BcIf8RptzZz9m3CqUpo/B7dC4Nc7+LspQVPW3b0cFvq2ML/TNR
-         IJ/A==
+        bh=FkL+O/DKaKNISlORThAd4kga+YxrELHhc717qQ2DiH4=;
+        b=tHoxaAtgebepRvyKeLqFzy2492jabx/3h8kRJvQrsZAwGh1D6dd/gOQGwyOWOvDArF
+         V/o6kEaW9HuwxP676Y/JEPrwal+G5Rf7NTDSwR74zSyxeKgdgM3q/c3OqsmRr1OeKEvp
+         7BUBXbJPGm5s06uKWk5VC7QUPlEitovSrO5OnYhBYbItjz+SVuOUTJ8GsDDWYG40lfdA
+         kmrPK0CGzq8UBqACql7uSJoGrIsa7S0uSxhP68NYqChPOrMEQjQqXWIDcu7aOZpC4Pq2
+         eFoibpMfWSUiQDQ9dxIe6gyKwOIL/behzrE3wmJaFWFyIWCjKPwHIgEZTZgTr5IOA+ZH
+         Z8Cw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796747313; x=1797352113;
+        d=1e100.net; s=20260707; t=1796747328; x=1797352128;
         h=content-transfer-encoding:content-type:in-reply-to:organization
          :autocrypt:content-language:references:cc:to:subject:reply-to:from
          :user-agent:mime-version:date:message-id:x-gm-gg:x-gm-message-state
          :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=nTrvZKH/+LtLD4Etha03qe5+mq+tSYbcTHGydjMLKFE=;
-        b=2HkhQO2OWkseU6b3dzl4b1SeMmutByZNQhQV0VJYGFU6IeRYCjYdOUAY2EldbRbxTV
-         YSrxoS9VpI7SF693XZj+j8TyGouMRAF398qTu/FtDAB00d0qqxDJPxP20cO4+PbXc+oJ
-         AqCpD8rMCcDXMlyYzEkhOH55Sj48Ro4+aa99TGEDJzsvPHpZjrp4Q06FddNBQljsrDcl
-         iBHja0r32U98b3pnPvr87/Ic/OddTzkz8PkBKIh4xDEQmAI/rAN6PlR+ZENyrF0fYmpX
-         CgcRuuVqvdafQiKlpvoG/T0foddw/kIyZOlwXFyDlxQliUYanWtTMp/NZoRcI30pAXoZ
-         m4BA==
-X-Forwarded-Encrypted: i=1; AL+hErE/cUK5dhQ8bmh8aW6bN5+Vj2I3kdcP/Q5y5tQWO2HhlCEi+8BV5D+YqPeV4t5VrL8F22cT8x/uPvYAaIf8@lists.infradead.org
-X-Gm-Message-State: APuU4Z882PPW3ZCwQ143fMPkN41TnxacTxZKtI/J/zYVkEdN3c+MNIXq
-	CJJwi5p20SEU5RDNhdtKREUBh8y0LvgCvoz5PzYR+L7rbDH8L5pL2PriYcEEWPCLQEY=
-X-Gm-Gg: AZFdTZfCYyQiwIooI6k9Kkt3Pg1+bHEkfJOmq1N/K43kVgj3DVZLBm8tAcm/vV40sC3
-	X9r4ZeXRyxPwSOFQirivC9HxHhdda6eY569gvcE+hY6jgigQ29avkcuavEnRt4m9Yp+k4rWOoMp
-	9K8bh+cdFHyioqbGvYrGnnOsNhgoM0BSo6CoRQJnZ3yPPf9epenO4doh+uK7R32OiDQsSg1Q9L2
-	xfZnvDMAPNnd8q9x9kL8C6QzV4zXuK7d838Jb8J1MCzI91m6YMgtAdjS6FgXB9uI7OfP1PYhg8K
-	BHkvKFcS2hr1SIJIisA/EAIiaaCbUJ3LJPMNU+Siip2qwUlQcSF4jRDfMHw3bzyjnWBK3jj9wP/
-	xbtGGOjHypdTyGT/m4tbUDC34fXuB3pdCtzZlDHuCks2hK7yoPdS/xzwVz11DomzNSWvWLJEQ/n
-	OaTYSCcRonTXV3qL6pBytqVpa9sQHyG9WEz13GhO6I14qtdCeGCG+RttcDAuMjE/nY3/kV14evp
-	RUXkx37wiS3VCFAPlPCEtbJLJK1EQPpuzcsX/qS2hJN6g3ok0IpxiYLsQ5KNRnOSXcoIKLt5KOr
-	YhNGlPvtv9OUM4ulS98yZ5InyA32O8yCXAqiwzsH7lIVq/izgwse2G/I8MMRi6pKp+e97hOS16/
-	MpG+Vbu0=
-X-Received: by 2002:a05:600c:6298:b0:4a2:191f:7cbd with SMTP id 5b1f17b1804b1-4bbeb8776a6mr280886315e9.11.1796747312806;
-        Tue, 08 Dec 2026 08:28:32 -0800 (PST)
+        bh=FkL+O/DKaKNISlORThAd4kga+YxrELHhc717qQ2DiH4=;
+        b=XvselPB+E4hxViKYY0kgOzFRPw1DE1LjnR6mUYWeBcugBZOF6cidckF5AJNvI9/FDn
+         V0I4jsJ0mQn9poegqQhsNf/CQZ4mTQ4TaqxwgnHyFvZ6DSOhKXtuZeqgLw5k/35lUDdw
+         NbqklWQGimMJeHFw4mhUNCik4S3frBmxO5fmW0d0SwPFIV6IvnpAf0ZC6RvX1Eg0XvcV
+         sRRu96xEUXBe69lBHxrSgbFWn0nhHWeV/33Xy3rtU7YK0toGmrfCzunitGNtXpX86YFc
+         CBoWv8xYkpKWQiD/hQRxCZuccDKm+JsSwO3/Cp5GbsVQBJKUZjf2eHD0sZhcjvwQGSGU
+         oyrg==
+X-Forwarded-Encrypted: i=1; AL+hErEePg5UiJDoBwPFEGuNW2wqBXNagm9i5yXDI8zyvbh54pdhdytl+qG4rYaHzEiJQM79/zeSD4owYagicV5M@lists.infradead.org
+X-Gm-Message-State: APuU4Z/lXF0SqP59AEmZA1U3MvwxnQLxdtT5zx0YL2pKdyOiX7RfkAcZ
+	qAdswDDXZ4iCU6YHH/iQgNxeUUdlIyBi4LlcivhBNEn5xM7qQMMscstZ9uQs0KaVsHI=
+X-Gm-Gg: AZFdTZdVnf+FUB6S9stlV/6PENtIEcUL37N1EZY9w42Kkt5kjxHXqp+CvfOIj7u92E3
+	qxM2X80m7y63vA8JKtmUOnE+Zq/g1Y+98IPv1HC8kLvEqYy5n6aSw7wAXnrI1B3mv3fTU09oFeN
+	PSlAxZCrWDMnlkt2Kw4K92KQ+ZJcuwmFI4lGWNuPE+MGNSkeH4p2KhDV1CImCZ6M7lI3fjRk02h
+	61DJQZxMg4P9GpcTIM+FUmfsoy7Yhp2FCKQT0R1rVCvzxNrzxp277Q2qDiDqVJNy1f22hqMRoXM
+	DuPdso8dkW47yQ577kx4C4bjGiF+uZd0Zxd1U2hz4IvR4I2viF5oRVazbCZz2u36eCJ16RUEf+B
+	+y4OBkObbPoiiCsiyE10wLhzlxyvyJZIQL8zGhnWVwcka+9No+K4jp09tfpeR3XnLvL4LLnosvk
+	JrXcYvZ4PcrMagiQlI1RQAMwDYsjq5cwxYeaOiwJup9kbsu1UvEXJJEvsUlDv3UJWod6iMswXt2
+	tHujyiEjr0N0sndxvyW8bTv9CLTfxX3cSwzx3X4PuZPRcf5rmnriyJX8AVKNc2ingnDnn9btXGL
+	22EQeoN214guGxE7CnsNe9rpk3+H+IPpdwUv6lgk9FmZO6iq4xuJj8gOo6TwEeajn6pPBbNvMvz
+	XtPC0Rr9Y9joWfWYuI2ERZA4V2A2v
+X-Received: by 2002:a05:600c:8b10:b0:4bb:5de1:e92c with SMTP id 5b1f17b1804b1-4bbeb8bf30amr285513985e9.26.1796747327813;
+        Tue, 08 Dec 2026 08:28:47 -0800 (PST)
 Received: from ?IPV6:2a01:e0a:106d:1080:9658:bcbe:d2cc:2ab5? ([2a01:e0a:106d:1080:9658:bcbe:d2cc:2ab5])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc08e0c76esm61381985e9.2.2026.12.08.08.28.32
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc07bf5325sm56702595e9.1.2026.12.08.08.28.47
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 08 Dec 2026 08:28:32 -0800 (PST)
-Message-ID: <f316cd1b-8968-4a92-ae7f-0c7880d8b4ff@linaro.org>
-Date: Tue, 8 Dec 2026 17:28:31 +0100
+        Tue, 08 Dec 2026 08:28:47 -0800 (PST)
+Message-ID: <dbf0980c-4c48-4aba-b1be-ff95a581ce60@linaro.org>
+Date: Tue, 8 Dec 2026 17:28:47 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
 From: neil.armstrong@linaro.org
-Subject: Re: [PATCH v5 01/11] drm/meson: honor framebuffer offsets for the
- primary plane
+Subject: Re: [PATCH v5 08/11] drm/meson: publish pending plane updates with
+ the flip event
 To: sashiko-reviews@lists.linux.dev,
  Guillaume La Roque <glaroque@baylibre.com>
 Cc: dri-devel@lists.freedesktop.org, linux-amlogic@lists.infradead.org
 References: <20261207-meson-g12a-osd2-v5-0-b51b88720aa7@baylibre.com>
- <20261207-meson-g12a-osd2-v5-1-b51b88720aa7@baylibre.com>
- <sashiko-outbox-254617@kernel.org>
+ <20261207-meson-g12a-osd2-v5-8-b51b88720aa7@baylibre.com>
+ <sashiko-outbox-254912@kernel.org>
 Content-Language: en-US, fr
 Autocrypt: addr=neil.armstrong@linaro.org; keydata=
  xsBNBE1ZBs8BCAD78xVLsXPwV/2qQx2FaO/7mhWL0Qodw8UcQJnkrWmgTFRobtTWxuRx8WWP
@@ -116,10 +116,10 @@ Autocrypt: addr=neil.armstrong@linaro.org; keydata=
  4zcsPWvwnXgfe5tk680fEKZVwOZKIEuJC3v+/yZpQzDvGYJvbyix0lHnrCzq43WefRHI5XTT
  QbM0WUIBIcGmq38+OgUsMYu4NzLu7uZFAcmp6h8g
 Organization: Linaro
-In-Reply-To: <sashiko-outbox-254617@kernel.org>
+In-Reply-To: <sashiko-outbox-254912@kernel.org>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261208_082836_056960_F9A7DAE9 
-X-CRM114-Status: GOOD (  13.83  )
+X-CRM114-CacheID: sfid-20261208_082851_730514_5410635A 
+X-CRM114-Status: GOOD (  23.87  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-amlogic@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -141,62 +141,196 @@ X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/7/26 18:32, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential
-> issue to consider:
-> - [Low] drm/meson: undocumented core drm_gem_fb_prepare() API bundled in
->    driver fix
+On 12/7/26 20:39, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [Medium] drm/meson: meson_atomic_commit() wedges flips after flip_done
+>    timeout
+> - [Medium] drm/meson: missing synchronize_irq() in CRTC disable races
+>    with vblank IRQ
 > --
 > 
-> commit d0c351326ae12c7b8da333d5bb09b1cc23ae438d
+> commit ab08e43a57b16669e1d78ae3e195127df508dd0b
 > Author: Guillaume La Roque <glaroque@baylibre.com>
 > 
-> drm/meson: honor framebuffer offsets for the primary plane
+> drm/meson: publish pending plane updates with the flip event
 > 
-> This commit adds framebuffer offset handling and alignment checks for the
-> Meson primary plane, validates AFBC buffer bounds before registering the
-> framebuffer, and programs the superblock-aligned height on G12A.
+> This patch moves flip event queuing from atomic_begin into atomic_flush
+> under event_lock, delivers it after programming OSD and VD1 in the
+> vblank IRQ, and waits for flip completion before reusing the register
+> cache or cleaning up old framebuffers.
 > 
->> diff --git a/drivers/gpu/drm/drm_gem_framebuffer_helper.c b/drivers/gpu/drm/drm_gem_framebuffer_helper.c
->> index 88808e972cc15..4468de3a94604 100644
->> --- a/drivers/gpu/drm/drm_gem_framebuffer_helper.c
->> +++ b/drivers/gpu/drm/drm_gem_framebuffer_helper.c
-> 
-> [ ... ]
-> 
->> -int drm_gem_fb_init_with_funcs(struct drm_device *dev,
->> -			       struct drm_framebuffer *fb,
->> -			       struct drm_file *file,
->> -			       const struct drm_format_info *info,
->> -			       const struct drm_mode_fb_cmd2 *mode_cmd,
->> -			       const struct drm_framebuffer_funcs *funcs)
->> +int drm_gem_fb_prepare(struct drm_device *dev, struct drm_framebuffer *fb,
->> +		       struct drm_file *file, const struct drm_format_info *info,
->> +		       const struct drm_mode_fb_cmd2 *mode_cmd)
+>> diff --git a/drivers/gpu/drm/meson/meson_crtc.c b/drivers/gpu/drm/meson/meson_crtc.c
+>> index 70acb034b8125..b92fed015c396 100644
+>> --- a/drivers/gpu/drm/meson/meson_crtc.c
+>> +++ b/drivers/gpu/drm/meson/meson_crtc.c
 > 
 > [ ... ]
 > 
->> +EXPORT_SYMBOL_GPL(drm_gem_fb_prepare);
+>> @@ -177,10 +189,11 @@ static void meson_g12a_crtc_atomic_disable(struct drm_crtc *crtc,
+>>   	spin_lock_irqsave(&priv->drm->event_lock, flags);
+>>   	priv->viu.osd[0].enabled = false;
+>>   	priv->viu.osd[0].commit = false;
+>> -	spin_unlock_irqrestore(&priv->drm->event_lock, flags);
+>>   
+>>   	priv->viu.vd1_enabled = false;
+>>   	priv->viu.vd1_commit = false;
+>> +	meson_crtc_send_pending_event(crtc);
+>> +	spin_unlock_irqrestore(&priv->drm->event_lock, flags);
+>>   
+>>   	if (crtc->state->event && !crtc->state->active) {
+>>   		spin_lock_irq(&crtc->dev->event_lock);
+>> @@ -213,6 +226,7 @@ static void meson_crtc_atomic_disable(struct drm_crtc *crtc,
+>>   	writel_bits_relaxed(VPP_OSD1_POSTBLEND | VPP_VD1_POSTBLEND |
+>>   			    VPP_VD1_PREBLEND | VPP_POSTBLEND_ENABLE, 0,
+>>   			    priv->io_base + _REG(VPP_MISC));
+>> +	meson_crtc_send_pending_event(crtc);
+>>   	spin_unlock_irqrestore(&priv->drm->event_lock, flags);
+>>   
+>>   	if (crtc->state->event && !crtc->state->active) {
 > 
-> [Severity: Low]
-> Should the DRM core helper changes be split into a separate prerequisite
-> commit?
+> [ ... ]
 > 
-> This patch is titled as a drm/meson fix with Fixes: bbbe775ec5b5 ("drm: Add
-> support for Amlogic Meson Graphic Controller"), yet it exports the new
-> drm_gem_fb_prepare() helper and changes drm_gem_fb_afbc_init() preconditions
-> without mentioning either in the changelog.
+>> @@ -672,19 +674,27 @@ void meson_crtc_irq(struct meson_drm *priv)
+>>   		if (meson_crtc->enable_vd1)
+>>   			meson_crtc->enable_vd1(priv);
+>>   
+>> -		priv->viu.vd1_commit = false;
+>>   	}
+>> +	priv->viu.vd1_commit = false;
+>>   
+>> -	if (meson_crtc->vsync_disabled)
+>> +	vsync_disabled = READ_ONCE(meson_crtc->vsync_disabled);
+>> +	/* Complete only the event associated with the updates just applied. */
+>> +	if (!vsync_disabled) {
+>> +		event = meson_crtc->event;
+>> +		meson_crtc->event = NULL;
+>> +	}
+>> +
+>> +	spin_unlock_irqrestore(&priv->drm->event_lock, flags);
+>> +
+>> +	if (vsync_disabled)
+>>   		return;
+>>   
+>>   	drm_crtc_handle_vblank(priv->crtc);
+>>   
+>>   	spin_lock_irqsave(&priv->drm->event_lock, flags);
+>> -	if (meson_crtc->event) {
+>> -		drm_crtc_send_vblank_event(priv->crtc, meson_crtc->event);
+>> +	if (event) {
+>> +		drm_crtc_send_vblank_event(priv->crtc, event);
+>>   		drm_crtc_vblank_put(priv->crtc);
+>> -		meson_crtc->event = NULL;
+>>   	}
+>>   	spin_unlock_irqrestore(&priv->drm->event_lock, flags);
+>>   }
 > 
-> Bundling a new exported DRM core API into a driver fix reduces core review
-> visibility and complicates stable backports.
+> [Severity: Medium]
+> Can an in-flight vblank IRQ race with CRTC disable and deliver the old
+> flip event out of order after the disable event?
 > 
-> Also, meson_fb_create() checks afbc->offset + afbc->afbc_size locally rather
-> than handling afbc_fb->offset in drm_gem_fb_afbc_init().  A prerequisite
-> drm/gem-fb-helper commit could add drm_gem_fb_prepare() and that offset check,
-> keeping the drm/meson fix self-contained.
+> When a previous flip times out in drm_atomic_helper_wait_for_dependencies(),
+> meson_crtc->event is still pending when CRTC disable runs.  Neither
+> meson_g12a_crtc_atomic_disable() nor meson_crtc_atomic_disable() calls
+> synchronize_irq(priv->vsync_irq) after drm_crtc_vblank_off():
+> 
+> CPU0 (CRTC disable)               CPU1 (<hardirq>)
+>                                    meson_crtc_irq()
+>                                      spin_lock(&event_lock)
+>                                      event = meson_crtc->event
+>                                      meson_crtc->event = NULL
+>                                      spin_unlock(&event_lock)
+> drm_crtc_vblank_off()
+> spin_lock(&event_lock)
+> meson_crtc_send_pending_event()
+>    /* meson_crtc->event is NULL */
+> spin_unlock(&event_lock)
+> drm_crtc_send_vblank_event(
+>      crtc->state->event)
+>                                      drm_crtc_handle_vblank()
+>                                      spin_lock(&event_lock)
+>                                      drm_crtc_send_vblank_event(event)
+>                                        <-- old flip event sent late
+>                                      drm_crtc_vblank_put()
+>                                      spin_unlock(&event_lock)
+> 
+> When AFBC is active (vsync_forced is true), meson_crtc_disable_vblank()
+> also leaves vsync_disabled false and the IRQ enabled, so an IRQ can still
+> detach meson_crtc->event even after drm_crtc_vblank_off().
+> 
+> In addition, meson_crtc_irq() checks vsync_disabled only after programming
+> OSD1/AFBCD and VD1, so an in-flight IRQ can re-enable them after
+> drm_crtc_vblank_off() with nothing disabling them on G12A DPMS-off.
+> 
+> Calling synchronize_irq(priv->vsync_irq) after stopping vblank interrupts
+> on disable (including when vsync_forced is set) would close these races.
+> 
+>> diff --git a/drivers/gpu/drm/meson/meson_drv.c b/drivers/gpu/drm/meson/meson_drv.c
+>> index 9a766993c2014..0f1552cd1875a 100644
+>> --- a/drivers/gpu/drm/meson/meson_drv.c
+>> +++ b/drivers/gpu/drm/meson/meson_drv.c
+> 
+> [ ... ]
+> 
+>> @@ -109,14 +110,56 @@ meson_fb_create(struct drm_device *dev, struct drm_file *file,
+>>   	return ERR_PTR(ret);
+>>   }
+>>   
+>> +static int meson_atomic_commit(struct drm_device *dev,
+>> +			       struct drm_atomic_commit *state, bool nonblock)
+>> +{
+>> +	struct drm_crtc_state *old, *new;
+>> +	struct drm_crtc *crtc;
+>> +	int i, ret;
+>> +
+>> +	/* A running CRTC has one register cache and one pending event. */
+>> +	for_each_oldnew_crtc_in_state(state, crtc, old, new, i) {
+>> +		if (!old->active || drm_atomic_crtc_needs_modeset(new) ||
+>> +		    !old->commit || completion_done(&old->commit->flip_done))
+>> +			continue;
+>> +
+>> +		if (nonblock)
+>> +			return -EBUSY;
+>> +
+>> +		/* Input fences can delay programming the previous flip. */
+>> +		ret = wait_for_completion_interruptible(&old->commit->hw_done);
+>> +		if (ret)
+>> +			return ret;
+>> +
+>> +		ret = drm_crtc_commit_wait(old->commit);
+>> +		if (ret)
+>> +			return ret;
+>> +	}
+>> +
+>> +	return drm_atomic_helper_commit(dev, state, nonblock);
+>> +}
+> 
+> [Severity: Medium]
+> Can meson_atomic_commit() permanently wedge non-modeset commits after a
+> single flip_done timeout?
+> 
+> After a timeout in drm_atomic_helper_wait_for_flip_done(),
+> drm_atomic_helper_commit_cleanup_done() removes the timed-out commit from
+> crtc->commit_list, but crtc->state->commit still points to it with
+> flip_done unsignaled.
+> 
+> Because meson_atomic_commit() checks old->commit before state swap and
+> aborts on failure, every later nonblocking flip returns -EBUSY forever,
+> and every blocking flip sleeps uninterruptibly for 10*HZ in
+> drm_crtc_commit_wait() and fails with -ETIMEDOUT until a full modeset.
+> 
+> In normal operation, this also duplicates drm_atomic_helper_commit():
+> stall_checks() already returns -EBUSY for overlapping nonblocking commits,
+> and drm_atomic_helper_wait_for_dependencies() waits for old->commit before
+> meson_atomic_commit_tail() runs (logging and continuing on timeout).
+> 
+> Even without a timeout, calling drm_crtc_commit_wait() here holds modeset
+> locks across an uninterruptible wait and stalls input-fence pipelining.
+> Using drm_atomic_helper_commit directly (and draining any stale
+> meson_crtc->event in meson_crtc_atomic_flush()) avoids both problems.
 > 
 
-Send a followup patchset introducing a common helper.
+Send a followup fix to mitigate those.
 
 Neil
 
