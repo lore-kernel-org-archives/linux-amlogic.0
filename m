@@ -2,127 +2,121 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73C36606A31D
-	for <linux-amlogic@archiver.kernel.org>; Tue,  8 Dec 2026 16:30:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3D52606A330
+	for <linux-amlogic@archiver.kernel.org>; Tue,  8 Dec 2026 16:38:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=eIOpnokv;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=KdvwzDjp
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=oUzR8vl2;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=rcfFqEul;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=JMdvqi12
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
-	Content-Transfer-Encoding:Reply-To:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:References:Cc:To:Subject:
-	From:MIME-Version:Date:Message-ID:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Date:Message-Id:Subject:
+	References:In-Reply-To:Cc:To:From:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=gadOqqZGyErNcDtJT765013Co4PCEv0fSufRm3t8oO8=; b=eIOpnokvbM0HscN2y4P/9Y3fkr
-	QtaZKXWMACoddK03V1P6w0clGy0Gsn/POZfsta6CPpmUk3fmbe4NQk26ONRdGqolwSzmojO8YwLba
-	3JtlpGQcakPAsR0T4jtBgCIDAxcGDJjSHry3N26QPvJDMvyeXsgZg6XMZuf31VMaUrMWRmqvQ4kUD
-	4CfXg8D/rOzM1E7YnOTB+J+kal1w+43Y1Lezi4nD3AkqE/xV90/n1YTiUZZSPmR/bSoMcENmad+qh
-	6w4W5dqHolRUaJ9Q9av1QI4asgTAavHtrz4GioYHmuPbz/BeYKr4eGhoKL/c7MkobPGfTW5z3myG+
-	PeupUYLg==;
+	bh=DSXNBvIW6E+UGVGiLWpl7/Lf0g2VpsPYxautoIZfK48=; b=oUzR8vl2nwrzdUYrfMxJdOOoDj
+	W5FHyK427js4CD/DmSbXxmTKHb3t1S15rqPh8iRbCfixBq5moKfChpOaxTqCNooXqg9tW0im3H/2g
+	0UKNO1jJnwzvcALkShSI8y7Lvm8i8/8mD551nim3eoVmCl8wYugaDYkaV50i8BIgcd4bZFMxQ9q3K
+	LATC7w/Jw1hx6GnSra2zuQj7wNxjzINarkrtnJMnW8J99ByZ2ZLm5W+MnhjLtm3rCXXzLm9PAF2HY
+	fmBPjvjJwDWDsvA3Gr7go0iqvTnp8ALAVatvRCnvd69J5l1TES24+Q2S/PcgHjOpfvD9CJnNM85DM
+	gs1yCiwA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xay5j-00000009c1v-0W4Y;
-	Tue, 08 Dec 2026 16:30:59 +0000
-Received: from mail-wm1-x32c.google.com ([2a00:1450:4864:20::32c])
+	id 1xayD2-00000009evE-0fhl;
+	Tue, 08 Dec 2026 16:38:32 +0000
+Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xay5g-00000009c0A-04bZ
+	id 1xayCw-00000009erx-0Z3N
+	for linux-amlogic@bombadil.infradead.org;
+	Tue, 08 Dec 2026 16:38:28 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=desiato.20200630; h=Content-Transfer-Encoding:Content-Type
+	:MIME-Version:Date:Message-Id:Subject:References:In-Reply-To:Cc:To:From:
+	Sender:Reply-To:Content-ID:Content-Description;
+	bh=WAyhgOiEg47yZkQ+lklA7rpbL0IGBrQXrOvj4lW6Bic=; b=rcfFqEul4ORzST5b21MuEfcWtI
+	gORhpCbCSY3Uy+i3o0sLsSGwTSPp2i4xPaekt6k3IeAH8dF7TMI928Ct2Bkz/mYyYKs5n6QjiqTr1
+	qmYiLbYblhJm4B+yYRxwPF8RdMZlO6AXcS4PXDS7jrMEPGx2jbwAgjwSbD651FVis8imqnm9o5kko
+	197aZwCT0EmwxhCh+Dqo97IECDm6b5UI60iw6U4auviD4oJLFqFrAd/JnYev/idGJ1i6oq10lzODg
+	79zMJSD3YZOHyXYEAp1/1W6X1zB9dv5DVEaAxYcXPrKN4kuA+P4+Zaip1Kh58vgthSUGSusyWloen
+	/zLVoDRA==;
+Received: from mail-wm1-x336.google.com ([2a00:1450:4864:20::336])
+	by desiato.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xayCs-0000000HaaQ-1VHp
 	for linux-amlogic@lists.infradead.org;
-	Tue, 08 Dec 2026 16:30:57 +0000
-Received: by mail-wm1-x32c.google.com with SMTP id 5b1f17b1804b1-4b467581b98so36574095e9.0
-        for <linux-amlogic@lists.infradead.org>; Tue, 08 Dec 2026 08:30:55 -0800 (PST)
+	Tue, 08 Dec 2026 16:38:24 +0000
+Received: by mail-wm1-x336.google.com with SMTP id 5b1f17b1804b1-4bb6886d30aso45488285e9.3
+        for <linux-amlogic@lists.infradead.org>; Tue, 08 Dec 2026 08:38:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796747453; x=1797352253; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:in-reply-to:organization
-         :autocrypt:content-language:references:cc:to:subject:reply-to:from
-         :user-agent:mime-version:date:message-id:from:to:cc:subject:date
+        d=linaro.org; s=google; t=1796747899; x=1797352699; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=fT47az1QJD2yzg2HVZ5JWjZHRjY90ccwJcpIWPy2ZYY=;
-        b=KdvwzDjpMvibymeID+2ApwI+TvDDbVuRWL1k5eZbi28Z9RVvriRM2pDcHeJbN1v8e1
-         Z++XeoPFQZSlgzegBTZA6c5QBZp2kTsZeX7oT4ZZWC/7mUAL1weN5yS3/m4KxVCThy2X
-         L0LW4pVJJ6wHBNRSX7IJ3FW4YL0PPUFRpxKru8sjwB00yBSC0Y5G9HW0y7pHC6tfqjrw
-         1sKnAS2kRVZ9FvPRM/GOf21PR+K1KJZNmmGfX+LIoGi9E0Yz6EbvWy1NO/Qs77+6bgND
-         LdFvZah/8lgFX+H8jEC5JztiXrKgB6hmmig7k1JyFvIHwAXHw1GfEhaKNk//wMD+oFWA
-         aOyw==
+        bh=WAyhgOiEg47yZkQ+lklA7rpbL0IGBrQXrOvj4lW6Bic=;
+        b=JMdvqi12tgevmpJHxne2DaAEM37IxS8DJrX0PPJIUmk3b1WIlhVWwTQhTXS5Wq3w7j
+         6t9qiNvTZ2Xn4Jv3KArysEsRL2k22nSjAGk7dghO5/FvM7JgRKEezTo/JBIzUBbhPWtJ
+         kh4Wjp+8OeF8DYI0FTtts+5jL0F4SRGMQTGK7zR7hmrMCXCweaaoSBJFueosyBqqhSQr
+         9SjvM8JoIyyStvy6WIYsEEdZhmA2eOMwEg7b6BLGI+czZtlubyHZIrZkE5vX41AFqqVC
+         yqT60c5+G2ZEoT/7d5dINJ/BBtamZRx61h0GABtCsfDIB8fPE55XCboLdFoeE1mOxqmU
+         lDfA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796747453; x=1797352253;
-        h=content-transfer-encoding:content-type:in-reply-to:organization
-         :autocrypt:content-language:references:cc:to:subject:reply-to:from
-         :user-agent:mime-version:date:message-id:x-gm-gg:x-gm-message-state
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=fT47az1QJD2yzg2HVZ5JWjZHRjY90ccwJcpIWPy2ZYY=;
-        b=vwICr4tRe1ciwzdl6ITPjUbvChSW6MB+NuAtlT6f6y9+qzvfq0xFKvr3lkhP/Fscav
-         EjsVGi62shEP7cJaEj2rDLEjkyiM8NOKBw2daTj62KjAJyAo/zvtBNZnUzpMinb5MTIQ
-         Wx8jUPK3s2N148ReIADX5EOW6FEN6RwohWmQstRlUPb74ZCA7Quy6nSA8CoDz/vBSXzu
-         IxeXlnjKvNKo+YLctFOfE+msL9mJn0LlklFbw/gwHIsFubmYViFTfNDNKMqvK3x3pmqu
-         uNyc941qxPkikj2559dEQicWWzhzHsZAv7Exalq77BI+ftBold6P4/kwp7nRmctMg0GG
-         9rSQ==
-X-Forwarded-Encrypted: i=1; AL+hErFsLjVZT+WqrefF7cJ5p8udNPDQpqZYon2X1WAiQMVgXD5lbNshPTWhB4M4HFbcEqY+xZhq09BTzmdxiPg0@lists.infradead.org
-X-Gm-Message-State: APuU4Z8+d/LhTpNNbc+FRyGH1GAuZhlWpX2gfL+8S5Yqwy9ktduaCaZ5
-	cUbrT/yQDPP+e6OJM5SnTjl/nT6PGw/fDHgnMF9B5l9pWjrGyfKvofCqdCUH7NzLEcw=
-X-Gm-Gg: AZFdTZe0GSs1m9/9oZOZT9+xCJoWzZquyR9HWmNiB0PqnLg9DVg+b0doinhmhdu99Xu
-	h4U1YYOXUofqAS92Hox5dA/+9iUkXv6Dyw+YPiQBuy7PeGbenrgihCZ34UXb8ddHnFlrpyp9Pon
-	o7wsEb2awfVUMYq9E3qh+98nyLWih6qR7VzPbnSdVzvrwVGa13xNNrK1D4JKKIuQ6giLsy8sVkG
-	0ooOJaQ46FyW67VEi0T38Jq6MZTZrgtU03WNYiR1mdD6ruhoe/zwsn5i5llWFGWcctuud94yfsz
-	m/sc90HFDWKNqYY+ch2Ezt2yMuJ2sKWlrAESz6HkLD8mIJhgV0VB+YTdg282bshfYKJzGicIQer
-	wQYLCRKjMpyt+97g/F0+g8T7ZMuPHBqUgTxaIPekGFP4fxyg8sYrEpBgM47rpDl2RAieU0CuI5B
-	6nw0bu2aUaw99RJc5Fohd/toSpTMfxNvmJwh65RtVE9t8O3l8ndUlwhKv1udTTAdbRzfd9CBPsg
-	ZtWO/ZJNcLKkxkL/3hLlTz/FzD9LWpLuPweURGLmmJA748mRWEaN0UWrpG3CnF5WrKukyItvhIj
-	qxOS7xDv5GuAcR0uK06Hhvld1jhXBWfVxwwCTm5d7DsfTczxuRkJsA7P18mIxWf9ZxhE3iFlN9Q
-	2A7SShX5z
-X-Received: by 2002:a05:600c:4fc3:b0:4bb:52d8:73ef with SMTP id 5b1f17b1804b1-4bbeb913aadmr309385285e9.34.1796747453121;
-        Tue, 08 Dec 2026 08:30:53 -0800 (PST)
-Received: from ?IPV6:2a01:e0a:106d:1080:9658:bcbe:d2cc:2ab5? ([2a01:e0a:106d:1080:9658:bcbe:d2cc:2ab5])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e0298ad703sm32205f8f.47.2026.12.08.08.30.52
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 08 Dec 2026 08:30:52 -0800 (PST)
-Message-ID: <312fc06f-8019-4161-976f-c26d552a4a08@linaro.org>
-Date: Tue, 8 Dec 2026 17:30:51 +0100
+        d=1e100.net; s=20260707; t=1796747899; x=1797352699;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=WAyhgOiEg47yZkQ+lklA7rpbL0IGBrQXrOvj4lW6Bic=;
+        b=aZG96KjLy63WpyQv11YW35s+ele1tpCz1To+Te9mVzlYqU0DRtucFGZz2IYs8RHAv+
+         ISq6tX7q1sMxKv2IoyFiDeSnP+wtRpwQxqZn9alBprc7elUm9xO484NYVvVSxrEZVTiP
+         7qlprbwCWTWpt5aunZWm3qz65m3TpnV48EknwqfN8DWS4PRGKMSv3PtppztwGDWktNXX
+         pqYQPhPHzu3TyiXzhv09wLeWvTI8t/qYuicNpWdM5zvamUU5V0djf2FV9srtZYCRbq3J
+         UY+4YRv6LQgzWawJ8Sc88fKdrJMLDrIZq9pNf3tkkbfsGDTvh7WmToyudsoJP3Z42wwY
+         vSOQ==
+X-Forwarded-Encrypted: i=1; AL+hErG6KjCuICI8BlfnwN7vtvgdcBFEhm+qV7/rXZMMLxPahvvnkVuYcO5UteqBHbYCclCj9GmyIrFuG9RJXHKj@lists.infradead.org
+X-Gm-Message-State: APuU4Z9dihWT0lFPx2HR+xLKcQ7ckQ9nq+M9I6f8e3u3GQwc70c6RJ1r
+	moW2jaOFBFIGnccno4mFX7Nzp+pksvLF4PCK7DEJSGqtqQaCTLnJVZtDqG0XbCiBh4o=
+X-Gm-Gg: AZFdTZe+HNWyz90lG7x4E34KQaz5sRD5J2gpurfZm41wexhR5ejjM3beYkHBlAHffJC
+	nkrQXH4q5n/Hf/qzbNxVrJeOGX1vjnTdyrPz4xpuhOFokY3Zl/0timxamIAWvZ/k+0nLlWI1CRT
+	zLWsnOr+RVP6t9EFpUjl6uRJwcQWHPQYy9Rgttn38OrHA+lJBxeEPa9lmAjT0Gof+pcfRxKZ3eo
+	80LClgjgNpoShbqPXCA8MLF/+TfH6PhJx1FZ6nLRiny1KmrFSKwjji6XHouJ85Pm+DVS/YCR51i
+	0YdslXzzgwCbBbksORzFWFFXBsP7FV8JLgb+N8lLo4FILSWjLZub3Vm0SfnFfNx+6wzl1+a6mdi
+	ERBtjJfoCoqUZ1ahTLuXjWXdkd7OJPskpFYI4HW9TwkVPZxXu0YY4CGYlNXx8ZSJW03Ayky/bKz
+	JLaYevEGW7xENepRTmdnbJNx3e0dthn5ZeeSa0gAAdS6CV715THYanT4Afji3noC2e2vHCOdR1D
+	7HgGfQmulN4razouYjo4AYjJL5psKdCLwl+7pw2uKheLK2OSV7veR2q7UmEn5Hw3AAUOXIbcH3p
+	u5A0Eop9rjKjZcvUbbm05Cqc5APbRRj6zbNMbslLmoB54g+E/iM=
+X-Received: by 2002:a05:600c:3e17:b0:4bb:a5f1:fc5f with SMTP id 5b1f17b1804b1-4bbeb8bc173mr280302565e9.26.1796747899053;
+        Tue, 08 Dec 2026 08:38:19 -0800 (PST)
+Received: from arrakeen.starnux.net ([2a01:e0a:106d:1080:8261:5fff:fe11:bdda])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc06bd2e70sm82805995e9.8.2026.12.08.08.38.18
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 08:38:18 -0800 (PST)
+From: Neil Armstrong <neil.armstrong@linaro.org>
+To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
+ Maxime Jourdan <mjourdan@baylibre.com>, 
+ Chris Wilson <chris@chris-wilson.co.uk>, 
+ Laurent Pinchart <laurent.pinchart@ideasonboard.com>, 
+ =?utf-8?q?Ville_Syrj=C3=A4l=C3=A4?= <ville.syrjala@linux.intel.com>, 
+ Guillaume La Roque <glaroque@baylibre.com>
+Cc: dri-devel@lists.freedesktop.org, linux-amlogic@lists.infradead.org, 
+ linux-arm-kernel@lists.infradead.org, 
+ Simona Vetter <simona.vetter@ffwll.ch>, linux-kernel@vger.kernel.org
+In-Reply-To: <20261207-meson-g12a-osd2-v5-0-b51b88720aa7@baylibre.com>
+References: <20261207-meson-g12a-osd2-v5-0-b51b88720aa7@baylibre.com>
+Subject: Re: [PATCH v5 00/11] drm/meson: add a second RGB plane on G12A
+Message-Id: <179674789832.2690485.16925213949889021712.b4-ty@b4>
+Date: Tue, 08 Dec 2026 17:38:18 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Neil Armstrong <neil.armstrong@linaro.org>
-Subject: Re: [PATCH] drm/meson: constrain the DW-HDMI regmap range
-To: Zinan Zhou <zinan@mieulab.com>
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>,
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
- dri-devel@lists.freedesktop.org, linux-amlogic@lists.infradead.org,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-References: <20260718090710.70534-1-zinan@mieulab.com>
-Content-Language: en-US, fr
-Autocrypt: addr=neil.armstrong@linaro.org; keydata=
- xsBNBE1ZBs8BCAD78xVLsXPwV/2qQx2FaO/7mhWL0Qodw8UcQJnkrWmgTFRobtTWxuRx8WWP
- GTjuhvbleoQ5Cxjr+v+1ARGCH46MxFP5DwauzPekwJUD5QKZlaw/bURTLmS2id5wWi3lqVH4
- BVF2WzvGyyeV1o4RTCYDnZ9VLLylJ9bneEaIs/7cjCEbipGGFlfIML3sfqnIvMAxIMZrvcl9
- qPV2k+KQ7q+aXavU5W+yLNn7QtXUB530Zlk/d2ETgzQ5FLYYnUDAaRl+8JUTjc0CNOTpCeik
- 80TZcE6f8M76Xa6yU8VcNko94Ck7iB4vj70q76P/J7kt98hklrr85/3NU3oti3nrIHmHABEB
- AAHNKk5laWwgQXJtc3Ryb25nIDxuZWlsLmFybXN0cm9uZ0BsaW5hcm8ub3JnPsLAkQQTAQoA
- OwIbIwULCQgHAwUVCgkICwUWAgMBAAIeAQIXgBYhBInsPQWERiF0UPIoSBaat7Gkz/iuBQJk
- Q5wSAhkBAAoJEBaat7Gkz/iuyhMIANiD94qDtUTJRfEW6GwXmtKWwl/mvqQtaTtZID2dos04
- YqBbshiJbejgVJjy+HODcNUIKBB3PSLaln4ltdsV73SBcwUNdzebfKspAQunCM22Mn6FBIxQ
- GizsMLcP/0FX4en9NaKGfK6ZdKK6kN1GR9YffMJd2P08EO8mHowmSRe/ExAODhAs9W7XXExw
- UNCY4pVJyRPpEhv373vvff60bHxc1k/FF9WaPscMt7hlkbFLUs85kHtQAmr8pV5Hy9ezsSRa
- GzJmiVclkPc2BY592IGBXRDQ38urXeM4nfhhvqA50b/nAEXc6FzqgXqDkEIwR66/Gbp0t3+r
- yQzpKRyQif3OwE0ETVkGzwEIALyKDN/OGURaHBVzwjgYq+ZtifvekdrSNl8TIDH8g1xicBYp
- QTbPn6bbSZbdvfeQPNCcD4/EhXZuhQXMcoJsQQQnO4vwVULmPGgtGf8PVc7dxKOeta+qUh6+
- SRh3vIcAUFHDT3f/Zdspz+e2E0hPV2hiSvICLk11qO6cyJE13zeNFoeY3ggrKY+IzbFomIZY
- 4yG6xI99NIPEVE9lNBXBKIlewIyVlkOaYvJWSV+p5gdJXOvScNN1epm5YHmf9aE2ZjnqZGoM
- Mtsyw18YoX9BqMFInxqYQQ3j/HpVgTSvmo5ea5qQDDUaCsaTf8UeDcwYOtgI8iL4oHcsGtUX
- oUk33HEAEQEAAcLAXwQYAQIACQUCTVkGzwIbDAAKCRAWmrexpM/4rrXiB/sGbkQ6itMrAIfn
- M7IbRuiSZS1unlySUVYu3SD6YBYnNi3G5EpbwfBNuT3H8//rVvtOFK4OD8cRYkxXRQmTvqa3
- 3eDIHu/zr1HMKErm+2SD6PO9umRef8V82o2oaCLvf4WeIssFjwB0b6a12opuRP7yo3E3gTCS
- KmbUuLv1CtxKQF+fUV1cVaTPMyT25Od+RC1K+iOR0F54oUJvJeq7fUzbn/KdlhA8XPGzwGRy
- 4zcsPWvwnXgfe5tk680fEKZVwOZKIEuJC3v+/yZpQzDvGYJvbyix0lHnrCzq43WefRHI5XTT
- QbM0WUIBIcGmq38+OgUsMYu4NzLu7uZFAcmp6h8g
-Organization: Linaro
-In-Reply-To: <20260718090710.70534-1-zinan@mieulab.com>
+X-Mailer: b4 0.15.2
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261208_083056_108560_5726C82D 
-X-CRM114-Status: GOOD (  15.69  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261208_163822_588847_3357BDB7 
+X-CRM114-Status: UNSURE (   8.12  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -0.2 (/)
 X-BeenThere: linux-amlogic@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -132,65 +126,61 @@ List-Post: <mailto:linux-amlogic@lists.infradead.org>
 List-Help: <mailto:linux-amlogic-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-amlogic>,
  <mailto:linux-amlogic-request@lists.infradead.org?subject=subscribe>
-Reply-To: Neil Armstrong <neil.armstrong@linaro.org>
+Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
-Content-Type: text/plain; charset="us-ascii"; Format="flowed"
 Sender: "linux-amlogic" <linux-amlogic-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-7.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 7/18/26 11:07, Zinan Zhou wrote:
-> The DesignWare HDMI regmap declares 0x10000 as its inclusive maximum
-> register. A regmap traversal can consequently read one byte past the
-> directly mapped G12A 64 KiB resource. It also treats the Meson TOP window
-> from offset 0x8000 as DWC registers. On the older indirect interface, the
-> address is truncated to 16 bits and aliases register zero.
-> 
-> Limit the regmap to 0x7e12, the last register defined by the supported
-> Synopsys HDMI controller. This also keeps register iteration below the
-> Meson TOP register window at offset 0x8000.
-> 
-> Fixes: 3f68be7d8e96 ("drm/meson: Add support for HDMI encoder and DW-HDMI bridge + PHY")
-> Assisted-by: Codex:gpt-5.6-sol
-> Signed-off-by: Zinan Zhou <zinan@mieulab.com>
-> ---
->   drivers/gpu/drm/meson/meson_dw_hdmi.c | 4 +++-
->   1 file changed, 3 insertions(+), 1 deletion(-)
-> 
-> diff --git a/drivers/gpu/drm/meson/meson_dw_hdmi.c b/drivers/gpu/drm/meson/meson_dw_hdmi.c
-> index fef1702acb14..1004108fb7ca 100644
-> --- a/drivers/gpu/drm/meson/meson_dw_hdmi.c
-> +++ b/drivers/gpu/drm/meson/meson_dw_hdmi.c
-> @@ -100,6 +100,8 @@
->   #define HDMITX_DWC_ADDR_REG	0x10
->   #define HDMITX_DWC_DATA_REG	0x14
->   #define HDMITX_DWC_CTRL_REG	0x18
-> +/* Last DWC register; direct layouts place the TOP block at offset 0x8000. */
-> +#define HDMITX_DWC_MAX_REGISTER	0x7e12
->   
->   /* HHI Registers */
->   #define HHI_MEM_PD_REG0		0x100 /* 0x40 */
-> @@ -564,7 +566,7 @@ static const struct regmap_config meson_dw_hdmi_regmap_config = {
->   	.val_bits = 8,
->   	.reg_read = meson_dw_hdmi_reg_read,
->   	.reg_write = meson_dw_hdmi_reg_write,
-> -	.max_register = 0x10000,
-> +	.max_register = HDMITX_DWC_MAX_REGISTER,
->   	.fast_io = true,
->   };
->   
-> 
-> base-commit: b0a652436b892eb9a036a031b33099dca036faaa
+Hi,
 
-Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
+On Mon, 07 Dec 2026 17:10:44 +0100, Guillaume La Roque wrote:
+> VD1 only accepts YUV buffers. Add OSD2 as a second RGB plane on G12A,
+> G12B and SM1.
+> 
+> OSD2 supports linear 32-bit RGB buffers, alpha blending and clipping.
+> Scaling, AFBC and interlaced output are not supported.
+> 
+> Tested on VIM3 with modetest and atomic KMS tests: 1080p, 720p, clipping,
+> framebuffer offsets, alpha and enable/disable cycles. Canvas pitch limits
+> and devices-only suspend/resume also pass. On v2, a green 100x100 OSD2
+> plane at (1000,600) was checked against a border drawn by the primary
+> plane.
+> 
+> [...]
 
-Thanks,
+Thanks, Applied to https://gitlab.freedesktop.org/drm/misc/kernel.git (drm-misc-next)
+
+[01/11] drm/meson: honor framebuffer offsets for the primary plane
+        https://gitlab.freedesktop.org/drm/misc/kernel/-/commit/73a6f441e946b586dbe9862896f5575ddcf601f5
+[02/11] drm/meson: isolate primary plane scaler setup
+        https://gitlab.freedesktop.org/drm/misc/kernel/-/commit/929ee42f26ced226416456e10e649759e687d577
+[03/11] drm/meson: keep RGB scanout state per OSD
+        https://gitlab.freedesktop.org/drm/misc/kernel/-/commit/f73d19c83a67eda148846c75814fcaa28256a80e
+[04/11] drm/meson: parameterize the G12A OSD color matrix setup
+        https://gitlab.freedesktop.org/drm/misc/kernel/-/commit/bbca4ffeaa05994d1091c7970125dd0d2a2c07b9
+[05/11] drm/meson: handle primary plane zpos allocation failure
+        https://gitlab.freedesktop.org/drm/misc/kernel/-/commit/e3e6d94ed89f061eb589d862bf417019c5611082
+[06/11] drm/meson: select RGB plane registers by OSD index
+        https://gitlab.freedesktop.org/drm/misc/kernel/-/commit/81033b5f59b47d7f57a1c6a7b62d76f3edeaf3c0
+[07/11] drm/meson: serialize OSD state updates with the IRQ
+        https://gitlab.freedesktop.org/drm/misc/kernel/-/commit/28eb538a479aa18706aa7e773a143615c934dce8
+[08/11] drm/meson: publish pending plane updates with the flip event
+        https://gitlab.freedesktop.org/drm/misc/kernel/-/commit/031cb26cef4940867b5fa0b6a7c08504084bb0d0
+[09/11] drm/meson: release canvas slots after stopping scanout
+        https://gitlab.freedesktop.org/drm/misc/kernel/-/commit/8ec4b29ea6f1031df1a5c19c5859f9dc852e4fc2
+[10/11] drm/rect: avoid overflow when clipping distant rectangles
+        https://gitlab.freedesktop.org/drm/misc/kernel/-/commit/423ff7801bfe7287caed7bee3e1df559497a58a3
+[11/11] drm/meson: add a linear RGB overlay on G12A OSD2
+        https://gitlab.freedesktop.org/drm/misc/kernel/-/commit/1fc19b0580073a577dd996939b57365958ce7354
+
+-- 
 Neil
+
 
 _______________________________________________
 linux-amlogic mailing list
