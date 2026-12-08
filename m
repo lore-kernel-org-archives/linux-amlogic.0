@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0B93606A687
-	for <linux-amlogic@archiver.kernel.org>; Tue,  8 Dec 2026 16:29:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE02E606A330
+	for <linux-amlogic@archiver.kernel.org>; Tue,  8 Dec 2026 16:30:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=iuSlvzqM;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=tHoxaAtg
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=RCSlve9d;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=b8etDvqX
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
 	Content-Transfer-Encoding:Reply-To:List-Subscribe:List-Help:List-Post:
@@ -14,82 +14,84 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	From:MIME-Version:Date:Message-ID:Content-ID:Content-Description:Resent-Date:
 	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=f2z9gW/5zHHzobcHmrygtwmO1oAd7IoiR1vO6cbWijA=; b=iuSlvzqMIBoziY72VNd7KEzlTI
-	OYBWSUrcbWF7b3p1fGi1oGnrELwqzRmmy0lrzhstFNLcNeSu4NIuMTpsA6srCTpUZ3IshMUsSa27V
-	WBdYR/EQs4StgaQZGHXgQw/paYS7/xH8bDEOtnsotK/WD5/ACsaUNF5NRMFyLI5PJ6o3VxMYC0L55
-	ver54QM6lJfLAGOWE9ZX8U34zs/kISHvztOIWq+0wceDt3zCvUmgPKK/5KwRt992WeempRubsyzcA
-	CoLB5hDJCE42WZjUz0NQcL+gaPUAsIo5v2W1/X7IY+WPRVaa34435GdUy2F8WkysJmr0J+4NOgUMq
-	VPe9TQJQ==;
+	bh=FT8oOuTQtc4KG/9DheuMxkOtlkU4iLQymY8NCfTAlpM=; b=RCSlve9dozG6y6Gd5jtvCKlg1v
+	NAD9E6XT8pPfSVLl7bpI6MXFo06EfLfZI+vpQoSZ1hI+mXcDLXaOHoBnoj9fIv9T/yJg6NoAPpIEH
+	/xoUwQian9PxLchMSY3WHEgEB1VMzMyT15EpyW9eo4rus8Z4yolkFDjMvYTb3zuynEeDHJ8g0LOwK
+	lv/40Ggng34+/QL6+Wi1tOuubAerTpl0XsMj7tc88b5yXCoZZbOTpStF0ynQObP+//ZDZTPCiEi90
+	SS3MHwlp8EUitUBLybGKzsOKf2U+kae6dazFc7r3EOqaaAS4LUHUwOMSALi5O6skrupBWRl/ihIwY
+	KJ+/3y9g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xay3o-00000009bdZ-1LWK;
-	Tue, 08 Dec 2026 16:29:00 +0000
-Received: from mail-wm1-x32b.google.com ([2a00:1450:4864:20::32b])
+	id 1xay5G-00000009bsX-305e;
+	Tue, 08 Dec 2026 16:30:30 +0000
+Received: from mail-wm1-x334.google.com ([2a00:1450:4864:20::334])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xay3e-00000009ba3-0goj
+	id 1xay5A-00000009bqm-41w0
 	for linux-amlogic@lists.infradead.org;
-	Tue, 08 Dec 2026 16:28:59 +0000
-Received: by mail-wm1-x32b.google.com with SMTP id 5b1f17b1804b1-4bba60271d7so39885105e9.2
-        for <linux-amlogic@lists.infradead.org>; Tue, 08 Dec 2026 08:28:49 -0800 (PST)
+	Tue, 08 Dec 2026 16:30:27 +0000
+Received: by mail-wm1-x334.google.com with SMTP id 5b1f17b1804b1-4bc0b273d2dso5050125e9.3
+        for <linux-amlogic@lists.infradead.org>; Tue, 08 Dec 2026 08:30:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796747328; x=1797352128; darn=lists.infradead.org;
+        d=linaro.org; s=google; t=1796747422; x=1797352222; darn=lists.infradead.org;
         h=content-transfer-encoding:content-type:in-reply-to:organization
          :autocrypt:content-language:references:cc:to:subject:reply-to:from
          :user-agent:mime-version:date:message-id:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=FkL+O/DKaKNISlORThAd4kga+YxrELHhc717qQ2DiH4=;
-        b=tHoxaAtgebepRvyKeLqFzy2492jabx/3h8kRJvQrsZAwGh1D6dd/gOQGwyOWOvDArF
-         V/o6kEaW9HuwxP676Y/JEPrwal+G5Rf7NTDSwR74zSyxeKgdgM3q/c3OqsmRr1OeKEvp
-         7BUBXbJPGm5s06uKWk5VC7QUPlEitovSrO5OnYhBYbItjz+SVuOUTJ8GsDDWYG40lfdA
-         kmrPK0CGzq8UBqACql7uSJoGrIsa7S0uSxhP68NYqChPOrMEQjQqXWIDcu7aOZpC4Pq2
-         eFoibpMfWSUiQDQ9dxIe6gyKwOIL/behzrE3wmJaFWFyIWCjKPwHIgEZTZgTr5IOA+ZH
-         Z8Cw==
+        bh=SYUzFSQski828FNustkrDB6qGfqwB792NERMtLs/0nc=;
+        b=b8etDvqXU07rSX2AYLrrK5dDDynvAeofCkclEUYu4E2tUYSs/CUhbkxZNgRXBVK9GS
+         EfWldVVYGRIaJR+uhPPB8xiSX/stdSk22tBNGm/eWpUmRO5B4qtQ/gbBbmAJUnMcs8YM
+         LsJLggqeDCK97nCzD3rqpi1epP4pBIOYbOmz4XucrWknXWMufYXcTa7iewvQPYYA7pMk
+         vSmVTSkPhTg21kum+IFaDa5Elz6Mdg3jLbfkNd7r0djsiB2RW0HYkDfMhHZEUCpeigkQ
+         M6ZAnLHI1DplP9q/yq2ofkNMmKBw7cnEMBZSR6XFFUQfcdDxNPYlyk0HwEl+HwAwgAUZ
+         wT9A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796747328; x=1797352128;
+        d=1e100.net; s=20260707; t=1796747422; x=1797352222;
         h=content-transfer-encoding:content-type:in-reply-to:organization
          :autocrypt:content-language:references:cc:to:subject:reply-to:from
          :user-agent:mime-version:date:message-id:x-gm-gg:x-gm-message-state
          :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=FkL+O/DKaKNISlORThAd4kga+YxrELHhc717qQ2DiH4=;
-        b=XvselPB+E4hxViKYY0kgOzFRPw1DE1LjnR6mUYWeBcugBZOF6cidckF5AJNvI9/FDn
-         V0I4jsJ0mQn9poegqQhsNf/CQZ4mTQ4TaqxwgnHyFvZ6DSOhKXtuZeqgLw5k/35lUDdw
-         NbqklWQGimMJeHFw4mhUNCik4S3frBmxO5fmW0d0SwPFIV6IvnpAf0ZC6RvX1Eg0XvcV
-         sRRu96xEUXBe69lBHxrSgbFWn0nhHWeV/33Xy3rtU7YK0toGmrfCzunitGNtXpX86YFc
-         CBoWv8xYkpKWQiD/hQRxCZuccDKm+JsSwO3/Cp5GbsVQBJKUZjf2eHD0sZhcjvwQGSGU
-         oyrg==
-X-Forwarded-Encrypted: i=1; AL+hErEePg5UiJDoBwPFEGuNW2wqBXNagm9i5yXDI8zyvbh54pdhdytl+qG4rYaHzEiJQM79/zeSD4owYagicV5M@lists.infradead.org
-X-Gm-Message-State: APuU4Z/lXF0SqP59AEmZA1U3MvwxnQLxdtT5zx0YL2pKdyOiX7RfkAcZ
-	qAdswDDXZ4iCU6YHH/iQgNxeUUdlIyBi4LlcivhBNEn5xM7qQMMscstZ9uQs0KaVsHI=
-X-Gm-Gg: AZFdTZdVnf+FUB6S9stlV/6PENtIEcUL37N1EZY9w42Kkt5kjxHXqp+CvfOIj7u92E3
-	qxM2X80m7y63vA8JKtmUOnE+Zq/g1Y+98IPv1HC8kLvEqYy5n6aSw7wAXnrI1B3mv3fTU09oFeN
-	PSlAxZCrWDMnlkt2Kw4K92KQ+ZJcuwmFI4lGWNuPE+MGNSkeH4p2KhDV1CImCZ6M7lI3fjRk02h
-	61DJQZxMg4P9GpcTIM+FUmfsoy7Yhp2FCKQT0R1rVCvzxNrzxp277Q2qDiDqVJNy1f22hqMRoXM
-	DuPdso8dkW47yQ577kx4C4bjGiF+uZd0Zxd1U2hz4IvR4I2viF5oRVazbCZz2u36eCJ16RUEf+B
-	+y4OBkObbPoiiCsiyE10wLhzlxyvyJZIQL8zGhnWVwcka+9No+K4jp09tfpeR3XnLvL4LLnosvk
-	JrXcYvZ4PcrMagiQlI1RQAMwDYsjq5cwxYeaOiwJup9kbsu1UvEXJJEvsUlDv3UJWod6iMswXt2
-	tHujyiEjr0N0sndxvyW8bTv9CLTfxX3cSwzx3X4PuZPRcf5rmnriyJX8AVKNc2ingnDnn9btXGL
-	22EQeoN214guGxE7CnsNe9rpk3+H+IPpdwUv6lgk9FmZO6iq4xuJj8gOo6TwEeajn6pPBbNvMvz
-	XtPC0Rr9Y9joWfWYuI2ERZA4V2A2v
-X-Received: by 2002:a05:600c:8b10:b0:4bb:5de1:e92c with SMTP id 5b1f17b1804b1-4bbeb8bf30amr285513985e9.26.1796747327813;
-        Tue, 08 Dec 2026 08:28:47 -0800 (PST)
+        bh=SYUzFSQski828FNustkrDB6qGfqwB792NERMtLs/0nc=;
+        b=PqB0xC8kvvNKpoMiRhQXAbX6GbSV5NLk/CWUk6K3wHSLzxtFLRer9j0z85BRQIGmAv
+         06UnTtTUtipPynBAcr0uQDxASsvHLvMn/u+hQdCAgMgGZNFne2+fRq9X+AcMrlFeqonR
+         4TJGYNuIE3pkwOScYQ9WUr6qJlXqXrdk8RkkuxG3xuQstSvybM72E6YQCDJfqeJ1AaeC
+         3DC7XqvgiDVUMyYKLuj83Bs3pIr9iq1A/gFGHGYJHekIavUMC4Z/2QGmSd8uEJ0FgCV5
+         0B+nE8IUxeuRQW9q2pPph10Yw5DbjYkLxl06Z6wzUI5dv35Y0oXOzQSc5jeXH9pe81rS
+         KAKg==
+X-Forwarded-Encrypted: i=1; AL+hErGfJlykGkCPkZtOfb7z9RkfXDtYr5JvwYLm1fusF81nmCe4wCBoZNLW5iRxCd66s+/x0LAJU1L3tfrllAfR@lists.infradead.org
+X-Gm-Message-State: APuU4Z/7ZF0qqkdwX/b0aWyuCk4RSRKUEQL69CYEpVUBxHdO8pdpjiH4
+	tkLnzcP7NIsE27cTrUeqRJJAhNdPXHtBteHWrnrIEW42CJEZEQMqXmT1NhNv3psvWvw=
+X-Gm-Gg: AZFdTZcCtmxdpdS5VRhnz8NTqw6fJJjIHKUoFnIadzkenWWcmiGd6Z9N1Q3T/uXVrse
+	Qq2C4MU5bhey6PBcOcP9z+r4sV+6ZSQd618yAo1xXc9iHEMHzOeu2T2DLQQOtoVSQkMGmH4AZOa
+	gR2o/Rc46oV2Lrvry0yygG5YrBuVuHi7gNmdA3x/E3zEyalgN+GX355Ju6902aJPP4Hn4L/a40l
+	BaL25ZBbsAKP3sdTIyNsMX8XL2vELJv5++NfGqwqhOkx78+SR9xpUTLhDI0p3ktyy0i0FdTkT/f
+	fUo6X+9wZ7CSt0SeqKlrxhkQyuZTwWVMKQuRnbhyU9MrBJi769WfzpsNS5YjwecD8U/4XB5eRlW
+	GUA9BUq8s5D8OwHGZb3tRNLmvhI+BB8L8ZAzqA1YDypbjlEdb+vKICRFFNeAMk7LB8MsTviF4fY
+	zxIMD4I+4ELriKu0MCuzcw/qkZAyxkwqzZcHGa48NOhBXRwTYioIYp+KN5ZtTSkzuVjKPIebQWu
+	gxzvvTLlpeUi10SznQHlrlecyq9eJMPVCfLgRzWrfYo1F7BIubI5uY5inauVa4FcGhh2QC8SkNQ
+	5L88YIel1VdlTUbwZuYDrgCt0dEYF35LishZZnBeMqfaZzbbC7BEwVT3vz2Px6mMOPm7+Wt3L+N
+	hDdupGF86
+X-Received: by 2002:a05:600d:82e1:b0:4bb:6a5a:7824 with SMTP id 5b1f17b1804b1-4bbeb8eece0mr307303495e9.30.1796747408638;
+        Tue, 08 Dec 2026 08:30:08 -0800 (PST)
 Received: from ?IPV6:2a01:e0a:106d:1080:9658:bcbe:d2cc:2ab5? ([2a01:e0a:106d:1080:9658:bcbe:d2cc:2ab5])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc07bf5325sm56702595e9.1.2026.12.08.08.28.47
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc06bd2e70sm82405665e9.8.2026.12.08.08.30.08
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 08 Dec 2026 08:28:47 -0800 (PST)
-Message-ID: <dbf0980c-4c48-4aba-b1be-ff95a581ce60@linaro.org>
-Date: Tue, 8 Dec 2026 17:28:47 +0100
+        Tue, 08 Dec 2026 08:30:08 -0800 (PST)
+Message-ID: <5cdd814f-27d9-4429-8b7e-f022d232a199@linaro.org>
+Date: Tue, 8 Dec 2026 17:30:07 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-From: neil.armstrong@linaro.org
-Subject: Re: [PATCH v5 08/11] drm/meson: publish pending plane updates with
- the flip event
-To: sashiko-reviews@lists.linux.dev,
- Guillaume La Roque <glaroque@baylibre.com>
-Cc: dri-devel@lists.freedesktop.org, linux-amlogic@lists.infradead.org
-References: <20261207-meson-g12a-osd2-v5-0-b51b88720aa7@baylibre.com>
- <20261207-meson-g12a-osd2-v5-8-b51b88720aa7@baylibre.com>
- <sashiko-outbox-254912@kernel.org>
+From: Neil Armstrong <neil.armstrong@linaro.org>
+Subject: Re: [PATCH] arm64: dts: amlogic: meson-g12b-odroid-n2: use FAST_READ
+ for the SPI NOR
+To: iav@iav.lv, Kevin Hilman <khilman@baylibre.com>
+Cc: Jerome Brunet <jbrunet@baylibre.com>,
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-amlogic@lists.infradead.org,
+ linux-kernel@vger.kernel.org
+References: <20261207-b4-n2-spi-nor-fast-read-v1-1-43ca235e658c@iav.lv>
 Content-Language: en-US, fr
 Autocrypt: addr=neil.armstrong@linaro.org; keydata=
  xsBNBE1ZBs8BCAD78xVLsXPwV/2qQx2FaO/7mhWL0Qodw8UcQJnkrWmgTFRobtTWxuRx8WWP
@@ -116,10 +118,10 @@ Autocrypt: addr=neil.armstrong@linaro.org; keydata=
  4zcsPWvwnXgfe5tk680fEKZVwOZKIEuJC3v+/yZpQzDvGYJvbyix0lHnrCzq43WefRHI5XTT
  QbM0WUIBIcGmq38+OgUsMYu4NzLu7uZFAcmp6h8g
 Organization: Linaro
-In-Reply-To: <sashiko-outbox-254912@kernel.org>
+In-Reply-To: <20261207-b4-n2-spi-nor-fast-read-v1-1-43ca235e658c@iav.lv>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261208_082851_730514_5410635A 
-X-CRM114-Status: GOOD (  23.87  )
+X-CRM114-CacheID: sfid-20261208_083025_052942_28EF47D7 
+X-CRM114-Status: GOOD (  14.79  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-amlogic@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -134,204 +136,57 @@ Reply-To: Neil Armstrong <neil.armstrong@linaro.org>
 Content-Transfer-Encoding: 7bit
 Content-Type: text/plain; charset="us-ascii"; Format="flowed"
 Sender: "linux-amlogic" <linux-amlogic-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-10.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_SANE_1 autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/7/26 20:39, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 2 potential
-> issues to consider:
-> - [Medium] drm/meson: meson_atomic_commit() wedges flips after flip_done
->    timeout
-> - [Medium] drm/meson: missing synchronize_irq() in CRTC disable races
->    with vblank IRQ
-> --
+On 12/7/26 19:04, Igor Velkov via B4 Relay wrote:
+> From: Igor Velkov <iav@iav.lv>
 > 
-> commit ab08e43a57b16669e1d78ae3e195127df508dd0b
-> Author: Guillaume La Roque <glaroque@baylibre.com>
+> The MX25U6435F is rated for 104 MHz with FAST_READ (0Bh) but 50 MHz
+> with READ (03h). The node asks for 104 MHz without m25p,fast-read, so
+> the SPI NOR core reads with 03h above its rating: on ODROID-N2+ at
+> 111 MHz, 36 of 50 4 KiB blocks read back wrong.
 > 
-> drm/meson: publish pending plane updates with the flip event
+> Set m25p,fast-read. 0Bh read 200 of 200 blocks correctly at both
+> 111 MHz and 74 MHz, the rate spifc picks once its divider rounds up.
 > 
-> This patch moves flip event queuing from atomic_begin into atomic_flush
-> under event_lock, delivers it after programming OSD and VD1 in the
-> vblank IRQ, and waits for flip completion before reusing the register
-> cache or cleaning up old framebuffers.
+> Fixes: a084eaf3096c ("arm64: dts: meson-g12b-odroid-n2: add SPIFC controller node")
+> Signed-off-by: Igor Velkov <iav@iav.lv>
+> ---
+> Tested with an overlay enabling spifc (eMMC at 4 bits, SW1 at SPI).
+> Divider fix: e547ac8cabe6, spi for-7.5. 03h at 74 MHz also passed but
+> exceeds its 50 MHz rating.
+> ---
+>   arch/arm64/boot/dts/amlogic/meson-g12b-odroid-n2.dtsi | 1 +
+>   1 file changed, 1 insertion(+)
 > 
->> diff --git a/drivers/gpu/drm/meson/meson_crtc.c b/drivers/gpu/drm/meson/meson_crtc.c
->> index 70acb034b8125..b92fed015c396 100644
->> --- a/drivers/gpu/drm/meson/meson_crtc.c
->> +++ b/drivers/gpu/drm/meson/meson_crtc.c
+> diff --git a/arch/arm64/boot/dts/amlogic/meson-g12b-odroid-n2.dtsi b/arch/arm64/boot/dts/amlogic/meson-g12b-odroid-n2.dtsi
+> index edb7ed6b0ec0..ada12e5ae0c3 100644
+> --- a/arch/arm64/boot/dts/amlogic/meson-g12b-odroid-n2.dtsi
+> +++ b/arch/arm64/boot/dts/amlogic/meson-g12b-odroid-n2.dtsi
+> @@ -300,6 +300,7 @@ mx25u64: flash@0 {
+>   		compatible = "mxicy,mx25u6435f", "jedec,spi-nor";
+>   		reg = <0>;
+>   		spi-max-frequency = <104000000>;
+> +		m25p,fast-read;
+>   	};
+>   };
+>   
 > 
-> [ ... ]
+> ---
+> base-commit: 49db8ad2807a09ca535c26eaac1b4dfe13b8db9f
+> change-id: 20261207-b4-n2-spi-nor-fast-read-946abf21a9c3
 > 
->> @@ -177,10 +189,11 @@ static void meson_g12a_crtc_atomic_disable(struct drm_crtc *crtc,
->>   	spin_lock_irqsave(&priv->drm->event_lock, flags);
->>   	priv->viu.osd[0].enabled = false;
->>   	priv->viu.osd[0].commit = false;
->> -	spin_unlock_irqrestore(&priv->drm->event_lock, flags);
->>   
->>   	priv->viu.vd1_enabled = false;
->>   	priv->viu.vd1_commit = false;
->> +	meson_crtc_send_pending_event(crtc);
->> +	spin_unlock_irqrestore(&priv->drm->event_lock, flags);
->>   
->>   	if (crtc->state->event && !crtc->state->active) {
->>   		spin_lock_irq(&crtc->dev->event_lock);
->> @@ -213,6 +226,7 @@ static void meson_crtc_atomic_disable(struct drm_crtc *crtc,
->>   	writel_bits_relaxed(VPP_OSD1_POSTBLEND | VPP_VD1_POSTBLEND |
->>   			    VPP_VD1_PREBLEND | VPP_POSTBLEND_ENABLE, 0,
->>   			    priv->io_base + _REG(VPP_MISC));
->> +	meson_crtc_send_pending_event(crtc);
->>   	spin_unlock_irqrestore(&priv->drm->event_lock, flags);
->>   
->>   	if (crtc->state->event && !crtc->state->active) {
-> 
-> [ ... ]
-> 
->> @@ -672,19 +674,27 @@ void meson_crtc_irq(struct meson_drm *priv)
->>   		if (meson_crtc->enable_vd1)
->>   			meson_crtc->enable_vd1(priv);
->>   
->> -		priv->viu.vd1_commit = false;
->>   	}
->> +	priv->viu.vd1_commit = false;
->>   
->> -	if (meson_crtc->vsync_disabled)
->> +	vsync_disabled = READ_ONCE(meson_crtc->vsync_disabled);
->> +	/* Complete only the event associated with the updates just applied. */
->> +	if (!vsync_disabled) {
->> +		event = meson_crtc->event;
->> +		meson_crtc->event = NULL;
->> +	}
->> +
->> +	spin_unlock_irqrestore(&priv->drm->event_lock, flags);
->> +
->> +	if (vsync_disabled)
->>   		return;
->>   
->>   	drm_crtc_handle_vblank(priv->crtc);
->>   
->>   	spin_lock_irqsave(&priv->drm->event_lock, flags);
->> -	if (meson_crtc->event) {
->> -		drm_crtc_send_vblank_event(priv->crtc, meson_crtc->event);
->> +	if (event) {
->> +		drm_crtc_send_vblank_event(priv->crtc, event);
->>   		drm_crtc_vblank_put(priv->crtc);
->> -		meson_crtc->event = NULL;
->>   	}
->>   	spin_unlock_irqrestore(&priv->drm->event_lock, flags);
->>   }
-> 
-> [Severity: Medium]
-> Can an in-flight vblank IRQ race with CRTC disable and deliver the old
-> flip event out of order after the disable event?
-> 
-> When a previous flip times out in drm_atomic_helper_wait_for_dependencies(),
-> meson_crtc->event is still pending when CRTC disable runs.  Neither
-> meson_g12a_crtc_atomic_disable() nor meson_crtc_atomic_disable() calls
-> synchronize_irq(priv->vsync_irq) after drm_crtc_vblank_off():
-> 
-> CPU0 (CRTC disable)               CPU1 (<hardirq>)
->                                    meson_crtc_irq()
->                                      spin_lock(&event_lock)
->                                      event = meson_crtc->event
->                                      meson_crtc->event = NULL
->                                      spin_unlock(&event_lock)
-> drm_crtc_vblank_off()
-> spin_lock(&event_lock)
-> meson_crtc_send_pending_event()
->    /* meson_crtc->event is NULL */
-> spin_unlock(&event_lock)
-> drm_crtc_send_vblank_event(
->      crtc->state->event)
->                                      drm_crtc_handle_vblank()
->                                      spin_lock(&event_lock)
->                                      drm_crtc_send_vblank_event(event)
->                                        <-- old flip event sent late
->                                      drm_crtc_vblank_put()
->                                      spin_unlock(&event_lock)
-> 
-> When AFBC is active (vsync_forced is true), meson_crtc_disable_vblank()
-> also leaves vsync_disabled false and the IRQ enabled, so an IRQ can still
-> detach meson_crtc->event even after drm_crtc_vblank_off().
-> 
-> In addition, meson_crtc_irq() checks vsync_disabled only after programming
-> OSD1/AFBCD and VD1, so an in-flight IRQ can re-enable them after
-> drm_crtc_vblank_off() with nothing disabling them on G12A DPMS-off.
-> 
-> Calling synchronize_irq(priv->vsync_irq) after stopping vblank interrupts
-> on disable (including when vsync_forced is set) would close these races.
-> 
->> diff --git a/drivers/gpu/drm/meson/meson_drv.c b/drivers/gpu/drm/meson/meson_drv.c
->> index 9a766993c2014..0f1552cd1875a 100644
->> --- a/drivers/gpu/drm/meson/meson_drv.c
->> +++ b/drivers/gpu/drm/meson/meson_drv.c
-> 
-> [ ... ]
-> 
->> @@ -109,14 +110,56 @@ meson_fb_create(struct drm_device *dev, struct drm_file *file,
->>   	return ERR_PTR(ret);
->>   }
->>   
->> +static int meson_atomic_commit(struct drm_device *dev,
->> +			       struct drm_atomic_commit *state, bool nonblock)
->> +{
->> +	struct drm_crtc_state *old, *new;
->> +	struct drm_crtc *crtc;
->> +	int i, ret;
->> +
->> +	/* A running CRTC has one register cache and one pending event. */
->> +	for_each_oldnew_crtc_in_state(state, crtc, old, new, i) {
->> +		if (!old->active || drm_atomic_crtc_needs_modeset(new) ||
->> +		    !old->commit || completion_done(&old->commit->flip_done))
->> +			continue;
->> +
->> +		if (nonblock)
->> +			return -EBUSY;
->> +
->> +		/* Input fences can delay programming the previous flip. */
->> +		ret = wait_for_completion_interruptible(&old->commit->hw_done);
->> +		if (ret)
->> +			return ret;
->> +
->> +		ret = drm_crtc_commit_wait(old->commit);
->> +		if (ret)
->> +			return ret;
->> +	}
->> +
->> +	return drm_atomic_helper_commit(dev, state, nonblock);
->> +}
-> 
-> [Severity: Medium]
-> Can meson_atomic_commit() permanently wedge non-modeset commits after a
-> single flip_done timeout?
-> 
-> After a timeout in drm_atomic_helper_wait_for_flip_done(),
-> drm_atomic_helper_commit_cleanup_done() removes the timed-out commit from
-> crtc->commit_list, but crtc->state->commit still points to it with
-> flip_done unsignaled.
-> 
-> Because meson_atomic_commit() checks old->commit before state swap and
-> aborts on failure, every later nonblocking flip returns -EBUSY forever,
-> and every blocking flip sleeps uninterruptibly for 10*HZ in
-> drm_crtc_commit_wait() and fails with -ETIMEDOUT until a full modeset.
-> 
-> In normal operation, this also duplicates drm_atomic_helper_commit():
-> stall_checks() already returns -EBUSY for overlapping nonblocking commits,
-> and drm_atomic_helper_wait_for_dependencies() waits for old->commit before
-> meson_atomic_commit_tail() runs (logging and continuing on timeout).
-> 
-> Even without a timeout, calling drm_crtc_commit_wait() here holds modeset
-> locks across an uninterruptible wait and stalls input-fence pipelining.
-> Using drm_atomic_helper_commit directly (and draining any stale
-> meson_crtc->event in meson_crtc_atomic_flush()) avoids both problems.
-> 
+> Best regards,
 
-Send a followup fix to mitigate those.
+Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
 
+Thanks,
 Neil
 
 _______________________________________________
