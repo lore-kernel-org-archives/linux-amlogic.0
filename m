@@ -2,144 +2,86 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B020606A699
-	for <linux-amlogic@archiver.kernel.org>; Tue,  8 Dec 2026 07:03:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C8A6606A31D
+	for <linux-amlogic@archiver.kernel.org>; Tue,  8 Dec 2026 07:17:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=SKvT299E;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=amlogic.com header.i=@amlogic.com header.a=rsa-sha256 header.s=selector1 header.b=Ku9BePEE
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=nPPUKsa0;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=I1WbGQ+B
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
-	Content-Transfer-Encoding:List-Subscribe:List-Help:List-Post:List-Archive:
-	List-Unsubscribe:List-Id:MIME-Version:In-Reply-To:From:References:Cc:To:
-	Subject:Date:Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	In-Reply-To:MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:
+	Reply-To:Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date
+	:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=3ID2MF2cjOo9DzSjG3DyuIVMAPWlpmb13qOgvmWjWhM=; b=SKvT299EGVdmsFmZUWH/QNjLZJ
-	1SVSKpR/SNrYDuv06QA+WUtrg3AwWizkPwjVpQ/hZX8cy8zyK98prRCB1ouF60P0ZS1fayH1bWrze
-	9gcyi5kjtwrz3Y/5pOUtvHzzC9bJzRLcIa9lDx8W9odqQo6k9DT8htxGQS/5lxQ7V+CwGkJ3G+ik2
-	tp+jis4qPlQLxubHWmIrO6CFS1u/NRA6KkH1NTHa+0ag2qjZdANT4DeZVViNQamQfhE24H+I95qbo
-	3tyIVt/aSIfVMxtkH2DsxeR67kGG4WkUeW8EyedXX5NbT7vu1b0EHnPc4Ua2BIxRrmyX2yh2UeljY
-	PmrHiQLw==;
+	bh=NM5mEA3VyhmaSEAMSwucWW3tQ6wem7vJJPoFOHTG5rc=; b=nPPUKsa0TQEdfWhyo2hzuUi0YY
+	UCD8DSomQ8DPT0QFhVS4kHMuj1YSjSbQDBfitSaBRzO+2H0RNKAw5ZnFo5k3lmjHAB3HveDB95hZ+
+	YUhSwI2fHqrHwJ40mGxzgTD5WNWyt/x9sp8hBmGvhQGKIcKtQHMbjNy8n9+bSgWVtVNx/di2ROC8C
+	E5Hh0lTgvIWXYrFvOzNbuoE/2v77ZnXYUi7w0ma3vPvljck0uzs989UubbJYtZonP/Y8x/3E5Tybc
+	r3h+jxu//OyNvDaS0NRXjyKyxUffSoXMqpQnS6OskQLVlURJyUMJq+QoW3RmzEBrpyxM5/vSobJDI
+	kZBZIORw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xapEH-00000008Md1-04Vj;
-	Tue, 08 Dec 2026 07:03:13 +0000
-Received: from mail-japaneastazlp170130007.outbound.protection.outlook.com ([2a01:111:f403:c405::7] helo=TYDPR03CU002.outbound.protection.outlook.com)
+	id 1xapSF-00000008Nfi-3sGN;
+	Tue, 08 Dec 2026 07:17:40 +0000
+Received: from mx1.white.stw.pengutronix.de ([185.203.200.13])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xapEC-00000008Mbv-1w7Y;
-	Tue, 08 Dec 2026 07:03:11 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=G4UsAs8IxAdzrLHjC7LfmfuOMFCGa6Z6RMrMsCnakZOSgvM6vY0wgP15stqajN7oYeF52yI71/t/BbAtVNP4Z+Byc6qsuBoCv1G6HViF1///7SFTWTvy0AG8QGdEs50/T7XcZVQCYJX7qp1X6jLvWU7+TucDaz5OabDEySwAbhHSizZ5rDX2D7p3FgFLpzMrx2ng2aVkH6YmZSz53X9qcUdcinuNVGFIO5WxgDmvJyWEfer9nN8oOZAqhmAU3bd2GBD6oXZPc5Ul7mco1e5ILu5DQaVeQ7p5cOYHgfECXQAx6YT8tFH8Kh5jlLRAi4HSSggRozKzz87/c2vB2z44qw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=6eq9qXW/ny363+1PbHpNJOKpSck2odQNcy0pzGD86yU=;
- b=OiRN54b+4kXZ6gOlq+0+eVvktxprm6AclW3MdRfpBmIXJ1GzoF4vGZtgb77ND+rpcTM06hxfbzwAhKZ3NeozeNlvqfjNztNj6SHgwSKW0v4uswfj9QFZATYkSPnHNV4Kmkcc/4bfnFiRl0ou2slyryT9fRq74RuhobIL24XvHiO7J277B3uak23/ETMLVNbdTo2gfLBHBC9K/BdYCKA7/xChFzWb3iH5TdliXOdnIS3+TDo4enpMAJQyXB6T8xkU4sOS2dg5OL38bDm812YHr49w1CW/KqsDmIVmc+DNy9m+lcTFNYpLphXEAbwaKnwm6BBerdOs2DoRG8pS7qo8bQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amlogic.com; dmarc=pass action=none header.from=amlogic.com;
- dkim=pass header.d=amlogic.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amlogic.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=6eq9qXW/ny363+1PbHpNJOKpSck2odQNcy0pzGD86yU=;
- b=Ku9BePEEajFqa/cMWR/2xI28Rt5MUZkqz58dNcfWDXPJTYptE98MzVfvUSu0W8EE0istTDQ4oLTnR+vfxlQwFFeW7ZGTIvJNfMVaJ7rC3tSz6cXCFNOC6WduoondBSXwPBL7ufT/6nTY3mdbUXuMG3zdn/WNV7rIO8HVM7WhBUchn98LmVg0wekjwKfeC+37vHhsSq3PqZWc757E2upmyBM8bdiSftQFMd9jRdNWrznZq/4x6+CaJmIFl2ztGpZMkLPk8uVhXeo4d8E/TJcgIZQPVeC5A23JR9dif/wTJ4kCZyqwAbjY/drZzl8dsW83Lnzc7OxrAcxF+y2zAxabHQ==
-Received: from KL1PR03MB7149.apcprd03.prod.outlook.com (2603:1096:820:ca::7)
- by SG2PR03MB7278.apcprd03.prod.outlook.com with HTTP via P2P; Tue, 8 Dec 2026
- 07:02:58 +0000
-Received: from KL1PR03MB7149.apcprd03.prod.outlook.com
- ([fe80::2f06:12a:fff0:6506]) by KL1PR03MB7149.apcprd03.prod.outlook.com
- ([fe80::2f06:12a:fff0:6506%3]) with mapi id 15.21.0662.012; Tue, 8 Dec 2026
- 07:02:58 +0000
-Message-ID: <4959a6de-69c8-46d3-b040-e86f1e035298@amlogic.com>
-Date: Tue, 8 Dec 2026 15:02:55 +0800
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RFC RFT v3 07/13] clk: meson: gxbb: Model the PLL
- pre-divider as a divider clock
-To: Jerome Brunet <jbrunet@baylibre.com>
-Cc: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
- Jerome Brunet <jbrunet+clk@baylibre.com>,
- Neil Armstrong <neil.armstrong@linaro.org>,
- Kevin Hilman <khilman@baylibre.com>,
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Carlo Caione <ccaione@baylibre.com>,
- linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-amlogic@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
- devicetree@vger.kernel.org
-References: <20261201-meson_refactor_n-v3-0-f85a4460fd80@amlogic.com>
- <20261201-meson_refactor_n-v3-7-f85a4460fd80@amlogic.com>
- <179631186464.3767986.16469582315273042322.b4-review@b4>
-From: Jian Hu <jian.hu@amlogic.com>
-In-Reply-To: <179631186464.3767986.16469582315273042322.b4-review@b4>
-X-ClientProxiedBy: SI1PR02CA0046.apcprd02.prod.outlook.com
- (2603:1096:4:1f5::14) To KL1PR03MB7149.apcprd03.prod.outlook.com
- (2603:1096:820:ca::7)
+	id 1xapSC-00000008NfK-2uQ0;
+	Tue, 08 Dec 2026 07:17:39 +0000
+Received: from pengutronix.de (ptz.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::77])
+	(Authenticated sender: mkl@pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 6A76D205BD6;
+	Tue, 08 Dec 2026 08:17:32 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796714252;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=oCPVyrxk7kseKgmCocOsJvDDypLDBIINZ5t8anHnuB4=;
+	b=I1WbGQ+BhveOhPx99XNNUZc1dXZi/URaEN9xhTcqSilKqPHHKGravwkvqGaSetCfidOh9S
+	zXpnv8s9Vcf2PK3A5izWMJI9xmWMtUUn0M0ylQLAenYPmcVkGI1AzAkqXp8XZV99Kldj1g
+	vqB61Mmb3R0k7JtfikAFOCfkXfCVUlq9jcDL4pc3gJJc58gzIqR4MQiR64Dn7f5YTOK+c9
+	zW5zfbwBT6Jv3Np/WVqhBjRYyY391P+PyJZBPIbEsNc7Be0xUFQxHonVgh0c0w/9a34Rhr
+	Q6kYDZn6bWt3l7Oeg5mSnNPomfBFk5V93jWiOlYC8vW/KuQgzz632YxUFvtMrg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796714252;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=oCPVyrxk7kseKgmCocOsJvDDypLDBIINZ5t8anHnuB4=;
+	b=O7AwGSINdww08rPzn2HhKqMSrfPSkysBFm/1B/7mLBhv8DdTjunLeEcsUda1sRIn8Vcz34
+	78ATQZDG9CvpHYX4n4JcH5f1RQrKjfZzl0adKFdKLcbGiBDN79YheoIQv7lRWdHdon7ZAf
+	klY3JD6abONQXg99CKWIqcj9IDVbn+oVMmE9FsWLVWW8UyNJFejSVRf1W/JVJTX4/vctQB
+	3REaOC4GG83Fsk7sEpzkRCkX/TqIRPCP99c1xuLtUkHKpHmOPEQ5F+oQh4Tyg1trG8v6+0
+	bcSaRIOuBrmBjFXwUPqO1Loptk/YSsd1qe8k6Jn+dS1l58TPtZ6CA5eyZXWGLw==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796714252; a=rsa-sha256;
+	cv=none;
+	b=c+D88kmeOAq8oeRvbr80bxNP5Snnkju6SwI0smyzEumr1WdiUKlMW/3u6ct46NyADMsi9J
+	xhSfIyuiUiX7Jc+zqjsSeWlBQxx09NLfGb425qeNQfdnHYMDaROnEj/1uI8HNSEcsuj91q
+	OjtK/Juu11YjE6ZQTfYeLUrLPI5S0v2LERg21T9Y/I2K8K+c63rw6P4emvvdcmr3MLJ/yQ
+	QWP3McWd5vqZ6fxJH2U89EWcZB/xqwDDyWMzP2QmbhKr0+TWCo+8zUGOKx9LK2u1h9xpwa
+	Cv+/qGT/7XNVy3fhpXbdViqIGrzipE5cGXC4tm9a4WdjYGjDTyU7adoO+me0/Q==
+Date: Tue, 8 Dec 2026 08:17:32 +0100
+From: Marc Kleine-Budde <mkl@pengutronix.de>
+To: zelong dong <zelong.dong@amlogic.com>
+Cc: Neil Armstrong <neil.armstrong@linaro.org>, 
+	Kevin Hilman <khilman@baylibre.com>, Rob Herring <robh@kernel.org>, 
+	Martin Blumenstingl <martin.blumenstingl@googlemail.com>, Jerome Brunet <jbrunet@baylibre.com>, 
+	Vincent Mailhol <mailhol@kernel.org>, linux-kernel@vger.kernel.org, linux-amlogic@lists.infradead.org, 
+	linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, linux-can@vger.kernel.org
+Subject: Re: [PATCH v1 0/3] can: flexcan: add support for Amlogic A9 SoC
+Message-ID: <20261208-solid-adamant-panda-13e51f-mkl@pengutronix.de>
+References: <20261208064513.857997-1-zelong.dong@amlogic.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: KL1PR03MB7149:EE_|SG2PR03MB7278:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 0f6e101f-5825-4dae-b908-e8552aed97b4
-request-id: 8c73fa02-eb81-423d-299b-08df54f94a70
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|7416014|376014|366016|22082099003|18002099003|10067099003|261028144727099003|56012099006|261026121527099003|261021121427099003|261026140227099003|261102123227099003|261022105027099003|261022075727099003|261021123027099003|261009223027099003|4143699003|11063799006|3023799007;
-X-Microsoft-Antispam-Message-Info: 4bS8NcR4bhW497vzzUXEut+u9IHb+iLxT7iV8dgnkCsfWe5F2O7uAJI1nW+bS0mS2A0v6Ni+nXOe5pooDwoP0z4zClcFnp9f9esQmBS/FCBRW/vr2nQZSQp8r95UyZdb8weVmgnraODQFb21lYnzfAWFMgQNUYh42aRiDhIgL4qA6K3LSW/wuCTfO9NaQOR1I1r3jc+nvxKFbR8iyC0PeA+xLmpzlfA6GLfD2sEh4Fn8KOhw96nItwZVUp+Eze6ieetOqx4PxVPEH0YlMuZGmQ+9OwD61RJXnRIZMaYUBf1hI765FGvNDjfhs/rbPnw0F7l94gWRvYlGPtxrUF1eFJYtB1IW0r0Wo3n36vBVdYiJV/3DhOWvq8HRn/NCn8e6fmUtWEIepUM0/JZRP90CIGU943Q2AI0iKUVTQI8oYHyfnRhW2HoYdPjC3Z+mfnx0Eflps0RsilzUZnSC6GC5qe/1GjNvpAUgAGs1Jz2h9LLYS9SObcj7Yulfs2KjTSI5ZiwwghWUQ+z7UKxlgknNnuLLyHSjRG8nCLj8Hoq7nQ+YXKon5IhPxRS2jdxoo7gUhfCDG/3xrPezDppJGDHsTfOdmPA13E0WXs/mUvoIGIpqf0fQ0BDc8UalUbGFwvmMxtZK6R+mRrmGplSxKz+adhbGqpE5X9ln+XnkjofHFUU=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(7416014)(376014)(366016)(22082099003)(18002099003)(10067099003)(261028144727099003)(56012099006)(261026121527099003)(261021121427099003)(261026140227099003)(261102123227099003)(261022105027099003)(261022075727099003)(261021123027099003)(261009223027099003)(4143699003)(11063799006)(3023799007);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?bVhXM3ZZTGU5TWw3ZlY5RUhIUjZSTTRNZGpKaFlEMm9VT3lYcDN2NndBSW8x?=
- =?utf-8?B?Y0t0VUhhTTRDREpvVHROTFRndkEyT1krcERoMXI1YkNNWGRDQmJzY25DYW4r?=
- =?utf-8?B?dWhFdEQ4dlFpT3dVcStVMEpBWWNZRmJlTGltYURCTXR6UjhDUks5WERyNzJq?=
- =?utf-8?B?aTdqYTZXeG0rTE9iem5UQ2txdExiUWQzOVNPTGxTWVdKbG1VNTlPMm1jcjE2?=
- =?utf-8?B?VVA3OFc3S2lQdG9EeE56dklYaDhVK3FmNG5GWjNkdVhSOFF4YzYzZHJjZ3lO?=
- =?utf-8?B?a2pqbjhpYzlVUnZWbDNzNEhpaTNzOFltSWVFa04rczlzdkNqT2NmTEJWRFpF?=
- =?utf-8?B?ZEJmUEFMMlhjRWlmdzJqZjM5QldxZnJHTlo5Tkc3MWhGMFE2SGcycitQOERQ?=
- =?utf-8?B?ZTdKMG1WdGtXRzVDVEpYNCt5MTRKNmw0U1JwRUtXOTNvWVFOdkFKMkpEQlUv?=
- =?utf-8?B?WHBZK2ZtaDRpcURMakkzS2tXQmJreTZZM3hZS3BhaElOYWtDRzhidmEwc3Uz?=
- =?utf-8?B?L1BmYkI3VG43NWVGbzZnK1VrdHpteFp2em5sWkZQRDk4a2w1NEdXamM4blk5?=
- =?utf-8?B?UnBhUDdhZXlPRjhyRkJ2NG1sY1V3UURWcUE5UHYxeVBDVXErWGVnUTlmVXpj?=
- =?utf-8?B?SjJ0a01oN1NwV1N6VEpTU0E4ZERHeXBhSW5FdXNpbGxSdk9NNEgwN2w5ZDN5?=
- =?utf-8?B?VndtOTNoOERmTEZtenY0NnRVSFRCVWZKQ1NGdzF2SUFCOGk0QllrcmMrNGdC?=
- =?utf-8?B?c2EvVU1aK3RTQ25PY0VJU3M2ZkgvcWVnS08zQ2NaL2pVUmROOXpnSk5zc2Z1?=
- =?utf-8?B?Y0w2aDJjSitTdzVaNjhRU1hwTlJlckFQTjRmU2ZnYitCaGJ1dDlTeFR2Z2ly?=
- =?utf-8?B?TmthL3huc0xtYVhWK3g4L1l5bFRCeDZjMXdBWGI3Y1ZvR3RPVTJBeDdoNHov?=
- =?utf-8?B?cmV5R3kwSUdEcTNZQmZKcUVLRUpuVHpHWWpjK3k3RDBydXR6QjIwZnBBYVFD?=
- =?utf-8?B?Uk1JTnZ5YWU5Lzg4T0YwSW5pUkYrdDNpcWpjZFVpVjNlTFZTKzBxZXZTWGpC?=
- =?utf-8?B?cXJGeEZ4NzY1NGM3SlRvTGlwTWZSRFFPaTBTUElkUWlLdU4wZC9ObVZtWk1z?=
- =?utf-8?B?YVYzZWRINFZaR0grY2p5Y0FtL3dJV2pIMHNpa1FSaUNlNlcvY0hsZmhuRVp3?=
- =?utf-8?B?QVh6MFNIOWJuMzI3cXE3SWMzU2pXbld6a1orbnlnRzEzc2MzUGZtRlFZR2h3?=
- =?utf-8?B?VkovWkc3ZGQzZFMrR1J4c1ByWFJCZUp1R3JYUFhWdjhBN3NDSlBnNUIzeURx?=
- =?utf-8?B?cU1DL0orM2N0T3IwT1RoWVA3NUVkc0NJMTN0aXhXWGpGd0k5b3FnQWtkL3JN?=
- =?utf-8?B?S3JPNE5ZZmJtYTVwb3ZobklvQStsenlEWEJwWTV0Y1dlS3luNlpISEVXc1lZ?=
- =?utf-8?B?aVB6ek1SalpxS2FWekNYNll2MFV3TVVYMWJ2TEh6Mk9CRVhtd05VaHBKWmhB?=
- =?utf-8?B?K1R4MkE0cTBLaWlNd00wbEZJQUJSUUpHZDZpVzB6TEhMSHQ1bUk1QmIrNUlQ?=
- =?utf-8?B?Rm5oY2VMYzNqVkpHa3UwVW1hakdPSkh2UE9PUGlyUEs0WGExcnQ5UzMxQlZR?=
- =?utf-8?B?SEg3NVRvWXhGT3llcUxYR2RKSC95WXltTm1YZUppMnN3NytxV0wzTm1HTWZH?=
- =?utf-8?B?SjdzMUhybEJwaDl2QURVMEVuRmJJZGRTWGdwcE5Mc2crMFpEWVJ1SnNEd3Qz?=
- =?utf-8?B?WkZBL2EwcGhCR3VLUGlqZ0g5K0VqWmxrQ0JqWWhWeHBDa2I3U0JsRHhSbVVr?=
- =?utf-8?B?UnNMZG45OXZEVlVaT1cvMEkvS3hRMFRTSWg2MVVJU1ArakN3aW5YdFhuRWk1?=
- =?utf-8?B?Q0ZVZ3V1WC96bGJudHNKRG5idnc1M0xHM2VpN0MwTjBGMmROcVh3aW1nRG80?=
- =?utf-8?B?QTZ6eUpqcFN4MU1rSzdRNlFGQ0wxZGc2bHJnTmtQUitKQkdsSmJ3d3dZOW9T?=
- =?utf-8?B?UlRHMFF5RmhudUVtTERKdzRmM01Va2V5UEtZVjhZSjhSbndCRGUyQ3Z1UC9S?=
- =?utf-8?B?RnpoMGtoOVZRVWZHNXA4NHFScFpySkYvMGFQUGdZMmVhOStic29tQWwwMjlv?=
- =?utf-8?B?V3VoakFldWRZbmtYUVVUN0VET2R4c3FTT0dnSFQyb2NxSmU3Z05BaitlMTds?=
- =?utf-8?B?d3lQYmJ3Z3A5Z1lLVk9oRDZydXdWZ1pBYXNWQnBuVEtUcjdVWVdtYnVPYnky?=
- =?utf-8?B?MWRGNlZaZzRjWFZlajRkZ2s2dzB6b0FQU0NucGVJNUJOMTJHRDB4VnVmcVk0?=
- =?utf-8?B?VXlQTzVhZm1IUnBlTXhyMHh2MzIvUm9BS3dUTUJFNWxvUU9scnBiUT09?=
-X-OriginatorOrg: amlogic.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 8c73fa02-eb81-423d-299b-08df54f94a70
-X-MS-Exchange-CrossTenant-AuthSource: KL1PR03MB7149.apcprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 08 Dec 2026 07:02:58.4127
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 0df2add9-25ca-4b3a-acb4-c99ddf0b1114
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: wC+30Pk+SlcR6LU+Pp3Zeb0DOkzEO2/Vou36E4ms+wjGhbImUbykNVFpct/QPmFwHh/F1ECpjkRDz0Lg2jVOWw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SG2PR03MB7278
+In-Reply-To: <20261208064513.857997-1-zelong.dong@amlogic.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261207_230308_515015_A20A91EB 
-X-CRM114-Status: GOOD (  12.71  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261207_231736_888727_6B0C52F3 
+X-CRM114-Status: GOOD (  10.40  )
+X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-amlogic@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -149,50 +91,74 @@ List-Post: <mailto:linux-amlogic@lists.infradead.org>
 List-Help: <mailto:linux-amlogic-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-amlogic>,
  <mailto:linux-amlogic-request@lists.infradead.org?subject=subscribe>
-Content-Transfer-Encoding: base64
-Content-Type: text/plain; charset="utf-8"; Format="flowed"
+Content-Type: multipart/mixed; boundary="===============6016562720081619842=="
 Sender: "linux-amlogic" <linux-amlogic-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-4.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Ck9uIDEyLzMvMjAyNiAxMTozMSBQTSwgSmVyb21lIEJydW5ldCB3cm90ZToKPj4gVGhlIHByZS1k
-aXZpZGVyIGlzIGN1cnJlbnRseSBkZXNjcmliZWQgYnkgYSBkZWRpY2F0ZWQgbiBwYXJhbWV0ZXIs
-Cj4+IGFsdGhvdWdoIGl0IGlzIGEgcGxhaW4gZGl2aWRlciBiZXR3ZWVuIHRoZSBpbnB1dCBjbG9j
-ayBhbmQgdGhlIERDTy4KPj4KPj4gTW9kZWwgaXQgYXMgYSByZWd1bGFyIGRpdmlkZXIgY2xvY2sg
-YW5kIG1ha2UgaXQgdGhlIHBhcmVudCBvZiB0aGUgRENPLgo+Pgo+PiBUaGUgR1AwIFBMTCB0YWJs
-ZSBsaXN0cyBjb250aWd1b3VzIG11bHRpcGxpZXJzLCBkZXNjcmliZSBpdCB3aXRoIGEKPj4gcGxs
-X211bHRfcmFuZ2UgaW5zdGVhZCBvZiBhIHRhYmxlLgo+Pgo+PiBTaWduZWQtb2ZmLWJ5OiBKaWFu
-IEh1IDxqaWFuLmh1QGFtbG9naWMuY29tPgo+PiAtLS0KPj4gICBkcml2ZXJzL2Nsay9tZXNvbi9n
-eGJiLmMgfCAyNjAgKysrKysrKysrKysrKysrKysrKysrKysrKysrKy0tLS0tLS0tLS0tLS0tLS0t
-LS0KPj4gICAxIGZpbGUgY2hhbmdlZCwgMTU4IGluc2VydGlvbnMoKyksIDEwMiBkZWxldGlvbnMo
-LSkKPj4KPj4gZGlmZiAtLWdpdCBhL2RyaXZlcnMvY2xrL21lc29uL2d4YmIuYyBiL2RyaXZlcnMv
-Y2xrL21lc29uL2d4YmIuYwo+PiBpbmRleCAyZDUxMjhjMGJmOWUuLmI3MzUwNzg4YjczZSAxMDA2
-NDQKPj4gLS0tIGEvZHJpdmVycy9jbGsvbWVzb24vZ3hiYi5jCj4+ICsrKyBiL2RyaXZlcnMvY2xr
-L21lc29uL2d4YmIuYwo+PiBAQCAtMTE1LDYgKzExNSwyOSBAQAo+PiAgICNkZWZpbmUgSEhJX0JU
-NjU2X0NMS19DTlRMICAgICAgICAgICAweDNkNAo+PiAgICNkZWZpbmUgSEhJX1NBUl9DTEtfQ05U
-TCAgICAgICAgICAgICAweDNkOAo+Pgo+PiArc3RhdGljIHN0cnVjdCBjbGtfcmVnbWFwIGd4YmJf
-Zml4ZWRfcHJlZGl2ID0gewo+PiArICAgICAuZGF0YSA9ICYoc3RydWN0IGNsa19yZWdtYXBfZGl2
-X2RhdGEpewo+PiArICAgICAgICAgICAgIC5vZmZzZXQgPSBISElfTVBMTF9DTlRMLAo+PiArICAg
-ICAgICAgICAgIC5zaGlmdCAgPSA5LAo+PiArICAgICAgICAgICAgIC53aWR0aCAgPSA1LAo+PiAr
-ICAgICAgICAgICAgIC8qCj4+ICsgICAgICAgICAgICAgICogQ0xLX0RJVklERVJfT05FX0JBU0VE
-OiB0aGUgcmVnaXN0ZXIgdmFsdWUgaXMgdGhlIGRpdmlzb3IKPj4gKyAgICAgICAgICAgICAgKiBp
-dHNlbGYsIHNvIGEgdmFsdWUgb2YgMyBnaXZlcyBhIGRpdmlzb3Igb2YgMy4KPj4gKyAgICAgICAg
-ICAgICAgKiBUaGUgaGFyZHdhcmUgZGVzaWduIHNldHMgdGhlIGRpdmlzaW9uIGZhY3RvciBvZiB0
-aGlzIHByZXNjYWxlcgo+PiArICAgICAgICAgICAgICAqIHRvIDMgdG8gcHJvZHVjZSBhIDJHIG91
-dHB1dC4KPj4gKyAgICAgICAgICAgICAgKi8KPiBBZ2FpbiBwYXJhcGhyYXNpbmcgZG9jLgoKCk9r
-LCBJIHdpbGwgcmVtb3ZlIHRoZSBmaXJzdCBoYWxmIG9mIHRoZSBzZW50ZW5jZSBhbmQgdXBkYXRl
-IHRoZSBjb21tZW50IHRvCgoKIMKgIMKgIMKgIMKgIC8qCiDCoCDCoCDCoCDCoCDCoCogVGhlIEdY
-QkIgYW5kIEdYTCBmaXhlZCBQTExzIHNoYXJlIHRoaXMgY2xvY2ssIGJ1dCB0aGUKIMKgIMKgIMKg
-IMKgIMKgKiBwcmUtZGl2aWRlciBpcyBmaXhlZCBkaWZmZXJlbnRseSBvbiBlYWNoIFNvQzoKIMKg
-IMKgIMKgIMKgIMKgKsKgIC0gR1hCQjogZGl2aWRlIGJ5IDQsIDYgTUh6IGlucHV0LCAyLjU1IEdI
-eiBvdXRwdXQKIMKgIMKgIMKgIMKgIMKgKsKgIC0gR1hMOsKgIGRpdmlkZSBieSAzLCA4IE1IeiBp
-bnB1dCwgMiBHSHogb3V0cHV0CiDCoCDCoCDCoCDCoCDCoCovCgo+IC0tCj4gSmVyb21lCgotLQoK
-SmlhbgoKCl9fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fCmxp
-bnV4LWFtbG9naWMgbWFpbGluZyBsaXN0CmxpbnV4LWFtbG9naWNAbGlzdHMuaW5mcmFkZWFkLm9y
-ZwpodHRwOi8vbGlzdHMuaW5mcmFkZWFkLm9yZy9tYWlsbWFuL2xpc3RpbmZvL2xpbnV4LWFtbG9n
-aWMK
+
+--===============6016562720081619842==
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="ya4j6r3mrnx5ms3a"
+Content-Disposition: inline
+
+
+--ya4j6r3mrnx5ms3a
+Content-Type: text/plain; protected-headers=v1; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH v1 0/3] can: flexcan: add support for Amlogic A9 SoC
+MIME-Version: 1.0
+
+On 08.12.2026 14:45:10, zelong dong wrote:
+> From: Zelong Dong <zelong.dong@amlogic.com>
+>
+> The Amlogic A9 SoC integrates a FlexCAN controller. Besides the standard
+> FlexCAN register set it has a second register block holding the top-level
+> controls (version, DMA configuration, timestamp and glitch filter), and it
+> needs a dedicated "core" clock in addition to the "ipg" and "per" clocks.
+
+Thanks for the patches! They look quite good. Please fix the sashiko
+feedback.
+
+pw-bot: cr
+
+Marc
+
+--=20
+Pengutronix e.K.                 | Marc Kleine-Budde          |
+Embedded Linux                   | https://www.pengutronix.de |
+Vertretung N=C3=BCrnberg              | Phone: +49-5121-206917-129 |
+Amtsgericht Hildesheim, HRA 2686 | Fax:   +49-5121-206917-9   |
+
+--ya4j6r3mrnx5ms3a
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQSl+MghEFFAdY3pYJLMOmT6rpmt0gUCaxevCQAKCRDMOmT6rpmt
+0v95AQDlz724qOHQg9wRx0cbyu9gQY1sGUbZZPGm2oy8Z8S9agD+LXlDQosEOQee
+9go2qHoKtW24I8A+qW9uhdGNqGznXQ4=
+=LHVq
+-----END PGP SIGNATURE-----
+
+--ya4j6r3mrnx5ms3a--
+
+
+--===============6016562720081619842==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+
+_______________________________________________
+linux-amlogic mailing list
+linux-amlogic@lists.infradead.org
+http://lists.infradead.org/mailman/listinfo/linux-amlogic
+
+--===============6016562720081619842==--
+
