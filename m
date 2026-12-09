@@ -2,60 +2,131 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EF8A606A31D
-	for <linux-amlogic@archiver.kernel.org>; Wed,  9 Dec 2026 06:43:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD6A2606A31D
+	for <linux-amlogic@archiver.kernel.org>; Wed,  9 Dec 2026 07:02:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=dQ1tlhz7;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=foupevCQ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=XKzXNXAz;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=HdjmmdtG
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
-	List-Post:List-Archive:List-Unsubscribe:List-Id:Date:MIME-Version:References:
-	In-Reply-To:Cc:To:Subject:From:Message-ID:Content-ID:Content-Description:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:From:References:Cc:To:
+	Subject:MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=RqYw5tEAaDBpXNLaWjjQBJw50h5NhHR+PppNYjI6CqQ=; b=dQ1tlhz7pA/poEF7kfuRciFnoV
-	/umaG/9JvR8eOs29eRbzB2sIOmJM3WbguG8de2HE3T+4PnpAVRpUEjF76P+OfyT9XlUTLSADu0fO2
-	4X+Fi+WvXLwYdhiM40/cKCgHLYnVcQLLjZQsHWSZd4n6u8C2jZQ6L+KVTT6840XyDORMd/WNxaS0l
-	QFg4CklmTEB24m78PqnnLov5AJNxYIyBVqS5Im4KvtSmt+4o6Q8r4Vdg0PNpU4U5X2mmtWIrKng/T
-	I8o3XreKjJmV1jKKcg10K5b6Gf6JqUGRcfZWa8i2mNXCcbXrU012Wv7PicUBio5s6iGu945WYcfWN
-	4elVnMng==;
+	bh=8AwhsZkJm+NK2PG6cRESMFSqLLwpEt+AQ6tH+Bl24Ok=; b=XKzXNXAzkEP7Uv5oKuMqp/uhLS
+	BTx0IIA2wlWOtTp27njRJPFoc0OecWy+LA+y8yTgr++9axVkfEoJFn4rKJRwxAeFFZJPe5mLN8OsE
+	uZq3nt7kPP9k04OcJzIHNoCz+6HnANDLa6hdiKSnagkY1OWOUW3wxZTwnVTEAM3nlub9uPYhY3/v3
+	vmAkEzrH/Umkj4gLdK//oniV59c8QInhJDGss8cZ+CY0sy1pswiLWBLWPhbg3ZQUbSR113Iz3Tcqa
+	g8iq43YJqM9FZ4aq9D7hTgQuXFefy+WNvhHI/7HKDGfezEkqly6KdITyDhoUU7t95dCXm+6ne7scm
+	sTIjwyTQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbBOh-0000000B01t-3rps;
-	Wed, 09 Dec 2026 06:43:27 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xbBhC-0000000B1QK-1GSe;
+	Wed, 09 Dec 2026 07:02:34 +0000
+Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbBOg-0000000B01U-3igs
-	for linux-amlogic@lists.infradead.org;
-	Wed, 09 Dec 2026 06:43:26 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id A1EC2440B5;
-	Wed,  9 Dec 2026 06:43:26 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4B36F1F00936;
-	Wed,  9 Dec 2026 06:43:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796798606;
-	bh=Aq4IGmwqraNDu1Ta+X/3ravfPe/3AGWIQuSyoruHlz4=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=foupevCQxySTB2Y8tsMqapzcWwfZkPV680jswpi6OxChi6Z6oCFoHlJHxi2HM2Q4q
-	 JwIjCwqREvyGwf8dFbBWfYiLIXFcpd4M3DtB3orAnRRZ5r+qgJQde+u3oyiAuT3+Rw
-	 EvV1Q6iDDOpTOlt37cI8NDLZUmm6YE0fdmmXpXFnOTyV0TfVOXEkLfC1oTinpx8Kj2
-	 m/8Ls7Z55mjit0zwDeTUU/DL7jHIVW1Q32LWj6ZQazR0ujYv02MIRIuMFdDIz678/N
-	 y014FuCFgt5zBt1AnpEP/MO39zpcBakLfA49rpRgoXY1reGgDZ/dWkcSZtUcIYo5xw
-	 KkvkcJGMbsxhg==
-Message-ID: <sashiko-outbox-258153@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 2/3] thermal: amlogic: Support C3 thermal controller
- driver
-To: "Xianwei Zhao" <xianwei.zhao@amlogic.com>
-Cc: linux-amlogic@lists.infradead.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, neil.armstrong@linaro.org
-In-Reply-To: <20261209-c3-thermal-v3-2-cbf64958257c@amlogic.com>
-References: <20261209-c3-thermal-v3-0-cbf64958257c@amlogic.com>
- <20261209-c3-thermal-v3-2-cbf64958257c@amlogic.com>
+	id 1xbBgk-0000000B1PN-3GnF;
+	Wed, 09 Dec 2026 07:02:06 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=desiato.20200630; h=Content-Transfer-Encoding:Content-Type
+	:In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:
+	Sender:Reply-To:Content-ID:Content-Description;
+	bh=nTHO0KbOGzethN8TYF9cKxlJMyXafk5kJ6JBKYLkUj8=; b=HdjmmdtGb7UQ0dtW/OzJ4gtMyE
+	DSARF82KWpFRwKtMiMPUutg1Pd9CFK8plwOGc227o6AOZMWKJOOGze6Sr0F0xdFjivFWtuiV6mgUx
+	qD+WFWSQfNDK8gg5ycZg6HSW6YjwzpSi3lc7E7M9d/c+KwyGv41zDFlQINyMgKrcusj8uEl3w/Dxm
+	I0A458CopllYXGQgGf1092Tn6QjBus7ejhIspIOC8TnVmxj+wcjunLz7DeDnibNtThT+C0fSnqPUQ
+	sOSFZpJ04BMLrHirLDSCfXGfXNayVm+UKK2uHfXkSvfMR3LkUoGiL3B/1b8DI38j2OjoWkyjImHQa
+	BBxNZiRA==;
+Received: from smtp81.cstnet.cn ([159.226.251.81] helo=cstnet.cn)
+	by desiato.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xbBge-00000000S2g-0w4g;
+	Wed, 09 Dec 2026 07:02:04 +0000
+Received: from [192.168.0.103] (unknown [123.116.51.226])
+	by APP-03 (Coremail) with SMTP id rQCowACnt5i2_BhrZd+tAg--.19238S2;
+	Wed, 09 Dec 2026 15:01:11 +0800 (CST)
+Message-ID: <b1f1fdbe-515a-444f-8278-e9153dcdf987@iscas.ac.cn>
+Date: Wed, 9 Dec 2026 15:01:10 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 06:43:25 +0000
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next] dt-bindings: net: Move nvmem-cells into the
+ bindings that use them
+To: joseph@telaak.dev, Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>,
+ Jernej Skrabec <jernej.skrabec@gmail.com>,
+ Samuel Holland <samuel@sholland.org>,
+ Neil Armstrong <neil.armstrong@linaro.org>,
+ Kevin Hilman <khilman@baylibre.com>, =?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?=
+ <rafal@milecki.pl>, Vladimir Oltean <olteanv@gmail.com>,
+ Claudiu Manoil <claudiu.manoil@nxp.com>, Wei Fang <wei.fang@nxp.com>,
+ Clark Wang <xiaoning.wang@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>,
+ Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>,
+ Heiko Stuebner <heiko@sntech.de>, Yixun Lan <dlan@kernel.org>,
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+ Alexandre Torgue <alexandre.torgue@foss.st.com>,
+ Matthias Brugger <matthias.bgg@gmail.com>,
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+ Parthiban Veerasooran <parthiban.veerasooran@microchip.com>,
+ Inochi Amaoto <inochiama@gmail.com>
+Cc: Jerome Brunet <jbrunet@baylibre.com>,
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+ Broadcom internal kernel review list
+ <bcm-kernel-feedback-list@broadcom.com>, Frank Li <frank.li@nxp.com>,
+ Shenwei Wang <shenwei.wang@nxp.com>,
+ Pengutronix Kernel Team <kernel@pengutronix.de>,
+ Fabio Estevam <festevam@gmail.com>,
+ Troy Mitchell <troy.mitchell@linux.spacemit.com>,
+ Maxime Ripard <mripard@kernel.org>, Florian Fainelli <f.fainelli@gmail.com>,
+ Nicolas Ferre <nicolas.ferre@microchip.com>,
+ Claudiu Beznea <claudiu.beznea@microchip.com>,
+ Paul Cercueil <paul@crapouillou.net>,
+ Gerhard Engleder <gerhard@engleder-embedded.com>,
+ Po-Yu Chuang <ratbert@faraday-tech.com>, Shawn Guo <shawnguo@kernel.org>,
+ NXP Linux Team <linux-imx@nxp.com>, Marcin Wojtas
+ <marcin.s.wojtas@gmail.com>, Lorenzo Bianconi <lorenzo@kernel.org>,
+ Felix Fietkau <nbd@nbd.name>, Oleksij Rempel <o.rempel@pengutronix.de>,
+ Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>, David Wu <david.wu@rock-chips.com>,
+ Christophe Roullier <christophe.roullier@foss.st.com>,
+ Stefan Wahren <wahrenst@gmx.net>, Alexey Charkov <alchark@flipper.net>,
+ Michal Gorlas <michal.gorlas@9elements.com>,
+ Marcello Sylvester Bauer <marcello.bauer@9elements.com>,
+ netdev@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-sunxi@lists.linux.dev, linux-amlogic@lists.infradead.org,
+ imx@lists.linux.dev, linux-arm-msm@vger.kernel.org,
+ linux-rockchip@lists.infradead.org, linux-riscv@lists.infradead.org,
+ spacemit@lists.linux.dev, linux-mediatek@lists.infradead.org
+References: <20261208-ethernet-nvmem-cells-v1-1-8945cd8bf343@telaak.dev>
+Content-Language: en-US
+From: Vivian Wang <wangruikang@iscas.ac.cn>
+In-Reply-To: <20261208-ethernet-nvmem-cells-v1-1-8945cd8bf343@telaak.dev>
+X-CM-TRANSID: rQCowACnt5i2_BhrZd+tAg--.19238S2
+X-Coremail-Antispam: 1UD129KBjvJXoWxJF47ur1kZrykXr13GrW8Xrb_yoW7Jr1fpF
+	WfCF1ftr1ktr1xW39aqw48CrnxXrnYya1UKFn2v347KFs8GFySqr4a9rn8XF1UCw48Wayj
+	qF4j9F1rKFyDA3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUvEb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26rWj6s0DM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Gr0_Xr1l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Cr0_Gr1UM28EF7xvwVC2z280aVAFwI0_Gr1j6F4UJwA2z4x0Y4
+	vEx4A2jsIEc7CjxVAFwI0_Cr1j6rxdM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVAC
+	Y4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv67AKxVWUJV
+	W8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lFIxGxcIEc7CjxVA2Y2ka0xkI
+	wI1lc7CjxVAaw2AFwI0_ZF0_GFyUMxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r
+	1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CE
+	b7AF67AKxVWrXVW8Jr1lIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42
+	IY6xIIjxv20xvEc7CjxVAFwI0_Cr0_Gr1UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI
+	42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWI
+	evJa73UjIFyTuYvjxUyPr4UUUUU
+X-CM-SenderInfo: pzdqw2pxlnt03j6l2u1dvotugofq/
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261209_070200_833176_7AB9FBA9 
+X-CRM114-Status: GOOD (  22.33  )
+X-Spam-Score: -2.3 (--)
 X-BeenThere: linux-amlogic@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -65,73 +136,98 @@ List-Post: <mailto:linux-amlogic@lists.infradead.org>
 List-Help: <mailto:linux-amlogic-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-amlogic>,
  <mailto:linux-amlogic-request@lists.infradead.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "linux-amlogic" <linux-amlogic-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-9.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-16.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-VGhhbmsgeW91IGZvciB5b3VyIGNvbnRyaWJ1dGlvbiEgU2FzaGlrbyBBSSByZXZpZXcgZm91bmQg
-MiBwb3RlbnRpYWwKaXNzdWVzIHRvIGNvbnNpZGVyOgotIFtIaWdoXSB0aGVybWFsOiBhbWxvZ2lj
-OiBjMyBiaW5kaW5nIGZvcmJpZHMgQ0xLSURfU1lTX1RTX1BMTCBidXMgY2xvY2sKLSBbTWVkaXVt
-XSB0aGVybWFsOiBhbWxvZ2ljOiBjMy1jcHUtdGhlcm1hbCBiaW5kaW5nIHJlcXVpcmVzCiAgc2Vj
-dXJlLW1vbml0b3Igbm90IGFvLXNlY3VyZQotLQoKY29tbWl0IDFhMmIwMzZmY2JiYzFhM2VkZTk1
-NDZjMmZjMzcwZjdiN2VhMDkzYmUKQXV0aG9yOiBYaWFud2VpIFpoYW8gPHhpYW53ZWkuemhhb0Bh
-bWxvZ2ljLmNvbT4KCnRoZXJtYWw6IGFtbG9naWM6IFN1cHBvcnQgQzMgdGhlcm1hbCBjb250cm9s
-bGVyIGRyaXZlcgoKVGhpcyBjb21taXQgYWRkcyBwbGF0Zm9ybSBkYXRhIGFuZCBhbiBPRiBtYXRj
-aCBlbnRyeSBmb3IgdGhlIEFtbG9naWMgQzMKQ1BVIHRoZXJtYWwgY29udHJvbGxlciBpbiBhbWxv
-Z2ljX3RoZXJtYWwuYy4KCj4gZGlmZiAtLWdpdCBhL2RyaXZlcnMvdGhlcm1hbC9hbWxvZ2ljX3Ro
-ZXJtYWwuYyBiL2RyaXZlcnMvdGhlcm1hbC9hbWxvZ2ljX3RoZXJtYWwuYwo+IGluZGV4IDYwNzI4
-ZGU2OTY4YWMuLmEwMWFkM2M1NGJlMGYgMTAwNjQ0Cj4gLS0tIGEvZHJpdmVycy90aGVybWFsL2Ft
-bG9naWNfdGhlcm1hbC5jCj4gKysrIGIvZHJpdmVycy90aGVybWFsL2FtbG9naWNfdGhlcm1hbC5j
-Cj4gQEAgLTI3OSw2ICsyNzksMTIgQEAgc3RhdGljIGNvbnN0IHN0cnVjdCBhbWxvZ2ljX3RoZXJt
-YWxfZGF0YSBhbWxvZ2ljX3RoZXJtYWxfdDdfcGFyYW0gPSB7Cj4gIAkucmVnbWFwX2NvbmZpZwkJ
-PSAmYW1sb2dpY190aGVybWFsX3JlZ21hcF9jb25maWdfZzEyYSwKPiAgfTsKPiAgCj4gK3N0YXRp
-YyBjb25zdCBzdHJ1Y3QgYW1sb2dpY190aGVybWFsX2RhdGEgYW1sb2dpY190aGVybWFsX2MzX2Nw
-dV9wYXJhbSA9IHsKPiArCS51X2VmdXNlX29mZiA9IDB4MTA4LAo+ICsJLmNhbGlicmF0aW9uX3Bh
-cmFtZXRlcnMgPSAmYW1sb2dpY190aGVybWFsX2cxMmEsCj4gKwkucmVnbWFwX2NvbmZpZyA9ICZh
-bWxvZ2ljX3RoZXJtYWxfcmVnbWFwX2NvbmZpZ19nMTJhLAo+ICt9OwoKW1NldmVyaXR5OiBNZWRp
-dW1dCkRvZXMgYW1sb2dpY190aGVybWFsX2MzX2NwdV9wYXJhbSBtYXRjaCB0aGUgRFQgYmluZGlu
-ZyBmb3IKYW1sb2dpYyxjMy1jcHUtdGhlcm1hbD8KCkxlYXZpbmcgdXNlX3NtIGZhbHNlIHNlbmRz
-IHByb2JlIHRocm91Z2ggYW1sb2dpY190aGVybWFsX3Byb2JlX3N5c2NvbigpLAp3aGljaCBsb29r
-cyB1cCBhbWxvZ2ljLGFvLXNlY3VyZSBhbmQgZmFpbHMgd2l0aCAtRU5PREVWIGlmIGl0IGlzIGFi
-c2VudC4KCkluIERvY3VtZW50YXRpb24vZGV2aWNldHJlZS9iaW5kaW5ncy90aGVybWFsL2FtbG9n
-aWMsdGhlcm1hbC55YW1sLCBvbmx5CmFtbG9naWMsYTEtY3B1LXRoZXJtYWwgYW5kIGFtbG9naWMs
-ZzEyYS10aGVybWFsIHJlcXVpcmUgYW1sb2dpYyxhby1zZWN1cmUsCnNvIGFtbG9naWMsYzMtY3B1
-LXRoZXJtYWwgZmFsbHMgaW50byB0aGUgZWxzZSBicmFuY2ggcmVxdWlyaW5nCmFtbG9naWMsc2Vj
-dXJlLW1vbml0b3IuCgpBIGJpbmRpbmctY29tcGxpYW50IEMzIERUIG5vZGUgdGhlcmVmb3JlIGZh
-aWxzIHRvIHByb2JlLCB3aGlsZSBhIG5vZGUKc3VwcGx5aW5nIGFtbG9naWMsYW8tc2VjdXJlIGZh
-aWxzIGR0YnNfY2hlY2suICBTaG91bGQgYW1sb2dpYyxjMy1jcHUtdGhlcm1hbApiZSBhZGRlZCB0
-byB0aGUgYW1sb2dpYyxhby1zZWN1cmUgYnJhbmNoIGluIGFtbG9naWMsdGhlcm1hbC55YW1sLCBv
-cgpzaG91bGQgdXNlX3NtIGJlIHNldCB0byB0cnVlIGlmIEMzIHVzZXMgc2VjdXJlIG1vbml0b3Ig
-cmVhZG91dD8KClsgLi4uIF0KCj4gQEAgLTI5Niw2ICszMDIsMTAgQEAgc3RhdGljIGNvbnN0IHN0
-cnVjdCBvZl9kZXZpY2VfaWQgb2ZfYW1sb2dpY190aGVybWFsX21hdGNoW10gPSB7Cj4gIAkJLmNv
-bXBhdGlibGUgPSAiYW1sb2dpYyx0Ny10aGVybWFsIiwKPiAgCQkuZGF0YSA9ICZhbWxvZ2ljX3Ro
-ZXJtYWxfdDdfcGFyYW0sCj4gIAl9LAo+ICsJewo+ICsJCS5jb21wYXRpYmxlID0gImFtbG9naWMs
-YzMtY3B1LXRoZXJtYWwiLAo+ICsJCS5kYXRhID0gJmFtbG9naWNfdGhlcm1hbF9jM19jcHVfcGFy
-YW0sCj4gKwl9LAoKW1NldmVyaXR5OiBIaWdoXQpDYW4gdGhlIEMzIHRoZXJtYWwgc2Vuc29yIGtl
-ZXAgd29ya2luZyBhZnRlciBjbGtfZGlzYWJsZV91bnVzZWQoKSB3aGVuCnRoZSBiaW5kaW5nIG9u
-bHkgYWxsb3dzIG9uZSBjbG9jaz8KCkluIGRyaXZlcnMvY2xrL21lc29uL2MzLXBlcmlwaGVyYWxz
-LmMsIEMzIGhhcyBib3RoIHRoZSBmdW5jdGlvbmFsIGNsb2NrCkNMS0lEX1RTIGFuZCB0aGUgQVBC
-IGJ1cyBnYXRlIENMS0lEX1NZU19UU19QTEwgKGMzX3N5c190c19wbGwpLCBhbmQKYzNfc3lzX3Rz
-X3BsbCBpcyByZWdpc3RlcmVkIHdpdGggZmxhZ3MgMCAobmVpdGhlciBDTEtfSUdOT1JFX1VOVVNF
-RCBub3IKQ0xLX0lTX0NSSVRJQ0FMKS4KCkFsdGhvdWdoIGFtbG9naWNfdGhlcm1hbC5jIGFscmVh
-ZHkgdXNlcyBkZXZtX2Nsa19idWxrX2dldF9hbGwoKSwKRG9jdW1lbnRhdGlvbi9kZXZpY2V0cmVl
-L2JpbmRpbmdzL3RoZXJtYWwvYW1sb2dpYyx0aGVybWFsLnlhbWwgcmVzdHJpY3RzCmFtbG9naWMs
-YzMtY3B1LXRoZXJtYWwgdG8gYSBzaW5nbGUgY2xvY2sgKGNsb2NrczogbWF4SXRlbXM6IDEgYW5k
-CmNsb2NrLW5hbWVzOiBmYWxzZSksIGxlYXZpbmcgQ0xLSURfU1lTX1RTX1BMTCB1bmNsYWltZWQu
-CgpPbmNlIGNsa19kaXNhYmxlX3VudXNlZCgpIGdhdGVzIG9mZiBDTEtJRF9TWVNfVFNfUExMIGR1
-cmluZyBsYXRlIGJvb3QsCnJlZ2lzdGVyIGFjY2VzcyB0byB0aGUgdGhlcm1hbCBzZW5zb3IgaXMg
-Y3V0IG9mZiwgYnJlYWtpbmcKYW1sb2dpY190aGVybWFsX2dldF90ZW1wKCkuICBTaG91bGQgYW1s
-b2dpYyxjMy1jcHUtdGhlcm1hbCBiZSBhZGRlZCB0bwp0aGUgdHdvLWNsb2NrIGJyYW5jaCBpbiBh
-bWxvZ2ljLHRoZXJtYWwueWFtbCBhbG9uZ3NpZGUgYW1sb2dpYyx0Ny10aGVybWFsPwoKLS0gClNh
-c2hpa28gQUkgcmV2aWV3IMK3IGh0dHBzOi8vc2FzaGlrby5kZXYvIy9wYXRjaHNldC8yMDI2MTIw
-OS1jMy10aGVybWFsLXYzLTAtY2JmNjQ5NTgyNTdjQGFtbG9naWMuY29tP3BhcnQ9MgoKX19fX19f
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KbGludXgtYW1sb2dpYyBt
-YWlsaW5nIGxpc3QKbGludXgtYW1sb2dpY0BsaXN0cy5pbmZyYWRlYWQub3JnCmh0dHA6Ly9saXN0
-cy5pbmZyYWRlYWQub3JnL21haWxtYW4vbGlzdGluZm8vbGludXgtYW1sb2dpYwo=
+On 12/9/26 11:47, Joseph Telaak via B4 Relay wrote:
+> From: Joseph Telaak <joseph@telaak.dev>
+>
+> ethernet-controller.yaml defines nvmem-cells and nvmem-cell-names for a
+> single mac-address cell, and every Ethernet binding includes it. A
+> device with a cell of its own, such as the factory calibration of the
+> RGMII delay lines on the Siflower SF19A2890 GMAC, cannot add it: the
+> common schema rejects any other name, and loosening it would let every
+> binding that does not narrow the properties accept any cell.
+>
+> Define the properties in each binding that uses them, and drop them
+> from the common schema. Those are the 16 bindings with nodes that take
+> their MAC address from nvmem, in net-next or queued in linux-next,
+> ethernet-switch-port.yaml for the switch ports that do, and four
+> bindings that listed the properties as "true", leaving the constraint
+> to the common schema. Each allows the single mac-address cell, as
+> before. The users were found by running dtbs_check on both trees, on
+> arm, arm64, mips and riscv, the only architectures whose device trees
+> use nvmem cells, without the properties in the common schema.
+>
+> A binding that does not list the properties no longer allows them, so a
+> board can take its MAC address from nvmem only where its controller's
+> binding does.
+>
+> Suggested-by: Rob Herring <robh@kernel.org>
+> Link: https://lore.kernel.org/r/20261208160129.GA411475-robh@kernel.org
+> Signed-off-by: Joseph Telaak <joseph@telaak.dev>
+> ---
+> Rob suggested this on the Siflower SF19A2890 GMAC series [1], whose
+> binding needs a second nvmem cell for the factory calibration of its
+> RGMII delay lines. That series will be based on this patch.
+>
+> With this patch, dtbs_check with CONFIG_OF_ALL_DTBS on arm, arm64, mips
+> and riscv, and dt_binding_check, report nothing new on net-next or on
+> next-20261208. One warning goes away: the dm9000 node of ingenic/ci20,
+> whose name fails ethernet-controller.yaml, no longer also reports its
+> nvmem cells as unevaluated.
+>
+> Two of the bindings have users only in linux-next so far:
+> microchip,lan8650 (imx93-charge-control-y, from the i.MX tree) and
+> spacemit,k3-dwmac (the K3 CoM260 boards, from the SpacemiT tree).
+>
+> Two series in review also use these properties. Alexey Charkov's [2]
+> adds a "unique-id" name to the common definition; with this patch, the
+> bindings of the controllers that use it would list that name instead.
+> Michal Gorlas's HPE GXP UMAC binding [3] uses a mac-address cell in its
+> example, so it would list the properties itself. Whichever lands second
+> needs the change, and I can rebase on either.
+>
+> [1] https://lore.kernel.org/r/20261201-sf19a2890-gmac-v2-1-8d2c513db496@telaak.dev
+> [2] https://lore.kernel.org/r/20261125-rk3576-otp-cpuid-mac-v5-0-b3125c9a5fc8@flipper.net
+> [3] https://lore.kernel.org/r/20261205-umac-v1-3-0796aa6e51c7@9elements.com
+> ---
+>  .../devicetree/bindings/net/allwinner,sun8i-a83t-emac.yaml        | 6 ++++++
+>  Documentation/devicetree/bindings/net/amlogic,meson-dwmac.yaml    | 6 ++++++
+>  Documentation/devicetree/bindings/net/brcm,amac.yaml              | 6 ++++++
+>  Documentation/devicetree/bindings/net/brcm,bcm4908-enet.yaml      | 6 ++++++
+>  Documentation/devicetree/bindings/net/cdns,macb.yaml              | 6 ++++++
+>  Documentation/devicetree/bindings/net/davicom,dm9000.yaml         | 6 ++++++
+>  Documentation/devicetree/bindings/net/engleder,tsnep.yaml         | 6 ++++--
+>  Documentation/devicetree/bindings/net/ethernet-controller.yaml    | 8 --------
+>  Documentation/devicetree/bindings/net/ethernet-switch-port.yaml   | 6 ++++++
+>  Documentation/devicetree/bindings/net/faraday,ftgmac100.yaml      | 6 ++++++
+>  Documentation/devicetree/bindings/net/fsl,enetc.yaml              | 6 ++++++
+>  Documentation/devicetree/bindings/net/fsl,fec.yaml                | 6 ++++--
+>  .../devicetree/bindings/net/marvell,armada-370-neta.yaml          | 6 ++++++
+>  Documentation/devicetree/bindings/net/mediatek,net.yaml           | 6 ++++++
+>  Documentation/devicetree/bindings/net/microchip,lan8650.yaml      | 6 ++++++
+>  Documentation/devicetree/bindings/net/microchip,lan95xx.yaml      | 6 ++++--
+>  Documentation/devicetree/bindings/net/nxp,dwmac-imx.yaml          | 6 ++++--
+>  Documentation/devicetree/bindings/net/qcom,ethqos.yaml            | 6 ++++++
+>  Documentation/devicetree/bindings/net/rockchip-dwmac.yaml         | 6 ++++++
+>  Documentation/devicetree/bindings/net/spacemit,k1-emac.yaml       | 6 ++++++
+>  Documentation/devicetree/bindings/net/spacemit,k3-dwmac.yaml      | 6 ++++++
+>  Documentation/devicetree/bindings/net/stm32-dwmac.yaml            | 6 ++++++
+>  22 files changed, 118 insertions(+), 16 deletions(-)
+
+Acked-by: Vivian Wang <wangruikang@iscas.ac.cn> # spacemit,k1-emac
+
+
+_______________________________________________
+linux-amlogic mailing list
+linux-amlogic@lists.infradead.org
+http://lists.infradead.org/mailman/listinfo/linux-amlogic
