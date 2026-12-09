@@ -2,11 +2,10 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80928606A31D
-	for <linux-amlogic@archiver.kernel.org>; Wed,  9 Dec 2026 14:03:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 185B3606A31D
+	for <linux-amlogic@archiver.kernel.org>; Wed,  9 Dec 2026 14:43:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0Ioytvsx;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=Kfz+k5O8
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=wHGdMJGU
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,104 +13,58 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Cc:To:From:Subject:MIME-Version:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=v/x1NYz8jv8f/JpUTvgRfYpwuEwVWoEDqrRd303kw94=; b=0IoytvsxzFt3fvqMRLN1F+fAp+
-	xxhcMe1bCwn4JMwSwMB8h/jyLrpzdhC+obeTIVmmJ0kp1CYcAoEt/RP88rmboxIAAxuEQ2dldTnRk
-	f2134hCgJd5HryxE4cCMYJKNWZWy0miTpelCSxbaVIj+R/zfWuJPSpnta7hjwCtiGLnvbuMopnKSG
-	aGLXSj0DAFk1jwqAqRsaieMyhFKv7XdW/k2BVuttyCnLQCsuNh2fdjO169L7Vp9oRl4NQWxk4uA13
-	vb2sy2caSo+wFlo8qAuktSV/M0MXVYQRx4n8CXER2n1o5P9muLHXchOvDaoQRSpuTDYdFidrkWsMF
-	D+GwdjMA==;
+	bh=Nzk3DBTvbZJcbwR/COj0513VABUZSGOXawTh9iA54Ik=; b=wHGdMJGUBwoEbCk8iBQKbEa8JG
+	zNsCEqX9kSbEWoz+iQyqo3ZDHQ08GXJb7n57hNGUC7E4aMzpeK9ESMvdWYq/GFr4S3EAaSsN4Kze3
+	RgYB7ClZqpD4T5ZIKaWSpFmcl4zUCMTrd9rMH9F3LDHDgSrdH4CenJFDOTdj/yqcPyJ9nfbu2k8PC
+	R3luQTzaGz2CGmRUk2LFoNEmk9Nw6uk4OPCPkFWBP71UypLWpgX3vCOgjdFdQx+w8hk1oB4W1Dxfj
+	xIK5CNgW90FP+b3PS1pBlpjGQKWQ2wlWrHH5aEMJwu6GCMxokdTukJ4TsaDz3fyCxQ5VngUCbayBQ
+	DVjd7y7Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbIG2-0000000CD18-2W9e;
-	Wed, 09 Dec 2026 14:02:58 +0000
-Received: from mail-wm1-x332.google.com ([2a00:1450:4864:20::332])
+	id 1xbIt0-0000000CKWU-3yzq;
+	Wed, 09 Dec 2026 14:43:14 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbIG0-0000000CD0R-0z1E
-	for linux-amlogic@lists.infradead.org;
-	Wed, 09 Dec 2026 14:02:57 +0000
-Received: by mail-wm1-x332.google.com with SMTP id 5b1f17b1804b1-4bc08ef4666so10289065e9.0
-        for <linux-amlogic@lists.infradead.org>; Wed, 09 Dec 2026 06:02:55 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1796824973; x=1797429773; darn=lists.infradead.org;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=yGN670qIVp3VAGMaNv6LSkHTG5LDvuuUxDXBqM1RZIg=;
-        b=Kfz+k5O8w+vVsS3BSSpk1wuHfgWK14Ba4ZVbmLhlp6RSbL7XvfBKFtVkyCWtLgpvA8
-         QNuQuxHrsCiOh3cGRgXMyC/zRfwx9LLeMZV8Av/CdO74l+jeEMvGplJOoJlh+M/HLq1J
-         V6zeQeISvvxlv21xt1hownwT0gDXpgvlQbQpLT+H/w3NzQz4nwDtHL11jo/cbfynwIun
-         TFQPTLU5++Guu/07Z8mpo7dLvf4Kp9RebzMfhY1+Uqh7bLrBwG+LxpH5fy5puUc43Wvc
-         50tpH409a+8TSCcXj7kx7UK7FxL3in/HKX0A+WrL9qgJWoHdEFX8adkFItzarMmwYtoL
-         zV6Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796824973; x=1797429773;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=yGN670qIVp3VAGMaNv6LSkHTG5LDvuuUxDXBqM1RZIg=;
-        b=YwJTO5NL+2vV+v0F+jyAi9k6jNx0YQ+URTBDat88W+c00bRdqRFIkZHRdECepcx/hS
-         18Zz1CWssyzOYHoPRVpNrX6KsarFBSYimDL7RjTE03jK8WEiuI1jyCX9MohbYY+kWqiG
-         mbV58JNKO1ztb5Ug4+zFA8xMvYl2qdM6m0y5lwogkxA9v8IfJWjh/mkVhBZA/fSehSxf
-         lbwFXM+dExq1XgXM4Dor1Tvc8Iaoe70skWTwef8UjASstlsMLsPSP1PszeZtKDhlm+GK
-         qF6HjMWSPXuEXrWNNjgUfym9ttYzid2jAWHvLo0Hi6CiMEIStUFjcW3KxWgQoQK00wCk
-         Dzww==
-X-Forwarded-Encrypted: i=1; AL+hErG4Hp2pnk2TxLj8iy/+WOgU614SbawUkIHmhnugftDEC38U9tG1DzjwKfMYo/jER5DJUxZvj1amUpBzPZ/M@lists.infradead.org
-X-Gm-Message-State: APuU4Z9PrIxHNY/S9gqGXwJ/SULBSfsXEOIQ+O85lCUOeWpq2EBGuHjh
-	wdYe6uUflrW9KT9Djl7hEQnvqxrMBF+Vqkq0cIsuAoo+POqtQZjvELsdqDqh0UADgs0ubN5cgFN
-	yda3Z
-X-Gm-Gg: AZFdTZfqc8ID8moZkrBRRcnDKsciMJBGI3u0jslmbqrQ5+KPHV0mr3t6cQjnaoTGQcd
-	QeJtGxqXjwYdMWydR8Dg91mTvNy+kDb/r1Kr77jCBsrif8kAMPn2C/FCAILqwF6Lo33TSRTx/oa
-	MCuVlDrkH6Na+Od/D2yfAlvsqWBVSEQ4K0D2wM/EmHZwKu7qD7Cvwg/Q+iGGJ7gqeuGRjdTmD3r
-	MpVfZm6LhVQGsgqNXK+QggdO7LZd0TeX+/FQ4IfUKsPxC9JV/3b9tUzyalBXlr6+XzJiV6i/r+5
-	A5on+YksPe2oNrIir1G0/vv+VIF1jXbZzVIVPrKxqG2Y/CoJGCHO7G80qFnWDdReaEOewPTBjSa
-	zIc/lrI8GQ8B7t7JwFu4uAr0ifj1evkBac3qyFQOwNq1rtVuq162xBfQNI18EwOcBFJoICEd6/m
-	3tmARUvNDZJhnv7QNkHjk5ajZjshhYaLbNvzScDkxQuWVje7W/+SRCH22GajP/0ZSO+nw0zQKuz
-	kihMm0xR0zAgG/WBgmW5f5+2OxOaPfduFLrQFtboXbX7IsfSyzzk5+i2miaH2RnmYnis58B+UW1
-	2t1RHa50hbhHyAy1mMwRaBYvULDPbH8UmHws37bIbiDZIuamCRG2Qnbm3dqnfu5d0a+22g==
-X-Received: by 2002:a05:600c:674d:b0:4a2:526b:d40f with SMTP id 5b1f17b1804b1-4bc0ec6f8f4mr48685785e9.0.1796824972777;
-        Wed, 09 Dec 2026 06:02:52 -0800 (PST)
-Received: from localhost (82-67-6-57.subs.proxad.net. [82.67.6.57])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc0f16bae3sm37551875e9.2.2026.12.09.06.02.51
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 06:02:52 -0800 (PST)
+	id 1xbIsz-0000000CKWK-2s2Q;
+	Wed, 09 Dec 2026 14:43:13 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id F1688612CF;
+	Wed,  9 Dec 2026 14:43:12 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D3E7C1F0092B;
+	Wed,  9 Dec 2026 14:43:07 +0000 (UTC)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: Re: [PATCH RFC RFT v3 04/13] clk: meson: axg: Model the PLL
- pre-divider as a divider clock
-From: Jerome Brunet <jbrunet@baylibre.com>
-To: Jian Hu <jian.hu@amlogic.com>
-Cc: Jerome Brunet <jbrunet@baylibre.com>, Stephen Boyd <sboyd@kernel.org>, 
- Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>, 
+Subject: Re: [PATCH] PCI: meson: Fix potential use-after-free after PHY
+ provider removal
+From: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+To: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+Cc: Yue Wang <yue.wang@Amlogic.com>, 
+ Lorenzo Pieralisi <lpieralisi@kernel.org>, 
+ =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
+ Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Bjorn Helgaas <bhelgaas@google.com>, 
  Neil Armstrong <neil.armstrong@linaro.org>, 
- Kevin Hilman <khilman@baylibre.com>, 
+ Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
  Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Carlo Caione <ccaione@baylibre.com>, 
- linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-amlogic@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
- devicetree@vger.kernel.org
-In-Reply-To: <29dbd070-4df7-4a4b-9623-93fb425256f4@amlogic.com>
-References: <20261201-meson_refactor_n-v3-0-f85a4460fd80@amlogic.com>
- <20261201-meson_refactor_n-v3-4-f85a4460fd80@amlogic.com>
- <179631186463.3767986.3442138496590879190.b4-review@b4>
- <29dbd070-4df7-4a4b-9623-93fb425256f4@amlogic.com>
-Date: Wed, 09 Dec 2026 15:02:43 +0100
-Message-Id: <179682496330.3916230.5528377883562741468.b4-reply@b4>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=658; i=jbrunet@baylibre.com;
- h=from:subject:message-id; bh=2/ZkQ0fZ9BzTsIZFDnSAEUhAd6JZ8Dvthv5yMA3ViPU=;
- b=owGbwMvMwCW2VtK+WnvWU3HG02pJDNmS8c1sUx/8XvKKYeVHb0G2iJOLnjz+v+V4puPn7ypn+
- rN/74370lHKwiDGxSArpshSw10t/k5S68us6Tq3YeawMoEMYeDiFICJtE9lZHh58O7W+Z0cH4+d
- 79DQbj97PnL15Y/TD5QHFPU6Sri2rlNlZJglNOtcbgrL37PzNmVL/F6n9pj/2KbdvVeV5rzkcfv
- /xpEBAA==
-X-Developer-Key: i=jbrunet@baylibre.com; a=openpgp;
- fpr=F29F26CF27BAE1A9719AE6BDC3C92AAF3E60AED9
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261209_060256_294404_B28F3ACB 
-X-CRM114-Status: GOOD (  11.31  )
-X-Spam-Score: -2.1 (--)
+ linux-pci@vger.kernel.org, linux-amlogic@lists.infradead.org, 
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261118-324f82bd41-pci-meson-0@mail.sdu.edu.cn>
+References: <20261118-324f82bd41-pci-meson-0@mail.sdu.edu.cn>
+Date: Wed, 09 Dec 2026 20:13:04 +0530
+Message-Id: <179682738418.82809.5399257347063075684.b4-reply@b4>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1329;
+ i=manivannan.sadhasivam@oss.qualcomm.com; h=from:subject:message-id;
+ bh=2JQa3VqKEaNfenfuLAIADc9pR+2v/i5LrL/+34SygV4=;
+ b=owEBbQGS/pANAwAKAVWfEeb+kc71AcsmYgBrGWj63QhlyqwdkI8c0duP++60Q6qaeL8PiQMX2
+ WAnamDrYriJATMEAAEKAB0WIQRnpUMqgUjL2KRYJ5dVnxHm/pHO9QUCaxlo+gAKCRBVnxHm/pHO
+ 9ZQ0CACoXFDWsQshi7r1cAG7f8z4lLTiMzf0D2iWh5xre38YfOOp+g+MRLDtzFQFERPqJWjbZeV
+ H/wp2q8Ix58Iyd28skiA27ZMKEplaHr1V1O7pm3pDj+t99uXePKDcbHMPdrrBPvKkFde+gqdVld
+ YOfBFC0/CIAM540POIij+8oBh9zXWnNDbzKvOGpYcSHpxYIi0oW3uC3+Zeptzd8Qxh0bg7iZHeP
+ qWzAZg8qoIDBHPxpIhMURf3SVdejBEyFrUAMOm53TD0Wiv0P8y1PFEGmDMbvEVk02X7C3vaO8OD
+ taRtKJIT8vZeQjt/OBOf6IlLCFsiT0Z+L+pqHjdL2kqP2P13
+X-Developer-Key: i=manivannan.sadhasivam@oss.qualcomm.com; a=openpgp;
+ fpr=C668AEC3C3188E4C611465E7488550E901166008
 X-BeenThere: linux-amlogic@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -124,34 +77,46 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-amlogic>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-amlogic" <linux-amlogic-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-7.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 2026-12-07 20:04 +0800, Jian Hu wrote:
+On 2026-11-18 22:28 +0800, Guangshuo Li wrote:
+> The PHY reference keeps the PHY device alive, but not the provider
+> driver resources used by its callbacks. Without a managed dependency,
+> unbinding the provider first can leave meson_pcie_power_off() accessing
+> freed provider data during PCIe removal.
 > 
-> On 12/3/2026 11:31 PM, Jerome Brunet wrote:
-> >> The pre-divider is currently described by a dedicated n parameter,
-> >> although it is a plain divider between the input clock and the DCO.
-> >>
-> >> Model it as a regular divider clock and make it the parent of the DCO.
-> >>
-> >> The GP1 PLL table lists contiguous multipliers, describe it with a
-> >> pll_mult_range instead of a table.
-> > Fix the description
+> Add a managed link to the PHY provider so the PCIe controller is unbound
+> before the provider releases its resources.
 > 
+> This issue was found by our static analysis tool under development.
+> Fixes: 4b0dc84b2939 ("PCI: meson: Add missing remove callback")
+> Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+> ---
+>  drivers/pci/controller/dwc/pci-meson.c | 4 ++++
+>  1 file changed, 4 insertions(+)
 > 
-> Ok, I will fix GP1 to GP0 in v4.
->
+> diff --git a/drivers/pci/controller/dwc/pci-meson.c b/drivers/pci/controller/dwc/pci-meson.c
+> index 8559d132dcde..251673bc5963 100644
+> --- a/drivers/pci/controller/dwc/pci-meson.c
+> +++ b/drivers/pci/controller/dwc/pci-meson.c
+> @@ -401,6 +401,10 @@ static int meson_pcie_probe(struct platform_device *pdev)
+>  		return PTR_ERR(mp->phy);
+>  	}
+>  
+> +	if (!device_link_add(dev, mp->phy->dev.parent,
+> +			     DL_FLAG_AUTOREMOVE_CONSUMER))
+> +		return dev_err_probe(dev, -EINVAL, "failed to link PHY provider\n");
+> +
 
-Hey, If it is just say that you will do it, please don't send a reply.
-Just do it. Reply if you need to discuss soemthing.
+NACK. This should be handled by fwdevlink.
 
--- 
-Jerome
+- Mani
+
 
 
 _______________________________________________
