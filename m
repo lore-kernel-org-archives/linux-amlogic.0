@@ -2,177 +2,116 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4EEC606A335
-	for <linux-amlogic@archiver.kernel.org>; Wed,  9 Dec 2026 13:27:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80928606A31D
+	for <linux-amlogic@archiver.kernel.org>; Wed,  9 Dec 2026 14:03:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=mMtif+ZS;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=mcsIl4MO;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=GOpQ2R6r
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0Ioytvsx;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=Kfz+k5O8
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
-	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:Message-Id:Date:References:In-Reply-To:
+	Cc:To:From:Subject:MIME-Version:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=KVYcQQWYuaukGYPNOl5jjb5fp+y5tyqJH3g7rBgcMZ8=; b=mMtif+ZSJK5xMWyjVThcRDwG2T
-	T2QIb6sa8bwA6QZclOQj0OCV7JiXAFYdlTlOPU277RJucEnySIOfgPDufCjPJjIOq27BnQi6Nze/Q
-	djMjkRvPieV6k5XDeb9srTeMYc/80w5djoEnUu47PjSS7MmPlR/kaoJgMMRw++BlYaopXwKxpgqvL
-	8o9nVKGMqGYNZC16IZYoYW2Lw7WSpY1it7dmNLxY/ne7RhsD+Lk9czp598xEvU3cyaaRbM1v69+yn
-	B2FeOWDna3/1Is/QInInDKl9KrUhfyfi1mOsx9vgMUZFK/EKJf2Fvy2QRTPoKeOl2jv3OoJKOz8qT
-	1chCIX7A==;
+	bh=v/x1NYz8jv8f/JpUTvgRfYpwuEwVWoEDqrRd303kw94=; b=0IoytvsxzFt3fvqMRLN1F+fAp+
+	xxhcMe1bCwn4JMwSwMB8h/jyLrpzdhC+obeTIVmmJ0kp1CYcAoEt/RP88rmboxIAAxuEQ2dldTnRk
+	f2134hCgJd5HryxE4cCMYJKNWZWy0miTpelCSxbaVIj+R/zfWuJPSpnta7hjwCtiGLnvbuMopnKSG
+	aGLXSj0DAFk1jwqAqRsaieMyhFKv7XdW/k2BVuttyCnLQCsuNh2fdjO169L7Vp9oRl4NQWxk4uA13
+	vb2sy2caSo+wFlo8qAuktSV/M0MXVYQRx4n8CXER2n1o5P9muLHXchOvDaoQRSpuTDYdFidrkWsMF
+	D+GwdjMA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbHhZ-0000000C7a6-23c8;
-	Wed, 09 Dec 2026 13:27:21 +0000
-Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
+	id 1xbIG2-0000000CD18-2W9e;
+	Wed, 09 Dec 2026 14:02:58 +0000
+Received: from mail-wm1-x332.google.com ([2a00:1450:4864:20::332])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbHhX-0000000C7ZK-1ooM
+	id 1xbIG0-0000000CD0R-0z1E
 	for linux-amlogic@lists.infradead.org;
-	Wed, 09 Dec 2026 13:27:20 +0000
-Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B9BEhRu1062884
-	for <linux-amlogic@lists.infradead.org>; Wed, 9 Dec 2026 13:27:18 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=qcppdkim1; bh=3ax9mn/ofTf58q39y3RkDNLG
-	6KLQ7HcJYu0WopzqAB0=; b=mcsIl4MOM9h0kKWbXDCsyo640+9WnYSDq37zITJd
-	lj5ScIB1SGAu9m6hmck3LMH7DzxdGdgPQHaPqFYR5JlbF03L02ruz0XKDPIH7rRk
-	Z/8D/IkNJznkHgpxGGpft/+x9w0G0vEG3qNP0BXYa912UN1TGdorwgfoH1X0w5lQ
-	+q/913lbVSJQB88y3UtggpHH9/ZgUOrsOO1WjsjRqeaDBOq9ArYKikAl2oOMlTzR
-	JDzbdSLfLQnOzBYturgUuy3HW/iKDolMKaLNXfrG11Cb2Jiy3YUJ7vfmiamBka38
-	z3hZvqcpE32MrQVn6whKWSHhDG6L0fUCq8PUhK9o0iMAgA==
-Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jf5xqrf2g-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-amlogic@lists.infradead.org>; Wed, 09 Dec 2026 13:27:18 +0000 (GMT)
-Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-3425098ae4bso2191606eec.0
-        for <linux-amlogic@lists.infradead.org>; Wed, 09 Dec 2026 05:27:18 -0800 (PST)
+	Wed, 09 Dec 2026 14:02:57 +0000
+Received: by mail-wm1-x332.google.com with SMTP id 5b1f17b1804b1-4bc08ef4666so10289065e9.0
+        for <linux-amlogic@lists.infradead.org>; Wed, 09 Dec 2026 06:02:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796822837; x=1797427637; darn=lists.infradead.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=3ax9mn/ofTf58q39y3RkDNLG6KLQ7HcJYu0WopzqAB0=;
-        b=GOpQ2R6rkBuiGUUfYq2ZKM+MasNrZBueQtZp9mJ3lESfrn9JYPpvpV43aXy8Drpb1u
-         1LESMk1Hrc4S5sFMSuTo7uGUdb25Ke7mI9OCwPfSkN8UtyXbhY0gvLE+usEQKUTrWTmt
-         WYXXUxKeYrMld3hwM6icBAt+ARlUpjiVK0RwFAEAB3VNN1Adugirg8UtpSoz+r6ghEfi
-         vUr33gO4gl9VPTmyxsyATNOBAak+hoQtWQJpaKIYInz8b7Q2sak9u4evM/7GzwN0T7pE
-         W0dLv+yCLZGZQkTAEUnfC7Wl3to4Vi4cAs4pkmiUMCkoxdNsldlJShuZOApgeoJ+MUma
-         1Xhg==
+        d=baylibre.com; s=google; t=1796824973; x=1797429773; darn=lists.infradead.org;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=yGN670qIVp3VAGMaNv6LSkHTG5LDvuuUxDXBqM1RZIg=;
+        b=Kfz+k5O8w+vVsS3BSSpk1wuHfgWK14Ba4ZVbmLhlp6RSbL7XvfBKFtVkyCWtLgpvA8
+         QNuQuxHrsCiOh3cGRgXMyC/zRfwx9LLeMZV8Av/CdO74l+jeEMvGplJOoJlh+M/HLq1J
+         V6zeQeISvvxlv21xt1hownwT0gDXpgvlQbQpLT+H/w3NzQz4nwDtHL11jo/cbfynwIun
+         TFQPTLU5++Guu/07Z8mpo7dLvf4Kp9RebzMfhY1+Uqh7bLrBwG+LxpH5fy5puUc43Wvc
+         50tpH409a+8TSCcXj7kx7UK7FxL3in/HKX0A+WrL9qgJWoHdEFX8adkFItzarMmwYtoL
+         zV6Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796822837; x=1797427637;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
+        d=1e100.net; s=20260707; t=1796824973; x=1797429773;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=3ax9mn/ofTf58q39y3RkDNLG6KLQ7HcJYu0WopzqAB0=;
-        b=cNtrdKr4E6Yy+RxkdI4Czpg19gaJiksZkSekFCvn6jcyzNR18o9z/Ygmj5Qtnf49lc
-         gEVa8j7DTc2q8hBijtqxJL+YWNHFwGcjaQPP5EZm1Z/UwrGSdI7gorQT2tESYWRt9EU0
-         xxRo2A6G6AzPoLpV5H3d8M/jI95fqF5WX1ilOuQfvExIeUsv4nF1J7K/eUWJxMe+x/Dl
-         x/U215WD1zz+Q0DlLmtPIjrcjvvw9Rz4TtF9bw7yxFU1hEHRlsAsUuYOzCxGhw4rErcq
-         yWuOVkuyvazUHInh66rKsqHp4wYZzRTeFdP36MRLYotv2FOgBpB/HJxab+z08u/MVWZy
-         GUGg==
-X-Forwarded-Encrypted: i=1; AL+hErF9AyOAs64W4BqVk0XZToA6A5EubDsLnceK87VyeTz7F5P0aFGWrgUitFtfJDSwlPUyro7lIMZpu/LyCPaI@lists.infradead.org
-X-Gm-Message-State: APuU4Z+mwc1Nf+XjgbNmesVyP5AXlqvKv9ljeVXmNicCaFXVOH+iM+dW
-	47YgQoREwIZ6ZpqhAHICMy8wmjoSYzL6WM/E6Vt+puz2A+uq7uGyxG9YF6QRwSAN54WiMhlgQ0t
-	GCa4V80cks9HMT9eD0WwwHXihNxJNjBrxjBsL1hx0qghxdsEIpJfrmxq7PwZtLfdz7+cAliou0w
-	==
-X-Gm-Gg: AZFdTZdDnhmoJa3CWFlUCd/LBGhMkQRv8yNTCiHnr2Od/vcCr5OQyyn+5FuyZn3VJa4
-	BlFidikE9lR1TZdVRQfDK8k2tnmI7wjTPzp3aKVEHDwqLBj+1ecgz6TMhMz1l26yRokHuo2FY8x
-	5IMXAxJaJTspeHWsTuGLNrk5ixnjnxjAj52Z4w1FxJg1SOREZm/d4By+XpXuPT2yG4v2QMJQfh8
-	GA+cN6s8cl+7PeHsfVb93fkJrMfZNY9foiIph0lIwHfTMDGnGkbhJ12In6UYH7X1/s78u1ED5p2
-	uD0tDGJGAymuC7dv6GQGkn3T3HQkG8T7pUx03cOoQ9AuaXNdkmphgqqc1vX7BTXGvbYbwkyc2Xn
-	GKMGJoxne3+npPzdojoTamWQ52xBBdPHhqLpGysQZVPC1jbIN+MlSptjR8n4EmZAviKBQuOGdzb
-	uUR00uu2gnL1yFyw==
-X-Received: by 2002:a05:701b:450c:20b0:1b3:be0d:696c with SMTP id a92af1059eb24-1b5fe712c12mr1947449c88.1.1796822837380;
-        Wed, 09 Dec 2026 05:27:17 -0800 (PST)
-X-Received: by 2002:a05:701b:450c:20b0:1b3:be0d:696c with SMTP id a92af1059eb24-1b5fe712c12mr1947424c88.1.1796822836914;
-        Wed, 09 Dec 2026 05:27:16 -0800 (PST)
-Received: from QCOM-aGQu4IUr3Y (i-global052.qualcomm.com. [199.106.103.52])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5fe65774csm9627645c88.3.2026.12.09.05.27.06
+        bh=yGN670qIVp3VAGMaNv6LSkHTG5LDvuuUxDXBqM1RZIg=;
+        b=YwJTO5NL+2vV+v0F+jyAi9k6jNx0YQ+URTBDat88W+c00bRdqRFIkZHRdECepcx/hS
+         18Zz1CWssyzOYHoPRVpNrX6KsarFBSYimDL7RjTE03jK8WEiuI1jyCX9MohbYY+kWqiG
+         mbV58JNKO1ztb5Ug4+zFA8xMvYl2qdM6m0y5lwogkxA9v8IfJWjh/mkVhBZA/fSehSxf
+         lbwFXM+dExq1XgXM4Dor1Tvc8Iaoe70skWTwef8UjASstlsMLsPSP1PszeZtKDhlm+GK
+         qF6HjMWSPXuEXrWNNjgUfym9ttYzid2jAWHvLo0Hi6CiMEIStUFjcW3KxWgQoQK00wCk
+         Dzww==
+X-Forwarded-Encrypted: i=1; AL+hErG4Hp2pnk2TxLj8iy/+WOgU614SbawUkIHmhnugftDEC38U9tG1DzjwKfMYo/jER5DJUxZvj1amUpBzPZ/M@lists.infradead.org
+X-Gm-Message-State: APuU4Z9PrIxHNY/S9gqGXwJ/SULBSfsXEOIQ+O85lCUOeWpq2EBGuHjh
+	wdYe6uUflrW9KT9Djl7hEQnvqxrMBF+Vqkq0cIsuAoo+POqtQZjvELsdqDqh0UADgs0ubN5cgFN
+	yda3Z
+X-Gm-Gg: AZFdTZfqc8ID8moZkrBRRcnDKsciMJBGI3u0jslmbqrQ5+KPHV0mr3t6cQjnaoTGQcd
+	QeJtGxqXjwYdMWydR8Dg91mTvNy+kDb/r1Kr77jCBsrif8kAMPn2C/FCAILqwF6Lo33TSRTx/oa
+	MCuVlDrkH6Na+Od/D2yfAlvsqWBVSEQ4K0D2wM/EmHZwKu7qD7Cvwg/Q+iGGJ7gqeuGRjdTmD3r
+	MpVfZm6LhVQGsgqNXK+QggdO7LZd0TeX+/FQ4IfUKsPxC9JV/3b9tUzyalBXlr6+XzJiV6i/r+5
+	A5on+YksPe2oNrIir1G0/vv+VIF1jXbZzVIVPrKxqG2Y/CoJGCHO7G80qFnWDdReaEOewPTBjSa
+	zIc/lrI8GQ8B7t7JwFu4uAr0ifj1evkBac3qyFQOwNq1rtVuq162xBfQNI18EwOcBFJoICEd6/m
+	3tmARUvNDZJhnv7QNkHjk5ajZjshhYaLbNvzScDkxQuWVje7W/+SRCH22GajP/0ZSO+nw0zQKuz
+	kihMm0xR0zAgG/WBgmW5f5+2OxOaPfduFLrQFtboXbX7IsfSyzzk5+i2miaH2RnmYnis58B+UW1
+	2t1RHa50hbhHyAy1mMwRaBYvULDPbH8UmHws37bIbiDZIuamCRG2Qnbm3dqnfu5d0a+22g==
+X-Received: by 2002:a05:600c:674d:b0:4a2:526b:d40f with SMTP id 5b1f17b1804b1-4bc0ec6f8f4mr48685785e9.0.1796824972777;
+        Wed, 09 Dec 2026 06:02:52 -0800 (PST)
+Received: from localhost (82-67-6-57.subs.proxad.net. [82.67.6.57])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc0f16bae3sm37551875e9.2.2026.12.09.06.02.51
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 09 Dec 2026 05:27:16 -0800 (PST)
-Date: Wed, 9 Dec 2026 21:27:04 +0800
-From: Shawn Guo <shengchao.guo@oss.qualcomm.com>
-To: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-        Maxime Ripard <mripard@kernel.org>,
-        Thomas Zimmermann <tzimmermann@suse.de>,
-        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-        Heikki Krogerus <heikki.krogerus@linux.intel.com>,
-        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-        Andrzej Hajda <andrzej.hajda@intel.com>,
-        Neil Armstrong <neil.armstrong@linaro.org>,
-        Robert Foss <rfoss@kernel.org>,
-        Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
-        Jonas Karlman <jonas@kwiboo.se>,
-        Jernej Skrabec <jernej.skrabec@gmail.com>,
-        Luca Ceresoli <luca.ceresoli@bootlin.com>,
-        Jani Nikula <jani.nikula@linux.intel.com>,
-        Rodrigo Vivi <rodrigo.vivi@intel.com>,
-        Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
-        Tvrtko Ursulin <tursulin@ursulin.net>,
-        Francesco Dolcini <francesco@dolcini.it>,
-        Kevin Hilman <khilman@baylibre.com>,
-        Jerome Brunet <jbrunet@baylibre.com>,
-        Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
-        Rob Clark <robin.clark@oss.qualcomm.com>,
-        Dmitry Baryshkov <lumag@kernel.org>,
-        Abhinav Kumar <abhinav.kumar@linux.dev>,
-        Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
-        Marijn Suijten <marijn.suijten@somainline.org>,
-        Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Pengyu Luo <mitltlatltl@gmail.com>,
-        Chaoyi Chen <chaoyi.chen@rock-chips.com>,
-        dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
-        linux-usb@vger.kernel.org, intel-gfx@lists.freedesktop.org,
-        intel-xe@lists.freedesktop.org, linux-amlogic@lists.infradead.org,
-        linux-arm-kernel@lists.infradead.org, linux-arm-msm@vger.kernel.org,
-        freedreno@lists.freedesktop.org
-Subject: Re: [PATCH v8 6/9] drm/msm/dp: don't take extra references on
- multiple plug events
-Message-ID: <axlXKDfj34f_SNVp@QCOM-aGQu4IUr3Y>
-References: <20261024-hpd-irq-events-v8-0-6ee949e7a384@oss.qualcomm.com>
- <20261024-hpd-irq-events-v8-6-6ee949e7a384@oss.qualcomm.com>
+        Wed, 09 Dec 2026 06:02:52 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Disposition: inline
-In-Reply-To: <20261024-hpd-irq-events-v8-6-6ee949e7a384@oss.qualcomm.com>
-X-Authority-Analysis: v=2.4 cv=OJWyTiaB c=1 sm=1 tr=0 ts=6b195736 cx=c_pps
- a=PfFC4Oe2JQzmKTvty2cRDw==:117 a=b9+bayejhc3NMeqCNyeLQQ==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=JkxURQyaf2HWDfi6YhsA:9 a=CjuIK1q_8ugA:10
- a=6Ab_bkdmUrQuMsNx7PHu:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjA5MDA1MCBTYWx0ZWRfX2bvMox72MQk/
- RexqkrVS2SxZNysqUCCHNpdkdZP/ETJKIvi6MK5+HJwtZRl186F69N3USAsFG4PB4z8N4b7W5jD
- WZqJLFOfigd6v5s8BLFwf1O2lSAellk=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjA5MDA1MCBTYWx0ZWRfX82jPwTRPcYuI
- D8eXshdaCDa5sLrrwIgheyLrpzePxSoM51K0HOww8rR+Gd3PPgjrDYjxmhyVU9kH1j+q6qwZuGo
- eCYhgd3XjIPLB3gOBMEamMgKbSdoySaUemblk0OojficY0n/EiO7mzKQxAjlBqNGyXCibZrmzUT
- GcRtIWLk5Fx8rBC9cciXvAdb8DRsDeveIoEf863VKe8KnwFrzqBguqVt7jsw2kEp7+97e34jeNg
- COw6/LVsQB7Zf0C5LBlqISITFa1/4v78xDO3wzo/npS6piSgd/DgY4VuvjJPGjdfhcnEbpiLNr0
- U2M7ZtaVIja0NIrPazzkPDdLb2kA39qxXBSw9EilHDmmk+2XyT6iVjpBeo+0eBgmHpBVxx9cJB/
- XuCGIV6GziflevSufadVLs/JglibUJ+4rYkR7dQ6+7bgFaKh2PDdJwI1njuLfcYXVAEI4/K1le1
- wpRXYiyVwfrQGgBAKBA==
-X-Proofpoint-ORIG-GUID: 3ZNMcuxBgpfSivnKx7lBTw9dDKzpy8Rl
-X-Proofpoint-GUID: 3ZNMcuxBgpfSivnKx7lBTw9dDKzpy8Rl
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-09_01,2026-12-09_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1011 suspectscore=0 bulkscore=0 adultscore=0 spamscore=0
- priorityscore=1501 malwarescore=0 impostorscore=0 lowpriorityscore=0
- phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612090050
+Subject: Re: [PATCH RFC RFT v3 04/13] clk: meson: axg: Model the PLL
+ pre-divider as a divider clock
+From: Jerome Brunet <jbrunet@baylibre.com>
+To: Jian Hu <jian.hu@amlogic.com>
+Cc: Jerome Brunet <jbrunet@baylibre.com>, Stephen Boyd <sboyd@kernel.org>, 
+ Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, 
+ Kevin Hilman <khilman@baylibre.com>, 
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Carlo Caione <ccaione@baylibre.com>, 
+ linux-clk@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-amlogic@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
+ devicetree@vger.kernel.org
+In-Reply-To: <29dbd070-4df7-4a4b-9623-93fb425256f4@amlogic.com>
+References: <20261201-meson_refactor_n-v3-0-f85a4460fd80@amlogic.com>
+ <20261201-meson_refactor_n-v3-4-f85a4460fd80@amlogic.com>
+ <179631186463.3767986.3442138496590879190.b4-review@b4>
+ <29dbd070-4df7-4a4b-9623-93fb425256f4@amlogic.com>
+Date: Wed, 09 Dec 2026 15:02:43 +0100
+Message-Id: <179682496330.3916230.5528377883562741468.b4-reply@b4>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=658; i=jbrunet@baylibre.com;
+ h=from:subject:message-id; bh=2/ZkQ0fZ9BzTsIZFDnSAEUhAd6JZ8Dvthv5yMA3ViPU=;
+ b=owGbwMvMwCW2VtK+WnvWU3HG02pJDNmS8c1sUx/8XvKKYeVHb0G2iJOLnjz+v+V4puPn7ypn+
+ rN/74370lHKwiDGxSArpshSw10t/k5S68us6Tq3YeawMoEMYeDiFICJtE9lZHh58O7W+Z0cH4+d
+ 79DQbj97PnL15Y/TD5QHFPU6Sri2rlNlZJglNOtcbgrL37PzNmVL/F6n9pj/2KbdvVeV5rzkcfv
+ /xpEBAA==
+X-Developer-Key: i=jbrunet@baylibre.com; a=openpgp;
+ fpr=F29F26CF27BAE1A9719AE6BDC3C92AAF3E60AED9
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261209_052719_586149_2BD033CB 
-X-CRM114-Status: GOOD (  13.32  )
-X-Spam-Score: -2.8 (--)
+X-CRM114-CacheID: sfid-20261209_060256_294404_B28F3ACB 
+X-CRM114-Status: GOOD (  11.31  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-amlogic@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -185,40 +124,35 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-amlogic>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-amlogic" <linux-amlogic-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-9.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-7.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sat, Oct 24, 2026 at 03:35:22AM +0300, Dmitry Baryshkov wrote:
-> The upper layers might signal multiple sequential HPD plug events. Don't
-> take extra references and skip all further HPD plug events until we
-> receive the unplug event.
+On 2026-12-07 20:04 +0800, Jian Hu wrote:
 > 
-> Fixes: 3ea2d1c3d154 ("drm/msm/dp: turn link_ready into plugged")
-> Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+> On 12/3/2026 11:31 PM, Jerome Brunet wrote:
+> >> The pre-divider is currently described by a dedicated n parameter,
+> >> although it is a plain divider between the input clock and the DCO.
+> >>
+> >> Model it as a regular divider clock and make it the parent of the DCO.
+> >>
+> >> The GP1 PLL table lists contiguous multipliers, describe it with a
+> >> pll_mult_range instead of a table.
+> > Fix the description
+> 
+> 
+> Ok, I will fix GP1 to GP0 in v4.
+>
 
-This change landed on linux-next as c354a5ff0cef, and is causing a DP
-regression on Nord Ride/RRD.
+Hey, If it is just say that you will do it, please don't send a reply.
+Just do it. Reply if you need to discuss soemthing.
 
-  [    9.540062] msm_dpu ae01000.display-controller: bound af54000.displayport-controller (ops msm_dp_display_comp_ops [msm])
-  [    9.541255] msm_dpu ae01000.display-controller: bound af5c000.displayport-controller (ops msm_dp_display_comp_ops [msm])
-  [    9.541290] msm_dpu ae01000.display-controller: [drm] Using Transparent Hugepage
-  [    9.541751] [drm:dpu_kms_hw_init:1193] dpu hardware revision:0xc0010001
-  [    9.718545] [drm] Initialized msm-kms 1.13.0 for ae01000.display-controller on minor 0
-  [    9.720976] msm_dpu ae01000.display-controller: no GPU device was found
-  [    9.774131] [drm:msm_dp_bridge_get_modes [msm]] *ERROR* failed to get DP sink modes, rc=0
-  [    9.827722] msm_dpu ae01000.display-controller: [drm] Cannot find any crtc or sizes
-  [    9.829897] [drm:msm_dp_bridge_get_modes [msm]] *ERROR* failed to get DP sink modes, rc=0
-  [    9.879727] msm_dpu ae01000.display-controller: [drm] Cannot find any crtc or sizes
+-- 
+Jerome
 
-I just sent a fix [1] for that.
-
-Shawn
-
-[1] https://lore.kernel.org/all/20261209131935.604069-1-shengchao.guo@oss.qualcomm.com/
 
 _______________________________________________
 linux-amlogic mailing list
