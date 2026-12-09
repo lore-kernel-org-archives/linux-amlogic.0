@@ -2,90 +2,69 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79C39606A330
-	for <linux-amlogic@archiver.kernel.org>; Wed,  9 Dec 2026 11:41:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45029606A31D
+	for <linux-amlogic@archiver.kernel.org>; Wed,  9 Dec 2026 13:10:53 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MtPVq3HB;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=FmsOuJkB
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=TgtvonSw
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
-	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	In-Reply-To:MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:
-	Reply-To:Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date
-	:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:Message-Id:Date:References:In-Reply-To:
+	Cc:To:From:Subject:MIME-Version:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=ejTeeNGy8ccyoUKE/6XtCvkTplyzgLJ6McTvTDC43qw=; b=MtPVq3HB7JFHy9+CESvQMK3Jkz
-	SnxcFqGbvGgvgdm2bBqOJX1D1LXpgK5AhIac4WYeV+EoELv8gE7I08Fx2GH9UhwSl54wyykNHipDZ
-	MBxEfPTiifUvhU+jt/qy1xEnF/yuVdykKGoHwl5FbGiX5afOhXSZTWQudWmSRuTaQkZbCFrGG89gi
-	vxq3BVb1/C9FtRzciF76lbA+I25BXPdyT6gEgAWF0/cACuL8ibuRD30gvndGoHZTMADuar3yqA/Kc
-	QJ7UfW0MgHC/KKnA3IZn7wjv9i/N2uQ2y051dlV2cDpMTGK+W1m+0M1cGxa4gSxKRgkmHGYwGlW3j
-	FJeczwVQ==;
+	bh=MEnBD/xtpHJJ7VXjV71J4M+I1G7ttdMRd7Kglledd5o=; b=TgtvonSwPoCvC68PFrelJrA/QD
+	kYTpXYfPo2eBIVB+/4Do8DXgYcc5UOwZGb3k4otkP99bYDIHoCZgA68ZH7Q0DaNZeYSiUvQmBySAR
+	w9V51B5pXqbx1ocAYvrj35zbqoZ6bHzzROhmTAO1EdfxUhHMhB8OESwRO95lhINCZ2jvGJNyR+Kv7
+	PFSYmx6dSFDsl79f97mK6Y5ILyxG3sg787GxPkkCCcD/IyMzjnchFoSpTMxGO2Q5gyXIuBphkQAF7
+	6q9Y2v9hWgf6vvEh4L/x432Qvsyc5FeK83x9uUwAZKKM3VvnQzVPw6ZkPexOarE4tWxPeRfjfOlV9
+	EumsZ4uQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbG2x-0000000BtI2-45I2;
-	Wed, 09 Dec 2026 11:41:19 +0000
-Received: from mx1.white.stw.pengutronix.de ([2a0a:edc0:0:b01:1d::107])
+	id 1xbHRa-0000000C5bq-0ilO;
+	Wed, 09 Dec 2026 13:10:50 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbG2u-0000000BtGH-0aRQ;
-	Wed, 09 Dec 2026 11:41:19 +0000
-Received: from pengutronix.de (ptz.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::77])
-	(Authenticated sender: mkl@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id A0066202BA2;
-	Wed, 09 Dec 2026 12:41:13 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796816473;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=iVCikDlqPUSOgX8jYwluc8esegjnS2JI63C9ckiyJ/w=;
-	b=FmsOuJkBqzAf5taRE61qL7LEgO+qs9OKH1kmfoXxUd1FP2N1zFob0Y/6AYIPM9UQLth4TI
-	OssnBQduJhkg1gJW5p1Fx3NeVGllEtfvQn+iXanjzyhiKW+/s6e1j07BsKRv4nbiQh0o0Z
-	KxqxZWiMvgV6b/5JKTTBlCliiHgHUFzSf10am4E82zopTaKfsiYulhhlCkSHKFSiNerjpW
-	+incmGhpLMyvqhW/DEzpdyLPh5AYKLh9h2d/pdWJQbYd/weBONvb/wJSqbahXTIzO/Wa2H
-	TK4LAptFY0qnMKRP913BMzUn/ztaVaolPCEU02QKLBqiH4E02hOtEz6ya6/cFA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796816473;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=iVCikDlqPUSOgX8jYwluc8esegjnS2JI63C9ckiyJ/w=;
-	b=hAwL+LN6P1/83HO1SPM9vTvRR2z0LemRQPsMbWtmPpFpRQt1TtSnu9taLXH2MhL0PqUIPr
-	I4NT298mZgZKG3Ndp5/NyaFXJKlqM7LSaesGWkwTlifTO7RyivXOupTXde+pjntLNtPD6l
-	CA0aRCrW2Esqqvrus9KsFqTQu95SYje2D0Ip5w84An3mKRsqEMYxhJc/jJCvSX3w3UTh+i
-	gm83w/gjc/Crnyy4aqETQhaRENGGx4kE8l5JoIgqxsTiGObYEB+jkT1t+nWVs1+UnEG+mh
-	Z3655DTEDFhfZk8XvkGmD/Aygr5fB+wppyvsRpc2/uGZ717+3WTRio7CiOTjCA==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796816473; a=rsa-sha256;
-	cv=none;
-	b=XE2JG9u1FjWSxxU2zqapM4PLnFS8TSX4OnpOCGX/VMmhV3zM6gCT4WHUoe6LqVlwkqCoGC
-	kk8Z7nXOnQiT/quckrsh2Ihe82EJpF/clFdy0W7rR+32twkxLqgBogHJV1387PrnL1NsFs
-	AapN1nrooL4I2WrAaUBy0PdXvDKGlq7SvgZtNUViL0dqnyf2HyI4f8qA/4HRDntwHIl2cD
-	oZr3kSjOvrFxRjzo+Xdcx9kjb4syPL/Lqt3IFoEbaZmfHq1z+couOfffXSEZoj+4MZmQYp
-	eqsEYdnMQcRm5M0ipfmTPA+Cz9xp4QmMduJ+h6DQX6RTyv/zyleyKGL0oLM6cw==
-Date: Wed, 9 Dec 2026 12:41:13 +0100
-From: Marc Kleine-Budde <mkl@pengutronix.de>
-To: Zelong Dong <Zelong.Dong@amlogic.com>
-Cc: Neil Armstrong <neil.armstrong@linaro.org>, 
-	Kevin Hilman <khilman@baylibre.com>, Rob Herring <robh@kernel.org>, 
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>, Jerome Brunet <jbrunet@baylibre.com>, 
-	Vincent Mailhol <mailhol@kernel.org>, "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, 
-	"linux-amlogic@lists.infradead.org" <linux-amlogic@lists.infradead.org>, 
-	"linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>, "devicetree@vger.kernel.org" <devicetree@vger.kernel.org>, 
-	"linux-can@vger.kernel.org" <linux-can@vger.kernel.org>
-Subject: Re: [PATCH v1 0/3] can: flexcan: add support for Amlogic A9 SoC
-Message-ID: <20261209-psychedelic-saffron-urchin-7dc55b-mkl@pengutronix.de>
-References: <20261208064513.857997-1-zelong.dong@amlogic.com>
- <20261208-enlightened-stalwart-trout-9a49e9-mkl@pengutronix.de>
- <20ea5705-88a4-4eb3-9fb6-ec7c8b2c3acb@amlogic.com>
+	id 1xbHRZ-0000000C5bg-1HnJ;
+	Wed, 09 Dec 2026 13:10:49 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 78BD6623DD;
+	Wed,  9 Dec 2026 13:10:48 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8DFF11F0092B;
+	Wed,  9 Dec 2026 13:10:43 +0000 (UTC)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-In-Reply-To: <20ea5705-88a4-4eb3-9fb6-ec7c8b2c3acb@amlogic.com>
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261209_034117_291712_C0F2EC6D 
-X-CRM114-Status: GOOD (  16.40  )
-X-Spam-Score: -2.1 (--)
+Subject: Re: [PATCH 2/2] PCI: meson: Add system suspend/resume support
+From: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+To: Igor Velkov <iav@iav.lv>
+Cc: Yue Wang <yue.wang@Amlogic.com>, 
+ Lorenzo Pieralisi <lpieralisi@kernel.org>, 
+ =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
+ Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Bjorn Helgaas <bhelgaas@google.com>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, 
+ Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
+ linux-pci@vger.kernel.org, linux-amlogic@lists.infradead.org, 
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261114-b4-pci-meson-suspend-v1-2-be3d04a13304@iav.lv>
+References: <20261114-b4-pci-meson-suspend-v1-0-be3d04a13304@iav.lv>
+ <20261114-b4-pci-meson-suspend-v1-2-be3d04a13304@iav.lv>
+Date: Wed, 09 Dec 2026 18:40:39 +0530
+Message-Id: <179682183969.82809.15287481215543039766.b4-reply@b4>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4701;
+ i=manivannan.sadhasivam@oss.qualcomm.com; h=from:subject:message-id;
+ bh=BSyq+GdjH+eXFiujpBJqiV/Q3VL1U2b2IQcHhyiunSg=;
+ b=owEBbQGS/pANAwAKAVWfEeb+kc71AcsmYgBrGVNSeCmrEofYeSqHwt1bvXTHbRBlufe/a5DCT
+ zu2N72NYbiJATMEAAEKAB0WIQRnpUMqgUjL2KRYJ5dVnxHm/pHO9QUCaxlTUgAKCRBVnxHm/pHO
+ 9XyICACR784esuLOQvEYryoml6Mrvo3w4S47Zs5sl/teC/oSpET0aKCnUg8cU31ZFmfR7K1Cech
+ YCvRSSrd3C4SWtFjX7UNgvhUxzlv4gUH7gG5aZgUYF4XF1q9NNnskU3dDzgpA2TVtwen+iMn6hc
+ wUMuX27mozPlww30pVHkRBsp/018yQEhYmesq9pKerAZRlvcGq5Cjt2YBfrZIW8kIy2LEuXBM+7
+ nBwkeKiMQY/LbNUesDusey/s4x3DZBsdGnLwFHFPj5Pv944s9lRhExfL0G1S5Mt5klYWByWTNK+
+ 3fkY8UNz4aamyHfrw9369oTMQiam0l2E8NKPUMD7NGD/8Qt/
+X-Developer-Key: i=manivannan.sadhasivam@oss.qualcomm.com; a=openpgp;
+ fpr=C668AEC3C3188E4C611465E7488550E901166008
 X-BeenThere: linux-amlogic@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -95,91 +74,143 @@ List-Post: <mailto:linux-amlogic@lists.infradead.org>
 List-Help: <mailto:linux-amlogic-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-amlogic>,
  <mailto:linux-amlogic-request@lists.infradead.org?subject=subscribe>
-Content-Type: multipart/mixed; boundary="===============3468017022072133063=="
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "linux-amlogic" <linux-amlogic-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-9.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+On 2026-11-14 22:12 +0000, Igor Velkov wrote:
+> On SM1 the controller sits in the PCIE power domain, which genpd
+> switches off in the noirq suspend phase.  The driver has no PM
+> callbacks, so the controller comes back unprogrammed and the first
+> config access to the Root Port after resume hangs the CPU.  On
+> ODROID-HC4 (ASM1061 SATA behind the port) s2idle never returns.
+> 
+> Add noirq PM callbacks that call dw_pcie_suspend_noirq() and
+> dw_pcie_resume_noirq(): suspend broadcasts PME_Turn_Off and waits for
+> L2 if the link is up, then calls .deinit; resume calls .init, programs
+> the Root Complex, MSI and iATU registers and restarts the link.  Set
+> suspend_poweroff, so that suspend enters L2 even when D3cold is not
+> possible.
+> 
+> Send PME_Turn_Off through the apps_pm_xmt_turnoff bit of PCIE_CFG0
+> in a .pme_turn_off callback, so that no outbound iATU window is needed
+> for the Msg TLP.  Bit 12 is apps_pm_xmt_turnoff in the description of
+> this wrapper in the Amlogic A311D (G12B) datasheet, where bit 7 is the
+> app_ltssm_enable the driver already uses.
+> 
+> Do this only when the controller has a power domain, as on SM1.  G12A,
+> G12B and AXG have none; entering L2 and powering the PHY off in
+> suspend is untested there, so the callbacks return at once.
+> 
+> A resume that fails to start the link or times out waiting for it
+> calls .deinit itself, and the next suspend calls it again.  A second
+> phy_power_off() and phy_exit() would unbalance the PHY counts, and the
+> next .init would not power the PHY on, so .deinit leaves a controller
+> that is already off alone.
+> 
+> Signed-off-by: Igor Velkov <iav@iav.lv>
+> ---
+>  drivers/pci/controller/dwc/pci-meson.c | 53 ++++++++++++++++++++++++++++++++++
+>  1 file changed, 53 insertions(+)
+> 
+> diff --git a/drivers/pci/controller/dwc/pci-meson.c b/drivers/pci/controller/dwc/pci-meson.c
+> index 627470c83bb5..5ef7369bb21b 100644
+> --- a/drivers/pci/controller/dwc/pci-meson.c
+> +++ b/drivers/pci/controller/dwc/pci-meson.c
+> @@ -9,6 +9,7 @@
+>  #include <linux/clk.h>
+>  #include <linux/delay.h>
+>  #include <linux/gpio/consumer.h>
+> +#include <linux/of.h>
+>  #include <linux/pci.h>
+>  #include <linux/platform_device.h>
+>  #include <linux/reset.h>
+> @@ -27,6 +28,7 @@
+>  /* PCIe specific config registers */
+>  #define PCIE_CFG0			0x0
+>  #define APP_LTSSM_ENABLE		BIT(7)
+> +#define APPS_PM_XMT_TURNOFF		BIT(12)
+>  
+>  #define PCIE_CFG_STATUS12		0x30
+>  #define IS_SMLH_LINK_UP(x)		((x) & (1 << 6))
+> @@ -68,6 +70,8 @@ struct meson_pcie {
+>  	struct meson_pcie_rc_reset mrst;
+>  	struct gpio_desc *reset_gpio;
+>  	struct phy *phy;
+> +	bool power_domain;
+> +	bool powered;
+>  };
+>  
+>  static struct reset_control *meson_pcie_get_reset(struct meson_pcie *mp,
+> @@ -385,6 +389,8 @@ static int meson_pcie_host_init(struct dw_pcie_rp *pp)
+>  		return ret;
+>  	}
+>  
+> +	mp->powered = true;
+> +
 
---===============3468017022072133063==
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="7a3ey6lh4nu3w4hv"
-Content-Disposition: inline
+This dance is not needed with this patch:
+https://lore.kernel.org/linux-pci/20261209130743.619645-1-manivannan.sadhasivam@oss.qualcomm.com/
+
+>  	pp->bridge->ops = &meson_pci_ops;
+>  
+>  	meson_set_max_payload(mp, MAX_PAYLOAD_SIZE);
+> @@ -397,13 +403,29 @@ static void meson_pcie_host_deinit(struct dw_pcie_rp *pp)
+>  {
+>  	struct meson_pcie *mp = to_meson_pcie(to_dw_pcie_from_pp(pp));
+>  
+> +	/* After a failed resume the next suspend calls .deinit once more */
+> +	if (!mp->powered)
+> +		return;
+> +
+>  	gpiod_set_value_cansleep(mp->reset_gpio, 1);
+>  	meson_pcie_power_off(mp);
+> +	mp->powered = false;
+> +}
+> +
+> +static void meson_pcie_pme_turn_off(struct dw_pcie_rp *pp)
+> +{
+> +	struct meson_pcie *mp = to_meson_pcie(to_dw_pcie_from_pp(pp));
+> +	u32 val;
+> +
+> +	val = meson_cfg_readl(mp, PCIE_CFG0);
+> +	meson_cfg_writel(mp, val | APPS_PM_XMT_TURNOFF, PCIE_CFG0);
+> +	meson_cfg_writel(mp, val, PCIE_CFG0);
+>  }
+>  
+>  static const struct dw_pcie_host_ops meson_pcie_host_ops = {
+>  	.init = meson_pcie_host_init,
+>  	.deinit = meson_pcie_host_deinit,
+> +	.pme_turn_off = meson_pcie_pme_turn_off,
+>  };
+>  
+>  static const struct dw_pcie_ops dw_pcie_ops = {
+> @@ -429,6 +451,13 @@ static int meson_pcie_probe(struct platform_device *pdev)
+>  	pci->pp.ops = &meson_pcie_host_ops;
+>  	pci->num_lanes = 1;
+>  
+> +	/*
+> +	 * Genpd switches the controller's power domain off in suspend.  Only
+> +	 * SM1 has one, and only SM1 gets suspend support.
+> +	 */
+> +	mp->power_domain = of_property_present(dev->of_node, "power-domains");
+> +	pci->pp.suspend_poweroff = mp->power_domain;
+> +
+
+Why does the driver need to care if the power-domain is present or not? It can
+invoke suspend/resume without it too.
+
+- Mani
 
 
---7a3ey6lh4nu3w4hv
-Content-Type: text/plain; protected-headers=v1; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH v1 0/3] can: flexcan: add support for Amlogic A9 SoC
-MIME-Version: 1.0
-
-On 09.12.2026 11:16:59, Zelong Dong wrote:
-> =E5=9C=A8 2026/12/9 3:27, Marc Kleine-Budde =E5=86=99=E9=81=93:
-> > On 08.12.2026 14:45:10, zelong dong wrote:
-> >> From: Zelong Dong <zelong.dong@amlogic.com>
-> >>
-> >> The Amlogic A9 SoC integrates a FlexCAN controller. Besides the standa=
-rd
-> >> FlexCAN register set it has a second register block holding the top-le=
-vel
-> >> controls (version, DMA configuration, timestamp and glitch filter), an=
-d it
-> >> needs a dedicated "core" clock in addition to the "ipg" and "per" cloc=
-ks.
-> >>
-> >> Changes in v1:
-> >> - update FlexCAN driver rather than a new driver
-> > Please rebase your series on top of
-> >
-> > https://git.kernel.org/pub/scm/linux/kernel/git/mkl/linux-can-next.git/=
-log/?h=3Dflexcan-spacemit
->
-> Neither linux-can-next or net-next/main include A9 clock & power patch-se=
-t.
-> but flexcan driver rely on them.
-> can I remove DTB patch from flexcan patch-set, until clock & power driver=
- is ready?
-
-=2E..or you can mainline the dts changes via the ARM SoC tree, after the
-dt-bindings are accepted.
-
-Marc
-
---=20
-Pengutronix e.K.                 | Marc Kleine-Budde          |
-Embedded Linux                   | https://www.pengutronix.de |
-Vertretung N=C3=BCrnberg              | Phone: +49-5121-206917-129 |
-Amtsgericht Hildesheim, HRA 2686 | Fax:   +49-5121-206917-9   |
-
---7a3ey6lh4nu3w4hv
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQSl+MghEFFAdY3pYJLMOmT6rpmt0gUCaxk+VQAKCRDMOmT6rpmt
-0p8cAQC3YE8sMjbonQMgkFNf7+KmeZRl2VC/1Ii7cTc+E4v4WQD/cwAFm0FBz6a3
-8WQhByx/PyC8FML06c6KmQFeERloeA4=
-=vMgf
------END PGP SIGNATURE-----
-
---7a3ey6lh4nu3w4hv--
-
-
---===============3468017022072133063==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
 
 _______________________________________________
 linux-amlogic mailing list
 linux-amlogic@lists.infradead.org
 http://lists.infradead.org/mailman/listinfo/linux-amlogic
-
---===============3468017022072133063==--
-
