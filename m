@@ -2,70 +2,59 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 803B8606A31A
-	for <linux-amlogic@archiver.kernel.org>; Wed,  9 Dec 2026 20:40:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 270D5606A32A
+	for <linux-amlogic@archiver.kernel.org>; Wed,  9 Dec 2026 20:50:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=GcDuaFwq;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=L3dXqT6t
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=41PMZSLF;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SCr6y9lV
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:To:Cc:Date:Message-Id:Subject:
-	Mime-Version:From:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:
-	References:List-Unsubscribe-Post:List-Owner;
-	bh=NqznbiY2KoAcZXeMY3wFKG6XonvuRNH9G4kq5qdwmSg=; b=GcDuaFwqoyjxakn7hDoCi+UAEI
-	EX9RouFL4uO9XGH8kMB7TTlqwvxCFbJDM5K0gaPYuF+sS3y8XjjZzjgq0HSyl38PshM1CL/KvYJNB
-	xwizqLS6VNh60i7YkY8mK4xgkr7pvvM9+oPhzZ/9oldQXpJ2Ey/AdjOGeU005r/SjHd/pp5w7j7Jm
-	BrpqL3zN2ehfvusPmPq7QeA4vOQOwVepy/FonghVy6ZkSPFZNOb+fpLaUyCm4ixktQGAOEchx4dCf
-	VRTOvBA2OEX2kEZ5PubqlyPhpxz+M1eWLIfkKt1jinlm8iSP8wrlFT1Yexh6dX2tG34tayCUTiSy+
-	AeUUg8YQ==;
+	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
+	List-Post:List-Archive:List-Unsubscribe:List-Id:Date:MIME-Version:References:
+	In-Reply-To:Cc:To:Subject:From:Message-ID:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Unsubscribe-Post:List-Owner;
+	bh=2tlri6Mq/32h9vel9fLcLZWQV1M68fpRWUzkEFH9pCo=; b=41PMZSLFK0XhRFDkRMPHh8LZSW
+	ZMjdDSMRx4DNVBlEl0inSP4IILgY7R3Ix7gwVJC3UpbbiZIbdMGdI7L8SVXAx4n2X2hM/6nFYClcV
+	/9xLw4RYM7QngMVqjG5NVxau6lJF91mB32DWeilhNI8h8fu+xQ1NcdrLT9ZNBk7Pq3P+Z4Sb0Ix5L
+	xoZv/WflSPW4K+V267vmc1UBZIcoE0vSZo1pHXKZ9sKUjK8wx5OKStulJDdMjOj0WvB2B6HHKsNY8
+	ATkK/xlLlRH+5dpvIcEVAZTdzMCV2xJ5eEaUujZaHpEM+xi18ye5qXEN+Sw/4QgrqLp1Kx54vM+qk
+	ppJK+jzg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbOSg-0000000DGRh-0y3g;
-	Wed, 09 Dec 2026 20:40:26 +0000
-Received: from mail-m49198.qiye.163.com ([45.254.49.198])
+	id 1xbOcH-0000000DHjO-2r5b;
+	Wed, 09 Dec 2026 20:50:21 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbOSd-0000000DGR4-0ntQ;
-	Wed, 09 Dec 2026 20:40:25 +0000
-Received: from smtpclient.apple (unknown [IPV6:240e:305:1b9d:c000:c46b:42a7:e360:499f])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 7058b3d5f;
-	Thu, 10 Dec 2026 04:40:09 +0800 (GMT+08:00)
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+	id 1xbOcG-0000000DHjI-1Btt
+	for linux-amlogic@lists.infradead.org;
+	Wed, 09 Dec 2026 20:50:20 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 0501540C25;
+	Wed,  9 Dec 2026 20:50:20 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B6DF91F00A07;
+	Wed,  9 Dec 2026 20:50:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796849419;
+	bh=QcjKLubVaznqcfKullK8v05yt3iReg5/3YgtqwvYd7s=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=SCr6y9lV1GNTu3UGlIdKlHTRKjbcNOyRXESMQK5AtN170JqUIkScDhdLiUkfqSnos
+	 bibAObXshN0vz59J+4iWFVVZhyBWwn8BlEzS0cv2p0NKUF0ZKMjCh70XoSgOEfmzNW
+	 nYYwVCvB5ZErwsrzHxDFcO6ptD3NTWKN9kkydZwuD7ObbuXfm2yRCYDOvRhgIoHCMK
+	 Qg/cb5AeqwTkZwfIX8voF62fe7z/CgWOh2+OS6ZQdwROsjJeRy1XCJrWly/w65fiLZ
+	 BEdp1kzTkJqhc7gTiOxNA6I9iiYOvl60yNyCXRHN2aH5LDtX42tvIgB8fui0bZQpfj
+	 Smf3nBv8os3tQ==
+Message-ID: <sashiko-outbox-259667@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] drm/meson: encoder_dsi: assign priv before
+ drm_bridge_add()
+To: "Yuanfu Xie" <yuanfuxie@stu.pku.edu.cn>, dri-devel@lists.freedesktop.org, linux-amlogic@lists.infradead.org
+Cc: neil.armstrong@linaro.org
+In-Reply-To: <00E1E4CD-DCDD-4193-B9EB-6EB3231FA5F1@stu.pku.edu.cn>
+References: <00E1E4CD-DCDD-4193-B9EB-6EB3231FA5F1@stu.pku.edu.cn>
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: [PATCH] drm/meson: encoder_dsi: assign priv before drm_bridge_add()
-Message-Id: <00E1E4CD-DCDD-4193-B9EB-6EB3231FA5F1@stu.pku.edu.cn>
-Date: Thu, 10 Dec 2026 04:39:59 +0800
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>,
- Kevin Hilman <khilman@baylibre.com>,
- Jerome Brunet <jbrunet@baylibre.com>,
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
- linux-arm-kernel@lists.infradead.org,
- linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-To: dri-devel@lists.freedesktop.org,
- linux-amlogic@lists.infradead.org,
- Neil Armstrong <neil.armstrong@linaro.org>
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
-X-HM-Tid: 0aa25c88f68703a1kunm3ed79bd95d2ca
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZQhofVhpCQ0gfGUMeHRhNHlYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlJT0seQUhLTkFKGUIfQRhLS0tBGE9NGUFPSRpMQR5ITUtBT0
-	JCHVlXWRYaDxIVHRRZQVlPS0hVSktJSE5DQ1VKS0tVS1kG
-DKIM-Signature: a=rsa-sha256;
-	b=L3dXqT6tRIwxk0/LUrYf1Zr9171mTZm5rvM18GUXyT1NCalTOdr0De/zJYkCFU2UxdL33dd38RZMX4gth4ItOt11yo0DkTwXEGU9VBm1/K1GlbfEd2izNZqBaGrwdX89x0zufXNgnZ5p/cc/Y0hDIDrE2FwaCdhgrHxsGLG7SH0=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=xdH5lgU7uwrUIwyVHQ/KsSiaqbvjTvMnfWgOCt8sksc=;
-	h=date:mime-version:subject:message-id:from;
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261209_124023_505075_1E5F5595 
-X-CRM114-Status: GOOD (  12.41  )
-X-Spam-Score: -2.1 (--)
+MIME-Version: 1.0
+Date: Wed, 09 Dec 2026 20:50:19 +0000
 X-BeenThere: linux-amlogic@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -75,101 +64,74 @@ List-Post: <mailto:linux-amlogic@lists.infradead.org>
 List-Help: <mailto:linux-amlogic-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-amlogic>,
  <mailto:linux-amlogic-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Reply-To: sashiko-reviews@lists.linux.dev
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Sender: "linux-amlogic" <linux-amlogic-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-9.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-meson_encoder_dsi_probe() publishes the DSI bridge before storing the
-driver private data: drm_bridge_add() runs at
-drivers/gpu/drm/meson/meson_encoder_dsi.c:135 and the assignment
-"meson_encoder_dsi->priv = priv" follows at :137.  The bridge comes
-from devm_drm_bridge_alloc(), which zero-initializes the whole
-container, so ->priv is NULL until the assignment.
-
-drm_bridge_add() links the bridge into the global bridge_list and
-releases bridge_lock before it returns, so from that point a concurrent
-of_drm_find_and_get_bridge() can obtain the bridge and call its ops.
-meson_encoder_dsi_atomic_disable() loads ->priv and then writes
-priv->io_base + _REG(ENCL_VIDEO_EN) with no check in between; an
-atomic_disable() that runs while ->priv is still NULL reads
-NULL + 16 (offsetof(struct meson_drm, io_base)) and the calling task
-dies in the oops.
-
-A v7.3 KASAN kernel with the unmodified driver, with a test module
-looking the bridge up from another CPU and calling atomic_disable()
-inside the window held open by a kretprobe for 1000 ms:
-
- BUG: KASAN: null-ptr-deref in meson_encoder_dsi_atomic_disable+0x29/0x50 [meson_drm]
- Read of size 8 at addr 0000000000000010 by task repro/80
- CPU: 1 UID: 0 PID: 80 Comm: repro Tainted: G           O        7.3.0 #1 PREEMPT(lazy)
- Call Trace:
-  <TASK>
-  meson_encoder_dsi_atomic_disable+0x29/0x50 [meson_drm]
-  b85_kicker_thread+0xfa/0x130 [b85_kick]
-  kthread+0x1dc/0x220
-  ret_from_fork+0x3ca/0x530
-  ret_from_fork_asm+0x1a/0x30
-  </TASK>
- BUG: kernel NULL pointer dereference, address: 0000000000000010
- Oops: Oops: 0000 [#1] SMP KASAN NOPTI
-
-No in-tree caller reaches this bridge inside the window: the
-atomic_* callbacks only become reachable through drm_dev_register(),
-which runs later in the same probe.  The window itself is two
-statements of probe time; the report above was produced by an
-out-of-tree, root-loadable test module that looks the bridge up and
-calls atomic_disable() directly, with a kretprobe widening the window
-for testing.
-
-Assign ->priv before drm_bridge_add() so that the bridge is only
-published once its private pointer is set.
-
-Fixes: 42dcf15f901c ("drm/meson: add DSI encoder")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
----
-Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, with
-the meson modules built from the unmodified v7.3 sources and bound to
-stub platform devices (no Meson hardware in the guest): a test module
-looked the bridge up with of_drm_find_and_get_bridge() from another CPU
-and called .atomic_disable inside the window held open by a kretprobe
-for 1000 ms after drm_bridge_add(), producing the report above in 3/3
-runs.  With this patch applied, the same flow gave no report in 1/1
-run and the callback returned normally.  checkpatch --strict is clean.
-The probe order is the same on master b83b037f934e, where this patch
-applies.
-
-A reproducer is available privately on request.
-
- drivers/gpu/drm/meson/meson_encoder_dsi.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/gpu/drm/meson/meson_encoder_dsi.c b/drivers/gpu/drm/meson/meson_encoder_dsi.c
-index 912cd676bbe2..6c6c6194bf03 100644
---- a/drivers/gpu/drm/meson/meson_encoder_dsi.c
-+++ b/drivers/gpu/drm/meson/meson_encoder_dsi.c
-@@ -132,10 +132,10 @@ int meson_encoder_dsi_probe(struct meson_drm *priv)
- 	meson_encoder_dsi->bridge.of_node = priv->dev->of_node;
- 	meson_encoder_dsi->bridge.type = DRM_MODE_CONNECTOR_DSI;
- 
--	drm_bridge_add(&meson_encoder_dsi->bridge);
--
- 	meson_encoder_dsi->priv = priv;
- 
-+	drm_bridge_add(&meson_encoder_dsi->bridge);
-+
- 	/* Encoder */
- 	ret = drm_encoder_init(priv->drm, &meson_encoder_dsi->encoder,
- 			       &meson_encoder_dsi_funcs, DRM_MODE_ENCODER_DSI,
-
-
-_______________________________________________
-linux-amlogic mailing list
-linux-amlogic@lists.infradead.org
-http://lists.infradead.org/mailman/listinfo/linux-amlogic
+VGhhbmsgeW91IGZvciB5b3VyIGNvbnRyaWJ1dGlvbiEgU2FzaGlrbyBBSSByZXZpZXcgZm91bmQg
+MSBwb3RlbnRpYWwKaXNzdWUgdG8gY29uc2lkZXI6Ci0gW0xvd10gZHJtL21lc29uOiBpbmFwcHJv
+cHJpYXRlIENjOiBzdGFibGUgdGFnIGZvciB1bnJlYWNoYWJsZSBwcm9iZQogIHJhY2UKLS0KCmNv
+bW1pdCBmOWMwZGE2ZmNkMDJiMDhkMmQzY2E2ZWZkYzZiYzExYjE3ZjUzMjMyCkF1dGhvcjogWXVh
+bmZ1IFhpZSA8eXVhbmZ1eGllQHN0dS5wa3UuZWR1LmNuPgoKPiBkcm0vbWVzb246IGVuY29kZXJf
+ZHNpOiBhc3NpZ24gcHJpdiBiZWZvcmUgZHJtX2JyaWRnZV9hZGQoKQo+Cj4gbWVzb25fZW5jb2Rl
+cl9kc2lfcHJvYmUoKSBwdWJsaXNoZXMgdGhlIERTSSBicmlkZ2UgYmVmb3JlIHN0b3JpbmcgdGhl
+Cj4gZHJpdmVyIHByaXZhdGUgZGF0YTogZHJtX2JyaWRnZV9hZGQoKSBydW5zIGF0Cj4gZHJpdmVy
+cy9ncHUvZHJtL21lc29uL21lc29uX2VuY29kZXJfZHNpLmM6MTM1IGFuZCB0aGUgYXNzaWdubWVu
+dAo+ICJtZXNvbl9lbmNvZGVyX2RzaS0+cHJpdiA9IHByaXYiIGZvbGxvd3MgYXQgOjEzNy4gIFRo
+ZSBicmlkZ2UgY29tZXMKPiBmcm9tIGRldm1fZHJtX2JyaWRnZV9hbGxvYygpLCB3aGljaCB6ZXJv
+LWluaXRpYWxpemVzIHRoZSB3aG9sZQo+IGNvbnRhaW5lciwgc28gLT5wcml2IGlzIE5VTEwgdW50
+aWwgdGhlIGFzc2lnbm1lbnQuCj4KPiBkcm1fYnJpZGdlX2FkZCgpIGxpbmtzIHRoZSBicmlkZ2Ug
+aW50byB0aGUgZ2xvYmFsIGJyaWRnZV9saXN0IGFuZAo+IHJlbGVhc2VzIGJyaWRnZV9sb2NrIGJl
+Zm9yZSBpdCByZXR1cm5zLCBzbyBmcm9tIHRoYXQgcG9pbnQgYSBjb25jdXJyZW50Cj4gb2ZfZHJt
+X2ZpbmRfYW5kX2dldF9icmlkZ2UoKSBjYW4gb2J0YWluIHRoZSBicmlkZ2UgYW5kIGNhbGwgaXRz
+IG9wcy4KPiBtZXNvbl9lbmNvZGVyX2RzaV9hdG9taWNfZGlzYWJsZSgpIGxvYWRzIC0+cHJpdiBh
+bmQgdGhlbiB3cml0ZXMKPiBwcml2LT5pb19iYXNlICsgX1JFRyhFTkNMX1ZJREVPX0VOKSB3aXRo
+IG5vIGNoZWNrIGluIGJldHdlZW47IGFuCj4gYXRvbWljX2Rpc2FibGUoKSB0aGF0IHJ1bnMgd2hp
+bGUgLT5wcml2IGlzIHN0aWxsIE5VTEwgcmVhZHMKPiBOVUxMICsgMTYgKG9mZnNldG9mKHN0cnVj
+dCBtZXNvbl9kcm0sIGlvX2Jhc2UpKSBhbmQgdGhlIGNhbGxpbmcgdGFzawo+IGRpZXMgaW4gdGhl
+IG9vcHMuCj4KPiBBIHY3LjMgS0FTQU4ga2VybmVsIHdpdGggdGhlIHVubW9kaWZpZWQgZHJpdmVy
+LCB3aXRoIGEgdGVzdCBtb2R1bGUKPiBsb29raW5nIHRoZSBicmlkZ2UgdXAgZnJvbSBhbm90aGVy
+IENQVSBhbmQgY2FsbGluZyBhdG9taWNfZGlzYWJsZSgpCj4gaW5zaWRlIHRoZSB3aW5kb3cgaGVs
+ZCBvcGVuIGJ5IGEga3JldHByb2JlIGZvciAxMDAwIG1zOgo+Cj4gIEJVRzogS0FTQU46IG51bGwt
+cHRyLWRlcmVmIGluIG1lc29uX2VuY29kZXJfZHNpX2F0b21pY19kaXNhYmxlKzB4MjkvMHg1MCBb
+bWVzb25fZHJtXQo+ICBSZWFkIG9mIHNpemUgOCBhdCBhZGRyIDAwMDAwMDAwMDAwMDAwMTAgYnkg
+dGFzayByZXByby84MAo+ICBDUFU6IDEgVUlEOiAwIFBJRDogODAgQ29tbTogcmVwcm8gVGFpbnRl
+ZDogRyAgICAgICAgICAgTyAgICAgICAgNy4zLjAgIzEgUFJFRU1QVChsYXp5KQo+ICBDYWxsIFRy
+YWNlOgo+ICAgPFRBU0s+Cj4gICBtZXNvbl9lbmNvZGVyX2RzaV9hdG9taWNfZGlzYWJsZSsweDI5
+LzB4NTAgW21lc29uX2RybV0KPiAgIGI4NV9raWNrZXJfdGhyZWFkKzB4ZmEvMHgxMzAgW2I4NV9r
+aWNrXQo+ICAga3RocmVhZCsweDFkYy8weDIyMAo+ICAgcmV0X2Zyb21fZm9yaysweDNjYS8weDUz
+MAo+ICAgcmV0X2Zyb21fZm9ya19hc20rMHgxYS8weDMwCj4gICA8L1RBU0s+Cj4gIEJVRzoga2Vy
+bmVsIE5VTEwgcG9pbnRlciBkZXJlZmVyZW5jZSwgYWRkcmVzczogMDAwMDAwMDAwMDAwMDAxMAo+
+ICBPb3BzOiBPb3BzOiAwMDAwIFsjMV0gU01QIEtBU0FOIE5PUFRJCj4KPiBObyBpbi10cmVlIGNh
+bGxlciByZWFjaGVzIHRoaXMgYnJpZGdlIGluc2lkZSB0aGUgd2luZG93OiB0aGUKPiBhdG9taWNf
+KiBjYWxsYmFja3Mgb25seSBiZWNvbWUgcmVhY2hhYmxlIHRocm91Z2ggZHJtX2Rldl9yZWdpc3Rl
+cigpLAo+IHdoaWNoIHJ1bnMgbGF0ZXIgaW4gdGhlIHNhbWUgcHJvYmUuICBUaGUgd2luZG93IGl0
+c2VsZiBpcyB0d28KPiBzdGF0ZW1lbnRzIG9mIHByb2JlIHRpbWU7IHRoZSByZXBvcnQgYWJvdmUg
+d2FzIHByb2R1Y2VkIGJ5IGFuCj4gb3V0LW9mLXRyZWUsIHJvb3QtbG9hZGFibGUgdGVzdCBtb2R1
+bGUgdGhhdCBsb29rcyB0aGUgYnJpZGdlIHVwIGFuZAo+IGNhbGxzIGF0b21pY19kaXNhYmxlKCkg
+ZGlyZWN0bHksIHdpdGggYSBrcmV0cHJvYmUgd2lkZW5pbmcgdGhlIHdpbmRvdwo+IGZvciB0ZXN0
+aW5nLgo+Cj4gQXNzaWduIC0+cHJpdiBiZWZvcmUgZHJtX2JyaWRnZV9hZGQoKSBzbyB0aGF0IHRo
+ZSBicmlkZ2UgaXMgb25seQo+IHB1Ymxpc2hlZCBvbmNlIGl0cyBwcml2YXRlIHBvaW50ZXIgaXMg
+c2V0Lgo+Cj4gRml4ZXM6IDQyZGNmMTVmOTAxYyAoImRybS9tZXNvbjogYWRkIERTSSBlbmNvZGVy
+IikKPiBDYzogc3RhYmxlQHZnZXIua2VybmVsLm9yZwo+IFNpZ25lZC1vZmYtYnk6IFl1YW5mdSBY
+aWUgPHl1YW5mdXhpZUBzdHUucGt1LmVkdS5jbj4KCltTZXZlcml0eTogTG93XQpTaG91bGQgQ2M6
+IHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmcgYmUgZHJvcHBlZCBmcm9tIHRoaXMgY29tbWl0PwoKQXMg
+dGhlIGNvbW1pdCBtZXNzYWdlIG5vdGVzLCBubyBpbi10cmVlIGNhbGxlciByZWFjaGVzIHRoaXMg
+YnJpZGdlIGJlZm9yZQpkcm1fZGV2X3JlZ2lzdGVyKCkgcnVucyBsYXRlciBpbiBtZXNvbl9kcnZf
+YmluZF9tYXN0ZXIoKSwgYW5kIHJlcHJvZHVjaW5nIHRoZQp3aW5kb3cgcmVxdWlyZXMgYW4gb3V0
+LW9mLXRyZWUgbW9kdWxlLgoKRG9jdW1lbnRhdGlvbi9wcm9jZXNzL3N0YWJsZS1rZXJuZWwtcnVs
+ZXMucnN0IHJlc3RyaWN0cyBzdGFibGUgYmFja3BvcnRzIHRvCnJlYWwgYnVncyB0aGF0IGFmZmVj
+dCB1c2VycyBhbmQgZXhjbHVkZXMgdGhlb3JldGljYWwgcmFjZSBjb25kaXRpb25zIHdpdGhvdXQK
+YW4gZXhwbG9pdGF0aW9uIHBhdGguCgotLSAKU2FzaGlrbyBBSSByZXZpZXcgwrcgaHR0cHM6Ly9z
+YXNoaWtvLmRldi8jL3BhdGNoc2V0LzAwRTFFNENELURDREQtNDE5My1COUVCLTZFQjMyMzFGQTVG
+MUBzdHUucGt1LmVkdS5jbj9wYXJ0PTEKCl9fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
+X19fX19fX19fX19fX19fCmxpbnV4LWFtbG9naWMgbWFpbGluZyBsaXN0CmxpbnV4LWFtbG9naWNA
+bGlzdHMuaW5mcmFkZWFkLm9yZwpodHRwOi8vbGlzdHMuaW5mcmFkZWFkLm9yZy9tYWlsbWFuL2xp
+c3RpbmZvL2xpbnV4LWFtbG9naWMK
