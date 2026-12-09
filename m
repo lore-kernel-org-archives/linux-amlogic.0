@@ -2,58 +2,77 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09BCE606A32D
-	for <linux-amlogic@archiver.kernel.org>; Wed,  9 Dec 2026 07:24:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEE9B606A31D
+	for <linux-amlogic@archiver.kernel.org>; Wed,  9 Dec 2026 08:17:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ocjulz37;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cgFMT2ur
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=cBa9oHkv;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=NPJ50sMW;
+	dkim=fail reason="signature verification failed" header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=D8uHiMUe
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
-	List-Post:List-Archive:List-Unsubscribe:List-Id:Date:MIME-Version:References:
-	In-Reply-To:Cc:To:Subject:From:Message-ID:Content-ID:Content-Description:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
+	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=DRYOOkcTU7BwAA1+MJTebQC1by1eA5FzgrwBsXF9pOg=; b=ocjulz3775HAde+zcSf3vLhPRY
-	Y3a+rhpU6La3D5Rp++j4ElyiZibS8ZHByK9IT7oh34KTo+d60KTwtUo1gLBTNHf5RTuQqwhjrcqz/
-	KS1x/Lmvo67xqwUuT1wVuEZlAAH8V7PwMt0yPjkpEiDrTmPJMLjpdGHZMTFw6Ja41r9jgvIWE1fE5
-	zZT7DtGli/B8iJzxzmDGhnR9KKQ99GSdZNroqIMc5tpLpz6mGjbNB2w677xxc3iBzv92Hernb7RYz
-	yb9dT3diuV22zai1any/XY3E6m/wbQ8IYFqXDvk8OzSoc1vjksjG0idEtI7C2KxCc+uBXEwI3Nmxk
-	SQHSETYg==;
+	bh=6EUBKn0mgyZPz9gYdoK4ax4liZKLktgWTq+eWy07W7A=; b=cBa9oHkvdecUNRrUoZXLItFhih
+	mYk2sJDDQ5MpOft7eIjBo63hUeX8C1QwMGINGg0QK1PyE+SnBBrbQD/MxcvSuNQW1vWyjEHDm54Co
+	ps6Vgt+GqwRXA1uDCE1JhhErihss0h7lKpFc9H/MUrGhcPU9t3UkkHvfOXkRReYaHEbcsEVP2cGGJ
+	GJgHRltYIxqPhbSyD3XT55obYSwMItuDQlexAJrx5wLragzKgdsdeEEFqrHODAKTVxQBe8p6fk5lN
+	1NhOQv4I/Odc3jHGkmL7y42Ri2Bwvg7sf1dF5hs/6YAOqkj/VL4boT6xJxNeFpAWqJtvEIvIaBg1C
+	UCEePPuQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbC2f-0000000B49B-0Dks;
-	Wed, 09 Dec 2026 07:24:45 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xbCrc-0000000BCQb-2oSd;
+	Wed, 09 Dec 2026 08:17:24 +0000
+Received: from galois.linutronix.de ([193.142.43.55])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbC2S-0000000B48J-3hxe
-	for linux-amlogic@lists.infradead.org;
-	Wed, 09 Dec 2026 07:24:32 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 4599A4064C;
-	Wed,  9 Dec 2026 07:24:32 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CFB7F1F00936;
-	Wed,  9 Dec 2026 07:24:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796801072;
-	bh=4JN2uwdkNpkk4NSo4hFyKHEe3QLHuqAzeKazQkXQM4k=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=cgFMT2ur+7YxaINDu6vKWr5HvKDjAea/a6imVinPisVq5rHYcuGNboa9wvmihA+in
-	 onAbrHxwwnJ9ykG5NR5nwtOa/dIX5fJOGh1ri8PoVcM/1U5yzfjSjRI4xoE5yngmFN
-	 feSJB5oT3XsOqH0EE6SpGW5D71h57ODZpiZDKZaB7StS9VCCUU8sgrW1IyeNro0ez4
-	 1ZDzvJ/8GMngrxSY/i7ZdXJVDPspp86MwTTULdxATuDSAjlC+pYJk/zhXjRlmkwBCR
-	 RL7mXyZ52qJENmjmS9jDFW0Q97Rp5UGU0CLTd77Ja9j7lwIOdC0uYvPZ6AK2qLSwg2
-	 ADVMz79252I+w==
-Message-ID: <sashiko-outbox-258231@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v10] arm64: dts: amlogic: Add Amlogic S4 Audio
-To: "Jiebing Chen" <jiebing.chen@amlogic.com>
-Cc: linux-sound@vger.kernel.org, devicetree@vger.kernel.org, linux-amlogic@lists.infradead.org, linux-clk@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, neil.armstrong@linaro.org
-In-Reply-To: <20261209-audio_drvier-v10-1-c14909a24e18@amlogic.com>
-References: <20261209-audio_drvier-v10-1-c14909a24e18@amlogic.com>
+	id 1xbCqs-0000000BCKV-3PSu;
+	Wed, 09 Dec 2026 08:17:02 +0000
+Date: Wed, 9 Dec 2026 09:16:34 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1796804196;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=V7YE2t1zblT7sDrH/zG6njPG9BDL3v5583LyKe6KyA4=;
+	b=NPJ50sMWlcoe9gy6WUEGOoV3ZLsWzlCMINJmpLXCM11h9t3J7/OXz49eMr3pVrX0a0eP6X
+	9a7UrSP/v2Bpi2tlej9XlE0xD6CML4Mja27C1tXxv06JrlSCfZ+8K6R+8bM+d/hS8UiqQ6
+	u2FrGhX0R+2YbMpLOZTee6P9IZAeHyfRIt9QiN1T1cQuD0CtH0fOLYsVreUESAKht2WvWd
+	cJ9toj41/w/AvT1AkTXOaNDB0qZVhoybmmIj1mZ4uW2VZOYyyeRRNbVIYZgQx+HaFi/o3G
+	jubSezEYFyhRWt66WjWsnkB69xvK5WJTSbCSs8MVUYzqGJn0ZHJOA1GrCc6BIA==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1796804196;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=V7YE2t1zblT7sDrH/zG6njPG9BDL3v5583LyKe6KyA4=;
+	b=D8uHiMUe0Qbj4O8kWmkH0Cj0oLyZNrD1wLxDn5SJ5ZMrxny1W+tPtZ34ybM0jndrmWQr6D
+	zZgJkBXrPKcmxKAA==
+From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+To: ShanShanZhang <shanshanzhang711@gmail.com>
+Cc: Ulf Hansson <ulfh@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Kevin Hilman <khilman@baylibre.com>,
+	Jerome Brunet <jbrunet@baylibre.com>,
+	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+	Clark Williams <clrkwllms@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Xin Yin <yinxin_1989@aliyun.com>, linux-mmc@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-amlogic@lists.infradead.org, linux-rt-devel@lists.linux.dev
+Subject: Re: [PATCH] mmc: meson-mx-sdhc: use raw spinlock for the regmap
+Message-ID: <20261209081634.ZQ9pFasM@linutronix.de>
+References: <20261209034654.237594-1-shanshanzhang711@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 09 Dec 2026 07:24:31 +0000
+Content-Disposition: inline
+In-Reply-To: <20261209034654.237594-1-shanshanzhang711@gmail.com>
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261209_001700_823859_8C2B0160 
+X-CRM114-Status: UNSURE (   7.29  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -4.4 (----)
 X-BeenThere: linux-amlogic@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -63,114 +82,38 @@ List-Post: <mailto:linux-amlogic@lists.infradead.org>
 List-Help: <mailto:linux-amlogic-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-amlogic>,
  <mailto:linux-amlogic-request@lists.infradead.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "linux-amlogic" <linux-amlogic-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-9.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-VGhhbmsgeW91IGZvciB5b3VyIGNvbnRyaWJ1dGlvbiEgU2FzaGlrbyBBSSByZXZpZXcgZm91bmQg
-NCBwb3RlbnRpYWwKaXNzdWVzIHRvIGNvbnNpZGVyOgotIFtIaWdoXSBhcm02NDogZHRzOiBhbWxv
-Z2ljOiBkYW5nbGluZyBTUERJRklOIENhcHR1cmUgcm91dGVzIGZhaWwgQVEyMjIKICBzb3VuZCBw
-cm9iZQotIFtNZWRpdW1dIGFybTY0OiBkdHM6IGFtbG9naWM6IG1pc3NpbmcgdG9oZG1pdHggb3V0
-cHV0IGxpbmsgYnJlYWtzCiAgQVEyMjIgSERNSSBhdWRpbwotIFtNZWRpdW1dIGFybTY0OiBkdHM6
-IGFtbG9naWM6IG1pc3NpbmcgczQtdG9hY29kZWMgc3VwcG9ydCBhbmQgaW52YWxpZAogIGcxMmEg
-ZmFsbGJhY2sKLSBbTG93XSBhcm02NDogZHRzOiBhbWxvZ2ljOiBub24tZ2VuZXJpYyBhdWRpby1z
-cGRpZiBub2RlIG5hbWVzIGluIEFRMjIyCiAgZHRzCi0tCgpjb21taXQgYzgxOThhYzBmNzMyZjE4
-ZDkyZWY2MzRlMzZiNDEwM2RiYWM0OGM2MwpBdXRob3I6IEppZWJpbmcgQ2hlbiA8amllYmluZy5j
-aGVuQGFtbG9naWMuY29tPgoKYXJtNjQ6IGR0czogYW1sb2dpYzogQWRkIEFtbG9naWMgUzQgQXVk
-aW8KClRoaXMgY29tbWl0IGFkZHMgdGhlIEFtbG9naWMgUzQgYXVkaW8gc3Vic3lzdGVtIGRldmlj
-ZSBub2RlcyB0bwptZXNvbi1zNC5kdHNpIGFuZCBlbmFibGVzIHRoZW0gd2l0aCBhbiBBWEcgc291
-bmQgY2FyZCBvbiB0aGUgQVEyMjIgYm9hcmQuCgo+IGRpZmYgLS1naXQgYS9hcmNoL2FybTY0L2Jv
-b3QvZHRzL2FtbG9naWMvbWVzb24tczQtczgwNXgyLWFxMjIyLmR0cyBiL2FyY2gvYXJtNjQvYm9v
-dC9kdHMvYW1sb2dpYy9tZXNvbi1zNC1zODA1eDItYXEyMjIuZHRzCj4gaW5kZXggMGEzZjgxZWEw
-ZmIwYS4uMThiMDYxNGE3NzQ3NSAxMDA2NDQKPiAtLS0gYS9hcmNoL2FybTY0L2Jvb3QvZHRzL2Ft
-bG9naWMvbWVzb24tczQtczgwNXgyLWFxMjIyLmR0cwo+ICsrKyBiL2FyY2gvYXJtNjQvYm9vdC9k
-dHMvYW1sb2dpYy9tZXNvbi1zNC1zODA1eDItYXEyMjIuZHRzCgpbIC4uLiBdCgo+IEBAIC0xMjks
-NiArMTQwLDE5OCBAQCB2ZGRjcHU6IHJlZ3VsYXRvci12ZGRjcHUgewo+ICAJCQkJPDY5OTAwMCA5
-OD4sCj4gIAkJCQk8Njg5MDAwIDEwMD47Cj4gIAl9Owo+ICsKPiArCWRpb28yMTMzOiBhdWRpby1h
-bXBsaWZpZXItMCB7Cj4gKwkJY29tcGF0aWJsZSA9ICJzaW1wbGUtYXVkaW8tYW1wbGlmaWVyIjsK
-PiArCQllbmFibGUtZ3Bpb3MgPSA8JmdwaW8gR1BJT0hfOCBHUElPX0FDVElWRV9ISUdIPjsKPiAr
-CQlWQ0Mtc3VwcGx5ID0gPCZ2Y2M1dl9yZWc+Owo+ICsJCXNvdW5kLW5hbWUtcHJlZml4ID0gIkFu
-YWxvZ19QQSI7Cj4gKwl9Owo+ICsKPiArCXNwZGlmX2RpcjogYXVkaW8tc3BkaWYtaW4gewo+ICsJ
-CWNvbXBhdGlibGUgPSAibGludXgsc3BkaWYtZGlyIjsKPiArCQkjc291bmQtZGFpLWNlbGxzID0g
-PDA+Owo+ICsJCXNvdW5kLW5hbWUtcHJlZml4ID0gIkRJUiI7Cj4gKwl9Owo+ICsKPiArCXNwZGlm
-X2RpdDogYXVkaW8tc3BkaWYtb3V0IHsKPiArCQljb21wYXRpYmxlID0gImxpbnV4LHNwZGlmLWRp
-dCI7Cj4gKwkJI3NvdW5kLWRhaS1jZWxscyA9IDwwPjsKPiArCQlzb3VuZC1uYW1lLXByZWZpeCA9
-ICJESVQiOwo+ICsJfTsKCltTZXZlcml0eTogTG93XQpTaG91bGQgdGhlc2Ugbm9kZXMgdXNlIGdl
-bmVyaWMgYXVkaW8tY29kZWMgbmFtZXMgKHN1Y2ggYXMgYXVkaW8tY29kZWMtMCkKaW5zdGVhZCBv
-ZiBhdWRpby1zcGRpZi1pbiBhbmQgYXVkaW8tc3BkaWYtb3V0PyAgRGV2aWNldHJlZSBjb252ZW50
-aW9ucyBhbmQKdGhlIG90aGVyIEFtbG9naWMgRFRTIGZpbGVzIHVzZSBnZW5lcmljIGF1ZGlvLWNv
-ZGVjIG5hbWVzIGZvcgpsaW51eCxzcGRpZi1kaXIgYW5kIGxpbnV4LHNwZGlmLWRpdCBub2Rlcy4K
-ClsgLi4uIF0KCj4gKwkJCQkiVE9ERFJfQSBJTiAzIiwgIlNQRElGSU4gQ2FwdHVyZSIsCj4gKwkJ
-CQkiVE9ERFJfQiBJTiAzIiwgIlNQRElGSU4gQ2FwdHVyZSIsCj4gKwkJCQkiVE9ERFJfQyBJTiAz
-IiwgIlNQRElGSU4gQ2FwdHVyZSIsCgpbU2V2ZXJpdHk6IEhpZ2hdCkFzIHJlcG9ydGVkIGJ5IEpl
-cm9tZSBCcnVuZXQgb24gdjggWzFdLCAmc3BkaWZpbiBsYWNrZWQgcGluY3RybCBiZWNhdXNlCkFR
-MjIyIGhhcyBubyBTUERJRiBJTiBwb3J0OyBhZnRlciByZW1vdmluZyBkYWktbGluay0xMSwgZG8g
-dGhlc2UgcmVtYWluaW5nClNQRElGSU4gQ2FwdHVyZSByb3V0ZXMgY2F1c2UgdGhlIGFxMjIyIHNv
-dW5kIGNhcmQgcHJvYmUgdG8gZmFpbD8KCkJlY2F1c2UgJnNwZGlmaW4gaXMgbm8gbG9uZ2VyIHJl
-ZmVyZW5jZWQgYnkgYW55IGRhaS1saW5rIG9yIGF1ZGlvLWF1eC1kZXZzCmVudHJ5LCBpdHMgY29t
-cG9uZW50IGlzIG5ldmVyIGJvdW5kIHRvIHRoZSBjYXJkIGFuZCBubyBTUERJRklOIENhcHR1cmUK
-d2lkZ2V0IGV4aXN0cy4gIER1cmluZyBzbmRfc29jX2JpbmRfY2FyZCgpLCBzbmRfc29jX2RhcG1f
-YWRkX3JvdXRlcygpCnJldHVybnMgLUVOT0RFViBmb3IgdGhlIG1pc3Npbmcgc291cmNlIHdpZGdl
-dCBhbmQgYWJvcnRzIGNhcmQKcmVnaXN0cmF0aW9uLCBicmVha2luZyBhbGwgYXVkaW8gb3V0cHV0
-IG9uIEFRMjIyLgoKVGhlIGxlZnRvdmVyIHNwZGlmX2RpciBub2RlIGFuZCAmc3BkaWZpbiB7IHN0
-YXR1cyA9ICJva2F5IjsgfSBibG9jayAoc3RpbGwKd2l0aG91dCBwaW5jdHJsKSBhbHNvIHJlbWFp
-biBlbmFibGVkIHdpdGhvdXQgYSBjb25zdW1lciwgYW5kIGRhaS1saW5rLTEyCmxlYXZlcyBhIG51
-bWJlcmluZyBnYXAgYWZ0ZXIgZGFpLWxpbmstMTAuCgpbIC4uLiBdCgo+ICsJCS8qIDhjaCBIRE1J
-IGludGVyZmFjZSAqLwo+ICsJCWRhaS1saW5rLTggewo+ICsJCQlzb3VuZC1kYWkgPSA8JnRkbWlm
-X2M+Owo+ICsJCQlkYWktZm9ybWF0ID0gImkycyI7Cj4gKwkJCWRhaS10ZG0tc2xvdC10eC1tYXNr
-LTAgPSA8MSAxPjsKPiArCQkJZGFpLXRkbS1zbG90LXR4LW1hc2stMSA9IDwxIDE+Owo+ICsJCQlk
-YWktdGRtLXNsb3QtdHgtbWFzay0yID0gPDEgMT47Cj4gKwkJCWRhaS10ZG0tc2xvdC10eC1tYXNr
-LTMgPSA8MSAxPjsKPiArCQkJbWNsay1mcyA9IDwyNTY+Owo+ICsJCQljb2RlYy0wIHsKPiArCQkJ
-CXNvdW5kLWRhaSA9IDwmdG9oZG1pdHggVE9IRE1JVFhfSTJTX0lOX0M+Owo+ICsJCQl9Owo+ICsJ
-CX07Cj4gKwo+ICsJCS8qIHNwZGlmIGhkbWkgYW5kIGNvYXggb3V0cHV0ICovCj4gKwkJZGFpLWxp
-bmstOSB7Cj4gKwkJCXNvdW5kLWRhaSA9IDwmc3BkaWZvdXRfYT47Cj4gKwo+ICsJCQljb2RlYy0w
-IHsKPiArCQkJCXNvdW5kLWRhaSA9IDwmc3BkaWZfZGl0PjsKPiArCQkJfTsKPiArCj4gKwkJCWNv
-ZGVjLTEgewo+ICsJCQkJc291bmQtZGFpID0gPCZ0b2hkbWl0eCBUT0hETUlUWF9TUERJRl9JTl9B
-PjsKPiArCQkJfTsKPiArCQl9Owo+ICsKPiArCQkvKiBzcGRpZiBoZG1pIGludGVyZmFjZSAqLwo+
-ICsJCWRhaS1saW5rLTEwIHsKPiArCQkJc291bmQtZGFpID0gPCZzcGRpZm91dF9iPjsKPiArCj4g
-KwkJCWNvZGVjIHsKPiArCQkJCXNvdW5kLWRhaSA9IDwmdG9oZG1pdHggVE9IRE1JVFhfU1BESUZf
-SU5fQj47Cj4gKwkJCX07Cj4gKwkJfTsKCltTZXZlcml0eTogTWVkaXVtXQpDYW4gSERNSSBhdWRp
-byBvdXRwdXQgd29yayB3aXRob3V0IGEgZG93bnN0cmVhbSBEQUkgbGluayBvbgpUT0hETUlUWF9J
-MlNfT1VUIG9yIFRPSERNSVRYX1NQRElGX09VVD8KCm1lc29uLXM0LmR0c2kgZGVmaW5lcyBubyBo
-ZG1pX3R4IG5vZGUgYW5kIHRoZSBzb3VuZCBjYXJkIG9ubHkgY29ubmVjdHMKaW5wdXRzIGludG8g
-JnRvaGRtaXR4LiAgSW4gZzEyYS10b2hkbWl0eCwgdGhvc2UgaW5wdXRzIHRlcm1pbmF0ZSBpbiB0
-aGUKSTJTIE9VVCBDYXB0dXJlIGFuZCBTUERJRiBPVVQgQ2FwdHVyZSBEQUkgd2lkZ2V0cy4KClRo
-b3NlIHdpZGdldHMgb25seSBiZWNvbWUgYWN0aXZlIERBUE0gc2luayBlbmRwb2ludHMgd2hlbgpz
-b2NfZGFwbV9kYWlfc3RyZWFtX2V2ZW50KCkgc3RhcnRzIGEgc3RyZWFtIG9uIHRoZSBvdXRwdXQg
-REFJLiAgV2l0aG91dCBhbgpvdXRwdXQgbGluaywgREFQTSBuZXZlciBwb3dlcnMgdXAgdGhlIEky
-UyBPVVQgRU4gb3IgU1BESUYgT1VUIEVOIHN3aXRjaGVzLApsZWF2aW5nIEhETUkgcGxheWJhY2sg
-bm9uLWZ1bmN0aW9uYWwuCgo+IGRpZmYgLS1naXQgYS9hcmNoL2FybTY0L2Jvb3QvZHRzL2FtbG9n
-aWMvbWVzb24tczQuZHRzaSBiL2FyY2gvYXJtNjQvYm9vdC9kdHMvYW1sb2dpYy9tZXNvbi1zNC5k
-dHNpCj4gaW5kZXggZGZjMGEzMGE2ZTYxYi4uNTQ3MDg5M2ExODIwNiAxMDA2NDQKPiAtLS0gYS9h
-cmNoL2FybTY0L2Jvb3QvZHRzL2FtbG9naWMvbWVzb24tczQuZHRzaQo+ICsrKyBiL2FyY2gvYXJt
-NjQvYm9vdC9kdHMvYW1sb2dpYy9tZXNvbi1zNC5kdHNpCgpbIC4uLiBdCgo+ICsJdG9hY29kZWM6
-IGF1ZGlvLWNvbnRyb2xsZXJAMzMwNzQwIHsKPiArCQljb21wYXRpYmxlID0gImFtbG9naWMsczQt
-dG9hY29kZWMiLAo+ICsJCQkJICJhbWxvZ2ljLGcxMmEtdG9hY29kZWMiOwo+ICsJCXJlZyA9IDww
-eDAgMHgzMzA3NDAgMHgwIDB4ND47Cj4gKwkJc291bmQtbmFtZS1wcmVmaXggPSAiVE9BQ09ERUMi
-Owo+ICsJCSNzb3VuZC1kYWktY2VsbHMgPSA8MT47Cj4gKwkJcmVzZXRzID0gPCZjbGtjX2F1ZGlv
-IEFVRF9SRVNFVF9UT0FDT0RFQz47Cj4gKwkJc3RhdHVzID0gImRpc2FibGVkIjsKPiArCX07Cgpb
-U2V2ZXJpdHk6IE1lZGl1bV0KSXMgYW1sb2dpYyxnMTJhLXRvYWNvZGVjIGEgdmFsaWQgZmFsbGJh
-Y2sgY29tcGF0aWJsZSBmb3IgUzQgdG9hY29kZWM/CgpTNCB0b2Fjb2RlYyB1c2VzIGRpZmZlcmVu
-dCBUT0FDT0RFQ19DVFJMMCBtdXggYml0IHBvc2l0aW9ucyBhbmQgc2VwYXJhdGUKQkNMSy9NQ0xL
-IGVuYWJsZSBiaXRzLCBzbyBpdCBpcyBub3QgcmVnaXN0ZXIgY29tcGF0aWJsZSB3aXRoIEcxMkEu
-CkJlY2F1c2UgYW1sb2dpYyxzNC10b2Fjb2RlYyBpcyBhYnNlbnQgZnJvbSBnMTJhLXRvYWNvZGVj
-LmMgYW5kCmFtbG9naWMsZzEyYS10b2Fjb2RlYy55YW1sIChmYWlsaW5nIGR0YnNfY2hlY2spLCBp
-dCBtYXRjaGVzIHRoZSBmYWxsYmFjay4KClRoYXQgYmluZHMgZzEyYV90b2Fjb2RlY19tYXRjaF9k
-YXRhLCB3cml0ZXMgRzEyQSBiaXRmaWVsZHMgaW50bwpUT0FDT0RFQ19DVFJMMCwgYW5kIGxlYXZl
-cyB0aGUgUzQgQkNMSy9NQ0xLIGdhdGVzIGRpc2FibGVkLCBicmVha2luZwphbmFsb2cgb3V0cHV0
-IGluc3RlYWQgb2YgcmVmdXNpbmcgdG8gbWF0Y2guICBEcm9wcGluZyB0aGUKYW1sb2dpYyxnMTJh
-LXRvYWNvZGVjIGZhbGxiYWNrIGF2b2lkcyB0aGlzIHNpbGVudCBtaXNiaW5kaW5nLgoKWzFdIGh0
-dHBzOi8vbG9yZS5rZXJuZWwub3JnL3IvMTc5NTM2MTExNTgxLjI3Mjg0NzUuOTkxOTQ2MDUzMzQy
-Nzc4MTg0MS5iNC1yZXZpZXdAYjQKCi0tIApTYXNoaWtvIEFJIHJldmlldyDCtyBodHRwczovL3Nh
-c2hpa28uZGV2LyMvcGF0Y2hzZXQvMjAyNjEyMDktYXVkaW9fZHJ2aWVyLXYxMC0xLWMxNDkwOWEy
-NGUxOEBhbWxvZ2ljLmNvbT9wYXJ0PTEKCl9fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
-X19fX19fX19fX19fX19fCmxpbnV4LWFtbG9naWMgbWFpbGluZyBsaXN0CmxpbnV4LWFtbG9naWNA
-bGlzdHMuaW5mcmFkZWFkLm9yZwpodHRwOi8vbGlzdHMuaW5mcmFkZWFkLm9yZy9tYWlsbWFuL2xp
-c3RpbmZvL2xpbnV4LWFtbG9naWMK
+On 2026-12-09 11:46:54 [+0800], ShanShanZhang wrote:
+> meson_mx_sdhc_irq() is registered as the primary handler with
+> IRQF_ONESHOT. Handlers of such irqactions are not force-threaded on
+> PREEMPT_RT, so it runs in hardirq context.
+> 
+> The handler reads ICTL and ISTA through an MMIO regmap. MMIO regmaps
+> use a spinlock_t by default, which can sleep under PREEMPT_RT.
+> 
+> Set use_raw_spinlock so these atomic-context reads use a raw spinlock.
+> There is no functional change without PREEMPT_RT.
+> 
+> Fixes: e4bf1b0970ef ("mmc: host: meson-mx-sdhc: new driver for the Amlogic Meson SDHC host")
+> Signed-off-by: ShanShanZhang <shanshanzhang711@gmail.com>
+This looks correct.
+Reviewed-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+
+However, this has been like this since day 1. I don't understand why
+this is split into two handlers. Couldn't this be just one?
+
+Sebastian
+
+_______________________________________________
+linux-amlogic mailing list
+linux-amlogic@lists.infradead.org
+http://lists.infradead.org/mailman/listinfo/linux-amlogic
