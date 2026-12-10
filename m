@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 369CE606A6A5
-	for <linux-amlogic@archiver.kernel.org>; Thu, 10 Dec 2026 12:49:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1069E606A327
+	for <linux-amlogic@archiver.kernel.org>; Thu, 10 Dec 2026 13:47:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=vcq0ijMy;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=SltfolPz
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=NFRftnXb;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g+DvEZwL
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,58 +14,71 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
 	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=v87vVJgL3g4FdLMbHjUOqcQopqoqH30lPCDYvHKLdX0=; b=vcq0ijMyTuwkfoc7mguNnX2sfs
-	zuWvdeARUSouySxlvtm/0S1BhL8s1FUPBNLRycIRSf2ICkxd/Qk0Q6h+JftM1/5irJ0nCf8GDQsw6
-	74l2JNcGjybFkJhmNHKGWduIzqGTQD7wWBO/wbtkQwt2Azd64b7F8/47I1/HYp7drHLYIygrpVCib
-	9oc7/JGgNHu14KsM2yIPqnAA5df824bHJX8Vky40q4urZBBHfXbdDd2qf2MeSOvVQAi3n0T8zEHuh
-	LIp4j+Pb6ET4g3twfU18Ip5mKyI1etR77N1DqZUbqmnpPkUY5B2QBsbRQRsVQuw4OUfl0sRQi9j4k
-	7L/zfYPw==;
+	bh=VEf+IMSlxXFMiAZihWOqFlw/iXsJ/ufWyB4OlZFf6lk=; b=NFRftnXbAge0snRR4fORsL1La2
+	ECKr2p3VlbMao21fudhiRC94RvY9EB4Tz4fM6+DixmnUttDUKY4hZzSQJ9ykijMvCEAZUkMJ4izTR
+	IKeoxsb5Jb/VJKd/cc7uxPDcP2EbbpyYJqAoOESibCcvads2vlEILUjP6sNYT2f17Umz+5C0i0WuD
+	NjGL3wsHCgjclfK12FgW+izB8ScmXTKYnY0ztm8yDicu2aQI3qTV6eR6n6HnDxLMtoPEbHFwv/zcr
+	VF0avpCZ6f/pnPVbYA0L4dXQWN8dnenBL7VKOz3o8l9RmuWASWT8nWS3JK+o/QMoEFUJy+pcJd0e/
+	UxGZP0aQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbdav-0000000F62r-3wBu;
-	Thu, 10 Dec 2026 12:49:57 +0000
-Received: from mail-m49197.qiye.163.com ([45.254.49.197])
+	id 1xbeUX-0000000FHsD-2eZy;
+	Thu, 10 Dec 2026 13:47:25 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbdas-0000000F61D-2il5;
-	Thu, 10 Dec 2026 12:49:57 +0000
-Received: from AAStation.lan (unknown [58.206.232.49])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 7076b9fd3;
-	Thu, 10 Dec 2026 20:49:49 +0800 (GMT+08:00)
-From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-To: Neil Armstrong <neil.armstrong@linaro.org>
-Cc: dri-devel@lists.freedesktop.org,
-	linux-amlogic@lists.infradead.org,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	Kevin Hilman <khilman@baylibre.com>,
+	id 1xbeUW-0000000FHrv-2RRP;
+	Thu, 10 Dec 2026 13:47:24 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 55A5E41336;
+	Thu, 10 Dec 2026 13:47:24 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CDA491F0092B;
+	Thu, 10 Dec 2026 13:47:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796910444;
+	bh=86Zq1t0nZc6d+SvM6bZ1y6VpjVrKQffNVxyy8mcTcgs=;
+	h=From:To:Cc:Subject:Date;
+	b=g+DvEZwLN2YYGJ/Y3Gj5sIbaRlqyk3r7inNaKM3bZVKEf9SGdH3z8qq1ib64EOTrQ
+	 KsAUiouzRZu7APY99f1KiPRQHy68nIxRvn9r/SrwEEuHxfzIQ6eGlbuJuD24ERlLiw
+	 B4BO44mkG1xT0HdL90D4fQhHqF8XGjob2qmy5qKebRyzsCeYAwjJc9ZulXHw8pEvvE
+	 O6pVYRGQE2c4CcNsWPepNj1vxzBTdn8P1O/U1uaOAjNj4dXyxAZ6S/DGm9mwpCZMe5
+	 n+u3KO68/GgcQ5pli3SqsWl2Q+UtxufFasqeOEwop3NNirchkfD5XlLeT+jmIeroOm
+	 sKo9Pt27GJ40Q==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	Anatolij Gustschin <agust@denx.de>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	Carlo Caione <carlo@endlessm.com>,
+	Chunyan Zhang <zhang.lyra@gmail.com>,
+	Dan Carpenter <error27@gmail.com>,
+	Dmitry Baryshkov <lumag@kernel.org>,
+	Etienne Carriere <etienne.carriere@linaro.org>,
+	Freeman Liu <freeman.liu@spreadtrum.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Jerome Brunet <jbrunet@baylibre.com>,
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
-	Sam Ravnborg <sam@ravnborg.org>,
+	Joy Chakraborty <joychakr@google.com>,
+	Kevin Hilman <khilman@baylibre.com>,
+	linux-amlogic@lists.infradead.org,
 	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] drm/meson: encoder_hdmi: assign priv before drm_bridge_add()
-Date: Thu, 10 Dec 2026 20:49:45 +0800
-Message-ID: <20261210124946.975394-1-yuanfuxie@stu.pku.edu.cn>
-X-Mailer: git-send-email 2.43.0
+	linux-stm32@st-md-mailman.stormreply.com,
+	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Miquel Raynal <miquel.raynal@bootlin.com>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Orson Zhai <orsonzhai@gmail.com>,
+	Patrick Delaunay <patrick.delaunay@foss.st.com>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Srinivas Kandagatla <srini@kernel.org>
+Subject: [PATCH v2 0/9] nvmem: Fix Critical and High issues reported by Sashiko
+Date: Thu, 10 Dec 2026 13:46:20 +0000
+Message-ID: <20261210134717.2443039-1-lee@kernel.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-HM-Tid: 0aa26000b81d03a1kunmfdb77be9937b0
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUtXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZTx1PVhlNTh5LHkxNGRgfQlYeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWUtVS1VLVUtZBg
-	++
-DKIM-Signature: a=rsa-sha256;
-	b=SltfolPzQS6imWS6y75HN2ScNV36UueLcTlxqWs+6dkxD933eDqq+Yrn7RRT8rZ8j/G+zETKP/hOW3aqXQ1uzdn4QxeOzFARwhTmVMP9USVQu/YyUsrxU2+3p5W2uPNcvDDYXVxs1lg5IaywFIND1qI+I3yzxJBgRj1Z+ixWtv4=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=ofTXRZrUk25C9gi36q9TUChX4V0sID2sKUEZRSRX+r4=;
-	h=date:mime-version:subject:message-id:from;
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_044955_702004_8873D0B2 
-X-CRM114-Status: GOOD (  12.21  )
-X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-amlogic@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -78,97 +91,87 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-amlogic>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-amlogic" <linux-amlogic-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-meson_encoder_hdmi_probe() publishes the HDMI bridge before storing the
-driver private data: drm_bridge_add() runs at
-drivers/gpu/drm/meson/meson_encoder_hdmi.c:407 and the assignment
-"meson_encoder_hdmi->priv = priv" follows at :409 on master
-b83b037f934e.  The bridge comes from devm_drm_bridge_alloc(), which
-zero-initializes the whole container, so ->priv is NULL until the
-assignment.
+These issues were reported by Sashiko.
 
-drm_bridge_add() links the bridge into the global bridge_list and
-releases bridge_lock before it returns, so from that point a concurrent
-of_drm_find_and_get_bridge() can obtain the bridge and call its ops.
-meson_encoder_hdmi_atomic_disable() loads ->priv and then reads
-priv->io_base + _REG(VPU_HDMI_SETTING) with no check in between; an
-atomic_disable() that runs while ->priv is still NULL reads
-NULL + 16 (offsetof(struct meson_drm, io_base)) and the calling task
-dies in the oops.
+This series addresses nine Critical and High severity reports across
+nvmem core and provider drivers, rebased onto linux-next (which carries
+the clean char-misc-next nvmem tree).  The fixes cover Amlogic Meson
+SMC size and short-transfer validation, nvmem sysfs attr read
+underflow, Spreadtrum partial-write OOB reads, multi-byte bit offset
+and word-aligned cell writes in nvmem core, 93xx46 alignment, locking,
+and DMA-safe command buffers, and STM32 OP-TEE session teardown.
 
-A v7.3 KASAN kernel with the unmodified driver, with a test module
-looking the bridge up from another CPU and calling atomic_disable()
-inside the window held open by a kretprobe for 1000 ms:
+v1 => v2:
+ - Drop v1 patch 05/10 (wp_gpio release) which is already covered
+   upstream, as pointed out by Bartosz Golaszewski
+ - Collect Reviewed-by tags from Bartosz Golaszewski (patch 2), Baolin
+   Wang (patch 3), and Patrick Delaunay (patch 9)
+ - Rework patch 4 (nvmem core) to validate cell geometry and perform
+   word-aligned cell->raw_len read-modify-write in both
+   nvmem_cell_prepare_write_buffer() and __nvmem_cell_entry_write()
+ - Tighten patch 8 (meson-efuse) to reject any return count different
+   from the requested byte length and update the commit message
+ - Rebase onto linux-next
 
- BUG: KASAN: null-ptr-deref in meson_encoder_hdmi_atomic_disable+0x29/0x60 [meson_drm]
- Read of size 8 at addr 0000000000000010 by task repro/81
- CPU: 1 UID: 0 PID: 81 Comm: repro Tainted: G           O        7.3.0 #1 PREEMPT(lazy)
- Call Trace:
-  <TASK>
-  meson_encoder_hdmi_atomic_disable+0x29/0x60 [meson_drm]
-  b83_kicker_thread+0x101/0x130 [b83_kick]
-  kthread+0x1dc/0x220
-  ret_from_fork+0x3ca/0x530
-  ret_from_fork_asm+0x1a/0x30
-  </TASK>
- BUG: kernel NULL pointer dereference, address: 0000000000000010
- Oops: Oops: 0000 [#1] SMP KASAN NOPTI
+Cc: Alexandre Torgue <alexandre.torgue@foss.st.com>
+Cc: Anatolij Gustschin <agust@denx.de>
+Cc: Andrew Morton <akpm@linux-foundation.org>
+Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
+Cc: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Cc: Carlo Caione <carlo@endlessm.com>
+Cc: Chunyan Zhang <zhang.lyra@gmail.com>
+Cc: Dan Carpenter <error27@gmail.com>
+Cc: Dmitry Baryshkov <lumag@kernel.org>
+Cc: Etienne Carriere <etienne.carriere@linaro.org>
+Cc: Freeman Liu <freeman.liu@spreadtrum.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Jerome Brunet <jbrunet@baylibre.com>
+Cc: Joy Chakraborty <joychakr@google.com>
+Cc: Kevin Hilman <khilman@baylibre.com>
+Cc: linux-amlogic@lists.infradead.org
+Cc: linux-arm-kernel@lists.infradead.org
+Cc: linux-stm32@st-md-mailman.stormreply.com
+Cc: Martin Blumenstingl <martin.blumenstingl@googlemail.com>
+Cc: Maxime Coquelin <mcoquelin.stm32@gmail.com>
+Cc: Maxime Ripard <mripard@kernel.org>
+Cc: Miquel Raynal <miquel.raynal@bootlin.com>
+Cc: Neil Armstrong <neil.armstrong@linaro.org>
+Cc: Orson Zhai <orsonzhai@gmail.com>
+Cc: Patrick Delaunay <patrick.delaunay@foss.st.com>
+Cc: Randy Dunlap <rdunlap@infradead.org>
+Cc: Srinivas Kandagatla <srini@kernel.org>
 
-No in-tree caller looks this bridge up and reaches its callbacks inside
-the window; in-tree, the atomic_* callbacks only become reachable after
-drm_dev_register(), which runs later in the same probe.  The window
-itself is one statement of probe time; the report above was produced by
-an out-of-tree, root-loadable test module that looks the bridge up and
-calls atomic_disable() directly, with a kretprobe widening the window
-for testing.
+Lee Jones (9):
+  nvmem: meson-efuse: Reject negative or zero SMC size in
+    meson_efuse_probe()
+  nvmem: core: Prevent integer underflow in nvmem_cell_attr_read()
+  nvmem: sprd: Avoid out-of-bounds read on partial writes in
+    sprd_efuse_raw_prog()
+  nvmem: core: Handle multi-byte bit offsets in
+    nvmem_cell_prepare_write_buffer()
+  nvmem: eeprom_93xx46: Reject unaligned writes on 16-bit devices
+  nvmem: eeprom_93xx46: Hold device lock across erase/write enable
+    sequences
+  nvmem: eeprom_93xx46: Use DMA-safe command buffer for SPI transfers
+  nvmem: meson-efuse: Detect short reads and writes from Secure Monitor
+  nvmem: stm32: Avoid OP-TEE session leak on unaligned writes
 
-Assign ->priv before drm_bridge_add() so that the bridge is only
-published once its private pointer is set.
+ drivers/nvmem/core.c                | 72 ++++++++++++++++--------
+ drivers/nvmem/eeprom_93xx46.c       | 85 +++++++++++++++--------------
+ drivers/nvmem/meson-efuse.c         | 17 ++++--
+ drivers/nvmem/sprd-efuse.c          | 13 ++++-
+ drivers/nvmem/stm32-bsec-optee-ta.c |  8 +--
+ 5 files changed, 120 insertions(+), 75 deletions(-)
 
-Fixes: e67f6037ae1b ("drm/meson: split out encoder from meson_dw_hdmi")
-Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
----
- drivers/gpu/drm/meson/meson_encoder_hdmi.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, with the
-meson modules built from the unmodified v7.3 sources and bound to stub
-platform devices (no Meson hardware in the guest): a test module looked
-the bridge up with of_drm_find_and_get_bridge() from another CPU and
-called .atomic_disable inside the window held open by a kretprobe for
-1000 ms after drm_bridge_add(), producing the report above in 3/3
-runs.  With this patch applied, the same flow gave no report in 1/1
-run and the callback returned normally.  The probe order is the same
-on master b83b037f934e, where this patch applies; checkpatch --strict
-is clean once the submitter's Signed-off-by line is added.
-
-A reproducer is available privately on request.
-
-diff --git a/drivers/gpu/drm/meson/meson_encoder_hdmi.c b/drivers/gpu/drm/meson/meson_encoder_hdmi.c
-index 0f9cfc7235db..27730dfb5668 100644
---- a/drivers/gpu/drm/meson/meson_encoder_hdmi.c
-+++ b/drivers/gpu/drm/meson/meson_encoder_hdmi.c
-@@ -404,10 +404,10 @@ int meson_encoder_hdmi_probe(struct meson_drm *priv)
- 	meson_encoder_hdmi->bridge.type = DRM_MODE_CONNECTOR_HDMIA;
- 	meson_encoder_hdmi->bridge.interlace_allowed = true;
- 
--	drm_bridge_add(&meson_encoder_hdmi->bridge);
--
- 	meson_encoder_hdmi->priv = priv;
- 
-+	drm_bridge_add(&meson_encoder_hdmi->bridge);
-+
- 	/* Encoder */
- 	ret = drm_encoder_init(priv->drm, &meson_encoder_hdmi->encoder,
- 			       &meson_encoder_hdmi_funcs,
 -- 
-2.43.0
+2.56.1.987.g2ec0ab4260-goog
 
 
 _______________________________________________
