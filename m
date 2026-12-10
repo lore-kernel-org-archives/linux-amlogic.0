@@ -2,65 +2,98 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F889606A698
-	for <linux-amlogic@archiver.kernel.org>; Thu, 10 Dec 2026 20:08:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA742606A31A
+	for <linux-amlogic@archiver.kernel.org>; Thu, 10 Dec 2026 21:32:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0lWlS92m;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GL5i48Ej
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=wfgfKwyP;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=F/i+kT2E
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
+	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=YEP5JQxK88pCWmynJjsEScmJuS6Q0GrPCe4NQACf7AE=; b=0lWlS92moQGBYNf3xvQapeNPg5
-	Emlz/8V5nRkZlxdAngWaRXCXxJu9/pW9RPrmo03nmKBa+Uut/uhD/JwEUd8i6R78OaRjA91Ji06aE
-	YshYd9z9mfkhXE2tUEHG7otjDilUK8xyu+w1N9iRFkQqV0vCclaebXAhUB4zqAhFhkkFOfVxhT9Ld
-	PiSZqDF+nQ4yRcvWu63O1j7Ry641xH2W3YoHP6rFhF/aEAvklyPQht0Q+9omuhMZaRMSW5WW2m1CQ
-	vvphbDVKiUzGR+P+RVnEWANfHrX1tEsbMIOlYCjrKC55h/SOxMH+f3R8V1+eX2Wy9mkBbOL2IRzIY
-	JGJFvwsQ==;
+	bh=Va10G2OKEb2vKJolVlcUT5LAmz1PcVDduTS4s/1kxEY=; b=wfgfKwyPXZ45f0WSwlqu7OCR+e
+	VDDv0dIXnRKZjYvnD6YqJP6ca3ajjLI+JSoTxzAxv+ylUE6X0W8x7q0vclYEkksD+g59yi7QHnTJd
+	PHQFARYF7PCCQ0HHBychVa8AQvglVfgXRhxalBErCrhJqlgj0OIypKUvpQCEVEpgacaeaI+qLIpwn
+	AO77LWRY3LluhbF51IYImKfFXguaX5MnInAZhpF78/H0BkjHqFcNdTkXKsz1JFUg2u0W+I4EwCeT+
+	azNYzIwqoE5rZJl3bnQ/aX21ZeDufbS8VL4SHSI7SbAYVlnxGUE1TGLFirzVBTUZrNMb38w26ROU4
+	3iofJt8w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbkRA-0000000GTz6-3akS;
-	Thu, 10 Dec 2026 20:08:20 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xblkC-0000000GhRx-1Qqd;
+	Thu, 10 Dec 2026 21:32:04 +0000
+Received: from mail-wm1-x336.google.com ([2a00:1450:4864:20::336])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbkRA-0000000GTz0-0lGm
+	id 1xbljy-0000000GhMK-1YAR
 	for linux-amlogic@lists.infradead.org;
-	Thu, 10 Dec 2026 20:08:20 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 9DFCF61D7E;
-	Thu, 10 Dec 2026 20:08:19 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EEE0B1F0092B;
-	Thu, 10 Dec 2026 20:08:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796933299;
-	bh=JtgPtEUP4X3/m3yixFLbLqkYpKU6ZYvg1Xx25FpMWHc=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=GL5i48Ej49Pwqx2idn5JrEgiKfs6wzueS0xkLuYhQVyhahT3BBgokkJezyfkcP9yq
-	 ux5XZgo4sp9ukR+BEBlvcRL0WIdNqw9OcP+aNr2MI0dkQPz0/hr0cujbw+C/iPM9GI
-	 eyWKZ+rHhcqzifa5s1YjKV+vbotmm1gQECexRT/8t8r8XCp4oS4E24Ih1pH1rItAJg
-	 +VomX/+bOXV/m6Fao5TSFy4COP3/MdBuG57Rnv5jEvwS1xl7UkKZnAhH4VltCo7cgZ
-	 6fc0Ox3bgZkch8qo/TOO+3ibbmb8rrd/4Dq0/yOzPlBN6c71bpUtUd8Sp0+hThpIGQ
-	 Qz5eClGI4XuRA==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	Xianwei Zhao <xianwei.zhao@amlogic.com>,
-	Vinod Koul <vkoul@kernel.org>,
-	Frank Li <Frank.Li@kernel.org>,
-	linux-amlogic@lists.infradead.org,
-	dmaengine@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [RESEND v2 06/11] dmaengine: amlogic: Destroy free_wq after devres DMA device unregistration
-Date: Thu, 10 Dec 2026 20:06:08 +0000
-Message-ID: <20261210200719.3541000-7-lee@kernel.org>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-In-Reply-To: <20261210200719.3541000-1-lee@kernel.org>
-References: <20261210200719.3541000-1-lee@kernel.org>
+	Thu, 10 Dec 2026 21:31:58 +0000
+Received: by mail-wm1-x336.google.com with SMTP id 5b1f17b1804b1-4a35ac4475dso405545e9.2
+        for <linux-amlogic@lists.infradead.org>; Thu, 10 Dec 2026 13:31:49 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=baylibre.com; s=google; t=1796938308; x=1797543108; darn=lists.infradead.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=+TmENWqo3tVSVLJMG4Rfieo08GMAVSk/jOVjqupyrFA=;
+        b=F/i+kT2ETIn+Z7xSsHMduOmebTPk7JVttSBADFMhkE23MpxjLQ6wglUZaw2e44n/yT
+         9jSgxwf1AHlplOhNvB/B4jI1UG7hwmvC/ZkaIGBY00JjqgF4Uq0Ag9ODvobCcKMmd+YU
+         TyS1JwQBfFtd1mx+jfY2V2j6rb7fRI7aV5cGcTxk2n0fFf1ZjKhmZaexBGsypYExBjXH
+         P7zoTK2BWA3pHb7RBbznHsHFTXEYtvf4/aeij4bGG9QVK68b/5tnCFWe2V/FlWPpvNGS
+         xZC7c2sd6Tee46T6DDFUE1IwUH/VQcYGUPK6O8AxjkrBhxvOS9LFwXvYBSNzRtZuwTPc
+         +sjQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796938308; x=1797543108;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=+TmENWqo3tVSVLJMG4Rfieo08GMAVSk/jOVjqupyrFA=;
+        b=ERtudPz4dvR7znvdu2/TS8v5dbYrC9sVsjVKymXDBy/tUHQh5DGgNk8ZqYDNf3GfWI
+         afh8W3ViUVDd7Nd6X2JgsBOPIE3ML7SI396g9A+vVTJ0ws3IKEhPdnXqgtmIeynLCxen
+         wwZyfx7QZPwQaabhYJhHOWzNTv7jiYtQpU3J8qVSgkmfvPNjTkwtrHXKMIH60bgVSo7W
+         WsEmLG18XtgAU8hohKFgzEHyuf0FW5Sf6lnF/jH+zMTCkOMeQ0ogm93UKKGFCS4WZrZ1
+         pIBPSeqAb+Z8TehnoYAYArFvWv/N+5Q+louK86d2FC/Wj3qziaOPRysWhniFqU9KIQvC
+         vJbw==
+X-Gm-Message-State: APuU4Z/HoN+08Jpa9KBgx1uy6al8dvqYXR9mVyY/DLAvTX3aJY6Fv/vu
+	rLgn4MjI+vzWgoweEf50SM9qkr7jHCtA7Ffct5P43UAIBQaBM9FaXDu7kNFIxU/XiCk=
+X-Gm-Gg: AZFdTZeRwoTLpJVJQ+PkvWykCJ5GB0Rdo7U0z/4vM5vVTPepTzsKdvCVxADCybT8uMO
+	vGbwi81E9jkzJOi4OQin97sB/L3Sk4B6C92sAKjyflNzFd++BOHPQHmGGcDHhgxKF4/un5aN7Un
+	RL42wY2WOGJYrNuA5B4/GfZ6jaQyWdJs9CSgb2ZxF1241u8QsxcSXNg3y8kWPWIkG8kxhmEHHnF
+	r2dgFKxlncGIlmj0WjzOgj+A/1bjcVDLAZ26LqcxC/8wKaiIzGJmBml1Am/5Oc/jKKKl5lJHOpl
+	vEHg0AFSdfk8q3Ph0f6EgXoP2GQo9ykyJ2vZ4MNAUH/FdsUEYBQytqKnDBvoSlsNbVtr1+DnTsA
+	hVyH/2gsSCGjiAI0K9UGtD+pPJ+ll3Dt3EkyUxhZe/f8If0W3dXovEWmL+4aFObtywRHn4jild5
+	wkc60p3Hn9hM00KLnOlQVa0EqGvA51YWRvSx3mh+td1/dMH8hNZlTfGY0Cp1+fv3DQbaZ6fB57X
+	kIm+cJOStpkxykGNFtWrZ1/XnHEN+N+GRhgXT4Qi9j3Ut8Gjz54Z+hwWDfVEgh0uyzf3/wzX839
+	n2E3xy74K2cQv0Nl85dAnTiqU7z9AwgnmWjnHofQp1YCA3d7UxjJYLGcDYl3KgUG7wo6yD1m+V2
+	z23I8g6zwc5LWtfWw037aK5RMxdAZY0xLfdG7GjinDKfBq478eRZGNOBI9g==
+X-Received: by 2002:a05:600c:4f16:b0:49f:ce78:356d with SMTP id 5b1f17b1804b1-4bc27a40fa6mr11642565e9.30.1796938308335;
+        Thu, 10 Dec 2026 13:31:48 -0800 (PST)
+Received: from macbook.tail959722.ts.net (host-95-246-144-141.retail.telecomitalia.it. [95.246.144.141])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc27d31477sm12359695e9.1.2026.12.10.13.31.42
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 10 Dec 2026 13:31:47 -0800 (PST)
+Date: Thu, 10 Dec 2026 22:31:42 +0100
+From: Carlo Caione <ccaione@baylibre.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-amlogic@lists.infradead.org, devicetree@vger.kernel.org, 
+	robh@kernel.org, conor+dt@kernel.org, neil.armstrong@linaro.org
+Subject: Re: [PATCH v2 3/3] arm64: dts: amlogic: s7: add the peripherals
+ clock controller
+Message-ID: <axsXpfD46zosYyKA@macbook.tail959722.ts.net>
+References: <20261210-upstream-s7-clk-dt-v2-0-1b6840d5905d@baylibre.com>
+ <20261210-upstream-s7-clk-dt-v2-3-1b6840d5905d@baylibre.com>
+ <sashiko-outbox-261426@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Disposition: inline
+In-Reply-To: <sashiko-outbox-261426@kernel.org>
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261210_133151_537581_935E0499 
+X-CRM114-Status: UNSURE (   9.76  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-amlogic@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -73,57 +106,34 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-amlogic>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-amlogic" <linux-amlogic-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-4.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-aml_dma_probe() registers the DMA device with
-dmaenginem_async_device_register(), so dma_async_device_unregister() is
-deferred until devres release after aml_dma_remove() returns.  However,
-aml_dma_remove() destroys aml_dma->free_wq directly, causing
-aml_dma_free_desc() to queue work onto a destroyed workqueue when
-channels and descriptors are released during devres teardown, and early
-error returns in aml_dma_probe() also leak aml_dma->free_wq.
+On Thu, Dec 10, 2026 at 15:19:36 +0100, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [High] arm64: dts: amlogic: s7: clkc_periphs gates unclaimed uart_b
+>   bus clock
+> --
 
-Allocate aml_dma->free_wq with devm_alloc_ordered_workqueue() so it is
-destroyed on probe failure and after dmaenginem_async_device_register()
-unwinds on removal.
+[...] 
 
-Fixes: b84b5197e344 ("dmaengine: amlogic: Add general DMA driver for A9")
-Closes: https://sashiko.dev/#/bug/linux-c216084a-f89a-48d5-bdea-584522d1bdda
-Cc: stable@vger.kernel.org
-Signed-off-by: Lee Jones <lee@kernel.org>
----
- drivers/dma/amlogic-dma.c | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+> [Severity: High]
+> Can adding clkc_periphs without updating uart_b's pclk cause
+> clk_disable_unused() to gate off the active console UART and hang S7 boards
+> at late boot?
 
-diff --git a/drivers/dma/amlogic-dma.c b/drivers/dma/amlogic-dma.c
-index 684121d13fca..791bd82743d3 100644
---- a/drivers/dma/amlogic-dma.c
-+++ b/drivers/dma/amlogic-dma.c
-@@ -620,7 +620,7 @@ static int aml_dma_probe(struct platform_device *pdev)
- 	if (!aml_dma)
- 		return -ENOMEM;
- 
--	aml_dma->free_wq = alloc_ordered_workqueue("aml_dma_free", 0);
-+	aml_dma->free_wq = devm_alloc_ordered_workqueue(&pdev->dev, "aml_dma_free", 0);
- 	if (!aml_dma->free_wq)
- 		return -ENOMEM;
- 
-@@ -712,7 +712,6 @@ static void aml_dma_remove(struct platform_device *pdev)
- 		if (aml_chan)
- 			tasklet_kill(&aml_chan->vchan.task);
- 	}
--	destroy_workqueue(aml_dma->free_wq);
- }
- 
- static const struct of_device_id aml_dma_ids[] = {
--- 
-2.56.1.987.g2ec0ab4260-goog
+Almost. Actually on S7 the console doesn't actually die because the
+firmware keeps the bus gates enabled in a way Linux can't override
+but agree that the DT should describe the real pclk anyway. I'll add a
+separate patch for it in v3.
 
+--
+Carlo Caione
 
 _______________________________________________
 linux-amlogic mailing list
