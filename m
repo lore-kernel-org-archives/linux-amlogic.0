@@ -2,95 +2,108 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F71D606A32D
-	for <linux-amlogic@archiver.kernel.org>; Thu, 10 Dec 2026 11:17:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CC8F606A692
+	for <linux-amlogic@archiver.kernel.org>; Thu, 10 Dec 2026 11:26:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MmJ602LA;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=YqluGjCe
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=FRWzfJGY;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cwN5cvx1
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
-	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	In-Reply-To:MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:
-	Reply-To:Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date
-	:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
+	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
+	List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References:
+	Message-Id:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=bGIz+AZXpsssPuVyIipl3viFX0wrou+OYptZrK8uB/8=; b=MmJ602LAIIQh8x/h+AoapZpXCn
-	n3EUKv1LwSTWYbMpIrzLltJ4zLofpOVqHKv8cu/sIU/Yed4Uw1Fc66sEbUDzvJJLxf3ZCow9zjbaq
-	2vE6suLPkN+iyrugd/I6YhE3TMc3MSiCbduipCydE7gLyqogpxnz2/pvxrOCG9DoiG2L+/hRUCe4j
-	CJsUmm9s3hE3EYfNmqQAOnFnkxcn3QAHoSgKxG8OFoE6VxZoWD1UtMdu9/lF93+8UyMgZwwWbpr2s
-	+KKBDisgZSzP84Sdq6Dc1GB1KwF3HO0oisL9qDwkBhuW5MLagDytTBNy66ClzftsHnNpkHxpQ7A2y
-	lcuIHeaA==;
+	bh=RR8q4++53A98XMPxKGO5gux83V05Sm+3EWWyr59Na/Y=; b=FRWzfJGYl2XbhKYYj8w6Z5rJc4
+	WTE6Z8jHGbqkCCFSoGqbWTiYgXW9wMhVsisG2Q98vWp/wA9P55zcl6lOMYMLemED7wj34i+JYNYh/
+	tzSWXbIQDYvygDTqmPV6yMSWMVrK16QQbj3YUdhVv0VmVVMR2K0Bfw4Kvw2rZcMZuwQbLJR/mtJ3x
+	eyRT0mOjAE8xRUcf2hBKTWxoARSsrc8GdmFHqN2VjB/zGSVl90P4tTM9isbzA8s5Mi3fQwqNxV1g/
+	cd0n0EXJ5t5Ybh3D2rIWmNchtfS6as7j4XY705kRWl/LJjIjAMFsWdKYqqL27tdnsXZ27WGcxGa1R
+	RdasqZhg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbc9K-0000000Ei7J-1FF0;
-	Thu, 10 Dec 2026 11:17:22 +0000
-Received: from mx1.white.stw.pengutronix.de ([2a0a:edc0:0:b01:1d::107])
+	id 1xbcI3-0000000Ejuh-2bMd;
+	Thu, 10 Dec 2026 11:26:23 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbc9H-0000000Ei62-3wTc;
-	Thu, 10 Dec 2026 11:17:21 +0000
-Received: from pengutronix.de (ptz.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::77])
-	(Authenticated sender: mkl@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id D38EF20065B;
-	Thu, 10 Dec 2026 12:17:15 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796901436;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=sdmckifOBXHJUYGebPh1fDFtB9VNkASD1XWeDoCfK60=;
-	b=YqluGjCeubsOPl7UrWmA0Yn7zgNT0OkVr4rK8JAuuPI+DrmvCAfDtyWKSAskhyPnmvfObK
-	eVKVkpFL4Y3Cc/b1gI3mQW5hbCQJW2qjwko1L26+hkfYWvWZ0XVc1sq6ymqOmDwRMyvFic
-	mnWRZikSgI4YmcL9lfyEH4EZVPzdSZcgzgDkqWmclsvxsfcjOpedcA0v8hvNlRAYGcZzkP
-	APb6APpOoWA/de59bwGIx8PrMFN3vPxzn8s4ZpMu8dUS2yZFnYbfaM3Ez7bfI4QYXlSU6R
-	oWveMfD3JHbUYMkPpxKNrFSePZ2YtRT9KQAxg8ENHK7TwfS7S5RKA97zli09Vg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1796901436;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=sdmckifOBXHJUYGebPh1fDFtB9VNkASD1XWeDoCfK60=;
-	b=Jo2BOTaMfZIqFsLYZBaPvRoL/MN8r0zzWNAoJ8I9ClHwe8h9h9pLBOfdriAK4nseocOTJz
-	X61H1GTr4PY4nyD4TVA22dOPdbfec1pzyX59/kLO5hUaJll7z7g/Tu40Yh+UJZACdxFkM/
-	QoVpVka1mJuu8ZbJyJpXOTjyElD8+TuEdxGCfrKjsxWyKvYp8bLq7OuEq4EJ6EfnLbbU7v
-	ghI3qx8wLku3Hg9ZdYLlurupx8MfMlQWWVIr1uXDmDD2aOM16FlmVGMJRu81tkeWlF6S/2
-	xEkYRPP2MvL5mZnlKt8PNJ5+pm18qRuEwsXsL/viCN/P6CRn7EveIgxXdJmC6g==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796901436; a=rsa-sha256;
-	cv=none;
-	b=c75Km1O/cd64w2N3gSUokvG/CGWk7a53focsr0/oe8RSIWXj6S/ZYR4dMemytcKR4O/jkF
-	SXMRjxr4SBm8S7M7axFrou35JxN2J6V95qOPQ/6fFDNjpr8pCh3HXR9P+T9aHc6CdVxrLm
-	ODgyhjAO9diBKCePZc9vwWMOvPok3K1FyHsyYVn8rSAj1eRemMowHGQ4fukiHmj1zm3s/g
-	Tbk0uJmt0QtIonFhhAVCG9etMuFSCW8JRANd8BWF+nGno0QkP5vb6HkpT5UNt2jdLc82kc
-	6y5nVi48he0YvfJEZUg3IDzcvnKy01sCZQdUGBTDIob38g/Y653GUQ8VafPqqw==
-Date: Thu, 10 Dec 2026 12:17:15 +0100
-From: Marc Kleine-Budde <mkl@pengutronix.de>
-To: Zelong Dong <Zelong.Dong@amlogic.com>
-Cc: Neil Armstrong <neil.armstrong@linaro.org>, 
-	Kevin Hilman <khilman@baylibre.com>, Rob Herring <robh@kernel.org>, 
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>, Jerome Brunet <jbrunet@baylibre.com>, 
-	Vincent Mailhol <mailhol@kernel.org>, "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, 
-	"linux-amlogic@lists.infradead.org" <linux-amlogic@lists.infradead.org>, 
-	"linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>, "devicetree@vger.kernel.org" <devicetree@vger.kernel.org>, 
-	"linux-can@vger.kernel.org" <linux-can@vger.kernel.org>
-Subject: Re: [PATCH v1 2/3] can: flexcan: add support for Amlogic A9 SoC
-Message-ID: <20261210-solemn-benevolent-zebu-ee0538-mkl@pengutronix.de>
-References: <20261208064513.857997-1-zelong.dong@amlogic.com>
- <20261208064513.857997-3-zelong.dong@amlogic.com>
- <20261208-masterful-juicy-roadrunner-d840ae-mkl@pengutronix.de>
- <aa11fa0b-6539-4cf7-9449-f731c61e1afc@amlogic.com>
- <20261209-serious-bumblebee-of-competition-f732c9-mkl@pengutronix.de>
- <8bd70600-dd5e-4c01-9753-ef2f7944c0c2@amlogic.com>
- <20261209-courageous-auspicious-hound-9ec504-mkl@pengutronix.de>
- <c1cf4239-3f44-49ff-9e5f-cf21d949820a@amlogic.com>
+	id 1xbcI0-0000000Ejm9-1O6e;
+	Thu, 10 Dec 2026 11:26:20 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 0F8E6418D1;
+	Thu, 10 Dec 2026 11:26:20 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796901979;
+	b=aX8dUD9bJo1x72eyvVm6EKoaMDVWXLE5G42xGsH67jebtSWztjVNjSrtUUAZYEZumrGc
+	 wfGbeeFIBwEdq9PGSb24VT677TQBdZ72KQdT8IoWETOq2lvrAAigby5lgRbqybzenwAMd
+	 GtCMZK/z2S1wv2r44mBfr744yHsWvDrnpxtQVfnyFkEDTp93JXPWXDLWtwRxQT6rmh7tk
+	 XHGgQg+UbT9ZcZYwmd9MJHmSntG7Z5WioOgLPl4dtIU8xX5YrOOH9I2rVlBlsrzpn4C1C
+	 zJebpjYe+bo//1X5t39eSmQlMv/tB94LXC7kb7ZZxZTYiX0wkha8SrjUc5MXtvmLEYw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796901979;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=IYfpZcjqwu4nfd0rVty2G+yvLsOTAU+5b5qTO8FQsw4=;
+	b=HmUkzu+Nn+ckwHQY6qA/wkGHGIq7SzwJcKENblGmiki/T5JJCRC8P4JDOiKwyYaIB8uG
+	 5PxfmOzTychUlf4Goc8RZXDadPIAqRL50peFAXH7mr29ODj2G2CrHvJoiuTINTYaAN3vD
+	 NTJbiAs8X0TZdpsarG9Sdr19xhE8VEHF1ftP0+WB/UE2kzyc476Z877cSwkiBl1V5OMqA
+	 yhu6xY0s/MVbXQMKXkxL66KVPfSRaumviw93AN4osrtNToJlgKH2+jaV23yfCxEOZvHtR
+	 ZBVPC268FrSyjnzJMJS3Vrk6vBv8HTD63ydZamtoI1VeHdlmud1TRr95+e/oGTIkJCQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 5BC751F0092B;
+	Thu, 10 Dec 2026 11:26:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796901979;
+	bh=IYfpZcjqwu4nfd0rVty2G+yvLsOTAU+5b5qTO8FQsw4=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=cwN5cvx1NShQqEyPt5+kAgm/38d5Dmn4CNF2GeqHHbcoAwEydPX5aGNLrEv0/rmtA
+	 7w8a6S/qAhn6L1/9hMzX3HrG1F88MNSygjtqe2bw3vmL+7lWVsAgVAXcbKHf/m/S3i
+	 +8T8hanmYEJIk9srBtCD88HMk6jiwdOOan6sN0fjI/Z4JH78mYqpbtUtKk5PRF51X+
+	 gaM8ROtmXIWTak97qipaA6wX2HlU/O2Dio8w8OQ9sw88w2Nxnqwk5kGA7f00xVCMG9
+	 2sb+tQ4nSeWFmnEl+WHO2YmcP0UtbiyXgOA42++XDiLZN3XQ2FGl0bK2LPqTeqlTyY
+	 TRvnX9zjD0dGg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id D6A5B51F7F;
+	Thu, 10 Dec 2026 11:26:15 +0000 (UTC)
+From: Jian Hu via B4 Relay <devnull+jian.hu.amlogic.com@kernel.org>
+Date: Thu, 10 Dec 2026 19:25:39 +0800
+Subject: [PATCH RFT v4 04/14] dt-bindings: clock: amlogic: Add PLL
+ pre-divider clock IDs
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-In-Reply-To: <c1cf4239-3f44-49ff-9e5f-cf21d949820a@amlogic.com>
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_031720_138082_A81D4871 
-X-CRM114-Status: GOOD (  18.40  )
-X-Spam-Score: -2.1 (--)
+Message-Id: <20261210-meson_refactor_n-v4-4-c9c808b4a7ad@amlogic.com>
+References: <20261210-meson_refactor_n-v4-0-c9c808b4a7ad@amlogic.com>
+In-Reply-To: <20261210-meson_refactor_n-v4-0-c9c808b4a7ad@amlogic.com>
+To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, 
+ Jerome Brunet <jbrunet@baylibre.com>, Kevin Hilman <khilman@baylibre.com>, 
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Michael Turquette <mturquette@baylibre.com>
+Cc: Carlo Caione <ccaione@baylibre.com>, linux-clk@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-amlogic@lists.infradead.org, 
+ linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
+ Jian Hu <jian.hu@amlogic.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796901972; l=6725;
+ i=jian.hu@amlogic.com; s=20260415; h=from:subject:message-id;
+ bh=FhP051kCzPr9Xw0ADeQS+FG/NMLlrwKLw6Rzx+UrCBw=;
+ b=q8p+tWq8WlPH/pjcP0shlS3mcjkAVzKKLJ9xZ/LVpUGyJ+TwrbSVO5pgOPo0d1Ox8vaCOTmpH
+ 2JUl9wEkGAcAYbg2GOaPcYTQBZ/6CZwAOawPdGeWUQEc2hvdA7aq/cZ
+X-Developer-Key: i=jian.hu@amlogic.com; a=ed25519;
+ pk=zHUE+rNtH9z+Sb8au1/elWknjFQmy5QDVkBoxleuOIA=
+X-Endpoint-Received: by B4 Relay for jian.hu@amlogic.com/20260415 with
+ auth_id=735
+X-Original-From: Jian Hu <jian.hu@amlogic.com>
 X-BeenThere: linux-amlogic@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -100,91 +113,209 @@ List-Post: <mailto:linux-amlogic@lists.infradead.org>
 List-Help: <mailto:linux-amlogic-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-amlogic>,
  <mailto:linux-amlogic-request@lists.infradead.org?subject=subscribe>
-Content-Type: multipart/mixed; boundary="===============1260935556592437857=="
+Reply-To: jian.hu@amlogic.com
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "linux-amlogic" <linux-amlogic-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-4.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+From: Jian Hu <jian.hu@amlogic.com>
 
---===============1260935556592437857==
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="uiyqk36e3pk3oim2"
-Content-Disposition: inline
+Add clock IDs for the PLL pre-divider clocks. These IDs are
+required for the subsequent conversion of the PLL pre-divider
+into a standalone divider clock following the PLL framework refactoring.
+
+Signed-off-by: Jian Hu <jian.hu@amlogic.com>
+---
+ include/dt-bindings/clock/amlogic,a1-pll-clkc.h | 3 +++
+ include/dt-bindings/clock/amlogic,c3-pll-clkc.h | 3 +++
+ include/dt-bindings/clock/amlogic,s4-pll-clkc.h | 4 ++++
+ include/dt-bindings/clock/amlogic,s7-pll-clkc.h | 1 +
+ include/dt-bindings/clock/amlogic,t7-pll-clkc.h | 6 ++++++
+ include/dt-bindings/clock/axg-clkc.h            | 5 +++++
+ include/dt-bindings/clock/g12a-clkc.h           | 8 ++++++++
+ include/dt-bindings/clock/gxbb-clkc.h           | 4 ++++
+ include/dt-bindings/clock/meson8-ddr-clkc.h     | 1 +
+ include/dt-bindings/clock/meson8b-clkc.h        | 4 ++++
+ 10 files changed, 39 insertions(+)
+
+diff --git a/include/dt-bindings/clock/amlogic,a1-pll-clkc.h b/include/dt-bindings/clock/amlogic,a1-pll-clkc.h
+index 0dfc5e78a2d5..c09f215bf75b 100644
+--- a/include/dt-bindings/clock/amlogic,a1-pll-clkc.h
++++ b/include/dt-bindings/clock/amlogic,a1-pll-clkc.h
+@@ -22,5 +22,8 @@
+ #define CLKID_FCLK_DIV7		9
+ #define CLKID_HIFI_PLL		10
+ #define CLKID_SYS_PLL		11
++#define CLKID_FIXED_PREDIV	12
++#define CLKID_HIFI_PREDIV	13
++#define CLKID_SYS_PREDIV	14
+ 
+ #endif /* __A1_PLL_CLKC_H */
+diff --git a/include/dt-bindings/clock/amlogic,c3-pll-clkc.h b/include/dt-bindings/clock/amlogic,c3-pll-clkc.h
+index fcdc558715e8..771be7d53bc0 100644
+--- a/include/dt-bindings/clock/amlogic,c3-pll-clkc.h
++++ b/include/dt-bindings/clock/amlogic,c3-pll-clkc.h
+@@ -36,5 +36,8 @@
+ #define CLKID_MCLK1_SEL_EN			26
+ #define CLKID_MCLK1_DIV				27
+ #define CLKID_MCLK1				28
++#define CLKID_GP0_PREDIV			29
++#define CLKID_HIFI_PREDIV			30
++#define CLKID_MCLK_PREDIV			31
+ 
+ #endif  /* _DT_BINDINGS_CLOCK_AMLOGIC_C3_PLL_CLKC_H */
+diff --git a/include/dt-bindings/clock/amlogic,s4-pll-clkc.h b/include/dt-bindings/clock/amlogic,s4-pll-clkc.h
+index af9f110f8b62..e194185f5be8 100644
+--- a/include/dt-bindings/clock/amlogic,s4-pll-clkc.h
++++ b/include/dt-bindings/clock/amlogic,s4-pll-clkc.h
+@@ -39,5 +39,9 @@
+ #define CLKID_MPLL2			29
+ #define CLKID_MPLL3_DIV			30
+ #define CLKID_MPLL3			31
++#define CLKID_FIXED_PREDIV		32
++#define CLKID_GP0_PREDIV		33
++#define CLKID_HIFI_PREDIV		34
++#define CLKID_HDMI_PREDIV		35
+ 
+ #endif /* _DT_BINDINGS_CLOCK_AMLOGIC_S4_PLL_CLKC_H */
+diff --git a/include/dt-bindings/clock/amlogic,s7-pll-clkc.h b/include/dt-bindings/clock/amlogic,s7-pll-clkc.h
+index 6bea314deb31..594dc94630c0 100644
+--- a/include/dt-bindings/clock/amlogic,s7-pll-clkc.h
++++ b/include/dt-bindings/clock/amlogic,s7-pll-clkc.h
+@@ -38,5 +38,6 @@
+ #define CLKID_HDMI_PLL_PIX_DIV6P25		29
+ #define CLKID_HDMI_PLL_PIX_DIV7P5		30
+ #define CLKID_HDMI_PLL_PIX			31
++#define CLKID_FIXED_PLL_PREDIV			32
+ 
+ #endif /* _DT_BINDINGS_CLOCK_AMLOGIC_S7_PLL_CLKC_H */
+diff --git a/include/dt-bindings/clock/amlogic,t7-pll-clkc.h b/include/dt-bindings/clock/amlogic,t7-pll-clkc.h
+index e2481f2f1163..69c90bc0be0a 100644
+--- a/include/dt-bindings/clock/amlogic,t7-pll-clkc.h
++++ b/include/dt-bindings/clock/amlogic,t7-pll-clkc.h
+@@ -9,20 +9,24 @@
+ /* GP0 */
+ #define CLKID_GP0_PLL_DCO	0
+ #define CLKID_GP0_PLL		1
++#define CLKID_GP0_PREDIV	2
+ 
+ /* GP1 */
+ #define CLKID_GP1_PLL_DCO	0
+ #define CLKID_GP1_PLL		1
++#define CLKID_GP1_PREDIV	2
+ 
+ /* HIFI */
+ #define CLKID_HIFI_PLL_DCO	0
+ #define CLKID_HIFI_PLL		1
++#define CLKID_HIFI_PREDIV	2
+ 
+ /* PCIE */
+ #define CLKID_PCIE_PLL_DCO	0
+ #define CLKID_PCIE_PLL_DCO_DIV2	1
+ #define CLKID_PCIE_PLL_OD	2
+ #define CLKID_PCIE_PLL		3
++#define CLKID_PCIE_PREDIV	4
+ 
+ /* MPLL */
+ #define CLKID_MPLL_PREDIV	0
+@@ -39,6 +43,7 @@
+ #define CLKID_HDMI_PLL_DCO	0
+ #define CLKID_HDMI_PLL_OD	1
+ #define CLKID_HDMI_PLL		2
++#define CLKID_HDMI_PREDIV	3
+ 
+ /* MCLK */
+ #define CLKID_MCLK_PLL_DCO	0
+@@ -52,5 +57,6 @@
+ #define CLKID_MCLK_1_DIV2	8
+ #define CLKID_MCLK_1_PRE	9
+ #define CLKID_MCLK_1		10
++#define CLKID_MCLK_PREDIV	11
+ 
+ #endif /* __T7_PLL_CLKC_H */
+diff --git a/include/dt-bindings/clock/axg-clkc.h b/include/dt-bindings/clock/axg-clkc.h
+index 442162822b88..798b92919f60 100644
+--- a/include/dt-bindings/clock/axg-clkc.h
++++ b/include/dt-bindings/clock/axg-clkc.h
+@@ -144,5 +144,10 @@
+ #define CLKID_VDIN_MEAS_SEL			134
+ #define CLKID_VDIN_MEAS_DIV			135
+ #define CLKID_VDIN_MEAS				136
++#define CLKID_FIXED_PREDIV			137
++#define CLKID_SYS_PREDIV			138
++#define CLKID_GP0_PREDIV			139
++#define CLKID_HIFI_PREDIV			140
++#define CLKID_PCIE_PREDIV			141
+ 
+ #endif /* __AXG_CLKC_H */
+diff --git a/include/dt-bindings/clock/g12a-clkc.h b/include/dt-bindings/clock/g12a-clkc.h
+index fd09819da2ec..d2aa3df14149 100644
+--- a/include/dt-bindings/clock/g12a-clkc.h
++++ b/include/dt-bindings/clock/g12a-clkc.h
+@@ -287,5 +287,13 @@
+ #define CLKID_MIPI_ISP_GATE			276
+ #define CLKID_MIPI_ISP_CSI_PHY0			277
+ #define CLKID_MIPI_ISP_CSI_PHY1			278
++#define CLKID_FIXED_PREDIV			279
++#define CLKID_SYS_PREDIV			280
++#define CLKID_GP0_PREDIV			281
++#define CLKID_HIFI_PREDIV			282
++#define CLKID_HDMI_PREDIV			283
++#define CLKID_PCIE_PREDIV			284
++#define CLKID_SYS1_PREDIV			285
++#define CLKID_GP1_PREDIV			286
+ 
+ #endif /* __G12A_CLKC_H */
+diff --git a/include/dt-bindings/clock/gxbb-clkc.h b/include/dt-bindings/clock/gxbb-clkc.h
+index c0ce5e9c4151..e2e1ec60285d 100644
+--- a/include/dt-bindings/clock/gxbb-clkc.h
++++ b/include/dt-bindings/clock/gxbb-clkc.h
+@@ -212,5 +212,9 @@
+ #define CLKID_HDMI_DIV		204
+ #define CLKID_HDMI		205
+ #define CLKID_ACODEC		206
++#define CLKID_FIXED_PREDIV	207
++#define CLKID_HDMI_PREDIV	208
++#define CLKID_SYS_PREDIV	209
++#define CLKID_GP0_PREDIV	210
+ 
+ #endif /* __GXBB_CLKC_H */
+diff --git a/include/dt-bindings/clock/meson8-ddr-clkc.h b/include/dt-bindings/clock/meson8-ddr-clkc.h
+index a8e0fa2987ab..ce97a15c28a9 100644
+--- a/include/dt-bindings/clock/meson8-ddr-clkc.h
++++ b/include/dt-bindings/clock/meson8-ddr-clkc.h
+@@ -2,3 +2,4 @@
+ 
+ #define DDR_CLKID_DDR_PLL_DCO			0
+ #define DDR_CLKID_DDR_PLL			1
++#define DDR_CLKID_DDR_PREDIV			2
+diff --git a/include/dt-bindings/clock/meson8b-clkc.h b/include/dt-bindings/clock/meson8b-clkc.h
+index 385bf243c56c..c4fd127dca1e 100644
+--- a/include/dt-bindings/clock/meson8b-clkc.h
++++ b/include/dt-bindings/clock/meson8b-clkc.h
+@@ -221,5 +221,9 @@
+ #define CLKID_VCLK2_EN		215
+ #define CLKID_VID_PLL_LVDS_EN	216
+ #define CLKID_HDMI_PLL_DCO_IN   217
++#define CLKID_PLL_FIXED_PREDIV	218
++#define CLKID_PLL_SYS_PREDIV	219
++#define CLKID_HDMI_PREDIV	220
++#define CLKID_GP_PREDIV		221
+ 
+ #endif /* __MESON8B_CLKC_H */
+
+-- 
+2.47.1
 
 
---uiyqk36e3pk3oim2
-Content-Type: text/plain; protected-headers=v1; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH v1 2/3] can: flexcan: add support for Amlogic A9 SoC
-MIME-Version: 1.0
-
-On 10.12.2026 02:51:41, Zelong Dong wrote:
-> >>>>> Please define a constant for the "2"
-> >>>> sorry, this is a bit misleading, it should mean a count for glitch,
-> >>>> which is a pulse width which will be filtered.
-> >>>> so I update this macro name to FLEXCAN_TOP_CTRL_GLITCH_FILTER_CNT.
-> >>> That makes sense. How did you come up with the value 2 here?
-> >>   =C2=A0count =3D <3n * filter_clk_period>
-> >>
-> >> For example, filter clock is 80Mhz, filter_clk_period =3D 12.5ns, coun=
-t =3D
-> >> 2*3*12.5ns =3D 75ns.
-> >>
-> >> value 2 is a typical value.
-> > So the value depends on the filter clock rate?
-
-> yes.
-
-Then you should calculate the correct value depending on the filter
-clock rate.
-
-> > At 8mbit/s a 75ns glitch filter would be half the bit time, right?
-> > Should it on the bit rate, too?
-> yes, at 8m bit/s, the half of bit time is 62.5ns (125ns / 2), they are
-> close.
-
-I'm not an expert, when it comes to glitch filtering, but I think a
-glitch filter >=3D half of the bit time is to big.
-
-So should the filter width also depend on the (data) bit rate?
-
-Marc
-
---=20
-Pengutronix e.K.                 | Marc Kleine-Budde          |
-Embedded Linux                   | https://www.pengutronix.de |
-Vertretung N=C3=BCrnberg              | Phone: +49-5121-206917-129 |
-Amtsgericht Hildesheim, HRA 2686 | Fax:   +49-5121-206917-9   |
-
---uiyqk36e3pk3oim2
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQSl+MghEFFAdY3pYJLMOmT6rpmt0gUCaxqKOAAKCRDMOmT6rpmt
-0h7eAQC0c+Jh5kCfaDmK/Fg5C9pkYs8OJIzr9/uerw7BXsRJhAEAz/kVA0lEYBxh
-Oa3FL/9bI1oG3HsiihNJwL3QHmNIHwE=
-=/vI7
------END PGP SIGNATURE-----
-
---uiyqk36e3pk3oim2--
-
-
---===============1260935556592437857==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
 
 _______________________________________________
 linux-amlogic mailing list
 linux-amlogic@lists.infradead.org
 http://lists.infradead.org/mailman/listinfo/linux-amlogic
-
---===============1260935556592437857==--
-
