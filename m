@@ -2,60 +2,105 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49D1A606A31A
-	for <linux-amlogic@archiver.kernel.org>; Thu, 10 Dec 2026 06:08:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 925C5606A685
+	for <linux-amlogic@archiver.kernel.org>; Thu, 10 Dec 2026 07:02:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=la4FWXbV;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LN7c5OFl
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=HJeTqaUB;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jyoh229Z
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
-	List-Post:List-Archive:List-Unsubscribe:List-Id:Date:MIME-Version:References:
-	In-Reply-To:Cc:To:Subject:From:Message-ID:Content-ID:Content-Description:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
+	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=07T2T3rysEinXuaISrmEZaBPoQUp2P7WItKNn2nkick=; b=la4FWXbVx8NIEqH+VKQIMbR8c7
-	WgaOih/vTn9zmVnTBUz5UDtqbicRGbmLvNoJoJOH80r2wuP7pld50p04SlmOyM6KYwvMLX/GbOnqg
-	vSsCk0Kz75IDrjPTNE8OU+qEH4Tz40gS59+OMck5hNejhj+Xi6KHjtA4Hnig6tRKVz5t5LcTYKFjj
-	k6fgOa+XdS78zHdSr0BBQwpvQ16KMzTxbilbT9ZpXhawYtgQ9vFCz2jcmPjy/I5kPNq/1RMXl3Fl4
-	2pcWX8JB3cKgiS26HLfDNp9iT3GPTuyGCXw7yk9OqTWoFfLOBkGYGQ08FT0j/oWvmUfHV0YyzdJri
-	i0/0WC0w==;
+	bh=JYNNaYs5nRsDN5aFj2QIWKsML9ZnH8dw4eMT53XKUlU=; b=HJeTqaUBkeX9Hlh2K7Im57zrW9
+	oWpjkRFKmfSS5fQxzUnIrfT+dsO3L5Ah5s1R10ZeYPblRttxqPWDrxBwLnieyk9YCj4ZC32NCv2hH
+	ksk9SnZw9msS72wJwkphtCBQoEd2o7GXED9R5nXKR0d9gUFS4c+kwi8g7ouvRCitrZOUa7G84hqHL
+	rzEPZsFsol2KtjgPsiJBCVW4p//wz4TaLxf/OdPPytCz22vQJNdeEawVT8aeJ89LKpuRLPqmZpL9x
+	2EHSf3cassymvFnH8VNzhp5irAEL2wmNFTyiLi8RXY1wiOg4JYn6LNhOJ0N4EKAC/i5ZtnoEPxKOR
+	dJjYenSw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbXKg-0000000DwVQ-17Zs;
-	Thu, 10 Dec 2026 06:08:46 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xbYAg-0000000E0gx-47OJ;
+	Thu, 10 Dec 2026 07:02:30 +0000
+Received: from mail-pj2-x05.google.com ([2607:f8b0:4864:39::5])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbXKf-0000000DwVJ-0Hvy
+	id 1xbYAd-0000000E0gF-2PZn
 	for linux-amlogic@lists.infradead.org;
-	Thu, 10 Dec 2026 06:08:45 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id D30DA602C3;
-	Thu, 10 Dec 2026 06:08:43 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F24C1F00936;
-	Thu, 10 Dec 2026 06:08:43 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796882923;
-	bh=t5zi/tKCBBUGx5nc6KrBYSDZ4D87yMMjypiccTNjEhs=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=LN7c5OFlwwBj+29Smk9/IBQFCLaHftT9rfoF2kci573wb0kDQpQ+bFfijNcP4Q2tu
-	 20ZcapvOTwQ32DddY6ko0jBdkFtTUSgYzO6nuLrn/ai22Mkuhyo2QHdmD1dKweWmrJ
-	 Kou4DKhRIwWp4CFE3110Sg7HMcTq+pKwDHIur+oNGBDsz9S1kN8MZj7xwWVNuxLn3X
-	 T9YQN56j9anv7jkp5TScIiXYeGj2mgxGAecD2BmHjtW+pFVfBufBVN3wTLgDuiRNSs
-	 k3rF5M7RYl9+trhLXIekrdNs6muc5QO3I8K2yk05oJFVmjDSTcW27HvYuFVrMxKpvj
-	 NtZvL/GSd501w==
-Message-ID: <sashiko-outbox-260298@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v4 2/2] arm64: dts: amlogic: c3: Add tempsensor
- controller node
-To: "Xianwei Zhao" <xianwei.zhao@amlogic.com>
-Cc: linux-amlogic@lists.infradead.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, neil.armstrong@linaro.org
-In-Reply-To: <20261210-c3-thermal-v4-2-ed58dd074bd0@amlogic.com>
-References: <20261210-c3-thermal-v4-0-ed58dd074bd0@amlogic.com>
- <20261210-c3-thermal-v4-2-ed58dd074bd0@amlogic.com>
+	Thu, 10 Dec 2026 07:02:29 +0000
+Received: by mail-pj2-x05.google.com with SMTP id d9443c01a7336-2efb7c0225bso2826295ad.1
+        for <linux-amlogic@lists.infradead.org>; Wed, 09 Dec 2026 23:02:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796886145; x=1797490945; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=R4czMOo0pw99pHJupovi2XCMj2rSOgGrV85+5KgdPOU=;
+        b=jyoh229ZhJBvClqSfbNLGDSfSnzTEDZMeFK3zX/6LxPdStoEtgcugcppoh1V8TpVIR
+         gXyd4SthqW68UQrHeHbDyP38Kph1RTGRqW0EJZwNd27o0THU6RF1KiHydtiDKFyL44DY
+         rdrONE8OpQP/i8vxPSZbG0wmVy/DFH7I4I8ODqO3JTfPFyh3Krd2CfFOMLTQrpGVPm0p
+         5G7wjzsHRuQ5gjEWr0uJ5Q3wOpAQppxYicNgBdwzl+K66QpEg7roFvt9kpIlVbdc3goy
+         b6d7WWGWPrYIOYQvcqmNJB76QiqAFXbg/lwL/huylJVGyGBSUvI2dz1zxARxiKnZ3hhl
+         hOvw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796886145; x=1797490945;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=R4czMOo0pw99pHJupovi2XCMj2rSOgGrV85+5KgdPOU=;
+        b=tYn3kNyxmr/q9Jwqx+tnwSf6lCoOdWgB7ba59ECpgrwcbVBBcAwwfgkFhdaiBhkck5
+         aFnVE4NcG24BIq71kiXe5Kd5Wn5QGpOSnZ+5h3IQXoZspGvxH78svbNYygwvwGVKwxMs
+         JgJL0rHR5NKg+q3TCiibfuv9EX9CAruqR4GMpHDgq1LvhTCWtzDcCFJYzWuSyZOj/bWI
+         IL1SvikRfx+mjlegJSYy6GFBox2wxfoMdmTB8qe+hBQKduyYF0lqpdAYDlFiZ8K8XmxZ
+         lLaY/SXZYE9i4o3PWuQ0WaoWQwhgqy2DZVBywdoyzeQIuoHAw0Nv84EnEe9uU6c+b9G5
+         IXkg==
+X-Forwarded-Encrypted: i=1; AL+hErFam+tH6jl1sHbes/FnKcm+ZgvmgMF3ERFxUkrD475Sb7czD/a3iR8rLkuoRXyRXbfnGdXxxHCOcR7g3x/o@lists.infradead.org
+X-Gm-Message-State: AB4q+uGMplhGlgSXWpVIRXSVr6W5vD+/CqyGKQ12htn6Ya6JtTx22JMM
+	qU35L0SCy+7t6iFc56+tgrSa3fvBjoq3nVLlZLntOCoeyifhBbWexLFj
+X-Gm-Gg: AZFdTZeLUKcTfP8x9WUNzsKSimyRb5e+HlPOEnk6rzTfyMMAlzZfpz0kkGXlsfAa/M4
+	fM3i/DT0H/YR5qgraLAwJfJYiFVHQbpQnDbzU9few0/jkrNImvTKL82g/vTnfp4Go7ezEYney9S
+	uaEqwaHXx821BL2Qi6bcqNcfKL918koSyLvTagTeNQajpzsPVPYDQPjZ+ZwFnSfYFX6lrSHm7MH
+	z41RLxjS508rCnLroYDKrVSOyUlWqrJQDIc2lkXSzoxU5RUQbjjFqbT2H5dXT4gpGFnWcXGaP1g
+	/AU+u7f3q91Arl+pafz1iV0OugoaXJYBvdtXmYFlrKkJdhKvW3ouUr3uQ+jP21v4y4QWAGzpZrR
+	KN+2Ws6AxKlvBjQjC2Byy+OTypExtJgNxDcJm1U4CPH+nJ8CCfLpqFf/n1snubdEsBJAAL442tO
+	6U5GN/KRhfp5b4b6JrVWf2B+RCMwfdURy0SlbKDKgGztIzz2Mfy8l+7jQwP1HjyhWvpcDKdkjlv
+	UoGpSJeMX8l7WIdULVyo2qdyx2OB5QGj7fNVKJ3/4lqQVyYobeVx2fKd+0XW0u4rXZHahyOyjCG
+	1wM6udQa2hup1JLZnZ3YFOMSK16unLgVuFwLqmZyaFqtTEGw+0NhfNMyWFzPmVpNBB5h5qigKn2
+	18P2a/a37AgxRF4VtQY8m90clM1yvZB5qwp4qd2uS
+X-Received: by 2002:a17:90b:58e7:b0:3ac:860e:1af9 with SMTP id 98e67ed59e1d1-3b89d15c20amr1151789a91.41.1796886145418;
+        Wed, 09 Dec 2026 23:02:25 -0800 (PST)
+Received: from shan-YTG-XXX.. (ec2-18-166-118-38.ap-east-1.compute.amazonaws.com. [18.166.118.38])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b89d35858asm2543802a91.4.2026.12.09.23.02.14
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 09 Dec 2026 23:02:25 -0800 (PST)
+From: ShanShanZhang <shanshanzhang711@gmail.com>
+To: Ulf Hansson <ulfh@kernel.org>,
+	linux-mmc@vger.kernel.org
+Cc: Neil Armstrong <neil.armstrong@linaro.org>,
+	Kevin Hilman <khilman@baylibre.com>,
+	Jerome Brunet <jbrunet@baylibre.com>,
+	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	Clark Williams <clrkwllms@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Xin Yin <yinxin_1989@aliyun.com>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-amlogic@lists.infradead.org,
+	linux-rt-devel@lists.linux.dev,
+	baijiaju1990@gmail.com
+Subject: [PATCH v2] mmc: meson-mx-sdhc: move IRQ handling to threaded handler
+Date: Thu, 10 Dec 2026 15:02:07 +0800
+Message-ID: <20261210070207.367475-1-shanshanzhang711@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261209161130.Qz2Vnt0p@linutronix.de>
+References: <20261209161130.Qz2Vnt0p@linutronix.de>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Thu, 10 Dec 2026 06:08:42 +0000
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261209_230227_633508_8DBD55BD 
+X-CRM114-Status: GOOD (  15.12  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-amlogic@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -65,54 +110,122 @@ List-Post: <mailto:linux-amlogic@lists.infradead.org>
 List-Help: <mailto:linux-amlogic-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-amlogic>,
  <mailto:linux-amlogic-request@lists.infradead.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "linux-amlogic" <linux-amlogic-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-9.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,
+	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
+	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-VGhhbmsgeW91IGZvciB5b3VyIGNvbnRyaWJ1dGlvbiEgU2FzaGlrbyBBSSByZXZpZXcgZm91bmQg
-MSBwb3RlbnRpYWwKaXNzdWUgdG8gY29uc2lkZXI6Ci0gW0hpZ2hdIGFybTY0OiBkdHM6IGFtbG9n
-aWM6IGMzOiB0aGVybWFsIHNlbnNvciBsYWNrcyB0aGVybWFsLXpvbmVzIGFuZAogIHBoYW5kbGUg
-bGFiZWwKLS0KCmNvbW1pdCAxOGI4OWExNTQ5MWE0NjZkYmM5NzBkZWJhNDBiOTRkNDc1NmI0ZTY0
-CkF1dGhvcjogWGlhbndlaSBaaGFvIDx4aWFud2VpLnpoYW9AYW1sb2dpYy5jb20+Cgphcm02NDog
-ZHRzOiBhbWxvZ2ljOiBjMzogQWRkIHRlbXBzZW5zb3IgY29udHJvbGxlciBub2RlCgpUaGlzIGNv
-bW1pdCBhZGRzIHRoZSBDUFUgdGVtcGVyYXR1cmUgc2Vuc29yIG5vZGUgdG8gdGhlIEFtbG9naWMg
-QzMgU29DCmRldmljZSB0cmVlIHVzaW5nIHRoZSBhbWxvZ2ljLHQ3LXRoZXJtYWwgZmFsbGJhY2sg
-Y29tcGF0aWJsZS4KCj4gZGlmZiAtLWdpdCBhL2FyY2gvYXJtNjQvYm9vdC9kdHMvYW1sb2dpYy9h
-bWxvZ2ljLWMzLmR0c2kgYi9hcmNoL2FybTY0L2Jvb3QvZHRzL2FtbG9naWMvYW1sb2dpYy1jMy5k
-dHNpCj4gaW5kZXggNGU2NzU3YTU3ZmI5YS4uNzUzNWM3ZGQ0YWE5MCAxMDA2NDQKPiAtLS0gYS9h
-cmNoL2FybTY0L2Jvb3QvZHRzL2FtbG9naWMvYW1sb2dpYy1jMy5kdHNpCj4gKysrIGIvYXJjaC9h
-cm02NC9ib290L2R0cy9hbWxvZ2ljL2FtbG9naWMtYzMuZHRzaQo+IEBAIC03NTcsNiArNzU3LDE5
-IEBAIGNsa2NfcGxsOiBjbG9jay1jb250cm9sbGVyQDgwMDAgewo+ICAJCQkJCSAgICAgICJmaXgi
-Owo+ICAJCQl9Owo+ICAKPiArCQkJdGVtcGVyYXR1cmUtc2Vuc29yQDIwMDAwIHsKPiArCQkJCWNv
-bXBhdGlibGUgPSAiYW1sb2dpYyxjMy1jcHUtdGhlcm1hbCIsCj4gKwkJCQkJICAgICAiYW1sb2dp
-Yyx0Ny10aGVybWFsIjsKPiArCQkJCXJlZyA9IDwweDAgMHgyMDAwMCAweDAgMHg1MD47Cj4gKwkJ
-CQlpbnRlcnJ1cHRzID0gPEdJQ19TUEkgMzAgSVJRX1RZUEVfTEVWRUxfSElHSD47Cj4gKwkJCQlj
-bG9ja3MgPSA8JmNsa2NfcGVyaXBocyBDTEtJRF9TWVNfVFNfUExMPiwgPCZjbGtjX3BlcmlwaHMg
-Q0xLSURfVFM+Owo+ICsJCQkJY2xvY2stbmFtZXMgPSAiYnVzIiwgImNvcmUiOwo+ICsJCQkJYXNz
-aWduZWQtY2xvY2tzID0gPCZjbGtjX3BlcmlwaHMgQ0xLSURfVFM+Owo+ICsJCQkJYXNzaWduZWQt
-Y2xvY2stcmF0ZXMgPSA8NTAwMDAwPjsKPiArCQkJCWFtbG9naWMsc2VjdXJlLW1vbml0b3IgPSA8
-JnNtIDE+Owo+ICsJCQkJI3RoZXJtYWwtc2Vuc29yLWNlbGxzID0gPDA+Owo+ICsJCQl9OwoKW1Nl
-dmVyaXR5OiBIaWdoXQpXaWxsIGFtbG9naWNfdGhlcm1hbF9wcm9iZSgpIGFsd2F5cyBmYWlsIHdp
-dGggLUVOT0RFViBmb3IKdGVtcGVyYXR1cmUtc2Vuc29yQDIwMDAwPwoKVGhlIG5vZGUgaXMgZW5h
-YmxlZCBieSBkZWZhdWx0LCBidXQgbmVpdGhlciBhbWxvZ2ljLWMzLmR0c2kgbm9yIHRoZSBDMwpi
-b2FyZCBkZXZpY2UgdHJlZXMgZGVmaW5lIGEgdGhlcm1hbC16b25lcyBub2RlLiAgYW1sb2dpY190
-aGVybWFsX3Byb2JlKCkKY2FsbHMgZGV2bV90aGVybWFsX29mX3pvbmVfcmVnaXN0ZXIoKSAtPiBv
-Zl90aGVybWFsX3pvbmVfZmluZCgpLCB3aGljaApyZXR1cm5zIC1FTk9ERVYgYW5kIGFib3J0cyBw
-cm9iZSBiZWZvcmUgZW5hYmxpbmcgdGhlIHNlbnNvci4KClRoZSBub2RlIGFsc28gaGFzIG5vIHBo
-YW5kbGUgbGFiZWwsIHByZXZlbnRpbmcgYW1sb2dpYy1jMy5kdHNpIG9yIGJvYXJkCmRldmljZSB0
-cmVlcyBmcm9tIHJlZmVyZW5jaW5nIGl0IHZpYSB0aGVybWFsLXNlbnNvcnMuICBBZGRpbmcgYSBw
-aGFuZGxlCmxhYmVsIGFuZCBhIHRoZXJtYWwtem9uZXMgbm9kZSAob3IgZGlzYWJsaW5nIHRoZSBu
-b2RlIHVudGlsIGJvYXJkcyBkZWZpbmUKb25lKSB3b3VsZCBhbGxvdyB0aGUgc2Vuc29yIHRvIHBy
-b2JlIGNsZWFubHkuCgotLSAKU2FzaGlrbyBBSSByZXZpZXcgwrcgaHR0cHM6Ly9zYXNoaWtvLmRl
-di8jL3BhdGNoc2V0LzIwMjYxMjEwLWMzLXRoZXJtYWwtdjQtMC1lZDU4ZGQwNzRiZDBAYW1sb2dp
-Yy5jb20/cGFydD0yCgpfX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
-X19fXwpsaW51eC1hbWxvZ2ljIG1haWxpbmcgbGlzdApsaW51eC1hbWxvZ2ljQGxpc3RzLmluZnJh
-ZGVhZC5vcmcKaHR0cDovL2xpc3RzLmluZnJhZGVhZC5vcmcvbWFpbG1hbi9saXN0aW5mby9saW51
-eC1hbWxvZ2ljCg==
+The IRQ is requested with a primary handler and a threaded handler.
+The primary handler reads the ICTL and ISTA registers through regmap
+from hardirq context. The regmap uses spinlock_t by default, which
+sleeps under PREEMPT_RT.
+
+The IRQ is not shared, and IRQF_ONESHOT masks the interrupt while the
+threaded handler runs, so a separate primary handler has no advantage.
+Move the status decoding into the threaded handler and request only
+the threaded handler. This avoids regmap access from hardirq context.
+
+Keep use_raw_spinlock for the regmap; it is not harmful and keeps the
+MMIO accesses atomic-safe.
+
+Suggested-by: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+Fixes: e4bf1b0970ef ("mmc: host: meson-mx-sdhc: new driver for the Amlogic Meson SDHC host")
+Signed-off-by: ShanShanZhang <shanshanzhang711@gmail.com>
+---
+Changes in v2:
+- Merge the primary and threaded IRQ handlers into the threaded handler.
+- Keep use_raw_spinlock for the regmap.
+
+Link: https://lore.kernel.org/all/20261209034654.237594-1-shanshanzhang711@gmail.com/
+Link: https://lore.kernel.org/all/20261209081634.ZQ9pFasM@linutronix.de/
+Link: https://lore.kernel.org/all/20261209161130.Qz2Vnt0p@linutronix.de/
+---
+ drivers/mmc/host/meson-mx-sdhc-mmc.c | 32 +++++++++++-----------------
+ 1 file changed, 12 insertions(+), 20 deletions(-)
+
+diff --git a/drivers/mmc/host/meson-mx-sdhc-mmc.c b/drivers/mmc/host/meson-mx-sdhc-mmc.c
+index fb49ea71289e..85cb7f5a9914 100644
+--- a/drivers/mmc/host/meson-mx-sdhc-mmc.c
++++ b/drivers/mmc/host/meson-mx-sdhc-mmc.c
+@@ -62,6 +62,7 @@ static const struct regmap_config meson_mx_sdhc_regmap_config = {
+ 	.reg_bits = 8,
+ 	.val_bits = 32,
+ 	.reg_stride = 4,
++	.use_raw_spinlock = true,
+ 	.max_register = MESON_SDHC_CLK2,
+ };
+ 
+@@ -534,11 +535,11 @@ static u32 meson_mx_sdhc_read_response(struct meson_mx_sdhc_host *host, u8 idx)
+ 	return val;
+ }
+ 
+-static irqreturn_t meson_mx_sdhc_irq(int irq, void *data)
++static irqreturn_t meson_mx_sdhc_irq_thread(int irq, void *irq_data)
+ {
+-	struct meson_mx_sdhc_host *host = data;
+-	struct mmc_command *cmd = host->cmd;
+-	u32 ictl, ista;
++	struct meson_mx_sdhc_host *host = irq_data;
++	struct mmc_command *cmd;
++	u32 ictl, ista, val;
+ 
+ 	regmap_read(host->regmap, MESON_SDHC_ICTL, &ictl);
+ 	regmap_read(host->regmap, MESON_SDHC_ISTA, &ista);
+@@ -546,6 +547,10 @@ static irqreturn_t meson_mx_sdhc_irq(int irq, void *data)
+ 	if (!(ictl & ista))
+ 		return IRQ_NONE;
+ 
++	cmd = host->cmd;
++	if (WARN_ON(!cmd))
++		return IRQ_HANDLED;
++
+ 	if (ista & MESON_SDHC_ISTA_RXFIFO_FULL ||
+ 	    ista & MESON_SDHC_ISTA_TXFIFO_EMPTY)
+ 		cmd->error = -EIO;
+@@ -565,19 +570,6 @@ static irqreturn_t meson_mx_sdhc_irq(int irq, void *data)
+ 		dev_dbg(mmc_dev(host->mmc), "CMD%d error, ISTA: 0x%08x\n",
+ 			cmd->opcode, ista);
+ 
+-	return IRQ_WAKE_THREAD;
+-}
+-
+-static irqreturn_t meson_mx_sdhc_irq_thread(int irq, void *irq_data)
+-{
+-	struct meson_mx_sdhc_host *host = irq_data;
+-	struct mmc_command *cmd;
+-	u32 val;
+-
+-	cmd = host->cmd;
+-	if (WARN_ON(!cmd))
+-		return IRQ_HANDLED;
+-
+ 	if (cmd->data && !cmd->data->error) {
+ 		if (!host->platform->hardware_flush_all_cmds &&
+ 		    cmd->data->flags & MMC_DATA_READ) {
+@@ -833,9 +825,9 @@ static int meson_mx_sdhc_probe(struct platform_device *pdev)
+ 		goto err_disable_pclk;
+ 	}
+ 
+-	ret = devm_request_threaded_irq(dev, irq, meson_mx_sdhc_irq,
+-					meson_mx_sdhc_irq_thread, IRQF_ONESHOT,
+-					NULL, host);
++	ret = devm_request_threaded_irq(dev, irq, NULL,
++					meson_mx_sdhc_irq_thread,
++					IRQF_ONESHOT, NULL, host);
+ 	if (ret)
+ 		goto err_disable_pclk;
+ 
+-- 
+2.43.0
+
+
+_______________________________________________
+linux-amlogic mailing list
+linux-amlogic@lists.infradead.org
+http://lists.infradead.org/mailman/listinfo/linux-amlogic
