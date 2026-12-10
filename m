@@ -2,81 +2,65 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1069E606A327
-	for <linux-amlogic@archiver.kernel.org>; Thu, 10 Dec 2026 13:47:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19E0F606A31D
+	for <linux-amlogic@archiver.kernel.org>; Thu, 10 Dec 2026 13:47:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=NFRftnXb;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g+DvEZwL
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=eWVEQqbQ;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JxI+aw54
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
-	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
+	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=VEf+IMSlxXFMiAZihWOqFlw/iXsJ/ufWyB4OlZFf6lk=; b=NFRftnXbAge0snRR4fORsL1La2
-	ECKr2p3VlbMao21fudhiRC94RvY9EB4Tz4fM6+DixmnUttDUKY4hZzSQJ9ykijMvCEAZUkMJ4izTR
-	IKeoxsb5Jb/VJKd/cc7uxPDcP2EbbpyYJqAoOESibCcvads2vlEILUjP6sNYT2f17Umz+5C0i0WuD
-	NjGL3wsHCgjclfK12FgW+izB8ScmXTKYnY0ztm8yDicu2aQI3qTV6eR6n6HnDxLMtoPEbHFwv/zcr
-	VF0avpCZ6f/pnPVbYA0L4dXQWN8dnenBL7VKOz3o8l9RmuWASWT8nWS3JK+o/QMoEFUJy+pcJd0e/
-	UxGZP0aQ==;
+	bh=l6Phs2VxIHFaDiV3oBiuUL15VRgHSUcDBvLCPshgPzs=; b=eWVEQqbQZqFTrHgs3fbBJT2sEG
+	Hk1SnL90TgERH/mSUFlp6StaHgAXAmQE0Al7isZ427Y8fSOFcXLd75Hk3i+350FSK0xRsvN0gK7C1
+	ClXvy7XYmrlpmaP31XxZUrVMQDMNQQTIdCIDSF1gK4d4tzykg2QJQcLtgOaFelWkb5pKW/2IRUP3i
+	sAX/zBq3I98b2uXZgr8VSCh59VvQxmFkyTG4JdxL25zFZC433Cze4dmbqkUEJFbsnzRffRoXJam22
+	C7s3z9M69lAaE9h8vcoeLpVLjn3/GKxn3YqZUyGfzql1nqpvka4uLHWyagAjGSdkB5p4+iO2QxYpA
+	v5riEXUA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbeUX-0000000FHsD-2eZy;
-	Thu, 10 Dec 2026 13:47:25 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xbeUf-0000000FHvj-3KD6;
+	Thu, 10 Dec 2026 13:47:33 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbeUW-0000000FHrv-2RRP;
-	Thu, 10 Dec 2026 13:47:24 +0000
+	id 1xbeUe-0000000FHvB-26cw;
+	Thu, 10 Dec 2026 13:47:32 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 55A5E41336;
-	Thu, 10 Dec 2026 13:47:24 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CDA491F0092B;
-	Thu, 10 Dec 2026 13:47:19 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id C500B62811;
+	Thu, 10 Dec 2026 13:47:31 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AADF91F00A04;
+	Thu, 10 Dec 2026 13:47:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796910444;
-	bh=86Zq1t0nZc6d+SvM6bZ1y6VpjVrKQffNVxyy8mcTcgs=;
-	h=From:To:Cc:Subject:Date;
-	b=g+DvEZwLN2YYGJ/Y3Gj5sIbaRlqyk3r7inNaKM3bZVKEf9SGdH3z8qq1ib64EOTrQ
-	 KsAUiouzRZu7APY99f1KiPRQHy68nIxRvn9r/SrwEEuHxfzIQ6eGlbuJuD24ERlLiw
-	 B4BO44mkG1xT0HdL90D4fQhHqF8XGjob2qmy5qKebRyzsCeYAwjJc9ZulXHw8pEvvE
-	 O6pVYRGQE2c4CcNsWPepNj1vxzBTdn8P1O/U1uaOAjNj4dXyxAZ6S/DGm9mwpCZMe5
-	 n+u3KO68/GgcQ5pli3SqsWl2Q+UtxufFasqeOEwop3NNirchkfD5XlLeT+jmIeroOm
-	 sKo9Pt27GJ40Q==
+	s=k20260515; t=1796910451;
+	bh=n6bdEoWoYR4Mr/zesYK9qdqDD74HjaDqaR/8qnNq76Y=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=JxI+aw54F0dW0Bc2E80DISydGQk6YFhGUsBrkM7XRA76s69f4kMbDaIEI5Q7z5n4n
+	 S0hkpl2VguZ4lTEAjUgX70YDAQVi1jlLCjcStepEViSag/ZoD0xSGg8kUaas9S1fRm
+	 hUX0dUI/FoH9TQhLZ+a1HUN1oUicnLK+vDHw7YhQKRTl64PFvNxswhfNTfxnK4AoH4
+	 J4m/dCK75UfDl9xPY6G6vdAG4ow0dyCfFYZsfHpe8aTN7cRZeb6t8zq/6ATILVIuhp
+	 WZjU9f0/R3GC3IasyspmAHn5oAg0GX+63JSq2E12oo0IXqc3/ETzgwZ6FlOSLU8Awz
+	 RJjb2DNfcfYyw==
 From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	Alexandre Torgue <alexandre.torgue@foss.st.com>,
-	Anatolij Gustschin <agust@denx.de>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
-	Carlo Caione <carlo@endlessm.com>,
-	Chunyan Zhang <zhang.lyra@gmail.com>,
-	Dan Carpenter <error27@gmail.com>,
-	Dmitry Baryshkov <lumag@kernel.org>,
-	Etienne Carriere <etienne.carriere@linaro.org>,
-	Freeman Liu <freeman.liu@spreadtrum.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jerome Brunet <jbrunet@baylibre.com>,
-	Joy Chakraborty <joychakr@google.com>,
-	Kevin Hilman <khilman@baylibre.com>,
-	linux-amlogic@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-stm32@st-md-mailman.stormreply.com,
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Miquel Raynal <miquel.raynal@bootlin.com>,
+To: lee@kernel.org,
+	Srinivas Kandagatla <srini@kernel.org>,
 	Neil Armstrong <neil.armstrong@linaro.org>,
-	Orson Zhai <orsonzhai@gmail.com>,
-	Patrick Delaunay <patrick.delaunay@foss.st.com>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Srinivas Kandagatla <srini@kernel.org>
-Subject: [PATCH v2 0/9] nvmem: Fix Critical and High issues reported by Sashiko
-Date: Thu, 10 Dec 2026 13:46:20 +0000
-Message-ID: <20261210134717.2443039-1-lee@kernel.org>
+	Kevin Hilman <khilman@baylibre.com>,
+	Jerome Brunet <jbrunet@baylibre.com>,
+	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+	Carlo Caione <carlo@endlessm.com>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-amlogic@lists.infradead.org
+Cc: linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v2 1/9] nvmem: meson-efuse: Reject negative or zero SMC size in meson_efuse_probe()
+Date: Thu, 10 Dec 2026 13:46:21 +0000
+Message-ID: <20261210134717.2443039-2-lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+In-Reply-To: <20261210134717.2443039-1-lee@kernel.org>
+References: <20261210134717.2443039-1-lee@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-BeenThere: linux-amlogic@lists.infradead.org
@@ -91,85 +75,55 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-amlogic>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-amlogic" <linux-amlogic-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-12.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-These issues were reported by Sashiko.
+meson_sm_call() writes the signed Secure Monitor return value into its
+s32 output pointer and returns 0 whenever the command ID is valid.
+meson_efuse_probe() passes an unsigned int pointer to meson_sm_call()
+and only checks for a negative return value from meson_sm_call() itself.
+If firmware returns a negative SMC error code (such as
+SMCCC_RET_NOT_SUPPORTED), size wraps to a large unsigned value and is
+assigned to econfig->size.
 
-This series addresses nine Critical and High severity reports across
-nvmem core and provider drivers, rebased onto linux-next (which carries
-the clean char-misc-next nvmem tree).  The fixes cover Amlogic Meson
-SMC size and short-transfer validation, nvmem sysfs attr read
-underflow, Spreadtrum partial-write OOB reads, multi-byte bit offset
-and word-aligned cell writes in nvmem core, 93xx46 alignment, locking,
-and DMA-safe command buffers, and STM32 OP-TEE session teardown.
+Change size to s32 and reject negative or zero values from
+SM_EFUSE_USER_MAX with -EINVAL.
 
-v1 => v2:
- - Drop v1 patch 05/10 (wp_gpio release) which is already covered
-   upstream, as pointed out by Bartosz Golaszewski
- - Collect Reviewed-by tags from Bartosz Golaszewski (patch 2), Baolin
-   Wang (patch 3), and Patrick Delaunay (patch 9)
- - Rework patch 4 (nvmem core) to validate cell geometry and perform
-   word-aligned cell->raw_len read-modify-write in both
-   nvmem_cell_prepare_write_buffer() and __nvmem_cell_entry_write()
- - Tighten patch 8 (meson-efuse) to reject any return count different
-   from the requested byte length and update the commit message
- - Rebase onto linux-next
+Fixes: ad855eae6caf ("nvmem: amlogic: Add Amlogic Meson EFUSE driver")
+Closes: https://sashiko.dev/#/bug/linux-0667e60b-53c5-4a5a-b9b4-bb6f8d7eb500
+Cc: stable@vger.kernel.org
+Signed-off-by: Lee Jones <lee@kernel.org>
+---
+ drivers/nvmem/meson-efuse.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-Cc: Alexandre Torgue <alexandre.torgue@foss.st.com>
-Cc: Anatolij Gustschin <agust@denx.de>
-Cc: Andrew Morton <akpm@linux-foundation.org>
-Cc: Baolin Wang <baolin.wang@linux.alibaba.com>
-Cc: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Cc: Carlo Caione <carlo@endlessm.com>
-Cc: Chunyan Zhang <zhang.lyra@gmail.com>
-Cc: Dan Carpenter <error27@gmail.com>
-Cc: Dmitry Baryshkov <lumag@kernel.org>
-Cc: Etienne Carriere <etienne.carriere@linaro.org>
-Cc: Freeman Liu <freeman.liu@spreadtrum.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Jerome Brunet <jbrunet@baylibre.com>
-Cc: Joy Chakraborty <joychakr@google.com>
-Cc: Kevin Hilman <khilman@baylibre.com>
-Cc: linux-amlogic@lists.infradead.org
-Cc: linux-arm-kernel@lists.infradead.org
-Cc: linux-stm32@st-md-mailman.stormreply.com
-Cc: Martin Blumenstingl <martin.blumenstingl@googlemail.com>
-Cc: Maxime Coquelin <mcoquelin.stm32@gmail.com>
-Cc: Maxime Ripard <mripard@kernel.org>
-Cc: Miquel Raynal <miquel.raynal@bootlin.com>
-Cc: Neil Armstrong <neil.armstrong@linaro.org>
-Cc: Orson Zhai <orsonzhai@gmail.com>
-Cc: Patrick Delaunay <patrick.delaunay@foss.st.com>
-Cc: Randy Dunlap <rdunlap@infradead.org>
-Cc: Srinivas Kandagatla <srini@kernel.org>
-
-Lee Jones (9):
-  nvmem: meson-efuse: Reject negative or zero SMC size in
-    meson_efuse_probe()
-  nvmem: core: Prevent integer underflow in nvmem_cell_attr_read()
-  nvmem: sprd: Avoid out-of-bounds read on partial writes in
-    sprd_efuse_raw_prog()
-  nvmem: core: Handle multi-byte bit offsets in
-    nvmem_cell_prepare_write_buffer()
-  nvmem: eeprom_93xx46: Reject unaligned writes on 16-bit devices
-  nvmem: eeprom_93xx46: Hold device lock across erase/write enable
-    sequences
-  nvmem: eeprom_93xx46: Use DMA-safe command buffer for SPI transfers
-  nvmem: meson-efuse: Detect short reads and writes from Secure Monitor
-  nvmem: stm32: Avoid OP-TEE session leak on unaligned writes
-
- drivers/nvmem/core.c                | 72 ++++++++++++++++--------
- drivers/nvmem/eeprom_93xx46.c       | 85 +++++++++++++++--------------
- drivers/nvmem/meson-efuse.c         | 17 ++++--
- drivers/nvmem/sprd-efuse.c          | 13 ++++-
- drivers/nvmem/stm32-bsec-optee-ta.c |  8 +--
- 5 files changed, 120 insertions(+), 75 deletions(-)
-
+diff --git a/drivers/nvmem/meson-efuse.c b/drivers/nvmem/meson-efuse.c
+index 2b2a2c515ce0..029cad70a0af 100644
+--- a/drivers/nvmem/meson-efuse.c
++++ b/drivers/nvmem/meson-efuse.c
+@@ -51,7 +51,7 @@ static int meson_efuse_probe(struct platform_device *pdev)
+ 	struct nvmem_device *nvmem;
+ 	struct nvmem_config *econfig;
+ 	struct clk *clk;
+-	unsigned int size;
++	s32 size;
+ 	struct device_node *sm_np __free(device_node) =
+ 			of_parse_phandle(pdev->dev.of_node, "secure-monitor", 0);
+ 
+@@ -68,7 +68,8 @@ static int meson_efuse_probe(struct platform_device *pdev)
+ 	if (IS_ERR(clk))
+ 		return dev_err_probe(dev, PTR_ERR(clk), "failed to get efuse gate");
+ 
+-	if (meson_sm_call(fw, SM_EFUSE_USER_MAX, &size, 0, 0, 0, 0, 0) < 0) {
++	if (meson_sm_call(fw, SM_EFUSE_USER_MAX, &size, 0, 0, 0, 0, 0) < 0 ||
++	    size <= 0) {
+ 		dev_err(dev, "failed to get max user");
+ 		return -EINVAL;
+ 	}
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
