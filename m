@@ -2,65 +2,111 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BF64606A31A
-	for <linux-amlogic@archiver.kernel.org>; Fri, 11 Dec 2026 01:02:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E355606A31D
+	for <linux-amlogic@archiver.kernel.org>; Fri, 11 Dec 2026 03:23:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=R7J88RoP;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jzhU8Yhh
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=tWbSkqqP;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PQk/AEm/
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
-	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
+	List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:MIME-Version:Message-Id
+	:Date:Subject:From:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=3puMJe/fjL8ChTctD+rT8Fe9G3sF4jBauxQnoR1CbSU=; b=R7J88RoPZsE5IVkq7aCb5mz+Ie
-	hJS5armzu0c73Lyx9I89SKlj9O+Nk8dL0G3Rb3XKfjB+eeT3pavdNleD4CH6FQY+4TJIbevDtFd3y
-	n00CexkvP5rVdVozo7Vd5vOzfrv2uvFbL7NLXhfcOtMmthb14ryN06AP8ldXHE3cDu6rAHRpdZftg
-	5ekY8R9WIWNlNj8hLzMrzh7PBLXk4eKIAOVOK58O8goO4LNNwLGY1grqTY/xdFOyh/jsgcxjnUX4s
-	KyvCZXfOAES9vx4VhVX6UTlPHNi1S98bjRSGymOpuOSbscrWUb8FlUoJOYwdaQJ4H9J0Spvapnk8B
-	w/u3pp+w==;
+	bh=8ncYBblmW1KzYlguMeuOU1m8LiyKGbAEf2rYAM1XMHk=; b=tWbSkqqPz6PoDiYL6XjoEhsLbR
+	qnjFhDqX1/LCILvB+AF7EkG3Y/vXrT9OV//cd1bKbZ+9BM+pQnlqQVlCNawEXMgoQPRw7Vg2mrngi
+	Maw/DW3EWVRc0z1BY21x2Eabtl+5WuIpQW5mSN7PTgPozz0zk2BHf7iXmmAg5hY6rQxVQlMmpuO6A
+	rSQ6r2OLKql1ilaK61PeicShMiFif+iA0D39s7eCnBrCxaeguLgMwRIVfpbbC1mPm4d+AGwAX2As4
+	SgwwP7e25+8UUkOchTijU5nYxRxcKKftG9ZaIdt4uo2UuRwNZ5e//t+87JWsd6gPnm9diY75VMn3a
+	aTBlO0Eg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbp1i-0000000GxKN-3ovd;
-	Fri, 11 Dec 2026 01:02:22 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xbrEZ-0000000HBDI-2GVb;
+	Fri, 11 Dec 2026 03:23:47 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbp1h-0000000GxKF-2k8Z
+	id 1xbrEY-0000000HBCz-3F4p
 	for linux-amlogic@lists.infradead.org;
-	Fri, 11 Dec 2026 01:02:21 +0000
+	Fri, 11 Dec 2026 03:23:46 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 1077B40DFE;
-	Fri, 11 Dec 2026 01:02:21 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 48D5C1F0092B;
-	Fri, 11 Dec 2026 01:02:20 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id EFCC1601C8;
+	Fri, 11 Dec 2026 03:23:45 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796959425;
+	b=Z0lNh+/ThVaDNA+it9KIBEVQzT0wcdpyTBS+3jyO1FC2KQtEdcumYHFK6S4wtqt4fOqo
+	 onOVQTKOxzpeAVe5GcQ1UuXVQMFD8hqjDUTY+CaM10c2DnV9BSWMXPFgL0PTTytneAsOF
+	 uXxnlIPYFh7AsAM6z0v9uZIcSHTxkuf8C5ShwJsQqjI/n9eaoedK6JevWGW3PMnDWT74q
+	 dHhPsceIY50BdxsRBd7c8y1hLb4OB1KNu5yJz8OzUUAuYB8U6bvI/FfmobXFtB6AYwfQg
+	 cN6gURh33KfQfWYti/aSDhO6yPHHDh3G78w69aiaGMJmCbDMMIdDKbjDxSO8j3ZDMMA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796959425;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=pSQAJ6da7YVFe59rZXMf40k+Oal5YqjMvl7D9yAROfU=;
+	b=l+s2osmeECLPrDoNWkuDFCGTcOtj0GNZplRQvM2+y/bvNpihU9gu3KnXmUoUJMwf6dlh
+	 oluXqaaBaS8oNBY8EyDxgYjpJRRDRs4fB8DwBqFi/E41QR2JYPcTU9FX2pJuhWt8bDmUc
+	 d+wOqrQNbOnS21UfTrwNN/r1vlaGiH5jFdEUKb/HqwWV7tYGG9Op26EH5MN9Z77hc2uhD
+	 Zu2MAgI+rZ/M/BA2jwHNLQo5PrJcMSsh/k9JyO7bSUn3yG1Ib93lhi+tSMIetD/YQxw1s
+	 WOgxYyzyfOy0og3AuZUjXMC+oDNK4O18LIAQuq9RhpIFDoz875p8m65aiWrf8UfDrbA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id D32951F0092B;
+	Fri, 11 Dec 2026 03:23:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796950940;
-	bh=EyuEUV8DJf9tLxrdHI6DKSpU0LwXOV2HO485IPpEums=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=jzhU8YhhHlIft9FzBgeV5Gv1rPjEt90JxSPGJG1brwUzEIzFvlQuy3RVsOiggf7yD
-	 soDleXvMZ9ObbMCzfyveU6Ltd18DgCMDxbjE5yO8j6DE75UcB7zLWg+NLem5vX4iT6
-	 6RdFd8g6wVPk/XCYwCsnqtHHcglI5aqFJnazlm6j5EFbFmVmTMRcc6YxBKUW1DSSzM
-	 uiVmQ2uWuni/FHkAoFdkuaNmeUpO6aSpfLIsNSh7BYvpRKYLbpLTiFK7bbvAbHKMUd
-	 SvuL9VIaSKps+RdwKV1cvl6SYnzmC8iC9/lzwmEnDDDuedCUl/ghesn0Mv5gRJxHtt
-	 kCfbzl175Bagg==
-Date: Fri, 11 Dec 2026 02:02:17 +0100
-From: Andi Shyti <andi.shyti@kernel.org>
-To: Xianwei Zhao <xianwei.zhao@amlogic.com>
-Cc: Junyi Zhao <junyi.zhao@amlogic.com>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Xianwei Zhao <xianwei.zhaol@amlogic.com>, Junyi Zhao <junyi.zhaol@amlogic.com>, 
-	Markus Elfring <Markus.Elfring@web.de>, linux-i2c@vger.kernel.org, linux-amlogic@lists.infradead.org, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v13 2/2] i2c: amlogic: Add Amlogic A9 I2C controller
- driver
-Message-ID: <axtGamIxXCnKNNR-@zenone.zhora.eu>
-References: <20261126-a9-i2c-v13-0-926e2072cc4f@amlogic.com>
- <20261126-a9-i2c-v13-2-926e2072cc4f@amlogic.com>
+	s=k20260515; t=1796959425;
+	bh=pSQAJ6da7YVFe59rZXMf40k+Oal5YqjMvl7D9yAROfU=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=PQk/AEm//Ie4fiot5JiL+s5dzqi9WpgyKbReQ1UXhGLpRtvg6YLwCYy2+KjMHs0Gl
+	 HxxSCuC6HG6yx17PoyWPGSj8hIvT9N1ln0k6kCjbhcSfsHVlnL5IthUODGSuCGf0Dq
+	 1EI+8OkvnpdGJdcZn4p1xRT2gh6FzT1OI5QH95nSz0nHdOGeXFChclCY6gXTEMB6+a
+	 D9Ay8tJ2Ja3dmYe1wqIfQBFmutxM6jVcgMiXll/XMa27D3Z/JRHwkFtABjFMyh1zrw
+	 Yg0+YIkBb0821iF8LNcXRapZ3VHmYLMEDuxUYGp+PHzdt/Fc07ZDnyz85tQodyEEN2
+	 /Zw/x8IAbMyYw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 2E9A75247C;
+	Fri, 11 Dec 2026 03:23:44 +0000 (UTC)
+From: Xianwei Zhao via B4 Relay <devnull+xianwei.zhao.amlogic.com@kernel.org>
+Subject: [PATCH v14 0/2] i2c: Add driver support Amlogic A9 I2C
+Date: Fri, 11 Dec 2026 03:23:30 +0000
+Message-Id: <20261211-a9-i2c-v14-0-bcb1047581a3@amlogic.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Disposition: inline
-In-Reply-To: <20261126-a9-i2c-v13-2-926e2072cc4f@amlogic.com>
+X-B4-Tracking: v=1; b=H4sIALJsG2sC/3XSTW6DMBAF4KtErEvrmfFvV71H1YVtxglSAxVEK
+ FWUu9eOUoIKXdrMx4PRu1QjDy2P1evuUg08tWPbd/kA8mlXxYPv9ly3Tb6oUKAWDqD2rm4x1ii
+ lsYzI2lKVh4MfuQ6D7+KhjOeRlzLW8flUHn8NnNrzLej9I58P7Xjqh+9b7gTl9p6A8jdhglrUw
+ frGBamT9PbNHz/7fRufY3+syksmnCEIxBlihlIxRU5gVEhrSEvoZkgZmkAixiiEIlpD+YBZzlB
+ mqDxoh6CCZbeGaglphipDqxM2sQHjmo1/1Ev4WI4uy/Feg4GEOm1Asw1NgZRRUJR8kmtoFxDED
+ G2GwK5BbTFZHdbQLaGZobtvlaJ1MrFfQxDbMqeLmoi985wio9igsKT2QUt7tPXExqUkaSsV/6G
+ lPylaiooAgfUGXRQIUD9oaZBDnT/VYIzyT/Wu1+sPo9YTPHIDAAA=
+X-Change-ID: 20260911-a9-i2c-24478e22e683
+To: Junyi Zhao <junyi.zhao@amlogic.com>, Andi Shyti <andi.shyti@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Xianwei Zhao <xianwei.zhaol@amlogic.com>
+Cc: Junyi Zhao <junyi.zhaol@amlogic.com>, 
+ Markus Elfring <Markus.Elfring@web.de>, linux-i2c@vger.kernel.org, 
+ linux-amlogic@lists.infradead.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Xianwei Zhao <xianwei.zhao@amlogic.com>, 
+ Conor Dooley <conor.dooley@microchip.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796959422; l=4232;
+ i=xianwei.zhao@amlogic.com; s=20251216; h=from:subject:message-id;
+ bh=faihmZ8h6qMlSYDnd7bemQYeJe2jgl9AB/491RKXGTA=;
+ b=rXGFptOTbDrLF34kPD4ZDeYdF11De6N3Znm2bqzECsUFE1akoMyWy1hUB1FVtjkujUFWoCitz
+ vpX1ebGg9OvAsN1S/dXoYxXRPgQ06U+/EQO7hhnAOCJGD+v3EvZQ8/1
+X-Developer-Key: i=xianwei.zhao@amlogic.com; a=ed25519;
+ pk=dWwxtWCxC6FHRurOmxEtr34SuBYU+WJowV/ZmRJ7H+k=
+X-Endpoint-Received: by B4 Relay for xianwei.zhao@amlogic.com/20251216 with
+ auth_id=578
+X-Original-From: Xianwei Zhao <xianwei.zhao@amlogic.com>
 X-BeenThere: linux-amlogic@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -70,75 +116,112 @@ List-Post: <mailto:linux-amlogic@lists.infradead.org>
 List-Help: <mailto:linux-amlogic-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-amlogic>,
  <mailto:linux-amlogic-request@lists.infradead.org?subject=subscribe>
+Reply-To: xianwei.zhao@amlogic.com
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-amlogic" <linux-amlogic-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-4.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Junyi,
+Add a device tree binding and driver for the I2C controller found on the
+Amlogic A9 SoC.
 
-...
+Signed-off-by: Xianwei Zhao <xianwei.zhao@amlogic.com>
+---
+Changes in v14:
+- Use i2c_update_timeout helper function to get timeout value.
+- Check for !i2c->frequency and return -EINVAL.
+- Link to v13: https://lore.kernel.org/r/20261126-a9-i2c-v13-0-926e2072cc4f@amlogic.com
 
-> +static int aml_i2c_xfer_msg(struct aml_i2c *i2c, struct i2c_msg *msg, bool last)
-> +{
-> +	unsigned long time_left;
-> +
-> +	i2c->msg = msg;
-> +	i2c->pos = 0;
-> +	i2c->error = 0;
-> +
-> +	scoped_guard(spinlock_irqsave, &i2c->lock) {
-> +		i2c->state = (msg->flags & I2C_M_RD) ? A9_STATE_READ : A9_STATE_WRITE;
-> +		aml_i2c_prepare_xfer(i2c, A9_FIFO_FILL_FULL);
-> +		reinit_completion(&i2c->done);
-> +
-> +		aml_i2c_set_mask(i2c, REG_CFG_BUS, BUS_NO_STOP, (last ? 0 : BUS_NO_STOP));
-> +
-> +		/* Start the transfer */
-> +		aml_i2c_do_start(i2c, msg);
-> +	}
-> +
-> +	time_left = msecs_to_jiffies(I2C_TIMEOUT_MS);
+Changes in v13:
+- Fix commit message in the dt-bindings patch ("device tree" -> "Devicetree").
+- Clear pending IRQ status before configuring and starting a new I2C transfer.
+- Link to v12: https://lore.kernel.org/r/20261118-a9-i2c-v12-0-fc83c53121e6@amlogic.com
 
-where is this 500ms timeout coming from? Looks a bit short to me,
-if you consider a transfer of 4095 bytes might require a bit more
-time. Please do the calculation properly.
+Changes in v12:
+- Cancel the initialization of local variables "ret".
+- Link to v11: https://lore.kernel.org/r/20261118-a9-i2c-v11-0-68a3e79ff43a@amlogic.com
 
-> +	time_left = wait_for_completion_timeout(&i2c->done, time_left);
+Changes in v11:
+- Convert hand-rolled spin_lock_irqsave()/spin_unlock_irqrestore() pairs
+  to scoped_guard(), and drop the now unused  "flags" variable.
+- Link to v10: https://lore.kernel.org/r/20261117-a9-i2c-v10-0-33ea9aefce20@amlogic.com
 
-You can use here i2c_update_timeout().
+Changes in v10:
+- Convert hand-rolled spin_lock_irqsave()/spin_unlock_irqrestore() pairs
+  to guard().
+- Drop unneeded braces around the single-statement early return in the
+  IRQ handler.
+- Add MODULE_AUTHOR entry for Xianwei Zhao.
+- Fix commit message capitalization in the dt-bindings patch
+  ("Device Tree" -> "device tree").
+- Link to v9: https://lore.kernel.org/r/20261117-a9-i2c-v9-0-7b303c894fea@amlogic.com
 
-> +	/*
-> +	 * Protect access to i2c struct and registers from interrupt
-> +	 * handlers triggered by a transfer terminated after the
-> +	 * timeout period
-> +	 */
+Changes in v9:
+- Use guard(spinlock) instead of spinlock according to Markus's suggestions, no logic change.
+- Link to v8: https://lore.kernel.org/r/20261110-a9-i2c-v8-0-1e9d2682f86b@amlogic.com
 
-...
+Changes in v8:
+- Reserve complete(done) into lock, and adjust the code process in irq func.
+- Link to v7: https://lore.kernel.org/r/20261104-a9-i2c-v7-0-b31f2b53faf4@amlogic.com
 
-> +static int aml_i2c_probe(struct platform_device *pdev)
-> +{
-> +	struct device_node *np = pdev->dev.of_node;
-> +	struct aml_i2c *i2c;
-> +	struct i2c_timings timings;
-> +	int irq, ret;
-> +
-> +	i2c = devm_kzalloc(&pdev->dev, sizeof(struct aml_i2c), GFP_KERNEL);
-> +	if (!i2c)
-> +		return -ENOMEM;
-> +
-> +	i2c_parse_fw_timings(&pdev->dev, &timings, true);
-> +	i2c->frequency = timings.bus_freq_hz;
+Changes in v7:
+- Move complete(done) out of lock, and when state = idle not complete(done) in irq func.
+- Link to v6: https://lore.kernel.org/r/20261104-a9-i2c-v6-0-baa6171f26f8@amlogic.com
 
-we could check here for !i2c->frequency and either set a default
-value or return EINVAL;
+Changes in v6:
+- use xfer instead of master_xfer interface, and when div=8 remain valid.
+- Optimized the function.
+- Link to v5: https://lore.kernel.org/r/20261103-a9-i2c-v5-0-86f2dcd179d8@amlogic.com
 
-Andi
+Changes in v5:
+- Mask out I2C_FUNC_SMBUS_QUICK and return I2C_FUNC_I2C | (I2C_FUNC_SMBUS_EMUL & ~I2C_FUNC_SMBUS_QUICK).
+- Link to v4: https://lore.kernel.org/r/20261102-a9-i2c-v4-0-5a169215b8e9@amlogic.com
+
+Changes in v4:
+- Repocess xfer len equal 0 use I2C_AQ_NO_ZERO_LEN, and Optimized the function.
+- Disable A9_RX_THRESH_READ/A9_TX_THRESH_WRITE enables of irq when xfer timeout.
+- Use guard(spinlock_irqsave) instead for direct call spinlock in xfer timeout process.
+- Link to v3: https://lore.kernel.org/r/20261029-a9-i2c-v3-0-7b30ccc00533@amlogic.com
+
+Changes in v3:
+- Based on the questions raised by the robot, the data flow was reorganized.
+- Some processing was optimized according to Andi's and Markus's suggestions.
+- Link to v2: https://lore.kernel.org/r/20261022-a9-i2c-v2-0-45e3cef175bf@amlogic.com
+
+Changes in v2:
+- dtbinding: make some minor modifications, suggestted by Conor and robot.
+- driver: Make some adjustments, including macro definitions, format adjustments,
+          adding quirks, process optimization, and so on. According to Andi and robot's suggestion
+- Give up MAINTAINERS file the separate submission, make it together with the driver.
+- Link to v1: https://lore.kernel.org/r/20260924-a9-i2c-v1-0-b8ad9b46f4a8@amlogic.com
+
+---
+Junyi Zhao (1):
+      i2c: amlogic: Add Amlogic A9 I2C controller driver
+
+Xianwei Zhao (1):
+      dt-bindings: i2c: add Amlogic A9 I2C controller
+
+ .../devicetree/bindings/i2c/amlogic,a9-i2c.yaml    |  56 +++
+ MAINTAINERS                                        |   9 +
+ drivers/i2c/busses/Kconfig                         |   8 +
+ drivers/i2c/busses/Makefile                        |   1 +
+ drivers/i2c/busses/i2c-amlogic-a9.c                | 433 +++++++++++++++++++++
+ 5 files changed, 507 insertions(+)
+---
+base-commit: 4cd099f240b0b74101fde32b6e3b15ea6e26714c
+change-id: 20260911-a9-i2c-24478e22e683
+
+Best regards,
+-- 
+Xianwei Zhao <xianwei.zhao@amlogic.com>
+
+
 
 _______________________________________________
 linux-amlogic mailing list
