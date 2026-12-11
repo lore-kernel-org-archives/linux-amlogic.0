@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16913606A682
-	for <linux-amlogic@archiver.kernel.org>; Fri, 11 Dec 2026 16:06:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C8EA606A325
+	for <linux-amlogic@archiver.kernel.org>; Fri, 11 Dec 2026 16:06:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Ba9BkDKR;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=VbKWZZY/
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=gC2GcNyu;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=YfXkRF93
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,70 +14,70 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Cc:To:From:Subject:MIME-Version:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=AuxXQi3J2k44IdUbPngMujYpU2a8IHe0EjDcJt2i+g4=; b=Ba9BkDKRfSxpP66uNy6I+2AwuL
-	Gn9yIltO+L/FWpVOo6V2XKeN+ZrFqNF8Hw8R1CS9t+RdVI2ElYkybEdIt6Nmh1PdE7UTEFxXEJZuV
-	OyC547RLjTGE1ohf+BoygaoYO89wgS9jYXjGdl0PtxWBy71LvzSBYKeRjDp7TdOFOTtb65JtI39IC
-	k+rfb+cRtOLc6jIAgYIjUnAoUl8NCw8883JKcdWYIzl08jiVLnMRrp1G2mUJillZebMyzfedw5f1P
-	WLUXTJfUgG9UkKMvGDuG55s1Aw3d3ukWkMluzDx2NG3/L+q9roOFRlnl1MxArFA5qJLMEIAdk5uVY
-	GHk/JK5A==;
+	bh=F3p+cK/CcTtqug8llQiYzY5DgRek+iCOk54XYW5GJ0E=; b=gC2GcNyu4RUh096eTGCJ/vUYMF
+	5Il+7tntXn+LBLPSim6ghSrifvT3TuRQ4PyynHvOCA+uLfKoMPuAkyx35NcIhURbxq8bffrei26tK
+	GHF6xhavxZyaTSLGEqVPQE/q7gPZMCIDnA4p1uWtU8/vh2+T/5DKmpR3ECmxhDymOCInx4Z2STHeY
+	DEhQeO2TQixP0N8T/qlHhQnL+zH7GnKVYyt1Kt6nFfInYft0m09vPOQkQzy58RS3FtsrgTHII2ySW
+	y2FjS1qtyKf3a+zChFi+TzS7qW1SPQq6CmP5BhY7cLUDtVbqHO0PuZzRNaVBSh0qv206CMbMQ9c7O
+	DvUp9gIA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc38Z-00000001Ftu-3Jtq;
-	Fri, 11 Dec 2026 16:06:23 +0000
-Received: from mail-wm1-x32d.google.com ([2a00:1450:4864:20::32d])
+	id 1xc38h-00000001FyG-0OMk;
+	Fri, 11 Dec 2026 16:06:31 +0000
+Received: from mail-wm1-x335.google.com ([2a00:1450:4864:20::335])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc38X-00000001FsP-2BCO
+	id 1xc38Z-00000001Ft1-0IIy
 	for linux-amlogic@lists.infradead.org;
-	Fri, 11 Dec 2026 16:06:22 +0000
-Received: by mail-wm1-x32d.google.com with SMTP id 5b1f17b1804b1-4bc20334795so10212015e9.3
-        for <linux-amlogic@lists.infradead.org>; Fri, 11 Dec 2026 08:06:20 -0800 (PST)
+	Fri, 11 Dec 2026 16:06:24 +0000
+Received: by mail-wm1-x335.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a14so11081985e9.1
+        for <linux-amlogic@lists.infradead.org>; Fri, 11 Dec 2026 08:06:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1797005180; x=1797609980; darn=lists.infradead.org;
+        d=baylibre.com; s=google; t=1797005181; x=1797609981; darn=lists.infradead.org;
         h=message-id:date:references:in-reply-to:cc:to:from:subject
          :content-transfer-encoding:content-type:mime-version:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=ISmS+oHKcFb+PXrwcy6BxnDaRfzuK4fRSvq99SPWs3M=;
-        b=VbKWZZY/B10TPrP2nBuEQKHuRWYStjFprpI/TMBx8TteTjz1xec9CDs56pJC6XqxK7
-         uiGnKMf5yqxpfz+YBSrr59XX42LWwZzugkWMvq/pfe0bfPWVWgZB+LNNZ5eJZV33hDs5
-         BeJHpcPtclOZ8Sy4i+pyEUZpCqTLNs0lMrFmaCOF9nJtvUb0QaTA2zxMFd8eHf/q2dFI
-         kfEhEJf8jVb9Dl58cDl7jH39LHuR3MKmECkJB2FkwuNpRpojFPQ2P5F4uDG6tvYG25LV
-         fUtXccAKks5bTxAmMRtTAr81XnMtCbYVRJ/TUAVGbpRyLIAY53Jtw8qPZkrQb/+/r0Q+
-         gBCg==
+        bh=2CMlt463CUUVLVL7LfyRspqYrncIeAvd/QbPjcbmECU=;
+        b=YfXkRF93GsnbDd5w4EjByI3gBiuK2k9QWJVT5Togu/UlUylR2lWwkBMuc6FFCuA3J0
+         J4FsUoVk2vb623lWhBSQH80bjLW+jjXlboResKJBihQO3wq/wB3VDlBVn5cjYtjPUubP
+         BwEdozUuRuJuBGdgVtsSFQiNp3pD9t8Ylc7zyvGw4SSONpL9zM94zx47A8pOv0Gpp+nt
+         vsqksExToZhHBr30IT8wiNcEdJjAxHn0gbXGhp10yJUMT8ICGbHcKz3C14dgv72oThpe
+         eZfM5BbKzcwd5zt9Ke9uHUIDRDXovsmlabNm26cv4jiFNeTd8jauwVvMfykgyYAhh8g5
+         zSYg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797005180; x=1797609980;
+        d=1e100.net; s=20260707; t=1797005181; x=1797609981;
         h=message-id:date:references:in-reply-to:cc:to:from:subject
          :content-transfer-encoding:content-type:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=ISmS+oHKcFb+PXrwcy6BxnDaRfzuK4fRSvq99SPWs3M=;
-        b=MP2dwChlhKIhI5iuiT+JM+PGPX8v1ePj/C7FTgLABmGsb6DFTYXcmQXzu5Y5JgPbT0
-         RotrPU6KfsgT3pNmUaclyXVsH+KQJ121CLuVonHhQAXncRZH7at+2SM8/Nfltx/I3sl7
-         VwkBw0RsTLjoI5tBRytLK65NGsfrGyRBnPyytqwlQhNLp5QIhXH6rWfrlbr7i0GfXTIZ
-         DJZKKAEFO60yyGxYcyddLYP72Tq1hdi7dQclDS2nNI/XRtGTBO34ZeMl1XThued8+oP6
-         AuOWeeKMNEP7ABAR2aJ67lpmT3w84TX98bv6Jmg/9EU09k3+kwT/Rby3qMfeL7Fv2Esz
-         uZxA==
-X-Forwarded-Encrypted: i=1; AL+hErHlWW7A+Kw11JuvhQKIubqhc1QfpMdSIc6h2ja2zb2pbKUh5+Uzh7Tj87IczCpzvCQC8z+4Q68w4cO+AgHS@lists.infradead.org
-X-Gm-Message-State: APuU4Z8q8/RT4lh6D46nKJG/h3u8fTE+ZvIxM6EjnweNNODxbFj2WwTz
-	ZVzLcF5rGwwB5NP4JXUeF4B7k0s35bL2REjMdS8e35oUYJhAZPjKcE+Mx3tGz4kIFTo=
-X-Gm-Gg: AZFdTZek49QnJ89F8YUb8lKpRf4zdAyaHsYEZra3Jt26sDCRGmggU43Le3dPBhgPYht
-	kZNFEknhfPGFfrmzpxvsBOmbSpfsmtZBk15X3vHLOhgQY1WsyxebE5OnLlHhH5ybd8rY7NcdF3Y
-	hn65JtUqvxom9Cs++uL52y72JfQa5LFR2VZIyB+tfja1h0iYh4ddLn2t5z4wxykNv4AwddELxjj
-	DkwhvidxNy5YQmYncp//LztSO6JnZv7NDYcW8nyKbizUXuCkEs6wlBqWCJq+H5AXwubZrw1DHyc
-	aXZFRk7Atyz2PJQxdpE4EQ6+t9QbTcMc3DYpUAtsW3Vb0dZFtT1g5c/cj3svro2ooa0ykM9HyMh
-	47p62CDxvHnzAhdjxYwW2hqT+Ih03f875KwOfxkvVRRn1Mz8aNiohLpClj9KXek70wmJ3Si3IlS
-	r99xovpA/Yppo2UxHRxNtdYX6mtno0NN5ACsmCciNzHeG4DOxDy2d2i1sxJ7Ne9gr1+cnCUvHlh
-	3OGzH2MFmM/JaEDMmADFu3SJoC3nflViRkfVDGTXRrdr0O9nbVTvP3VT9uNGCBVFuJUYA3aUyEO
-	X7M0zLbOXmWiFnZ3r8GPgrtqhGefTryHQue5r1/+M9bixtEn
-X-Received: by 2002:a05:600c:354b:b0:4bb:e5d9:d50 with SMTP id 5b1f17b1804b1-4bc27b8eb0dmr61367615e9.27.1797005179746;
-        Fri, 11 Dec 2026 08:06:19 -0800 (PST)
+        bh=2CMlt463CUUVLVL7LfyRspqYrncIeAvd/QbPjcbmECU=;
+        b=Zte0288ui9vJHHx7CUEze727Henw5+isuM4jNZhv+ih7FHBjy1KNZ0B4HQFG7tgRia
+         +zaiHrqVzcDAwxz6fuLx6+NNsmJKfAUUZy0xzPCTLQ0pQ1bLPjU+e9oWwDoYj5zSuC9x
+         5GUWINV1RjqkiCICxIBZhCmO/vAo/7ybni8rS0cYWwVfR2xzd54YhHUWlyhlDWOpqdog
+         jBjJ4t7WEhf+MCCxpK8lKRWt8G6xIi91XLT5pIDP7PM9bL6/j7qAEnWO6d4coQNFpLM5
+         3BWkTWIH2pBPClXqH7ePtfM6GvKBstlkcRpgJ3z74A+SB1r3WG/toAIxoXq9MTauGfzH
+         GKHg==
+X-Forwarded-Encrypted: i=1; AL+hErGvs9AYcFwCxitNRzTfm1oj8EMknE3xFia2v0pO1trpNRNhWNeaZ5PmTFESVo318wGHuS9okQJ02iR7/YEe@lists.infradead.org
+X-Gm-Message-State: APuU4Z8drztuYABY5qtWojoqD41v3yNoIXHb56vEy6O9W6tUIn9zx1X9
+	hNBPv5WtQJ4vs0O/UIs9dxSoQMCkv7/NMCr7R1jXHJVFR8beqV0mEAvJNzq2VooQi3s=
+X-Gm-Gg: AZFdTZfmVoQ+Set4/xlRKXtg2XeGRpXxdbnPiKuw7OnI1W69YsO7CRbSoiTUYmQHdiV
+	nQYRrkCEAZVyQILY8o8gjdLQuH/1DF54v1DGKK4g+S949wxWejCzmuEYC08dg1aLiT4R44ujFwe
+	gPiTKF8eHdRsCqBmLWNSMzfwVcArD6M5moIeH9yLbeCeC3M+ToNgeeJMhpQuKBWRB3RBrHqijyx
+	/yzE03hM92HqeA0lbnJ6WAs18EUoJrMhFTxpCUJ2tazbQUKt2dDmhl+peLvDmAWBU7uuNzMUlRi
+	8nCCY/emhUN+LUHe8j68uHAs2TOfx5pqL7p+32Ze1ssYJu4r9ykzlqUFSqeZzVy331TVwePo8/J
+	hFaBEzlQVC6XHLheIbXeyF7FQh2dnmIbeoeaMhhFDMWOhTcE10jBKA6lSVm2xJCgkC2IJWRJ4Rj
+	aZs0hVxn+spMluX2TsbNx7rbHrO8mcZoimoWlGol5L5ShhHx+FTjkTKxG0nWQcZbsqCtkdHZB6J
+	ZYgQdlkrgJ0IJy5DFcWB1rLdwFEldoYEDGRbMv6z7/MgIhuggmQis9VecOzfRiaorFUMu7ibYg+
+	O21NBRdrVg6DgdFPrY7/Z2fF5frp/h/vY5/F5ic05vOkbQJR
+X-Received: by 2002:a05:600c:4684:b0:4bc:2f0e:b8 with SMTP id 5b1f17b1804b1-4bc2f0e0470mr32528315e9.0.1797005181080;
+        Fri, 11 Dec 2026 08:06:21 -0800 (PST)
 Received: from localhost (82-67-6-57.subs.proxad.net. [82.67.6.57])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e3423487d0sm6050075f8f.34.2026.12.11.08.06.19
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e341f72807sm5820167f8f.30.2026.12.11.08.06.20
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 08:06:19 -0800 (PST)
+        Fri, 11 Dec 2026 08:06:20 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: Re: [PATCH RFT v4 01/14] clk: divider: Fix a division by zero in
- divider_ro_determine_rate()
+Subject: Re: [PATCH RFT v4 08/14] clk: meson: gxbb: Model the PLL
+ pre-divider as a divider clock
 From: Jerome Brunet <jbrunet@baylibre.com>
 To: Jian Hu <jian.hu@amlogic.com>
 Cc: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
@@ -90,25 +90,24 @@ Cc: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
  Michael Turquette <mturquette@baylibre.com>, 
  Carlo Caione <ccaione@baylibre.com>, linux-clk@vger.kernel.org, 
  linux-kernel@vger.kernel.org, linux-amlogic@lists.infradead.org, 
- linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
- Sashiko <sashiko-bot@kernel.org>
-In-Reply-To: <20261210-meson_refactor_n-v4-1-c9c808b4a7ad@amlogic.com>
+ linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org
+In-Reply-To: <20261210-meson_refactor_n-v4-8-c9c808b4a7ad@amlogic.com>
 References: <20261210-meson_refactor_n-v4-0-c9c808b4a7ad@amlogic.com>
- <20261210-meson_refactor_n-v4-1-c9c808b4a7ad@amlogic.com>
+ <20261210-meson_refactor_n-v4-8-c9c808b4a7ad@amlogic.com>
 Date: Fri, 11 Dec 2026 17:06:16 +0100
-Message-Id: <179700517684.4130260.7472757098928653334.b4-review@b4>
+Message-Id: <179700517685.4130260.14884316424203544511.b4-review@b4>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1030; i=jbrunet@baylibre.com;
- h=from:subject:message-id; bh=gFywbyQhtvFcKxc3BGQ7HSOAp6kWq8bOUqXJTCN/F4k=;
- b=owGbwMvMwCW2VtK+WnvWU3HG02pJDNky8lV8XlfeFG3ev9VJ/sVE941/PzRNmtavv7b9yWW+T
- h2ODKPujlIWBjEuBlkxRZYa7mrxd5JaX2ZN17kNM4eVCWQIAxenAExkLxfDP5vQVatZnO7Oevbh
- e3/kiiy2MPtHr34s4LHIPbS+zNduWiTDf/8khwXNn9a/X8NdfO3B7NcSkxI9etTZxWwk9sV1XZu
- fxAEA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5513; i=jbrunet@baylibre.com;
+ h=from:subject:message-id; bh=3BvrzEvYE+eKs3Ojn+x5ed6VwrmqiCKMomnQcxcFBt0=;
+ b=owGbwMvMwCW2VtK+WnvWU3HG02pJDNky8lWnNUpDtKumPv28dE94mMfpwLXpe7effvvVvd1Ec
+ vnNH5M+d5SyMIhxMciKKbLUcFeLv5PU+jJrus5tmDmsTCBDGLg4BWAiU18xMux80R7zadH3avkz
+ AtF75LwzpPY3/b06+bGRfRjfH+0N/68x/LPaaTp9xt6V6RoJbw+4Rc3d+MTv9Z2vUo99/h5ZER7
+ l+oIDAA==
 X-Developer-Key: i=jbrunet@baylibre.com; a=openpgp;
  fpr=F29F26CF27BAE1A9719AE6BDC3C92AAF3E60AED9
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261211_080621_577885_4C0E874E 
-X-CRM114-Status: GOOD (  12.27  )
+X-CRM114-CacheID: sfid-20261211_080623_154311_507EFAC6 
+X-CRM114-Status: GOOD (  24.33  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-amlogic@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -122,34 +121,177 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-amlogic>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-amlogic" <linux-amlogic-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-7.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-> divider_ro_determine_rate() decodes the divisor from the register with
-> _get_div() and then uses it as a divisor. Nothing guarantees that the
-> decoded value is not zero: a divider table may not describe the value read
-> from the register, and CLK_DIVIDER_ONE_BASED encodes a register value of
-> zero as a divisor of zero.
+> The pre-divider is currently described by a dedicated n parameter,
+> although it is a plain divider between the input clock and the DCO.
 > 
-> With CLK_SET_RATE_PARENT this asks the parent to round a rate of zero,
-> without it DIV_ROUND_UP_ULL() is called with a zero divisor, which is
-> undefined and divides by zero.
+> Model it as a regular divider clock and make it the parent of the DCO.
 > 
-> Treat a zero divisor as a bypass when CLK_DIVIDER_ALLOW_ZERO is set and
-> fall back to a divisor of one with a warning when the clock does not set it.
+> The GP0 PLL table lists contiguous multipliers, describe it with a
+> pll_mult_range instead of a table.
 > 
-> Since _get_div() now handles CLK_DIVIDER_ALLOW_ZERO, the condition of the
-> WARN in divider_recalc_rate() is always true; simplify it while at it.
-> 
-> Fixes: b15ee490e163 ("clk: divider: read-only divider can propagate rate change")
+> Signed-off-by: Jian Hu <jian.hu@amlogic.com>
+> ---
+>  drivers/clk/meson/gxbb.c | 259 +++++++++++++++++++++++++++++------------------
+>  1 file changed, 158 insertions(+), 101 deletions(-)
+>
+> diff --git a/drivers/clk/meson/gxbb.c b/drivers/clk/meson/gxbb.c
+> index 2d5128c0bf9e..69ba06c367f2 100644
+> --- a/drivers/clk/meson/gxbb.c
+> +++ b/drivers/clk/meson/gxbb.c
+> @@ -115,6 +115,29 @@
+>  #define HHI_BT656_CLK_CNTL		0x3d4
+>  #define HHI_SAR_CLK_CNTL		0x3d8
+>  
+> +static struct clk_regmap gxbb_fixed_prediv = {
+> +	.data = &(struct clk_regmap_div_data){
+> +		.offset = HHI_MPLL_CNTL,
+> +		.shift	= 9,
+> +		.width	= 5,
+> +		/*
+> +		 * The GXBB and GXL fixed PLLs share this clock, but the
+> +		 * pre-divider is fixed differently on each SoC:
+> +		 *  - GXBB: divide by 4, 6 MHz input, 2.55 GHz output
+> +		 *  - GXL:  divide by 3, 8 MHz input, 2 GHz output
+> +		 */
+> +		.flags = CLK_DIVIDER_ONE_BASED,
+> +	},
+> +	.hw.init = &(struct clk_init_data){
+> +		.name = "fixed_prediv",
+> +		.ops = &clk_regmap_divider_ro_ops,
+> +		.parent_data = &(const struct clk_parent_data) {
+> +			.fw_name = "xtal",
+> +		},
+> +		.num_parents = 1,
+> +	},
+> +};
+> +
+>  static struct clk_regmap gxbb_fixed_pll_dco = {
+>  	.data = &(struct meson_clk_pll_data){
+>  		.en = {
+> @@ -127,11 +150,6 @@ static struct clk_regmap gxbb_fixed_pll_dco = {
+>  			.shift   = 0,
+>  			.width   = 9,
+>  		},
+> -		.n = {
+> -			.reg_off = HHI_MPLL_CNTL,
+> -			.shift   = 9,
+> -			.width   = 5,
+> -		},
+>  		.frac = {
+>  			.reg_off = HHI_MPLL_CNTL2,
+>  			.shift   = 0,
+> @@ -151,8 +169,8 @@ static struct clk_regmap gxbb_fixed_pll_dco = {
+>  	.hw.init = &(struct clk_init_data){
+>  		.name = "fixed_pll_dco",
+>  		.ops = &meson_clk_pll_ro_ops,
+> -		.parent_data = &(const struct clk_parent_data) {
+> -			.fw_name = "xtal",
+> +		.parent_hws = (const struct clk_hw *[]) {
+> +			&gxbb_fixed_prediv.hw
+>  		},
+>  		.num_parents = 1,
+>  	},
+> @@ -192,6 +210,29 @@ static struct clk_fixed_factor gxbb_hdmi_pll_pre_mult = {
+>  	},
+>  };
+>  
+> +static struct clk_regmap gxbb_hdmi_prediv = {
+> +	.data = &(struct clk_regmap_div_data){
+> +		.offset = HHI_HDMI_PLL_CNTL,
+> +		.shift	= 9,
+> +		.width	= 5,
+> +		/* The pre-divider: divide by 1, 48 MHz input */
+> +		.flags	= CLK_DIVIDER_ONE_BASED | CLK_DIVIDER_ALLOW_ZERO,
 
-actually it should be
+I (and sashiko) have already commented on this. It is annoying to see it
+un-adressed and nothing clearly explaining why it stays that way.
 
-Fixes: e6d5e7d90be9 ("clk-divider: Fix READ_ONLY when divider > 1")
+I should not to fish in your big series to see if the comments are addressed
+or not.
+
+Please reply comments, triming your reply when you disagree or have a question.
+Do not reply to say "ok, I'll do it", just do it.
+
+There are other unadressed points from v3. Please also address sashiko concerns
+or clearly explain why you think they do not apply.
+
+> +	},
+> +	.hw.init = &(struct clk_init_data){
+> +		.name = "hdmi_prediv",
+> +		.ops = &clk_regmap_divider_ro_ops,
+> +		.parent_hws = (const struct clk_hw *[]) {
+> +			&gxbb_hdmi_pll_pre_mult.hw
+> +		},
+> +		.num_parents = 1,
+> +		/*
+> +		 * Display directly handle hdmi pll registers ATM, we need
+> +		 * NOCACHE to keep our view of the clock as accurate as possible
+> +		 */
+
+what you claim here is wrong. NOCACHE rereads only if this predivider is read.
+When display changes this behind CCF back, the cache value the PLL gets goes
+stale. This is how it is.
+
+> +		.flags = CLK_GET_RATE_NOCACHE,
+> +	},
+> +};
+> +
+>  static struct clk_regmap gxbb_hdmi_pll_dco = {
+>  	.data = &(struct meson_clk_pll_data){
+>  		.en = {
+> @@ -204,11 +245,6 @@ static struct clk_regmap gxbb_hdmi_pll_dco = {
+>  			.shift   = 0,
+>  			.width   = 9,
+>  		},
+> -		.n = {
+> -			.reg_off = HHI_HDMI_PLL_CNTL,
+> -			.shift   = 9,
+> -			.width   = 5,
+> -		},
+>  		.frac = {
+>  			.reg_off = HHI_HDMI_PLL_CNTL2,
+>  			.shift   = 0,
+> @@ -229,7 +265,33 @@ static struct clk_regmap gxbb_hdmi_pll_dco = {
+>  		.name = "hdmi_pll_dco",
+>  		.ops = &meson_clk_pll_ro_ops,
+>  		.parent_hws = (const struct clk_hw *[]) {
+> -			&gxbb_hdmi_pll_pre_mult.hw
+> +			&gxbb_hdmi_prediv.hw
+> +		},
+> +		.num_parents = 1,
+> +		/*
+> +		 * Display directly handle hdmi pll registers ATM, we need
+> +		 * NOCACHE to keep our view of the clock as accurate as possible
+> +		 */
+> +		.flags = CLK_GET_RATE_NOCACHE,
+> +	},
+> +};
+> +
+> +static struct clk_regmap gxl_hdmi_prediv = {
+> +	.data = &(struct clk_regmap_div_data){
+> +		.offset = HHI_HDMI_PLL_CNTL,
+> +		.shift	= 9,
+> +		.width	= 5,
+> +		/*
+> +		 * The pre-divider: divide by 1, 24 MHz input.
+> +		 * The same applies to below.
+
+This sentence refers to nothing: there is no other pre-divider below.
+
+The divide-by-1 statement has the same problem Carlo raised on S7 in
+v3. The clock is read-only and reports what the register holds, so the
+comment can only go stale or be wrong. On S7 the stated value was wrong
+(N = 3), and Carlo suggested dropping the sentence. v4 fixed the value
+on S7 only. The other read-only pre-divider comments of this kind (axg,
+a1, g12a, s4, meson8-ddr, gxbb hdmi, sm1 gp1) should get the same
+treatment.
 
 -- 
 Jerome
