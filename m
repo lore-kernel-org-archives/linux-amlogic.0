@@ -2,93 +2,97 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 571CA606A31A
-	for <linux-amlogic@archiver.kernel.org>; Fri, 11 Dec 2026 07:39:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EA18606A325
+	for <linux-amlogic@archiver.kernel.org>; Fri, 11 Dec 2026 07:53:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=lGLvkfwj;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=P6qQqESl
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=o+8jKNEJ;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=KxQP4BTS
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
-	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
+	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	In-Reply-To:MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:
+	Reply-To:Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date
+	:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=3Xs+c/Ahk+nqdKMD0DrYHRzzktaCVGbLIge8KtIW1DY=; b=lGLvkfwjdIezgeumlLjcKtPbXS
-	/nFiWWYhvY/xFR5hljPF3mZTQ02LfnSqEl23rdEQM04i3MjQdDTP7eGOxV+Nrwb64emtr6IrhShHt
-	X4fzlW4VpVYIb3iWa7W6BGNtuOhbLGjNKJrvFR21Flf+kYXTKMUECp+CVKw+oJYorHOPAZtkxt6cQ
-	+u0gMphw7UMW532wVCAc1Jcm0t550oStzIfaTVDfyc63oMpWnEIWRWCYEWxWb1vbT/sgLYeDt4KsL
-	katCO6jkCIVLCv+YnBSq3Db8UXJQNJsrWTN8HlH2ahNHlDmGlz3AjCrL5AYXWQMIi0P/kagIcWd00
-	+8MtQWMA==;
+	bh=VfaatmiA/XxCybGuAu8pRntruEXsJ6A3AYmYodGkR+c=; b=o+8jKNEJ7HtCwzI6tJDt5psv3j
+	qvNmambJ9J/aK5f0IWhzABUaBDA8EWCDc8cbbA2nOklFzdHWceqVB42XO+ElzC+lXYBN82hoSs03L
+	X/+GEWj5UZzo8VH03R9ysa0Xji7mGFiXAcBFjjRkAR+/9hKChzBk583sCHqFjIpl8ZAml+nliZcfe
+	s3xjdbVzlBj6FIZUkc0k36ZzoPPo9uSQWr/FqUkKwBHTiigtUnvyjxMN0spzrykC8er8iN7K6UPTM
+	ungpegtud8dTh5xFfl5gw3ML1UFn2Qvxg6ZF4fNwlD15dvuhRaqbnKKVlWZZNQdYk9sF4lDTYW3R2
+	ExyHhrfA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbvDX-0000000HYwD-2EOj;
-	Fri, 11 Dec 2026 07:38:59 +0000
-Received: from mail-pl1-x629.google.com ([2607:f8b0:4864:20::629])
+	id 1xbvRa-0000000HaPQ-1xFv;
+	Fri, 11 Dec 2026 07:53:30 +0000
+Received: from mx1.white.stw.pengutronix.de ([2a0a:edc0:0:b01:1d::107])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbvDT-0000000HYvT-3ymW
-	for linux-amlogic@lists.infradead.org;
-	Fri, 11 Dec 2026 07:38:57 +0000
-Received: by mail-pl1-x629.google.com with SMTP id d9443c01a7336-2f01f296937so5517775ad.3
-        for <linux-amlogic@lists.infradead.org>; Thu, 10 Dec 2026 23:38:55 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1796974735; x=1797579535; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=uIbJxhhBNJpNwTAbfB0XsGYCfu4cRHW/5gjLfrUz6/k=;
-        b=P6qQqESlvz/1vx7sX+Pj8+VBaWbhtX4WM5PLl3Kr8WQgeVLQxbO1msxad3LAFJsLzm
-         0j79/tmW+hsrUJljnl8HYsRCw5i9j3upARdtUC+m4v3vfd1YF5+EJr3/XS79ouWjdkSb
-         SViptm2OcihccU8DXuoJjEtQLsXp2uGEoQ5wQ=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796974735; x=1797579535;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=uIbJxhhBNJpNwTAbfB0XsGYCfu4cRHW/5gjLfrUz6/k=;
-        b=gsiZRWb/vqL8mPqp0drXcVTet76s61epMuEV6SOUoX/OyLOApObVZbjudq1sYWPiEl
-         T2/iJ3yTtYa1d3Ea+SCiBYYppzIpF2mS5SGPw1qjmCuLskcrOhykV24YyaDLh3c5gLHC
-         mHdnCjxWdToYuiqDFZX5kAufW/HcaKTBwnlPSxcsNtP+vhGmDfClTWVZ9a/apz3/7+Mb
-         HWfvIKihF0ay9cFphnF4JizLY0gxq1Kf1f1c40U64vXKS5zxA4vwXZz5NPf4qF5xELXo
-         tT986cf7TqPyHChrtjZf2lbRgKmpeAOLEQkSQ4jIhoefD9wl9TeDm9VwAetLb8UA9yv4
-         BPag==
-X-Forwarded-Encrypted: i=1; AL+hErHBraMDEdPTy39d/Jugp+p7LNUFhRKXyY2w5938zCMdjmBWaAayerRDiiDbDymrG9nF2r5JwKWBPHXsa/tx@lists.infradead.org
-X-Gm-Message-State: AB4q+uEW7HLpZzK4JAY5ne1gdlxdHT2S0COLOXi/qLq/JCfA8mpW7trS
-	GDugiYwS+a92orIwfnCLi7R1neJAZo8ewkG/oEpkmfTZ6lCqrj3kAK9Mzs5HhFLuhg==
-X-Gm-Gg: AZFdTZcL797VbnM2Peo8AtP0Z8MuxXQrck813WoQPQIcM/khn47elhHJLDrzkZcpuWW
-	NHuFqJMlZ+SvVW8q7BY4D/Q3DobpsHonW6wLcOIrq6mRyyHi3VXbbkHHIwcfhsu3ciGGy+vwh8+
-	l3oHzsAA4Z5yXFuUQqh6RYnbdCST0myDmQtYr2VwAYK95sDTHZKR/hc3hfEvPRKyfvlDVSF3paP
-	Qb2D4I75Rb1FENJM+zfVo9wt5SoDNp4G55VycldOyYRS0JPPF/n5h7qaBPp3PVumcLZnFBWvQqd
-	F8U75+bz2KVc0mygw+2hZ83jJgNCyobb3ztdAevIeFO2vzIirmPWEniGhR5eyhd/UwLKiYOKFg+
-	nd+jmlh99jAf5Zm/etfIP6132DWQ1LL1W0nqareZ98xgxiNbkwxYK9/GMtxJDwDeh7+3Vu2v6E0
-	PwJ96NuD7iiyCFMGrTRGe4JbsEKZW+nqc85weeyDXzD7gIcWfVU7nPGWFumefNIZjUnLzLx618K
-	FEnfCT4mHOuk8JLq6Fi+RrcLyyzgH88yvp2EQQoTm12rRx65smUK9HL6eE4RnuH8znVj8bF8ZJn
-	s21JVD0BiiYBr2lwmivjcZ+FBkHhjFDvA8U1A+vX+xOoAFkpFrKrK0i2/nxyev9Xg9RYBGBesMT
-	O6w==
-X-Received: by 2002:a17:903:1ac6:b0:2f0:60c4:9d1c with SMTP id d9443c01a7336-2f47bb206f0mr19930935ad.50.1796974734682;
-        Thu, 10 Dec 2026 23:38:54 -0800 (PST)
-Received: from localhost ([2a00:79e0:203d:7:71d2:95:b758:2c1])
-        by smtp.gmail.com with UTF8SMTPSA id d9443c01a7336-2f47d97710fsm10792745ad.20.2026.12.10.23.38.52
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 10 Dec 2026 23:38:54 -0800 (PST)
-From: Chen-Yu Tsai <wenst@chromium.org>
-To: Neil Armstrong <neil.armstrong@linaro.org>,
-	Kevin Hilman <khilman@baylibre.com>,
-	Jerome Brunet <jbrunet@baylibre.com>,
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>
-Cc: Chen-Yu Tsai <wenst@chromium.org>,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-amlogic@lists.infradead.org
-Subject: [PATCH] arm64: dts: amlogic: meson-libretech-cottonwood: Fix GL3510 USB hub nodes
-Date: Fri, 11 Dec 2026 15:38:48 +0800
-Message-ID: <20261211073849.1659289-1-wenst@chromium.org>
-X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+	id 1xbvRX-0000000HaOl-1FAx;
+	Fri, 11 Dec 2026 07:53:29 +0000
+Received: from pengutronix.de (ptz.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::77])
+	(Authenticated sender: mkl@pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 88C32200B8F;
+	Fri, 11 Dec 2026 08:53:24 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796975604;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=kHk3nc6i5RX5PWXB8Z7/Yzf9hr5uMVV1GBcowlhsqOo=;
+	b=KxQP4BTSIZtBuwnV2KHL3MgG8HAq5Pyl3U69rSiHde0G6U9E+ReGd9RbCcMcpzFfvpW7Ys
+	I9OEKqO6hSxmUKvwrWYsifj3rO0q2P+B1ZER0vmxjyF3bkuxWPNKbsVbobOKO/obE4uPuH
+	CndV+w3GTIFO3c2ORP45OnjNlLWb1+pf2tzbabKeGTr5TJxAvJdP9PfOzmKM8my8wOCUEk
+	DlU3INiCzyun+sSfMl+W0MuAzzjGpjKMczQZHuT2C6dRlrLwZnbvqjk+Z+GMX2tzHhM/ym
+	LyeVY07z1YC7BJ4erqGqj5eJh5glXLrZdDxZ3K54qP3o09LScszWLHCORKVdxg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796975604;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=kHk3nc6i5RX5PWXB8Z7/Yzf9hr5uMVV1GBcowlhsqOo=;
+	b=O1IKUU4XG6XFkQUqNLJhnwvU7eUA9CaK/Q6tc4Ymiju5CocdFJeSpWoOMvSEL80UP1VwYv
+	j2zB8zfR2n2X2yWLqnJ5lumQj9aZV9PMJUNARdjhEKsiZg/kt0RkgT/WdZpwFGyN9PJeL7
+	uOrH0ArZZZso/EZn5mTcP2FfPOGRSb2w9zrSy3eIbfxU8PdPOVqSNzJjX+tgLpbiPEyO03
+	cSwafsNdTuyb23sQ8J3yLKBPftu56Rb4WxhaJEx121LONCVstzRQMGvedAVlMk9x0yRb0P
+	8mpyxPAx4qQ+VAaF+GO3n5I62sbzRaPA9weCEr0AbShdX7nHizsGsYuEIzCJdg==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796975604; a=rsa-sha256;
+	cv=none;
+	b=ZzBWmpFqm3CfBt5v9mr6sAyuP/zmPSx3adNkNNnPg5Bo4vwdEOuoyfkmHXdSlZgFJYJR+X
+	qMu9kRXGkWanaNBpGiRFUa0+ykWNWtxmmYoDACXT6Vu7sVxbs4gzlcxVzpyfcgfT0eUVnG
+	ThMJRDgCYMy7lqWEZwOZ7+pJaHFv47TDxLPY2TfznOZGcSLMTF7LSsOoJ9n8Oo6FGeG0GO
+	kcXJji0rwxA2nY/hTFCsVrx1BoY3qh/y1uF1s4cMhJxg3GlsOPe5qYEYlixBJmwu2WWWX0
+	XSNZcKHYDf8QsYzgrwztRWWRzAv+nmTkiLW2melHTJRkSqT+zzJ7uiaShWH0xQ==
+Date: Fri, 11 Dec 2026 08:53:23 +0100
+From: Marc Kleine-Budde <mkl@pengutronix.de>
+To: Zelong Dong <Zelong.Dong@amlogic.com>
+Cc: Neil Armstrong <neil.armstrong@linaro.org>, 
+	Kevin Hilman <khilman@baylibre.com>, Rob Herring <robh@kernel.org>, 
+	Martin Blumenstingl <martin.blumenstingl@googlemail.com>, Jerome Brunet <jbrunet@baylibre.com>, 
+	Vincent Mailhol <mailhol@kernel.org>, "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, 
+	"linux-amlogic@lists.infradead.org" <linux-amlogic@lists.infradead.org>, 
+	"linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>, "devicetree@vger.kernel.org" <devicetree@vger.kernel.org>, 
+	"linux-can@vger.kernel.org" <linux-can@vger.kernel.org>
+Subject: Re: [PATCH v1 2/3] can: flexcan: add support for Amlogic A9 SoC
+Message-ID: <20261211-amphibian-giga-bloodhound-2f73c8-mkl@pengutronix.de>
+References: <20261208064513.857997-1-zelong.dong@amlogic.com>
+ <20261208064513.857997-3-zelong.dong@amlogic.com>
+ <20261208-masterful-juicy-roadrunner-d840ae-mkl@pengutronix.de>
+ <aa11fa0b-6539-4cf7-9449-f731c61e1afc@amlogic.com>
+ <20261209-serious-bumblebee-of-competition-f732c9-mkl@pengutronix.de>
+ <8bd70600-dd5e-4c01-9753-ef2f7944c0c2@amlogic.com>
+ <20261209-courageous-auspicious-hound-9ec504-mkl@pengutronix.de>
+ <c1cf4239-3f44-49ff-9e5f-cf21d949820a@amlogic.com>
+ <20261210-solemn-benevolent-zebu-ee0538-mkl@pengutronix.de>
+ <8b53db4f-678d-48c4-8740-6dd627833bbd@amlogic.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+In-Reply-To: <8b53db4f-678d-48c4-8740-6dd627833bbd@amlogic.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_233856_022840_0B733A86 
-X-CRM114-Status: GOOD (  14.85  )
-X-Spam-Score: -2.9 (--)
+X-CRM114-CacheID: sfid-20261210_235327_802986_F6C5E1B1 
+X-CRM114-Status: GOOD (  24.22  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-amlogic@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -98,92 +102,104 @@ List-Post: <mailto:linux-amlogic@lists.infradead.org>
 List-Help: <mailto:linux-amlogic-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-amlogic>,
  <mailto:linux-amlogic-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Content-Type: multipart/mixed; boundary="===============9097573917913310002=="
 Sender: "linux-amlogic" <linux-amlogic-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-4.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The Libre Computer Cottonwood boards (AML-A311D-CC Alta and
-AML-S905D3-CC Solitude) use a Genesys Logic GL3510 dual-speed USB 3.1
-Gen 1 hub connected to the Amlogic G12B/SM1 DWC3 host controller's
-USB 2.0 host port (USBHOST_A, usb2-phy0) and USB 3.0 port (usb3-phy0).
 
-Under an xHCI host controller, USB device child nodes are indexed by
-the controller's hardware port numbers (1..MaxPorts per the xHCI
-specification), rather than the logical port numbers of the separate
-USB 2.0 and USB 3.0 root hubs. On Amlogic G12B/SM1, the Synopsys DWC3
-xHCI controller exposes two USB 2.0 root hub ports (raw ports 1 and 2,
-with port 2 being the OTG port) followed by one USB 3.0 root hub port
-(raw port 3).
+--===============9097573917913310002==
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="bxpf5nu6a6a5impc"
+Content-Disposition: inline
 
-Currently meson-libretech-cottonwood.dtsi only defines a single hub@1
-node with compatible = "usb5e3,626" (the GL3510 USB 3.0 hub PID) and no
-peer-hub property, placing the USB 3.0 compatible on USB 2.0 port 1
-instead of the USB 2.0 compatible ("usb5e3,610") and omitting the USB
-3.0 peer node on port 3. As a result, the USB 2.0 hub (05e3:0610) on
-raw port 1 matched the "usb5e3,626" node while the USB 3.0 hub
-(05e3:0626) on raw port 3 had no device tree node or peer-hub linkage,
-though power and reset still worked because both compatibles share the
-same onboard_usb_dev configuration.
 
-Split the hub description into paired hub_2_0 (hub@1, "usb5e3,610") and
-hub_3_0 (hub@3, "usb5e3,626") nodes linked via peer-hub, with the
-shared reset-gpios and vdd-supply described on both peers.
+--bxpf5nu6a6a5impc
+Content-Type: text/plain; protected-headers=v1; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH v1 2/3] can: flexcan: add support for Amlogic A9 SoC
+MIME-Version: 1.0
 
-Verified on Libre Computer AML-S905D3-CC (Solitude) hardware via xHCI
-debugfs registers: HCSPARAMS1 = 0x03000140 (3 ports), USB 2.0
-EXTCAP_PORTINFO = 0x00180201 (offset 1, count 2), USB 3.0
-EXTCAP_PORTINFO = 0x00000103 (offset 3, count 1), with the GL3510 hubs
-active on port01 (High-Speed) and port03 (SuperSpeed).
+On 11.12.2026 07:27:42, Zelong Dong wrote:
+> =E5=9C=A8 2026/12/10 19:17, Marc Kleine-Budde =E5=86=99=E9=81=93:
+> > On 10.12.2026 02:51:41, Zelong Dong wrote:
+> >>>>>>> Please define a constant for the "2"
+> >>>>>> sorry, this is a bit misleading, it should mean a count for glitch,
+> >>>>>> which is a pulse width which will be filtered.
+> >>>>>> so I update this macro name to FLEXCAN_TOP_CTRL_GLITCH_FILTER_CNT.
+> >>>>> That makes sense. How did you come up with the value 2 here?
+> >>>>    =C2=A0count =3D <3n * filter_clk_period>
+> >>>>
+> >>>> For example, filter clock is 80Mhz, filter_clk_period =3D 12.5ns, co=
+unt =3D
+> >>>> 2*3*12.5ns =3D 75ns.
+> >>>>
+> >>>> value 2 is a typical value.
+> >>> So the value depends on the filter clock rate?
+> >> yes.
+> > Then you should calculate the correct value depending on the filter
+> > clock rate.
+> >
+> >>> At 8mbit/s a 75ns glitch filter would be half the bit time, right?
+> >>> Should it on the bit rate, too?
+> >> yes, at 8m bit/s, the half of bit time is 62.5ns (125ns / 2), they are
+> >> close.
+> > I'm not an expert, when it comes to glitch filtering, but I think a
+> > glitch filter >=3D half of the bit time is to big.
+> >
+> > So should the filter width also depend on the (data) bit rate?
 
-This issue was flagged during an audit of USB device tree nodes by an
-AI coding agent (Antigravity). The patch and commit message were drafted
-by the agent and verified against the schematic and Solitude hardware.
+I think that in the medium term, we'll need a user-space interface to
+configure this - but that change is outside the scope of this patch.
 
-Fixes: a702d4f01678 ("arm64: dts: amlogic: add libretech cottonwood support")
-Signed-off-by: Chen-Yu Tsai <wenst@chromium.org>
----
+> The filter width only depend on filter clock.
+> so, should I update the value to 1 (37.5ns) ? or close it?
 
-I got to use the Solitude board I got at Embedded Recipes this year.
----
- .../dts/amlogic/meson-libretech-cottonwood.dtsi     | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
+Why do you think now that "1" is correct, when you said previously "2"
+is correct?
 
-diff --git a/arch/arm64/boot/dts/amlogic/meson-libretech-cottonwood.dtsi b/arch/arm64/boot/dts/amlogic/meson-libretech-cottonwood.dtsi
-index cb8b0f98beb4..9af32d58862c 100644
---- a/arch/arm64/boot/dts/amlogic/meson-libretech-cottonwood.dtsi
-+++ b/arch/arm64/boot/dts/amlogic/meson-libretech-cottonwood.dtsi
-@@ -369,9 +369,18 @@ &dwc3 {
- 	#address-cells = <1>;
- 	#size-cells = <0>;
- 
--	hub: hub@1 {
--		compatible = "usb5e3,626";
-+	hub_2_0: hub@1 {
-+		compatible = "usb5e3,610";
- 		reg = <1>;
-+		peer-hub = <&hub_3_0>;
-+		reset-gpios = <&gpio GPIOC_7 (GPIO_ACTIVE_LOW | GPIO_OPEN_DRAIN)>;
-+		vdd-supply = <&vcc_5v>;
-+	};
-+
-+	hub_3_0: hub@3 {
-+		compatible = "usb5e3,626";
-+		reg = <3>;
-+		peer-hub = <&hub_2_0>;
- 		reset-gpios = <&gpio GPIOC_7 (GPIO_ACTIVE_LOW | GPIO_OPEN_DRAIN)>;
- 		vdd-supply = <&vcc_5v>;
- 	};
--- 
-2.56.1.987.g2ec0ab4260-goog
+If you say, the filter width depends on the filter clock rate, you
+cannot use a fixed value, but calculate it on the rate of the filter
+clock.
 
+regards,
+Marc
+
+--=20
+Pengutronix e.K.                 | Marc Kleine-Budde          |
+Embedded Linux                   | https://www.pengutronix.de |
+Vertretung N=C3=BCrnberg              | Phone: +49-5121-206917-129 |
+Amtsgericht Hildesheim, HRA 2686 | Fax:   +49-5121-206917-9   |
+
+--bxpf5nu6a6a5impc
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQSl+MghEFFAdY3pYJLMOmT6rpmt0gUCaxur8QAKCRDMOmT6rpmt
+0pr5AQDxDi1rDytsaTAFgvp6XShx16ez+jV4wSpNyG7kEW+QwgEAw8+Y7L7s4k43
+HVbO1iXnaS2sOzB8WQHkEYlV0rsOQQw=
+=iCw0
+-----END PGP SIGNATURE-----
+
+--bxpf5nu6a6a5impc--
+
+
+--===============9097573917913310002==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
 
 _______________________________________________
 linux-amlogic mailing list
 linux-amlogic@lists.infradead.org
 http://lists.infradead.org/mailman/listinfo/linux-amlogic
+
+--===============9097573917913310002==--
+
