@@ -2,113 +2,110 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C8EA606A325
-	for <linux-amlogic@archiver.kernel.org>; Fri, 11 Dec 2026 16:06:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 604AF606A334
+	for <linux-amlogic@archiver.kernel.org>; Fri, 11 Dec 2026 19:37:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=gC2GcNyu;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=YfXkRF93
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Cu7myb9g;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CP2ZIN1R
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:Message-Id:Date:References:In-Reply-To:
-	Cc:To:From:Subject:MIME-Version:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
+	List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:MIME-Version:Message-Id
+	:Date:Subject:From:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=F3p+cK/CcTtqug8llQiYzY5DgRek+iCOk54XYW5GJ0E=; b=gC2GcNyu4RUh096eTGCJ/vUYMF
-	5Il+7tntXn+LBLPSim6ghSrifvT3TuRQ4PyynHvOCA+uLfKoMPuAkyx35NcIhURbxq8bffrei26tK
-	GHF6xhavxZyaTSLGEqVPQE/q7gPZMCIDnA4p1uWtU8/vh2+T/5DKmpR3ECmxhDymOCInx4Z2STHeY
-	DEhQeO2TQixP0N8T/qlHhQnL+zH7GnKVYyt1Kt6nFfInYft0m09vPOQkQzy58RS3FtsrgTHII2ySW
-	y2FjS1qtyKf3a+zChFi+TzS7qW1SPQq6CmP5BhY7cLUDtVbqHO0PuZzRNaVBSh0qv206CMbMQ9c7O
-	DvUp9gIA==;
+	bh=HwzRsyrSntZOFFhS7O9zG2Mprfe0LcVt8P0ihsb2dK8=; b=Cu7myb9gHzqLuaj8/mag+0zpq8
+	31UbLq7ZY0DKd4adLjZGlhekMG94rdWGDcZ7tflSPvMXLfLjHAhfXHLzTTBJvy+nlOFA003l5hdoO
+	qxQ69/8jqnLwiYEa+iAQGXHMlSypf1Kgu7VP05QLEYVzEyLUTO47NtoDo7atplevhFRmnoL2hRULf
+	sv16o0S2pwdGvMztT6nSqU2Y4XChZUKCxyqW1U5dsibsvpWMy2o4Qk57PkBLoS2suDxNEmkjs0skW
+	uNS9p14vH4PDQste4xXfxbuOAvyo5Xj1TLK9Qfa1CY6nIeg55UiOaBzo+zIylO9p7FoIcnnM/YBC6
+	ShARBDPQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc38h-00000001FyG-0OMk;
-	Fri, 11 Dec 2026 16:06:31 +0000
-Received: from mail-wm1-x335.google.com ([2a00:1450:4864:20::335])
+	id 1xc6Ql-00000001pQ3-2i6a;
+	Fri, 11 Dec 2026 19:37:23 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc38Z-00000001Ft1-0IIy
-	for linux-amlogic@lists.infradead.org;
-	Fri, 11 Dec 2026 16:06:24 +0000
-Received: by mail-wm1-x335.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a14so11081985e9.1
-        for <linux-amlogic@lists.infradead.org>; Fri, 11 Dec 2026 08:06:22 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1797005181; x=1797609981; darn=lists.infradead.org;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=2CMlt463CUUVLVL7LfyRspqYrncIeAvd/QbPjcbmECU=;
-        b=YfXkRF93GsnbDd5w4EjByI3gBiuK2k9QWJVT5Togu/UlUylR2lWwkBMuc6FFCuA3J0
-         J4FsUoVk2vb623lWhBSQH80bjLW+jjXlboResKJBihQO3wq/wB3VDlBVn5cjYtjPUubP
-         BwEdozUuRuJuBGdgVtsSFQiNp3pD9t8Ylc7zyvGw4SSONpL9zM94zx47A8pOv0Gpp+nt
-         vsqksExToZhHBr30IT8wiNcEdJjAxHn0gbXGhp10yJUMT8ICGbHcKz3C14dgv72oThpe
-         eZfM5BbKzcwd5zt9Ke9uHUIDRDXovsmlabNm26cv4jiFNeTd8jauwVvMfykgyYAhh8g5
-         zSYg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797005181; x=1797609981;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=2CMlt463CUUVLVL7LfyRspqYrncIeAvd/QbPjcbmECU=;
-        b=Zte0288ui9vJHHx7CUEze727Henw5+isuM4jNZhv+ih7FHBjy1KNZ0B4HQFG7tgRia
-         +zaiHrqVzcDAwxz6fuLx6+NNsmJKfAUUZy0xzPCTLQ0pQ1bLPjU+e9oWwDoYj5zSuC9x
-         5GUWINV1RjqkiCICxIBZhCmO/vAo/7ybni8rS0cYWwVfR2xzd54YhHUWlyhlDWOpqdog
-         jBjJ4t7WEhf+MCCxpK8lKRWt8G6xIi91XLT5pIDP7PM9bL6/j7qAEnWO6d4coQNFpLM5
-         3BWkTWIH2pBPClXqH7ePtfM6GvKBstlkcRpgJ3z74A+SB1r3WG/toAIxoXq9MTauGfzH
-         GKHg==
-X-Forwarded-Encrypted: i=1; AL+hErGvs9AYcFwCxitNRzTfm1oj8EMknE3xFia2v0pO1trpNRNhWNeaZ5PmTFESVo318wGHuS9okQJ02iR7/YEe@lists.infradead.org
-X-Gm-Message-State: APuU4Z8drztuYABY5qtWojoqD41v3yNoIXHb56vEy6O9W6tUIn9zx1X9
-	hNBPv5WtQJ4vs0O/UIs9dxSoQMCkv7/NMCr7R1jXHJVFR8beqV0mEAvJNzq2VooQi3s=
-X-Gm-Gg: AZFdTZfmVoQ+Set4/xlRKXtg2XeGRpXxdbnPiKuw7OnI1W69YsO7CRbSoiTUYmQHdiV
-	nQYRrkCEAZVyQILY8o8gjdLQuH/1DF54v1DGKK4g+S949wxWejCzmuEYC08dg1aLiT4R44ujFwe
-	gPiTKF8eHdRsCqBmLWNSMzfwVcArD6M5moIeH9yLbeCeC3M+ToNgeeJMhpQuKBWRB3RBrHqijyx
-	/yzE03hM92HqeA0lbnJ6WAs18EUoJrMhFTxpCUJ2tazbQUKt2dDmhl+peLvDmAWBU7uuNzMUlRi
-	8nCCY/emhUN+LUHe8j68uHAs2TOfx5pqL7p+32Ze1ssYJu4r9ykzlqUFSqeZzVy331TVwePo8/J
-	hFaBEzlQVC6XHLheIbXeyF7FQh2dnmIbeoeaMhhFDMWOhTcE10jBKA6lSVm2xJCgkC2IJWRJ4Rj
-	aZs0hVxn+spMluX2TsbNx7rbHrO8mcZoimoWlGol5L5ShhHx+FTjkTKxG0nWQcZbsqCtkdHZB6J
-	ZYgQdlkrgJ0IJy5DFcWB1rLdwFEldoYEDGRbMv6z7/MgIhuggmQis9VecOzfRiaorFUMu7ibYg+
-	O21NBRdrVg6DgdFPrY7/Z2fF5frp/h/vY5/F5ic05vOkbQJR
-X-Received: by 2002:a05:600c:4684:b0:4bc:2f0e:b8 with SMTP id 5b1f17b1804b1-4bc2f0e0470mr32528315e9.0.1797005181080;
-        Fri, 11 Dec 2026 08:06:21 -0800 (PST)
-Received: from localhost (82-67-6-57.subs.proxad.net. [82.67.6.57])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e341f72807sm5820167f8f.30.2026.12.11.08.06.20
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Fri, 11 Dec 2026 08:06:20 -0800 (PST)
+	id 1xc6Qj-00000001pPX-3cUL;
+	Fri, 11 Dec 2026 19:37:21 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 605A04567F;
+	Fri, 11 Dec 2026 19:37:21 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797017841;
+	b=of46ed/gGJqByzod0clKziqlrOdr/3eKHQyNxiInKQooKfK/n8TCdKNSOHE3Dc5iZfua
+	 GRAP/r/76VkXrduDSmHDWQTDaPZ9YyNo58uam4Z7aXWcAIqmAKkXmfa5i+srfJhq6fsDD
+	 GimB+gUpyPDMvmU0Kr5sS7s9zlpI94zWppQkoKTW4tdZe06XJd+CLp+gbaO2N0nwURJe5
+	 aGTSo9Ri+K/+ySMUzv4MlnKY13UN0F0DlcCbmclSrVwee609w9BOkfOSZX/I2Uy7u2Kr2
+	 NBZf641IL2FjffBuHbnL+N2gJm+ZziUJTHh/QMmXsTpzstz3Jsd9gGfZqqUvbfij24w==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797017841;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=WhgSEm+IABiIaqRQjL8g6O3dZ1ljnqkTTwYp08fWaEU=;
+	b=23izM4J2jlHxbH/nqiVSOsQBVvcvwagHRIByRKYs37yTNlA7JvSu3pBu+lAEv6+ZNH0t
+	 OVQgBroKvYDdUbtYbGWRmoflXGRuAbtL6hI0zQnAVy5PfnNnP12d+RS+Vp+lT7bnf6CPo
+	 2QyE5m0XiHo9GCc46zT80jptkVm40Sljfk1XRpfni939efSx8nuAwXVu1k8pIJxP+aPOH
+	 uX3F3R91GKV+6E1+o/gSZA1PxMvMj1u4UFll0/fdZ9kl+8mTLGSRIqxgysnJlSndyDd9D
+	 zF00OprMYlA10iSYTv+yMFwXROop9AM6+67jp+M6NfGmcIiMqGNbn7bwMtEUvX9/t3g==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id BF3291F01563;
+	Fri, 11 Dec 2026 19:37:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797017841;
+	bh=WhgSEm+IABiIaqRQjL8g6O3dZ1ljnqkTTwYp08fWaEU=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=CP2ZIN1R5pCUfcggex1iyx3uP6uE0sF85FDiaB6ZwFgulDFWgl5Owb32+W1M53Vkm
+	 nLKatP6EPihwGfFP/gWDaopr78KCOVjwrSVLePmgnaE692l91Juk7lOjIGclrlorhi
+	 BBgxKXYxBnQuTPMMY/dFE0UctznVFvLjvsT7XWHeJn4Wy/+2aksQtnpbDfL/CL2fbh
+	 4KBcBmRFTSwbJh6KtbEWTon/g2NBFtAWxNQ4JIgoihlDDHRHWzK2TYyg7Vlco72shO
+	 M6gkJE1sD2uBK6DN+AYXTbsBrKRGIMwj+T5PbamqTQbaLIPnRqQ2bWMLJF+UJHeOST
+	 YxkZ750a08vBA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 514CA529DB;
+	Fri, 11 Dec 2026 19:37:20 +0000 (UTC)
+From: Igor Velkov via B4 Relay <devnull+iav.iav.lv@kernel.org>
+Subject: [PATCH v2 0/2] PCI: meson: Add system suspend/resume support
+Date: Fri, 11 Dec 2026 19:37:15 +0000
+Message-Id: <20261211-b4-pci-meson-suspend-v2-0-cd4fa0495430@iav.lv>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Subject: Re: [PATCH RFT v4 08/14] clk: meson: gxbb: Model the PLL
- pre-divider as a divider clock
-From: Jerome Brunet <jbrunet@baylibre.com>
-To: Jian Hu <jian.hu@amlogic.com>
-Cc: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>, 
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4WNQQ6CMBBFr0Jm7Zi2VBBX3sOwaGGUSbQlHW00h
+ LtbuYDL95L//gJCiUngVC2QKLNwDAXMroJhcuFGyGNhMMo0WmuL3uI8MD5IYkB5yUxhRKPa7uh
+ a33WHBsp0TnTl95a99IUnlmdMn+0l65/9E8waFXqqR2Wdrmtlz+zy/p6hX9f1C2RwM0u1AAAA
+X-Change-ID: 20261114-b4-pci-meson-suspend-20798a7b9956
+To: Yue Wang <yue.wang@Amlogic.com>, 
+ Lorenzo Pieralisi <lpieralisi@kernel.org>, 
+ =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
+ Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Bjorn Helgaas <bhelgaas@google.com>, 
  Neil Armstrong <neil.armstrong@linaro.org>, 
- Jerome Brunet <jbrunet@baylibre.com>, Kevin Hilman <khilman@baylibre.com>, 
+ Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
  Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Michael Turquette <mturquette@baylibre.com>, 
- Carlo Caione <ccaione@baylibre.com>, linux-clk@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-amlogic@lists.infradead.org, 
- linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org
-In-Reply-To: <20261210-meson_refactor_n-v4-8-c9c808b4a7ad@amlogic.com>
-References: <20261210-meson_refactor_n-v4-0-c9c808b4a7ad@amlogic.com>
- <20261210-meson_refactor_n-v4-8-c9c808b4a7ad@amlogic.com>
-Date: Fri, 11 Dec 2026 17:06:16 +0100
-Message-Id: <179700517685.4130260.14884316424203544511.b4-review@b4>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5513; i=jbrunet@baylibre.com;
- h=from:subject:message-id; bh=3BvrzEvYE+eKs3Ojn+x5ed6VwrmqiCKMomnQcxcFBt0=;
- b=owGbwMvMwCW2VtK+WnvWU3HG02pJDNky8lWnNUpDtKumPv28dE94mMfpwLXpe7effvvVvd1Ec
- vnNH5M+d5SyMIhxMciKKbLUcFeLv5PU+jJrus5tmDmsTCBDGLg4BWAiU18xMux80R7zadH3avkz
- AtF75LwzpPY3/b06+bGRfRjfH+0N/68x/LPaaTp9xt6V6RoJbw+4Rc3d+MTv9Z2vUo99/h5ZER7
- l+oIDAA==
-X-Developer-Key: i=jbrunet@baylibre.com; a=openpgp;
- fpr=F29F26CF27BAE1A9719AE6BDC3C92AAF3E60AED9
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261211_080623_154311_507EFAC6 
-X-CRM114-Status: GOOD (  24.33  )
-X-Spam-Score: -2.1 (--)
+ Andrew Murray <amurray@thegoodpenguin.co.uk>
+Cc: linux-pci@vger.kernel.org, linux-amlogic@lists.infradead.org, 
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ Igor Velkov <iav@iav.lv>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1982; i=iav@iav.lv;
+ h=from:subject:message-id;
+ bh=AyASR3s1dPsgCRRYUUJjzBqHxUZA3uS+1RXyMdLxpIk=;
+ b=owGbwMvMwCVmNH1q96v4SmbG02pJDNkyAe/mLAubHTGlVKR31ZejJqdjX+6Pn6NTkvAn8vKK+
+ 9NXO7Ye7ShlYRDjYpAVU2SZcEjjVsaSq3/9PcwfwMxhZQIZwsDFKQATubyMkeF70f+muekaLacO
+ uXzatDJ40XKf1mSt+wteec+cvPr64XJvhv8xayKe+Av4bD1y0fGCB8Pp83aZwtprFm/+fWZxTmz
+ lxxp+AA==
+X-Developer-Key: i=iav@iav.lv; a=openpgp;
+ fpr=90C228DA68A4D5FD4F4837E03297958BEA5F7903
+X-Endpoint-Received: by B4 Relay for iav@iav.lv/default with auth_id=1060
+X-Original-From: Igor Velkov <iav@iav.lv>
 X-BeenThere: linux-amlogic@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -118,6 +115,7 @@ List-Post: <mailto:linux-amlogic@lists.infradead.org>
 List-Help: <mailto:linux-amlogic-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-amlogic>,
  <mailto:linux-amlogic-request@lists.infradead.org?subject=subscribe>
+Reply-To: iav@iav.lv
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-amlogic" <linux-amlogic-bounces@lists.infradead.org>
@@ -128,173 +126,55 @@ X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-> The pre-divider is currently described by a dedicated n parameter,
-> although it is a plain divider between the input clock and the DCO.
-> 
-> Model it as a regular divider clock and make it the parent of the DCO.
-> 
-> The GP0 PLL table lists contiguous multipliers, describe it with a
-> pll_mult_range instead of a table.
-> 
-> Signed-off-by: Jian Hu <jian.hu@amlogic.com>
-> ---
->  drivers/clk/meson/gxbb.c | 259 +++++++++++++++++++++++++++++------------------
->  1 file changed, 158 insertions(+), 101 deletions(-)
->
-> diff --git a/drivers/clk/meson/gxbb.c b/drivers/clk/meson/gxbb.c
-> index 2d5128c0bf9e..69ba06c367f2 100644
-> --- a/drivers/clk/meson/gxbb.c
-> +++ b/drivers/clk/meson/gxbb.c
-> @@ -115,6 +115,29 @@
->  #define HHI_BT656_CLK_CNTL		0x3d4
->  #define HHI_SAR_CLK_CNTL		0x3d8
->  
-> +static struct clk_regmap gxbb_fixed_prediv = {
-> +	.data = &(struct clk_regmap_div_data){
-> +		.offset = HHI_MPLL_CNTL,
-> +		.shift	= 9,
-> +		.width	= 5,
-> +		/*
-> +		 * The GXBB and GXL fixed PLLs share this clock, but the
-> +		 * pre-divider is fixed differently on each SoC:
-> +		 *  - GXBB: divide by 4, 6 MHz input, 2.55 GHz output
-> +		 *  - GXL:  divide by 3, 8 MHz input, 2 GHz output
-> +		 */
-> +		.flags = CLK_DIVIDER_ONE_BASED,
-> +	},
-> +	.hw.init = &(struct clk_init_data){
-> +		.name = "fixed_prediv",
-> +		.ops = &clk_regmap_divider_ro_ops,
-> +		.parent_data = &(const struct clk_parent_data) {
-> +			.fw_name = "xtal",
-> +		},
-> +		.num_parents = 1,
-> +	},
-> +};
-> +
->  static struct clk_regmap gxbb_fixed_pll_dco = {
->  	.data = &(struct meson_clk_pll_data){
->  		.en = {
-> @@ -127,11 +150,6 @@ static struct clk_regmap gxbb_fixed_pll_dco = {
->  			.shift   = 0,
->  			.width   = 9,
->  		},
-> -		.n = {
-> -			.reg_off = HHI_MPLL_CNTL,
-> -			.shift   = 9,
-> -			.width   = 5,
-> -		},
->  		.frac = {
->  			.reg_off = HHI_MPLL_CNTL2,
->  			.shift   = 0,
-> @@ -151,8 +169,8 @@ static struct clk_regmap gxbb_fixed_pll_dco = {
->  	.hw.init = &(struct clk_init_data){
->  		.name = "fixed_pll_dco",
->  		.ops = &meson_clk_pll_ro_ops,
-> -		.parent_data = &(const struct clk_parent_data) {
-> -			.fw_name = "xtal",
-> +		.parent_hws = (const struct clk_hw *[]) {
-> +			&gxbb_fixed_prediv.hw
->  		},
->  		.num_parents = 1,
->  	},
-> @@ -192,6 +210,29 @@ static struct clk_fixed_factor gxbb_hdmi_pll_pre_mult = {
->  	},
->  };
->  
-> +static struct clk_regmap gxbb_hdmi_prediv = {
-> +	.data = &(struct clk_regmap_div_data){
-> +		.offset = HHI_HDMI_PLL_CNTL,
-> +		.shift	= 9,
-> +		.width	= 5,
-> +		/* The pre-divider: divide by 1, 48 MHz input */
-> +		.flags	= CLK_DIVIDER_ONE_BASED | CLK_DIVIDER_ALLOW_ZERO,
+On SM1 the PCIe controller loses power in system suspend and the driver
+has no PM callbacks, so the first config access after resume hangs the
+CPU; on ODROID-HC4 s2idle never returns.
 
-I (and sashiko) have already commented on this. It is annoying to see it
-un-adressed and nothing clearly explaining why it stays that way.
+Patch 1 moves the PHY power-on and the resets into the host .init
+callback and adds a .deinit.  Patch 2 adds noirq suspend/resume through
+the DWC helpers.
 
-I should not to fish in your big series to see if the comments are addressed
-or not.
+Tested on ODROID-HC4 (SM1, ASM1061 SATA with one disk behind the port)
+on pci/next 403f34154288 with this series: 120 suspend-to-RAM and 10
+s2idle cycles, the link back at Gen2 x1 after each and the disk
+readable after all but one: once, a read right after resume got "LBA
+out of range" from the SSD, and the next cycle was fine.  Suspend-to-RAM
+woke on the VRTC alarm via a patched BL301; the stock firmware has no
+timer wake on this board.
 
-Please reply comments, triming your reply when you disagree or have a question.
-Do not reply to say "ok, I'll do it", just do it.
+ASPM was disabled on the link.  With L0s and L1 enabled the link to the
+ASM1061 drops after some resumes, with v1 of this series as well; I will
+handle that separately.
 
-There are other unadressed points from v3. Please also address sashiko concerns
-or clearly explain why you think they do not apply.
+Not tested on G12A, G12B or AXG.
 
-> +	},
-> +	.hw.init = &(struct clk_init_data){
-> +		.name = "hdmi_prediv",
-> +		.ops = &clk_regmap_divider_ro_ops,
-> +		.parent_hws = (const struct clk_hw *[]) {
-> +			&gxbb_hdmi_pll_pre_mult.hw
-> +		},
-> +		.num_parents = 1,
-> +		/*
-> +		 * Display directly handle hdmi pll registers ATM, we need
-> +		 * NOCACHE to keep our view of the clock as accurate as possible
-> +		 */
+Signed-off-by: Igor Velkov <iav@iav.lv>
+---
+Changes in v2:
+- Rebase on pci/next, which has "PCI: dwc: Skip suspend if the
+  'pci->suspended' flag is set"; drop the powered flag (Mani)
+- Drop the power-domains check from the PM callbacks; it now only sets
+  suspend_poweroff (Mani)
+- Pass force = false to dw_pcie_suspend_noirq() and return int from
+  .pme_turn_off, as pci/next expects
+- Add a Fixes tag to patch 2
+- Link to v1: https://lore.kernel.org/r/20261114-b4-pci-meson-suspend-v1-0-be3d04a13304@iav.lv
 
-what you claim here is wrong. NOCACHE rereads only if this predivider is read.
-When display changes this behind CCF back, the cache value the PLL gets goes
-stale. This is how it is.
+---
+Igor Velkov (2):
+      PCI: meson: Power the PHY on and reset the controller in host .init
+      PCI: meson: Add system suspend/resume support
 
-> +		.flags = CLK_GET_RATE_NOCACHE,
-> +	},
-> +};
-> +
->  static struct clk_regmap gxbb_hdmi_pll_dco = {
->  	.data = &(struct meson_clk_pll_data){
->  		.en = {
-> @@ -204,11 +245,6 @@ static struct clk_regmap gxbb_hdmi_pll_dco = {
->  			.shift   = 0,
->  			.width   = 9,
->  		},
-> -		.n = {
-> -			.reg_off = HHI_HDMI_PLL_CNTL,
-> -			.shift   = 9,
-> -			.width   = 5,
-> -		},
->  		.frac = {
->  			.reg_off = HHI_HDMI_PLL_CNTL2,
->  			.shift   = 0,
-> @@ -229,7 +265,33 @@ static struct clk_regmap gxbb_hdmi_pll_dco = {
->  		.name = "hdmi_pll_dco",
->  		.ops = &meson_clk_pll_ro_ops,
->  		.parent_hws = (const struct clk_hw *[]) {
-> -			&gxbb_hdmi_pll_pre_mult.hw
-> +			&gxbb_hdmi_prediv.hw
-> +		},
-> +		.num_parents = 1,
-> +		/*
-> +		 * Display directly handle hdmi pll registers ATM, we need
-> +		 * NOCACHE to keep our view of the clock as accurate as possible
-> +		 */
-> +		.flags = CLK_GET_RATE_NOCACHE,
-> +	},
-> +};
-> +
-> +static struct clk_regmap gxl_hdmi_prediv = {
-> +	.data = &(struct clk_regmap_div_data){
-> +		.offset = HHI_HDMI_PLL_CNTL,
-> +		.shift	= 9,
-> +		.width	= 5,
-> +		/*
-> +		 * The pre-divider: divide by 1, 24 MHz input.
-> +		 * The same applies to below.
+ drivers/pci/controller/dwc/pci-meson.c | 92 +++++++++++++++++++++++++++-------
+ 1 file changed, 73 insertions(+), 19 deletions(-)
+---
+base-commit: 403f34154288a368cfbf97fc654ecfdb1894b60e
+change-id: 20261114-b4-pci-meson-suspend-20798a7b9956
 
-This sentence refers to nothing: there is no other pre-divider below.
-
-The divide-by-1 statement has the same problem Carlo raised on S7 in
-v3. The clock is read-only and reports what the register holds, so the
-comment can only go stale or be wrong. On S7 the stated value was wrong
-(N = 3), and Carlo suggested dropping the sentence. v4 fixed the value
-on S7 only. The other read-only pre-divider comments of this kind (axg,
-a1, g12a, s4, meson8-ddr, gxbb hdmi, sm1 gp1) should get the same
-treatment.
-
+Best regards,
 -- 
-Jerome
+Igor Velkov <iav@iav.lv>
+
 
 
 _______________________________________________
