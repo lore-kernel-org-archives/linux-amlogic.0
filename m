@@ -2,173 +2,107 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C583606A68D
-	for <linux-amlogic@archiver.kernel.org>; Fri, 11 Dec 2026 15:32:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD511606A31D
+	for <linux-amlogic@archiver.kernel.org>; Fri, 11 Dec 2026 16:06:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=F32yyKaf;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=g2dReoj1;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Z3sOJSYG
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=FYgQUGwh;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=eAZ8JZKI
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:Cc:To:Subject:Message-ID:Date:From:
-	In-Reply-To:References:MIME-Version:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:Message-Id:Date:References:In-Reply-To:
+	Cc:To:From:Subject:MIME-Version:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=VyT5OD5g4TqbBNZPuHmceDNOlB0j3XSAY4YeRPv7BjI=; b=F32yyKafdo2qfClUojVOY+JO3S
-	vrSPiBQcaPIj5Gylh7b8vmC5IMislV3Ht9HYM8wZTHQB+K8yu7XTumzwM3zV1dcwkrYjzmS6r7Ppr
-	4g9TfYWzlVMLkP8kaIy4kIpWxS+QfLFMjHUnh3KiFoIkulUJtaqAVUxY/3k9UscfWIxrE298CyjCm
-	1bVtRzsBuwRNVBZnNBRPv38n9NAdmnKGiJglpheOAYk9g5MSkvZnu3yp+rccm5EgTg3qgznS+MaSo
-	d8JGQPxuvK+NxXUK/uC7oxoIQLWulplFNqSx17ULdvQ9Wh8QJQLW1ZYLk4fH4ITJCITXkfxapooy2
-	cHvTm4kw==;
+	bh=zrKhAiLQpjmLtbwpmAWQ+veZldTIelmtU29iM0a39aQ=; b=FYgQUGwh3NLitSUsBwfNld5p0U
+	CekUQhiJeffkmxDp68QbLkydXjk9QEkhtZaHn1cWrPFyuNc9NfFBrLyNr/mTvNKzFn8+2/u9eLlmd
+	4hAs6TCxrOHaWoAfSrbSRpUq75jNixNfFWbxEFB3FeQ66Se3RZWxg3MKC4eV1EkyKSiim25xR8I0j
+	3z8WB55WmK60ur9wedc0AgDlY0cRrDeMRLnhLcahpVAE+LRDKnZkZqsbgj0kIngTsN+mqXrcdxOXw
+	P6LyoQWPcyuY1lfymEPy2RQT604hsnDTGfDz2M91d1p/+cb6w/M2DntMarOIsj/Vyh57J5d6xATEW
+	RYhyUc2Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc2bU-00000001AX6-2YkI;
-	Fri, 11 Dec 2026 15:32:12 +0000
-Received: from mx0b-0031df01.pphosted.com ([205.220.180.131])
+	id 1xc38L-00000001Fqh-2ReL;
+	Fri, 11 Dec 2026 16:06:09 +0000
+Received: from mail-ej1-x62e.google.com ([2a00:1450:4864:20::62e])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc2bQ-00000001AVd-21Ke
+	id 1xc38I-00000001Fpy-1cVw
 	for linux-amlogic@lists.infradead.org;
-	Fri, 11 Dec 2026 15:32:11 +0000
-Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BBEw1Z13933131
-	for <linux-amlogic@lists.infradead.org>; Fri, 11 Dec 2026 15:32:07 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	9ui1mCwU6ButVn0wpEVJZ+n8Gw5PUHU7WiNVnWMqys4=; b=g2dReoj1zxCfTtx+
-	0Fx9LxaQTFo039+xHEBnbhCyNbbj2ALhsiE8yVSMH4Fj4LHLCKf5RbJ7YCo7Ji4k
-	gfp39ZBe3srgkj23P9ryKb409xoF6g2h7lIDsFCFu9rjrZo7sjJyPn0aAwt/FDCN
-	QKAN1ZN08//vPdWgxI6SNb3j6piZ0GGtHRN4hpynQ0VcKf/XqJKo9afXwV0nsFjQ
-	0jPIF74vXvIUgZXFWhJJi7dEVCbOyLPzAHTAe6nNYfUc0vJirSuo0Hu2Af94r7FB
-	ov4Tovx09+qN3KvDaJW5FC/bm7DSqbaPKCCzM54rnWJnmCaGVZLctKcQQ/q5u1Xw
-	fsql+Q==
-Received: from mail-pl1-f197.google.com (mail-pl1-f197.google.com [209.85.214.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jgkd7r47j-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-amlogic@lists.infradead.org>; Fri, 11 Dec 2026 15:32:07 +0000 (GMT)
-Received: by mail-pl1-f197.google.com with SMTP id d9443c01a7336-2f14314e32eso8984475ad.1
-        for <linux-amlogic@lists.infradead.org>; Fri, 11 Dec 2026 07:32:07 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797003126; cv=none;
-        d=google.com; s=arc-20260327;
-        b=evAiDGETdatPGOCG3BF+nvZNuvfedBGNfFt/iwDU7o0cUrCoiOwej4kRk46HVCtsZa
-         kkwd/fvUQdcyh24i/tnWae68HtnnIQY5IOhfV8RyJS9HKonGKdyzhXl36kPZ2QN+Y8X7
-         ye43+6c8k7UV9ZYnHr3hFTUimWncruZqLw9GLUZaut+/vkrg7EZJBFQLGE/XR3D1q9XN
-         DlZsUwX7yIU0GRLqievtPQuEJtDhZmCaTYA2vzoh/ehh276+YETW9awgPU7kDCP7Rp0o
-         lCzuBZJjGbk8qF6ZciHJ9OabYOFZDELVrSOnwtBm7TCPdpkZkE5e0+7XGb14beNq3QYS
-         fTgA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=9ui1mCwU6ButVn0wpEVJZ+n8Gw5PUHU7WiNVnWMqys4=;
-        fh=9V1LqMbVY7I7oqmXobWZaqSFNry8eWe19FxROK4rGIg=;
-        b=fLJ1QhgttYEnO3P11G6nWEeZvdiAfec8gvMLNvxnO5WzCoBPw5TDxCaYb6q7fXcC8Y
-         ibqMZ6tWbhTXwmOTOJisACLP39TY2BgNALDSdvme39JF8YwAPWQq5OYtyvRLNBIPcGXw
-         K0GPfd8PW8yxZ6RpfXcjwiqtwGqp4HwUdIZUtwExikKVVesqGkFW1KkFkR4BjivyrICo
-         8NjOoIGOmrzGac2Y26Qi2sotjMGOXpxQ4KT555gwrxWeJjXRTRKA9uEbfbPToDwmf1qa
-         1rA7qJzqFQTo/s4UAshPLsYNPgfQkw73ac+4WCf5HFN1I+9ypvJNaLkhTZSOgR74wzJx
-         l/vA==;
-        darn=lists.infradead.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	Fri, 11 Dec 2026 16:06:07 +0000
+Received: by mail-ej1-x62e.google.com with SMTP id a640c23a62f3a-c52640e8b95so242805166b.1
+        for <linux-amlogic@lists.infradead.org>; Fri, 11 Dec 2026 08:06:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797003126; x=1797607926; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=9ui1mCwU6ButVn0wpEVJZ+n8Gw5PUHU7WiNVnWMqys4=;
-        b=Z3sOJSYGQo+l9E71LpiIedlKOPOR7q8dKT+qIo7CbOiuK6940zsLhsEc8WYJOx4kng
-         laZ/NnblL08wLDC1vFHnZGdfY01cGoTDf/ayyfl87RSxhYG4U8QTEm3mjI6bok4YVzp/
-         Q6JzbPxeBNFg6AAQMdNBfjAgqLHZZtUDsWdNKtxr0v4zq8sqRvwjNHWvH4M4kxzdcrFN
-         sXq/v5x9bv13sFmHxTI6eE0/cKPAyn+usnYFyXoD++0SpsqLke8htfcL0ySmyTldZ7XK
-         hMTaBlmEFi0RTWnvrfOrVEiSuZHeetJg4IkBHntUAfISe05X2aGqzlhE0QFWj+Y1sbeT
-         tXYw==
+        d=baylibre.com; s=google; t=1797005164; x=1797609964; darn=lists.infradead.org;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=U2tWnOgehxTlDlkoy4BDPGUFQuJJ6btb1a/9nK0OlHs=;
+        b=eAZ8JZKIIEgXVlw3FMcLycTzuq3yPJTXOgTHTUMhnqoM/38lRg+SXspWaxgezf2+9x
+         F1bi2H8BmxXqb+S3u/VJV6xZJwDDBfgMOqksoFLnxLPO42zLCYcFiLdpLbphS/AwiqPk
+         jUhdM4mZ7lnvMlNWr4ROTNQZ6+wXb99tEAyMy/Tkx9S4nDm0RtqzPkE8te6LLeBU2x6e
+         8JdN43zzvNZ6Gueq+G2FmOErTtDasTZ+hvYzATL4uM0ZVgB1mf5XxEXxIzyQ/xnXvRN2
+         UKJgQ9dQdygDiOYsUEpzeeOAc+itgL/9awUo2uq20A99TW1A0k+Ze1kzuaUoRMuELhqv
+         mxtA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797003126; x=1797607926;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1797005164; x=1797609964;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=9ui1mCwU6ButVn0wpEVJZ+n8Gw5PUHU7WiNVnWMqys4=;
-        b=a6Q05iBhw/C6zcXUc57gGV63qtPysaYELR59qsVcMtE2tfwDWgE5Lt4IBCdCVUOhrW
-         IDTPAnhCclLInWGPuGibCwaG5qS+SgJr6zHanybFu+Yok/yP9tpKu2jyBu/mxMAuowRg
-         BLtnLznxes8Pq6TjMDMhKKBaqJSSs7GB7HorK9qspMhofYjgVlfzxBZC5SsqBVLrlmP+
-         tU2BBVu1r4SyrDhIkinhS2wz7W/Orm7DDRW6dVZND1GzZBSNe8sHeD5YHgD4efLLUbZN
-         2ZudqKZSdE/SJ6P/E+pSCK3OvlYg11X2J0UBeyPnJoOIpWgp8qpJsvnClb8yBXIjZdCK
-         qX2w==
-X-Forwarded-Encrypted: i=1; AL+hErHsUKRDNFghwivl4wae+YYKD4BDnmh6dzwFf0VVsNV//Xm5Un0NDZdVkykGUuuItRWWPEWGwcIGOcNG/kxy@lists.infradead.org
-X-Gm-Message-State: AB4q+uEn1LqgU8cEu2rSAmT8Zj9wp6lJNIy7+aMHR48/uRPRUfNaaEB+
-	IAbG2fUxs2lEojxqwHrC/z0+T5knytRMd+gLUXDzIejdyefntPI64ZfHDFRivRXtzCLtj67Be7+
-	Arg55nuqNJJT1g9/8XW/vjkvmxlBwjJ8sN59RLQhfu4EI7yuyu+m6wmn9ilNyy+MVJKbwzFP1N2
-	bJT1kV23d3Ob/bBJQMnhCcqyieyTcaJD0mxT4gq+AkFm/95Vkc
-X-Gm-Gg: AZFdTZcTzbOYKZzCsMnYO9Ynf5d0pRpsAa5fkTxsxkZnVqOMTgTs+dBFQlpavqjaYqJ
-	Gbd47laxwYGlKhtAbHCkSKKNfXaLr2C67B4fa8R2h7C0kZ12pWPbeZ/8jfnEFymZ3iM8bUc2nZw
-	1ClNWNoA1SsiT11Kd7fBUoz+erMsJ3sseieGWnRd1rj+F4ADvKM1LCy9g/82K2Eo9zhKo3
-X-Received: by 2002:a17:902:cf4a:b0:2e9:4175:3065 with SMTP id d9443c01a7336-2f47b59a41amr34560395ad.4.1797003126377;
-        Fri, 11 Dec 2026 07:32:06 -0800 (PST)
-X-Received: by 2002:a17:902:cf4a:b0:2e9:4175:3065 with SMTP id
- d9443c01a7336-2f47b59a41amr34559995ad.4.1797003125842; Fri, 11 Dec 2026
- 07:32:05 -0800 (PST)
+        bh=U2tWnOgehxTlDlkoy4BDPGUFQuJJ6btb1a/9nK0OlHs=;
+        b=JkjNfgeLi+8ArYG4dqtZxwMCs4jTEp8JxydSUYAMryTdsphAWJYG9r/XXRul/nm1RA
+         eXJeaeKMB6lQlqUrv1VRlEG62rnswzfm3cCqw1WEfisLdpGGBWat8/QVWvhHdKokCjCM
+         j5i8QaBwTsxc+Rgo67Brhip7xn5Wv23o9gzlTq09GuJmHW9r9G5aUNeXefqlF+q217mN
+         XLkNWu1ocbIzfOkJNMjl6JCORT3ztU4AvhxB/FYfWe39j83QMkBdCdok57AKmQ/KY82D
+         g1zG/xGWxFV2IncxT1LCjQ5AFZk+FLhPBRJ1tEPOYCJch1yBGGND/qkWk9s5RVmJbfrg
+         DWhA==
+X-Forwarded-Encrypted: i=1; AL+hErEipuVOoiL17KprdnLsGuUZ+W2BvKE16+5+N1C21TkCculLYhE6T2oCeabh+PhlRKiCysAH506Iu/UenXlq@lists.infradead.org
+X-Gm-Message-State: AB4q+uFea2CyQOrNky5zQkaVFWsBI0KgTxq8hNdrT3yeujEyJonfmLwz
+	Dcw0VC1OsunejXpCiLUrlwg0YZU2TsSwC7uyuWRW6U3zyYTlHnZptcDH1/pFUVIkKJQ=
+X-Gm-Gg: AZFdTZcdcssD6cjGTVCLA3fPGMnw90lXmgEaZePdZrQbvATKRFRxalWLfHyZfQZ86gE
+	Ye9i+Pl0E50GXnptaeMTgCEbi0a9rkVkK0fWfDaHr5yO3Mq0Cq47nEckMNuokRf6skTJNZGCokY
+	ITN5MKOSwkuJikEh4oY1TDJImfhMhuyK+ETbU7CvJZgr1I6XZxcQtAcU/CldmIK3qH38J4Tb7k9
+	Y8dHOlPeyOvrFX/a1xJ5Rex8ymN4X1G4fnoD8+r+ONQznZu0Ed8ZV/wSOuvExJl9MvVB4T2w1Sh
+	HyNIijuIfwI2ZmZ/HmWfqGAtVc+2J2HIBnNmA26u3anwUl/L62xsZdlSJ1EFipj7rzx+89pAUOq
+	9exZElahOwTinV9MpUFLVc9XsHqP6z/744VMKb18jZfic3Wi7IuMK7SCw1N9sJB900qfCngXhpv
+	Uv2IX1aQ9Fu+SZ/706OtrayJrEMisAVP6fdA7w5vjDgpiQlGFSIJARL2dL/X1tIszHKqVRz6m2b
+	JcemWFC6g1IvsN/ntdwwtht/ddCTQyYAdc0tlJFf0WLN6oGlEMVZ5K4dkBSLYVML+9/vH2Rhh68
+	5yToEUuOQAmuzm3zdaCqGt9a192MfrYlMWSzUEbhTB0xMmVi
+X-Received: by 2002:a17:907:db03:b0:c50:79a1:2a9f with SMTP id a640c23a62f3a-c55d11f18a0mr226047466b.38.1797005164253;
+        Fri, 11 Dec 2026 08:06:04 -0800 (PST)
+Received: from localhost (82-67-6-57.subs.proxad.net. [82.67.6.57])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e3418b3496sm6045631f8f.18.2026.12.11.08.06.03
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 08:06:03 -0800 (PST)
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261201-meson-drm-create-hdmitx-phy-v6-0-5ccdf57a6cf5@aliel.fr>
- <20261201-meson-drm-create-hdmitx-phy-v6-7-5ccdf57a6cf5@aliel.fr>
- <CAPx+jO_xhY+xmQ+6Mcj2OhKN3P9J-wWv=qJVB6gXk6GJ_n-KnQ@mail.gmail.com> <66df53ae-469f-412c-bec8-29652ec65eca@linaro.org>
-In-Reply-To: <66df53ae-469f-412c-bec8-29652ec65eca@linaro.org>
-From: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
-Date: Fri, 11 Dec 2026 16:31:54 +0100
-X-Gm-Features: Aa3M54o0AHyDZKzV7xTB8re2JQy-tjE6ZCuWHLIgFxcrYzvUgzyQ99gUq9qfpQc
-Message-ID: <CAPx+jO8U6-AcVDoHaWKQyXT0vNekLXWPNH3KHrkVJTxZfCRyvg@mail.gmail.com>
-Subject: Re: [PATCH v6 07/13] pmdomain: amlogic: meson-ee-pwrc: power up
- memories for boot-enabled domains
-To: Neil Armstrong <neil.armstrong@linaro.org>
-Cc: linux-kernel-dev@aliel.fr, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Kevin Hilman <khilman@baylibre.com>,
-        Jerome Brunet <jbrunet@baylibre.com>,
-        Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
-        Vinod Koul <vkoul@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>,
-        Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-        Maxime Ripard <mripard@kernel.org>,
-        Thomas Zimmermann <tzimmermann@suse.de>,
-        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-        Ulf Hansson <ulfh@kernel.org>, devicetree@vger.kernel.org,
-        linux-arm-kernel@lists.infradead.org,
-        linux-amlogic@lists.infradead.org, linux-kernel@vger.kernel.org,
-        linux-phy@lists.infradead.org, dri-devel@lists.freedesktop.org,
-        linux-pm@vger.kernel.org
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjExMDA2MSBTYWx0ZWRfX5/KZNiUv1IQO
- foG6k4XDHVOnbSE1zQTTprsKgJ0qFSAXJtkEbC+naigWapVx7SpnRkNvN9oB6xR/m2J8ShWF9fm
- tTJTeWHvw1kdne5PC8WdSyUWNBHtdOU=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjExMDA2MSBTYWx0ZWRfX/rhZpErBTRzZ
- oCLIbAjacHep/TDBHrHOrNDHcfhu+vUTTx5edmmwzC8m5t2xjx4Yz/IJgWhgR7XEiv/oxr3DuXz
- KEw0S5KKiw7HgF46BL/opIHWzlT/HAkcb5N3klzPEmZ41RTurQ32RtUz8DlWbPga3FiFAB0pr1S
- 58sA+7P6toGkJBl4YrP1oPyk4tbUZgga+Lj6RHe3lfznw+bA7iRgVWf3mtyMV3Oa1k6luZN5EZG
- ZTNk21aDtFSaDD/NG3/EVYLsBfNZxiTd8+mVOQSmcs8zT94pxN1jsJij4yj6oTCXwiXW+8qrfDa
- 9Va20upAobsJK8YRSjMKtPmnT1CjErwJZ2NIugziK11U2k1fCIjJkYWPjHhqZ5Y1RLrgNI+yMuv
- vA/5do4KsQcO3BY3iWiIjXxYUxzHkAcKhJsx/SWv+PGE/TlYIB4LYV44k4lkqJdAD6KSwWmkXxr
- t8Cr3q9v/gulzekpQiw==
-X-Proofpoint-GUID: EuTjqBU0yAa2Ij_KpCiRKanf0RbHA9in
-X-Proofpoint-ORIG-GUID: EuTjqBU0yAa2Ij_KpCiRKanf0RbHA9in
-X-Authority-Analysis: v=2.4 cv=MJf1C8Zl c=1 sm=1 tr=0 ts=6b1c1777 cx=c_pps
- a=cmESyDAEBpBGqyK7t0alAg==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
- a=ZpdpYltYx_vBUK5n70dp:22 a=KKAkSRfTAAAA:8 a=VwQbUJbxAAAA:8
- a=ez_H8jcoNtZoNmzgZRYA:9 a=QEXdDO2ut3YA:10 a=1OuFwYUASf3TG4hYMiVC:22
- a=cvBusfyB2V15izCimMoJ:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-11_03,2026-12-11_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 phishscore=0 adultscore=0 suspectscore=0 bulkscore=0
- malwarescore=0 clxscore=1015 priorityscore=1501 lowpriorityscore=0
- spamscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
- adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612110061
+Subject: Re: [PATCH RFT v4 02/14] clk: divider: Add
+ CLK_DIVIDER_INVALID_ZERO flag
+From: Jerome Brunet <jbrunet@baylibre.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: Jian Hu <jian.hu@amlogic.com>, linux-clk@vger.kernel.org, 
+ linux-amlogic@lists.infradead.org, devicetree@vger.kernel.org, 
+ robh@kernel.org, conor+dt@kernel.org, neil.armstrong@linaro.org, 
+ Jerome Brunet <jbrunet@baylibre.com>
+In-Reply-To: <sashiko-outbox-260948@kernel.org>
+References: <20261210-meson_refactor_n-v4-0-c9c808b4a7ad@amlogic.com>
+ <20261210-meson_refactor_n-v4-2-c9c808b4a7ad@amlogic.com>
+ <sashiko-outbox-260948@kernel.org>
+Date: Fri, 11 Dec 2026 17:06:02 +0100
+Message-Id: <179700516262.4130260.2312329649953194583.b4-reply@b4>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2436; i=jbrunet@baylibre.com;
+ h=from:subject:message-id; bh=tOa3oVuwdiBkydvmVBXcp8sZarOgKSQfDb06nCFFHv8=;
+ b=owGbwMvMwCW2VtK+WnvWU3HG02pJDNky8lnOt/8orjYTz5suZFH3U3NJ8g+3ssmrP/NNdmF3v
+ P9P+rh4RykLgxgXg6yYIksNd7X4O0mtL7Om69yGmcPKBDKEgYtTACbyW5KR4WF1RftkOZkggReG
+ 7BkrmyKLvl28dNn2yE3tKdNta3QsbjMyPOqeIdl1LmRfkd5RxkW1ITnvv141lX7ZYCrWt7Sh6u5
+ SDgA=
+X-Developer-Key: i=jbrunet@baylibre.com; a=openpgp;
+ fpr=F29F26CF27BAE1A9719AE6BDC3C92AAF3E60AED9
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261211_073210_387581_432414C4 
-X-CRM114-Status: GOOD (  20.10  )
-X-Spam-Score: -2.8 (--)
+X-CRM114-CacheID: sfid-20261211_080606_443066_C8F18CAA 
+X-CRM114-Status: GOOD (  18.66  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-amlogic@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -178,43 +112,84 @@ List-Post: <mailto:linux-amlogic@lists.infradead.org>
 List-Help: <mailto:linux-amlogic-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-amlogic>,
  <mailto:linux-amlogic-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "linux-amlogic" <linux-amlogic-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-9.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-12.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-T24gRnJpLCBEZWMgMTEsIDIwMjYgYXQgNDowNeKAr1BNIE5laWwgQXJtc3Ryb25nCjxuZWlsLmFy
-bXN0cm9uZ0BsaW5hcm8ub3JnPiB3cm90ZToKPgo+IE9uIDEyLzExLzI2IDE1OjM2LCBVbGYgSGFu
-c3NvbiB3cm90ZToKPiA+IE9uIFR1ZSwgRGVjIDEsIDIwMjYgYXQgOToxNOKAr1BNIFJvbmFsZCBD
-bGF2ZWF1IHZpYSBCNCBSZWxheQo+ID4gPGRldm51bGwrbGludXgta2VybmVsLWRldi5hbGllbC5m
-ckBrZXJuZWwub3JnPiB3cm90ZToKPiA+Pgo+ID4+IEZyb206IFJvbmFsZCBDbGF2ZWF1IDxsaW51
-eC1rZXJuZWwtZGV2QGFsaWVsLmZyPgo+ID4+Cj4gPj4gV2hlbiBhIHBvd2VyIGRvbWFpbiBpcyBm
-b3VuZCBhbHJlYWR5IHBvd2VyZWQgb24gYXQgcHJvYmUgdGltZSAodHlwaWNhbGx5Cj4gPj4gdGhl
-IFZQVSBkb21haW4gbGVmdCBlbmFibGVkIGJ5IHRoZSBib290bG9hZGVyKSwgdGhlIGRyaXZlciBy
-ZWdpc3RlcnMgdGhlCj4gPj4gZ2VucGQgaW4gdGhlIE9OIHN0YXRlIHdpdGggR0VOUERfRkxBR19B
-TFdBWVNfT04gYW5kIG5ldmVyIGNhbGxzCj4gPj4gbWVzb25fZWVfcHdyY19vbigpLiBBcyBhIHJl
-c3VsdCwgdGhlIG1lbW9yeSBwb3dlci1kb3duIGJpdHMgb2YgdGhlIGRvbWFpbgo+ID4+IGFyZSBu
-b3QgdG91Y2hlZC4KPiA+Pgo+ID4+IHB3cmNfZWVfaXNfcG93ZXJlZF9vZmYoKSBvbmx5IGNoZWNr
-cyB0aGUgdG9wLWxldmVsIHNsZWVwIGJpdCwgc28gYQo+ID4+IGJvb3Rsb2FkZXIgdGhhdCBlbmFi
-bGVkIHRoZSBWUFUgd2l0aG91dCB3YWtpbmcgZXZlcnkgbWVtb3J5IGJsb2NrCj4gPj4gbGVhdmVz
-IHRob3NlIG1lbW9yaWVzIHBvd2VyZWQgZG93biwgYW5kIG5vdGhpbmcgaW4gdGhlIGdlbnBkIGZy
-YW1ld29yawo+ID4+IHdpbGwgd2FrZSB0aGVtIHNpbmNlIHBtX3J1bnRpbWVfcmVzdW1lX2FuZF9n
-ZXQoKSBpcyBhIG5vLW9wIGZvciBhbgo+ID4+IGFsd2F5cy1vbiBkb21haW4uCj4gPj4KPiA+PiBU
-aGlzIGlzIGEgcHJlcGFyYXRvcnkgY2hhbmdlOiBhIGZvbGxvd2luZyBwYXRjaCBkcm9wcyB0aGUg
-ZXhwbGljaXQKPiA+PiBISElfTUVNX1BEX1JFRzAgd3JpdGUgZnJvbSB0aGUgbWVzb25fZHdfaGRt
-aSBkcml2ZXIsIHdoaWNoIHJlbGllcyBvbiB0aGUKPiA+PiBwb3dlciBkb21haW4gdG8gcG93ZXIg
-dGhlIEhETUlUWCBtZW1vcnkuCj4gPj4KPiA+PiBTaWduZWQtb2ZmLWJ5OiBSb25hbGQgQ2xhdmVh
-dSA8bGludXgta2VybmVsLWRldkBhbGllbC5mcj4KPiA+Cj4gPiBUaGlzIGxvb2tzIGxpa2UgYSBz
-dGFuZGFsb25lIGltcHJvdmVtZW50IGZvciB0aGUgcG1kb21haW4gZHJpdmVyIHRoYXQKPiA+IEkg
-Y291bGQgcGljayB1cCBmb3IgdjcuNT8gUGxlYXNlIGxldCBtZSBrbm93IGlmIHlvdSB3YW50IG1l
-IHRvIHF1ZXVlCj4gPiB0aGlzLgo+Cj4gWWVzIHBsZWFzZSBxdWV1ZSBpdCwgYW5kIGFkZCBteToK
-PiBSZXZpZXdlZC1ieTogTmVpbCBBcm1zdHJvbmcgPG5laWwuYXJtc3Ryb25nQGxpbmFyby5vcmc+
-CgpUaGFua3MsIGRvbmUhCgpfX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
-X19fX19fXwpsaW51eC1hbWxvZ2ljIG1haWxpbmcgbGlzdApsaW51eC1hbWxvZ2ljQGxpc3RzLmlu
-ZnJhZGVhZC5vcmcKaHR0cDovL2xpc3RzLmluZnJhZGVhZC5vcmcvbWFpbG1hbi9saXN0aW5mby9s
-aW51eC1hbWxvZ2ljCg==
+On 2026-12-10 11:50:48+00:00, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [High] clk: divider: divide-by-zero in divider_get_val() on zero
+>   recalc_rate
+> --
+> 
+> commit 24f67a187b3a43bff680836b43f4d947d5b64bf8
+> Author: Jian Hu <jian.hu@amlogic.com>
+> 
+> clk: divider: Add CLK_DIVIDER_INVALID_ZERO flag
+> 
+> This commit adds the CLK_DIVIDER_INVALID_ZERO flag so divider clocks where
+> a zero divisor is invalid return 0 from divider_recalc_rate() and -EINVAL
+> from divider_ro_determine_rate().
+> 
+> > diff --git a/drivers/clk/clk-divider.c b/drivers/clk/clk-divider.c
+> > index 731eb00f7bede..cc9f5cc67d4d3 100644
+> > --- a/drivers/clk/clk-divider.c
+> > +++ b/drivers/clk/clk-divider.c
+> > @@ -152,6 +152,9 @@ unsigned long divider_recalc_rate(struct clk_hw *hw, unsigned long parent_rate,
+> >  
+> >  	div = _get_div(table, val, flags, width);
+> >  	if (!div) {
+> > +		if (flags & CLK_DIVIDER_INVALID_ZERO)
+> > +			return 0;
+> > +
+> >  		WARN(1, "%s: Zero divisor and CLK_DIVIDER_ALLOW_ZERO not set\n",
+> >  		     clk_hw_get_name(hw));
+> >  		return parent_rate;
+> 
+> [Severity: High]
+> Can returning 0 from divider_recalc_rate() trigger a divide-by-zero in
+> divider_get_val()?
+> 
+> When clk_set_rate() updates an ancestor while a writable divider with
+> CLK_DIVIDER_INVALID_ZERO (or a writable divider beneath it) has a zero
+> divisor, clk_calc_subtree() stores 0 in child->new_rate and
+> clk_change_rate() then calls core->ops->set_rate() with rate == 0.
+> 
+> clk_divider_set_rate() passes that 0 directly to divider_get_val(), which
+> does not guard against a zero rate:
+> 
+> drivers/clk/clk-divider.c:divider_get_val() {
+>     ...
+> 	div = DIV_ROUND_UP_ULL((u64)parent_rate, rate);
+> 
+> 	if (!_is_valid_div(table, div, flags))
+> 		return -EINVAL;
+>     ...
+> }
+> 
+> On architectures that trap on integer division by zero (or with
+> CONFIG_UBSAN_DIV_ZERO), this causes a kernel oops.  On arm64 without UBSAN
+> trapping, div evaluates to 0 and _is_valid_div() accepts it when table is
+> NULL and CLK_DIVIDER_POWER_OF_TWO is unset, corrupting the divider.
+> 
+> Returning -EINVAL from divider_get_val() when !rate (or !div) avoids both.
+
+Yes I think this the proper way to deal with this. Make this a separate fix
+
+Fixes: 9d9f78ed9af0 ("clk: basic clock hardware types")
+
+-- 
+Jerome
+
+
+_______________________________________________
+linux-amlogic mailing list
+linux-amlogic@lists.infradead.org
+http://lists.infradead.org/mailman/listinfo/linux-amlogic
