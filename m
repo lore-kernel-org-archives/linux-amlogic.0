@@ -2,151 +2,93 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CD53606A31A
-	for <linux-amlogic@archiver.kernel.org>; Fri, 11 Dec 2026 07:28:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 571CA606A31A
+	for <linux-amlogic@archiver.kernel.org>; Fri, 11 Dec 2026 07:39:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=K4BhbjES;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=amlogic.com header.i=@amlogic.com header.a=rsa-sha256 header.s=selector1 header.b=gYIeybdN
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=lGLvkfwj;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=P6qQqESl
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Content-ID:In-Reply-To:
-	References:Message-ID:Date:Subject:CC:To:From:Reply-To:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=aNe51cB3xD1+oGZmYYsGx6q30b/vFr9eamEE0nKdfvk=; b=K4BhbjESG9AUCMVWRY1IQg2QSM
-	aRHn6U/U/HIk8AzVOAd8cFWuzJGvgV8Cr9d/Gn6o9QVlpG224ctN8PW9UQIqBMgzM+Ufuuxe1JiIR
-	lRNj34GouOa3M7+6KGepbkaSQdJooaMzn95N9W4j9EsZ/jKuMarL/j2EbzkxolChzhLHdAsZ1/rue
-	JGxFmMOxkKqGKTRAmB4RJ6v0Fo6OVk7UjJcPbj9uyvCk8i5T0+ZNu2+awpfMH2agS+YzmDuM+lsUt
-	JucDwdR/DgHmhFNJcKO9zf8ukKbuaQRedoQsryxqGOnoiWoxgWrzX4fx1GKX/WfmBoQElkQOzQfc/
-	mU40qsxQ==;
+	bh=3Xs+c/Ahk+nqdKMD0DrYHRzzktaCVGbLIge8KtIW1DY=; b=lGLvkfwjdIezgeumlLjcKtPbXS
+	/nFiWWYhvY/xFR5hljPF3mZTQ02LfnSqEl23rdEQM04i3MjQdDTP7eGOxV+Nrwb64emtr6IrhShHt
+	X4fzlW4VpVYIb3iWa7W6BGNtuOhbLGjNKJrvFR21Flf+kYXTKMUECp+CVKw+oJYorHOPAZtkxt6cQ
+	+u0gMphw7UMW532wVCAc1Jcm0t550oStzIfaTVDfyc63oMpWnEIWRWCYEWxWb1vbT/sgLYeDt4KsL
+	katCO6jkCIVLCv+YnBSq3Db8UXJQNJsrWTN8HlH2ahNHlDmGlz3AjCrL5AYXWQMIi0P/kagIcWd00
+	+8MtQWMA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbv2s-0000000HXnU-3vre;
-	Fri, 11 Dec 2026 07:27:58 +0000
-Received: from mail-koreacentralazlp170130006.outbound.protection.outlook.com ([2a01:111:f403:c40f::6] helo=SEYPR02CU001.outbound.protection.outlook.com)
+	id 1xbvDX-0000000HYwD-2EOj;
+	Fri, 11 Dec 2026 07:38:59 +0000
+Received: from mail-pl1-x629.google.com ([2607:f8b0:4864:20::629])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbv2q-0000000HXmz-0QLi;
-	Fri, 11 Dec 2026 07:27:57 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=nglX8t7MJcdOwfw1gwaeO8QCoeXD+oEmZ1Bu4VHgBuMEPPERGrI/mViOav/lFD//gAV8i+RbZoMmHSJLqXpgEm+tepyy/EGzjEd9kHXPa+kQ5WdfOQMcE/sjRgM0gEuySyS6hYpZHxCblwucdEZLnegpmKqPJLj1jb+B6KXB/wwxRxJLW8+o8L6JmjSFdGsDtCSLmDxIENRw59dDf3IWpUfhnJhUmVtvRtfdV9VHtUpQ4e1/m8K2Ie9D2MzXPgmXj3hf0/6KBpheqZcs0obKezQUUIMwztBlj5J9wxZhLFHNANt1Cxtf0GYpVCldba5bZxxtUDeHsVWvqrdzIv7hxQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=+Qt3yRyJ8Z3TcntPeFZJ0TtAvzNRwcyAL4Lg+qeDqyk=;
- b=VB77iRNT/G0/b8eLygtr76WRzv9BJmmqh8hLebDs5aZzfcWOM9eCWXozcFSvLslsK77RmEJzgL7qT1Q/SVF7qILW2gTJeQYm2ow5QmYgNWr6abVvrsmVEfIlLQyaaIKj6SX7rQoOSlomZFPtnqh0CbmsDpQqt6mR7emtNP11+aRZP2ul6cVfTrV4b2E7/04KdzSvsYnIQ+D6Au5EqE4EMb33GRHnDGTbLvch2vL616JUZvwJsNYnygyF81LxkeFWqIYx6pYLuuuwq6kz5sc23v5vFG0tAEJov4RZxVa6jJ4I7ajyOQQGM4/tNubQXtBxL3BHMAHMB7mhK6U8MUYQQw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amlogic.com; dmarc=pass action=none header.from=amlogic.com;
- dkim=pass header.d=amlogic.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amlogic.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=+Qt3yRyJ8Z3TcntPeFZJ0TtAvzNRwcyAL4Lg+qeDqyk=;
- b=gYIeybdN1jk9FUkcZcxgIUdDuj65Mf8cMw1mAOq5BicTjgU9FLkIIq/6hg6JUAIQk9l70y3rijeLEuPrRDR9j6zv+oJNjAchdF71fHBw71Drh/a54LJ1yqgoQZd1rJ8VA1LWvKHFI6j6IoQDolTzlWWXaby64tugxoQ8Zo3TxOpkIwYXrzxwibWz9w3ah+oMYoxBQg7UU0C5/siNdQEN0TcL+QQjgvnp2P+mujl2ae6tvuawD5cA+MrC+svtAgdL1hSzByG/MdPYtuuSGh7tWzkAPpXNwFNBrHOx69jYWI/dZeX+Czo6FxsMaQKYfV3E7q227rmWCfY1RYgI0BOWKQ==
-Received: from KUXPR03MB9689.apcprd03.prod.outlook.com (2603:1096:d10:5b::12)
- by TYSPR03MB7330.apcprd03.prod.outlook.com with HTTP via P2P; Fri, 11 Dec
- 2026 07:27:43 +0000
-Received: from KUXPR03MB9689.apcprd03.prod.outlook.com
- ([fe80::dd25:455d:8d52:bc12]) by KUXPR03MB9689.apcprd03.prod.outlook.com
- ([fe80::dd25:455d:8d52:bc12%3]) with mapi id 15.21.0709.005; Fri, 11 Dec 2026
- 07:27:42 +0000
-From: Zelong Dong <Zelong.Dong@amlogic.com>
-To: Marc Kleine-Budde <mkl@pengutronix.de>
-CC: Neil Armstrong <neil.armstrong@linaro.org>, Kevin Hilman
-	<khilman@baylibre.com>, Rob Herring <robh@kernel.org>, Martin Blumenstingl
-	<martin.blumenstingl@googlemail.com>, Jerome Brunet <jbrunet@baylibre.com>,
-	Vincent Mailhol <mailhol@kernel.org>, "linux-kernel@vger.kernel.org"
-	<linux-kernel@vger.kernel.org>, "linux-amlogic@lists.infradead.org"
-	<linux-amlogic@lists.infradead.org>, "linux-arm-kernel@lists.infradead.org"
-	<linux-arm-kernel@lists.infradead.org>, "devicetree@vger.kernel.org"
-	<devicetree@vger.kernel.org>, "linux-can@vger.kernel.org"
-	<linux-can@vger.kernel.org>
-Subject: Re: [PATCH v1 2/3] can: flexcan: add support for Amlogic A9 SoC
-Thread-Topic: [PATCH v1 2/3] can: flexcan: add support for Amlogic A9 SoC
-Thread-Index: AQHdht/DG8QuAGUweEi60Qj00apqZLdTkCSAgAD0egCAAAGGgIAABvWAgAAHlgCAAQAlgIAAjXGAgAFSAAA=
-Date: Fri, 11 Dec 2026 07:27:42 +0000
-Message-ID: <8b53db4f-678d-48c4-8740-6dd627833bbd@amlogic.com>
-References: <20261208064513.857997-1-zelong.dong@amlogic.com>
- <20261208064513.857997-3-zelong.dong@amlogic.com>
- <20261208-masterful-juicy-roadrunner-d840ae-mkl@pengutronix.de>
- <aa11fa0b-6539-4cf7-9449-f731c61e1afc@amlogic.com>
- <20261209-serious-bumblebee-of-competition-f732c9-mkl@pengutronix.de>
- <8bd70600-dd5e-4c01-9753-ef2f7944c0c2@amlogic.com>
- <20261209-courageous-auspicious-hound-9ec504-mkl@pengutronix.de>
- <c1cf4239-3f44-49ff-9e5f-cf21d949820a@amlogic.com>
- <20261210-solemn-benevolent-zebu-ee0538-mkl@pengutronix.de>
-In-Reply-To: <20261210-solemn-benevolent-zebu-ee0538-mkl@pengutronix.de>
-Accept-Language: zh-CN, en-US
-Content-Language: zh-CN
-X-MS-Has-Attach: 
-X-MS-TNEF-Correlator: 
-x-ms-traffictypediagnostic: KUXPR03MB9689:EE_|TYSPR03MB7330:EE_
-x-ms-publictraffictype: Email
-client-request-id: 72e86ba3-0d80-4e4d-a6b2-39bbaa658104
-request-id: b7fa2891-80c1-47e1-9387-08df57583e5c
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;ARA:13230040|366016|7416014|376014|1800799024|18002099003|22082099003|10067099003|56012099006|261026121527099003|261009223027099003|4143699003|11063799006;
-x-microsoft-antispam-message-info: b8gNG/MIwadwkf4x62mzVLTm6vm4EyAKghYgZj71Jxe5WE/7Kd1N+w4w2LxoyCXz7l1RbeneFKhkYccfrqZ+oHZqhT6QnZUpWoi4+SzC+LkJ3cmR/d/hrjyRuagMHd4KOVWoLoYXJ3hOtw8eSsr0y+HK1J+9rtKY7CR0Oxvt+TQqhiEgh7QVmIvYnY3s5rYal14pImbmbFoiHWCSQQrk6SscUE/cuRQlJUaS/SxWkmuOZhpb6LpEOKTi3uV43P+BVGti67xBArouGjRfazNsxhrsSXtVwc/EAhB0u5WB3CUlNfhwcBVAfX59SLwGRNDmHM1KbQ/cJn8DwVUB8h2JqqMWJEkeK4sGVsBT1iMLz2aY7cmzblpUXXOHq7gR1dYG14ntBlzqv3kcSOVFiypFhacl+TbmTBJnxOXTz5iG4lFMc89GcdEMP1w4Rp5lm6x9KZ66zcudlIe6FDX48e+WszewKTHTfda0R/lBnNMQJ2hbwKR0useaO5rriOV/Hf3fMWDZuaMoRNaXYoBIP1D4oZBgh66zsBxr0/CUHIoO9lrWPmiQfnXVGj+Cl+op3JHu5DA8sWD+sHJP+W13gFvNl8+j8ECoXrvvP3CSbQlStbN5zI/QdJe0QpWrf2Pl2VtnuUn1ZK9QQWC5yNV9jFLLn+lh+gt1GBDeq1zIE2JVWAI=
-x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:zh-cn;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(7416014)(376014)(1800799024)(18002099003)(22082099003)(10067099003)(56012099006)(261026121527099003)(261009223027099003)(4143699003)(11063799006);DIR:OUT;SFP:1102;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?utf-8?B?YktVLzFORFA4SmJEb3RSUTg2UEdteGkwdmdJck4zSlZiRDlQcG1qdjdrZmRU?=
- =?utf-8?B?VEYvanpiR3c5aENSU1ZqTFlaZTczMmdqeW05dk8xb1l6RG5MM01FNTIrVDlT?=
- =?utf-8?B?Ty9rbEI0Ym5NUnh2MGRxQWxienBlR2ZSdDZNNWU2aEw2eVVWSUNtZEZBUEs4?=
- =?utf-8?B?UnVMLzBiejBycDE1TGZyc1haeGp4eWxYcFZxUG1KTWVZQndqTE9VUmlIbndR?=
- =?utf-8?B?YktsQlA0Vy9XakxpODJVTTVSY0ZSUk1OTGdyR3Q0NEIxYnBka1M4bnpPRDZm?=
- =?utf-8?B?WUF6eFJrdkg3M1doM3l4bi9ObnJmWTlMVk91MGo2ck1tK0Z4bDhRR1BWVlhh?=
- =?utf-8?B?RmFiOWRCcmtFektnVmJ6RGFaRi9oYW82Q1RhZlFxWjVrR0V3QW4rcGlCMTBk?=
- =?utf-8?B?UzFQQlROM3EvZU4zZXFDczVlYnpmMFJ1K09qcXh2VHZjS0RnL3MvUmhyZDBJ?=
- =?utf-8?B?RDZOYkZ6bFo1NVZKWEF6SmNvMG9TTkphODBVOCsrM0NINkVKOFhzN3FhT1Nj?=
- =?utf-8?B?UENrQnN3WjFBYzZNc1RxOHE5bGc0bjl1QlUzMGxwbkxQb2Q2dVlLeFYzbHZD?=
- =?utf-8?B?ZEtwdmtYRnF0dHQ2YWk0MXk4anFhampld2ZlK01TRXc3MERjMGE1dmdBY3kv?=
- =?utf-8?B?ZHRqRU1ZR0NyY2VKcE8yQ1J1VzBpdlo0eGZJTjZrLzZhN1RjT3MreXNRYlNx?=
- =?utf-8?B?SzJ1eTVHeHg5VFFLcEU5dEdjZkxlcjh2N0VmRkF0TS9aMGpEcUZieFIwZlRv?=
- =?utf-8?B?N0dvYWFISGpUMy9LeUd2Z3ZYcUVaNU5Fc3lRQ3phd2Z2SkUyNW9FSDU2eVZT?=
- =?utf-8?B?OWJsN1o1d0p6SWlsQ1ZWa0E0NE1KSkVoaFFPaHl3UW4xaWNWMDllZVhwWjRN?=
- =?utf-8?B?bFNqaDJqYzY5STBDajl3bDc3RlFiN2drTnN3R09IUmE1enU5U2oxQTRGNEdF?=
- =?utf-8?B?TWJvSmFOV3g4NUR3dStHaVNTU21iWkM5czJJTzN4UGZIelZFUTd2VnlKSUhY?=
- =?utf-8?B?MjRBa081cWNOcHFEblRzOWxQak16VlJ0ZTRvdlduNjFOZUNYWGZDYkdJNUlU?=
- =?utf-8?B?RmJLZW9xUFBiQkpPd1Y4Zk9qSFliR29BOWswbmlCQjhkNlRxOE90OXpVZEVT?=
- =?utf-8?B?S2Z6VExHSEZjdE9keHpCWmdXWDY2QW9iV3pFWkJqZUNXSTNPT1YxV013d1Iv?=
- =?utf-8?B?YXErQjNsd1dRMmVnQnNhN2YxVFB5TEQ2TWs0RzZvZVhPZlFaeVFKOHNFYWgy?=
- =?utf-8?B?WitvLy8rYU9GUEhDckw3V2VhZ05tVmgwbE11R3BLOGpNSngzZ3M3RXZuTTAw?=
- =?utf-8?B?SExHeDRWbi9nc09BYWVXTGFQNDBaNTc0TU04ei9ab2t4bzZtZE03RGtVbk84?=
- =?utf-8?B?QzgyMHpvN1lTcnFiYkFqaUswclMvMXZBWnZmMEFwRlJkVGFpRWZncnZLM0dG?=
- =?utf-8?B?ZERKeXdoUGtOMmF5ejNmV0tHSUZoL0E0ekJ0NVB2SHVVQ1M0YW1mNklPa1JZ?=
- =?utf-8?B?YnF0VEk1eU9hZStIdmJiWHhYeG9Wd2VUTFhkaXl1S1o4MlRGa0NlR2kxWkhu?=
- =?utf-8?B?QVlMRlZ4b0cxVnBWRGRDREkwK29NQlNGbW1yWTJwQ3ZCZmpORnNqN2twN2NQ?=
- =?utf-8?B?bTc4MEJRN2pJb3UxUTJYZXMzQ1BKNGQ1NDIzL2dEVnBXY1hvTGhkbDZCcUNZ?=
- =?utf-8?B?UkptM1p3ZGVPdDBTVGZVS2hSZ2F5SFpRVDduRHE5Y2RMalpXbUFFM0l5VTZC?=
- =?utf-8?B?ZnRjYUphV0kzNkpLMEZQWHNNcEpDVVBBbFp4TmJ2NU4xckVYaTRaTXJwQTBY?=
- =?utf-8?B?TlFZbStRRDd6bGNkejhGNDN5MTFITk9OQUs4MnNIaVluYVZSS1NCbmprZjcv?=
- =?utf-8?B?QWZBNDlqYUorQXJHSiswd3BlbFQ3VmoweUl2NWdzc1dQY0dQNTlMYkhMSWc3?=
- =?utf-8?B?WTkrK1N5S1lta2RsTHFaRkFueS8rTjdLekQwVm5NZDNrNzhnUW8ybk5YeCto?=
- =?utf-8?B?ZGVMZFZjVHZIWEw2UmlFUm1Ia1ZaWXR3RjVUdlpKY2dySmtVTnM4T0xjYlIv?=
- =?utf-8?B?dmhxUkR3eW8yTzFmdXBLZndER0tvaWZSRlpFRVFjSTRnV1IrQWlZWkpyaVA2?=
- =?utf-8?B?K1B5YUdPb2g1RCtVWUdJQUlYTnV5TURTNWJvQnpBbDFESGR4amtwaHpBN1Br?=
- =?utf-8?B?UHBYWlQzZU9HTllNNU5DWXdWdTdDRzdLaHEyOXFodE9ZYXNQaHM3NEdoK0Nz?=
- =?utf-8?B?TUx6VDRGZk5FRllmbHNSOE1iV1Ftb0RObmkvNXJNcStGbTgwbytKM3dDRC9H?=
- =?utf-8?B?ejJMYVk1bzgzdUlKeFhrY2IxbkRoMDNhRGhxa1BXMWRDandMbnhMUT09?=
-Content-ID: <A6B06C5CFD1B304CA47A1586416B65D4@apcprd03.prod.outlook.com>
+	id 1xbvDT-0000000HYvT-3ymW
+	for linux-amlogic@lists.infradead.org;
+	Fri, 11 Dec 2026 07:38:57 +0000
+Received: by mail-pl1-x629.google.com with SMTP id d9443c01a7336-2f01f296937so5517775ad.3
+        for <linux-amlogic@lists.infradead.org>; Thu, 10 Dec 2026 23:38:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chromium.org; s=google; t=1796974735; x=1797579535; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=uIbJxhhBNJpNwTAbfB0XsGYCfu4cRHW/5gjLfrUz6/k=;
+        b=P6qQqESlvz/1vx7sX+Pj8+VBaWbhtX4WM5PLl3Kr8WQgeVLQxbO1msxad3LAFJsLzm
+         0j79/tmW+hsrUJljnl8HYsRCw5i9j3upARdtUC+m4v3vfd1YF5+EJr3/XS79ouWjdkSb
+         SViptm2OcihccU8DXuoJjEtQLsXp2uGEoQ5wQ=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796974735; x=1797579535;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=uIbJxhhBNJpNwTAbfB0XsGYCfu4cRHW/5gjLfrUz6/k=;
+        b=gsiZRWb/vqL8mPqp0drXcVTet76s61epMuEV6SOUoX/OyLOApObVZbjudq1sYWPiEl
+         T2/iJ3yTtYa1d3Ea+SCiBYYppzIpF2mS5SGPw1qjmCuLskcrOhykV24YyaDLh3c5gLHC
+         mHdnCjxWdToYuiqDFZX5kAufW/HcaKTBwnlPSxcsNtP+vhGmDfClTWVZ9a/apz3/7+Mb
+         HWfvIKihF0ay9cFphnF4JizLY0gxq1Kf1f1c40U64vXKS5zxA4vwXZz5NPf4qF5xELXo
+         tT986cf7TqPyHChrtjZf2lbRgKmpeAOLEQkSQ4jIhoefD9wl9TeDm9VwAetLb8UA9yv4
+         BPag==
+X-Forwarded-Encrypted: i=1; AL+hErHBraMDEdPTy39d/Jugp+p7LNUFhRKXyY2w5938zCMdjmBWaAayerRDiiDbDymrG9nF2r5JwKWBPHXsa/tx@lists.infradead.org
+X-Gm-Message-State: AB4q+uEW7HLpZzK4JAY5ne1gdlxdHT2S0COLOXi/qLq/JCfA8mpW7trS
+	GDugiYwS+a92orIwfnCLi7R1neJAZo8ewkG/oEpkmfTZ6lCqrj3kAK9Mzs5HhFLuhg==
+X-Gm-Gg: AZFdTZcL797VbnM2Peo8AtP0Z8MuxXQrck813WoQPQIcM/khn47elhHJLDrzkZcpuWW
+	NHuFqJMlZ+SvVW8q7BY4D/Q3DobpsHonW6wLcOIrq6mRyyHi3VXbbkHHIwcfhsu3ciGGy+vwh8+
+	l3oHzsAA4Z5yXFuUQqh6RYnbdCST0myDmQtYr2VwAYK95sDTHZKR/hc3hfEvPRKyfvlDVSF3paP
+	Qb2D4I75Rb1FENJM+zfVo9wt5SoDNp4G55VycldOyYRS0JPPF/n5h7qaBPp3PVumcLZnFBWvQqd
+	F8U75+bz2KVc0mygw+2hZ83jJgNCyobb3ztdAevIeFO2vzIirmPWEniGhR5eyhd/UwLKiYOKFg+
+	nd+jmlh99jAf5Zm/etfIP6132DWQ1LL1W0nqareZ98xgxiNbkwxYK9/GMtxJDwDeh7+3Vu2v6E0
+	PwJ96NuD7iiyCFMGrTRGe4JbsEKZW+nqc85weeyDXzD7gIcWfVU7nPGWFumefNIZjUnLzLx618K
+	FEnfCT4mHOuk8JLq6Fi+RrcLyyzgH88yvp2EQQoTm12rRx65smUK9HL6eE4RnuH8znVj8bF8ZJn
+	s21JVD0BiiYBr2lwmivjcZ+FBkHhjFDvA8U1A+vX+xOoAFkpFrKrK0i2/nxyev9Xg9RYBGBesMT
+	O6w==
+X-Received: by 2002:a17:903:1ac6:b0:2f0:60c4:9d1c with SMTP id d9443c01a7336-2f47bb206f0mr19930935ad.50.1796974734682;
+        Thu, 10 Dec 2026 23:38:54 -0800 (PST)
+Received: from localhost ([2a00:79e0:203d:7:71d2:95:b758:2c1])
+        by smtp.gmail.com with UTF8SMTPSA id d9443c01a7336-2f47d97710fsm10792745ad.20.2026.12.10.23.38.52
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 10 Dec 2026 23:38:54 -0800 (PST)
+From: Chen-Yu Tsai <wenst@chromium.org>
+To: Neil Armstrong <neil.armstrong@linaro.org>,
+	Kevin Hilman <khilman@baylibre.com>,
+	Jerome Brunet <jbrunet@baylibre.com>,
+	Martin Blumenstingl <martin.blumenstingl@googlemail.com>
+Cc: Chen-Yu Tsai <wenst@chromium.org>,
+	devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-amlogic@lists.infradead.org
+Subject: [PATCH] arm64: dts: amlogic: meson-libretech-cottonwood: Fix GL3510 USB hub nodes
+Date: Fri, 11 Dec 2026 15:38:48 +0800
+Message-ID: <20261211073849.1659289-1-wenst@chromium.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-OriginatorOrg: amlogic.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: KUXPR03MB9689.apcprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: b7fa2891-80c1-47e1-9387-08df57583e5c
-X-MS-Exchange-CrossTenant-originalarrivaltime: 11 Dec 2026 07:27:42.4539
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 0df2add9-25ca-4b3a-acb4-c99ddf0b1114
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: /5egY6TZuewdPSCRcaQOn2F/ZIitj0FS3CzdfLZ+vs3rSaCX6OJjQmIeWI3BSfZ/YJXsw1QTZOqpIavqJWz2XQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: TYSPR03MB7330
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261210_232756_147874_105145AD 
-X-CRM114-Status: GOOD (  14.93  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261210_233856_022840_0B733A86 
+X-CRM114-Status: GOOD (  14.85  )
+X-Spam-Score: -2.9 (--)
 X-BeenThere: linux-amlogic@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -156,39 +98,92 @@ List-Post: <mailto:linux-amlogic@lists.infradead.org>
 List-Help: <mailto:linux-amlogic-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-amlogic>,
  <mailto:linux-amlogic-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "linux-amlogic" <linux-amlogic-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-4.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-5ZyoIDIwMjYvMTIvMTAgMTk6MTcsIE1hcmMgS2xlaW5lLUJ1ZGRlIOWGmemBkzoNCj4gT24gMTAu
-MTIuMjAyNiAwMjo1MTo0MSwgWmVsb25nIERvbmcgd3JvdGU6DQo+Pj4+Pj4+IFBsZWFzZSBkZWZp
-bmUgYSBjb25zdGFudCBmb3IgdGhlICIyIg0KPj4+Pj4+IHNvcnJ5LCB0aGlzIGlzIGEgYml0IG1p
-c2xlYWRpbmcsIGl0IHNob3VsZCBtZWFuIGEgY291bnQgZm9yIGdsaXRjaCwNCj4+Pj4+PiB3aGlj
-aCBpcyBhIHB1bHNlIHdpZHRoIHdoaWNoIHdpbGwgYmUgZmlsdGVyZWQuDQo+Pj4+Pj4gc28gSSB1
-cGRhdGUgdGhpcyBtYWNybyBuYW1lIHRvIEZMRVhDQU5fVE9QX0NUUkxfR0xJVENIX0ZJTFRFUl9D
-TlQuDQo+Pj4+PiBUaGF0IG1ha2VzIHNlbnNlLiBIb3cgZGlkIHlvdSBjb21lIHVwIHdpdGggdGhl
-IHZhbHVlIDIgaGVyZT8NCj4+Pj4gICAgwqBjb3VudCA9IDwzbiAqIGZpbHRlcl9jbGtfcGVyaW9k
-Pg0KPj4+Pg0KPj4+PiBGb3IgZXhhbXBsZSwgZmlsdGVyIGNsb2NrIGlzIDgwTWh6LCBmaWx0ZXJf
-Y2xrX3BlcmlvZCA9IDEyLjVucywgY291bnQgPQ0KPj4+PiAyKjMqMTIuNW5zID0gNzVucy4NCj4+
-Pj4NCj4+Pj4gdmFsdWUgMiBpcyBhIHR5cGljYWwgdmFsdWUuDQo+Pj4gU28gdGhlIHZhbHVlIGRl
-cGVuZHMgb24gdGhlIGZpbHRlciBjbG9jayByYXRlPw0KPj4geWVzLg0KPiBUaGVuIHlvdSBzaG91
-bGQgY2FsY3VsYXRlIHRoZSBjb3JyZWN0IHZhbHVlIGRlcGVuZGluZyBvbiB0aGUgZmlsdGVyDQo+
-IGNsb2NrIHJhdGUuDQo+DQo+Pj4gQXQgOG1iaXQvcyBhIDc1bnMgZ2xpdGNoIGZpbHRlciB3b3Vs
-ZCBiZSBoYWxmIHRoZSBiaXQgdGltZSwgcmlnaHQ/DQo+Pj4gU2hvdWxkIGl0IG9uIHRoZSBiaXQg
-cmF0ZSwgdG9vPw0KPj4geWVzLCBhdCA4bSBiaXQvcywgdGhlIGhhbGYgb2YgYml0IHRpbWUgaXMg
-NjIuNW5zICgxMjVucyAvIDIpLCB0aGV5IGFyZQ0KPj4gY2xvc2UuDQo+IEknbSBub3QgYW4gZXhw
-ZXJ0LCB3aGVuIGl0IGNvbWVzIHRvIGdsaXRjaCBmaWx0ZXJpbmcsIGJ1dCBJIHRoaW5rIGENCj4g
-Z2xpdGNoIGZpbHRlciA+PSBoYWxmIG9mIHRoZSBiaXQgdGltZSBpcyB0byBiaWcuDQo+DQo+IFNv
-IHNob3VsZCB0aGUgZmlsdGVyIHdpZHRoIGFsc28gZGVwZW5kIG9uIHRoZSAoZGF0YSkgYml0IHJh
-dGU/DQoNClRoZSBmaWx0ZXIgd2lkdGggb25seSBkZXBlbmQgb24gZmlsdGVyIGNsb2NrLg0KDQpz
-bywgc2hvdWxkIEkgdXBkYXRlIHRoZSB2YWx1ZSB0byAxICgzNy41bnMpID8gb3IgY2xvc2UgaXQ/
-DQoNCj4NCj4gTWFyYw0KPg0KDQpfX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
-X19fX19fX19fXwpsaW51eC1hbWxvZ2ljIG1haWxpbmcgbGlzdApsaW51eC1hbWxvZ2ljQGxpc3Rz
-LmluZnJhZGVhZC5vcmcKaHR0cDovL2xpc3RzLmluZnJhZGVhZC5vcmcvbWFpbG1hbi9saXN0aW5m
-by9saW51eC1hbWxvZ2ljCg==
+The Libre Computer Cottonwood boards (AML-A311D-CC Alta and
+AML-S905D3-CC Solitude) use a Genesys Logic GL3510 dual-speed USB 3.1
+Gen 1 hub connected to the Amlogic G12B/SM1 DWC3 host controller's
+USB 2.0 host port (USBHOST_A, usb2-phy0) and USB 3.0 port (usb3-phy0).
+
+Under an xHCI host controller, USB device child nodes are indexed by
+the controller's hardware port numbers (1..MaxPorts per the xHCI
+specification), rather than the logical port numbers of the separate
+USB 2.0 and USB 3.0 root hubs. On Amlogic G12B/SM1, the Synopsys DWC3
+xHCI controller exposes two USB 2.0 root hub ports (raw ports 1 and 2,
+with port 2 being the OTG port) followed by one USB 3.0 root hub port
+(raw port 3).
+
+Currently meson-libretech-cottonwood.dtsi only defines a single hub@1
+node with compatible = "usb5e3,626" (the GL3510 USB 3.0 hub PID) and no
+peer-hub property, placing the USB 3.0 compatible on USB 2.0 port 1
+instead of the USB 2.0 compatible ("usb5e3,610") and omitting the USB
+3.0 peer node on port 3. As a result, the USB 2.0 hub (05e3:0610) on
+raw port 1 matched the "usb5e3,626" node while the USB 3.0 hub
+(05e3:0626) on raw port 3 had no device tree node or peer-hub linkage,
+though power and reset still worked because both compatibles share the
+same onboard_usb_dev configuration.
+
+Split the hub description into paired hub_2_0 (hub@1, "usb5e3,610") and
+hub_3_0 (hub@3, "usb5e3,626") nodes linked via peer-hub, with the
+shared reset-gpios and vdd-supply described on both peers.
+
+Verified on Libre Computer AML-S905D3-CC (Solitude) hardware via xHCI
+debugfs registers: HCSPARAMS1 = 0x03000140 (3 ports), USB 2.0
+EXTCAP_PORTINFO = 0x00180201 (offset 1, count 2), USB 3.0
+EXTCAP_PORTINFO = 0x00000103 (offset 3, count 1), with the GL3510 hubs
+active on port01 (High-Speed) and port03 (SuperSpeed).
+
+This issue was flagged during an audit of USB device tree nodes by an
+AI coding agent (Antigravity). The patch and commit message were drafted
+by the agent and verified against the schematic and Solitude hardware.
+
+Fixes: a702d4f01678 ("arm64: dts: amlogic: add libretech cottonwood support")
+Signed-off-by: Chen-Yu Tsai <wenst@chromium.org>
+---
+
+I got to use the Solitude board I got at Embedded Recipes this year.
+---
+ .../dts/amlogic/meson-libretech-cottonwood.dtsi     | 13 +++++++++++--
+ 1 file changed, 11 insertions(+), 2 deletions(-)
+
+diff --git a/arch/arm64/boot/dts/amlogic/meson-libretech-cottonwood.dtsi b/arch/arm64/boot/dts/amlogic/meson-libretech-cottonwood.dtsi
+index cb8b0f98beb4..9af32d58862c 100644
+--- a/arch/arm64/boot/dts/amlogic/meson-libretech-cottonwood.dtsi
++++ b/arch/arm64/boot/dts/amlogic/meson-libretech-cottonwood.dtsi
+@@ -369,9 +369,18 @@ &dwc3 {
+ 	#address-cells = <1>;
+ 	#size-cells = <0>;
+ 
+-	hub: hub@1 {
+-		compatible = "usb5e3,626";
++	hub_2_0: hub@1 {
++		compatible = "usb5e3,610";
+ 		reg = <1>;
++		peer-hub = <&hub_3_0>;
++		reset-gpios = <&gpio GPIOC_7 (GPIO_ACTIVE_LOW | GPIO_OPEN_DRAIN)>;
++		vdd-supply = <&vcc_5v>;
++	};
++
++	hub_3_0: hub@3 {
++		compatible = "usb5e3,626";
++		reg = <3>;
++		peer-hub = <&hub_2_0>;
+ 		reset-gpios = <&gpio GPIOC_7 (GPIO_ACTIVE_LOW | GPIO_OPEN_DRAIN)>;
+ 		vdd-supply = <&vcc_5v>;
+ 	};
+-- 
+2.56.1.987.g2ec0ab4260-goog
+
+
+_______________________________________________
+linux-amlogic mailing list
+linux-amlogic@lists.infradead.org
+http://lists.infradead.org/mailman/listinfo/linux-amlogic
