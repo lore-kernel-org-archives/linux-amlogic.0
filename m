@@ -2,141 +2,63 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 079C5606A325
-	for <linux-amlogic@archiver.kernel.org>; Fri, 11 Dec 2026 09:10:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33E5D606A31A
+	for <linux-amlogic@archiver.kernel.org>; Fri, 11 Dec 2026 10:58:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=uQGyIz+d;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=jS3bWHzs
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=HJV/506K;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ghUoRPVP
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:Cc:To:Subject:Message-ID:Date:From:
-	In-Reply-To:References:MIME-Version:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
+	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	In-Reply-To:MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:
+	Reply-To:Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date
+	:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=DhinbAc5ATOSUT6GxTEYJIAPK3d1hurW4NdRwsVNW5c=; b=uQGyIz+d8pt6Yzlp9UCJj0t4Ug
-	4WcJsRdorOfqRiKbMjCwQhf2GfkeAAEp+7nXfSTP7RmQofSKmaAQaKE/GSoK/dvc1ejG7dvy9aS7x
-	7tvUBmoLRgZEN61Q+uNDtJi8fAGy9V9zv/VFTFrjNwVDtdRQROMnFvvrP1cYCj+J04u02x+eV41B+
-	qL9HAPLgn2yzHF2AWNUbr+5mwkhuj6S81BjENCPOqDzGbIfphJpfIjWDAHNKrEHH6+dJVnr6qy0xj
-	KTDQs8rL/gUxIMY2s1G+BGg92pNTkifDXXpCQBvQfvMKCYdsdotpL1N0bIgubnQwwG3+vVYjBsVav
-	00EhwxRg==;
+	bh=KlIZA6ogLw0K1NL3bcDNyzk//sQMKQRLpXh1FwOclXE=; b=HJV/506K3ISn8QOJZGRJeskP+T
+	e8lDuey8FYXzcgZHobgogxchBEMCK6pM3FE/Gka/alD0Qgihryx1PLM5Aan0rCeiMsPckmvAhF7ei
+	ZosHnF8F9B0VpZtpJrYDUk5DABS5wQ7M+PI/J2OMY0XuOZYql+/Ksu8tbR/qtqK5G+k6ZYKhR5TXC
+	MhpLRfykV33LZ60+jLbzRSb8A838fqm60fffboZxRQR+I6VugXm+qSnypzY/Es0zyFBGUpKYESoAP
+	ymC8dWFif/oJM+o2H2lPY5CbuW3vvkaG9SiLN8CC67GlTMzpsv3dMUDAcjOxvIT4VqjNMKrcWgJFw
+	wj5oFR2A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbwe2-000000009SH-3imH;
-	Fri, 11 Dec 2026 09:10:26 +0000
-Received: from mail-ej1-x634.google.com ([2a00:1450:4864:20::634])
+	id 1xbyK9-00000000VO7-3cKV;
+	Fri, 11 Dec 2026 10:58:01 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xbwe0-000000009QL-2ett
-	for linux-amlogic@lists.infradead.org;
-	Fri, 11 Dec 2026 09:10:26 +0000
-Received: by mail-ej1-x634.google.com with SMTP id a640c23a62f3a-c5198302d38so80228166b.0
-        for <linux-amlogic@lists.infradead.org>; Fri, 11 Dec 2026 01:10:23 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796980222; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Je+Fh8A7NMhjUv0k7wr5BNzsbjodpilV7EvjAa0xlRppHB+FGo/BIx6emunzeuK5fO
-         onJh+9ytN5yNYY0XZF84KuZNT0NdQzZZidxJMHYB1qygnMgZ5PSaBqQwFeBmUruY6UqH
-         8HgWeFYzWzMHNAuyZJtaVXFgmG0PGRncw4Gp7mUrRkrwwoL0mFZxufX3xIqWtg+zZhAo
-         oVCHLli5nh6wcLt22sdVrvNJb3nTyjvPBTfvWj9GGkESFHi52rX7VHJL8LTq1EWOakr9
-         AdY4KM+MKDw9eU8+28nQ8+kAA9DlxNXnqG+l4OtmtR/XRpNptqFi8/ZZfEbx8+FOIk5b
-         8+9w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=Z1KNvsz3+5vhbyEriJD1wW1nrN6Z/BAQgoNlxzbD1Xc=;
-        fh=yCYl0w5ajZJ2YHNoNYp0VKFRkVlytPGUj6ZtJEi8z4I=;
-        b=JxM7WDShVLCwCBjPNJ9S50uAshQj2bwciJCSgrEXH79BT5iU3Fr54qbfml0p+JYv5E
-         QHywpq2a04DoZBEcdzZ1YlksW3Yl5O2DV5SPydKiEMsqe2McRyC16ef23qSDyNgKYER7
-         6NGcwItIwcLIPe3lgwfVSct/wa8wMkG7AJWohl67GS7fLp5lFppMHY0SCfL7itYYrzsT
-         YPXWUwpEFk55KcFr7gy/6NvZEjUUFMAsTNorZCvSZMgYUPe8TvUlOh+E4Dbxwfu7zDH8
-         XHkjSOY0L7yKHbQFZAn+lDkNdcgiUW4oMlZqLi7g9FB83mX0s9iATjIZEeCrJzjeqeBH
-         q7AA==;
-        darn=lists.infradead.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=flipper.net; s=google; t=1796980222; x=1797585022; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Z1KNvsz3+5vhbyEriJD1wW1nrN6Z/BAQgoNlxzbD1Xc=;
-        b=jS3bWHzs/q2/zV8+9AKGRqqu3Fp2G/LUNyasBFElu1XXQG21kyGcFZ1YbjfP+VI8kn
-         AReW2caLfSNAVuRTDzn2SGJcHr3BM/xG8ORojIgnI2Ww3K4bvlxR1/y+e36YmeN1sWrn
-         rkfNgm9zC9tnXjy/mfJOioB8ST+XP4QJHP/JJZATozKfC6jLqMXTQ553ftdTjLPvZCkK
-         V3qV7IumPX5OL3ivsRFC+UoOIcb1UpsYQwR9O41Kf3qAAOhjpe5a3UjrPdKTuwIQQsJg
-         Pyy7wwyN0vkyvV7QVZSd+F1roQ19nL7J2mMaGM5wppDKX7IPHaBk6DDkDJsmXpOibpgL
-         13uA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796980222; x=1797585022;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Z1KNvsz3+5vhbyEriJD1wW1nrN6Z/BAQgoNlxzbD1Xc=;
-        b=UD1NcpfEPsKNHrGjoe6J4aKfv/Dyw4YnRxmUgCIVJHADEw4k3i+NJgtImtFPN7/AoW
-         yIQ2iHv2xvLEzHS508zLrqZz/vFIvTppdKjBqmpaDYu4LQ9wt72dAcUen2/fQnEfjXXm
-         12fP2cWMXgL+J3zFCofoIqXCYMI8abtq1X523BmueDEf4wHeM+0IrStOPYFVEIFCm/Jc
-         c0Qh3EciZFuACq1YuVDOGzE9TRzlJpOeLuiCp9ormdjzbysUPdnYQwIH1TWUNs/9tJR/
-         brhawHL2BxT8kW4XOJXMg/gDKI5Dd6zkadMQvLGk8GrYRP6H9k63grgMC8eVIauQxW1n
-         NWyw==
-X-Forwarded-Encrypted: i=1; AL+hErE8eaf2YfRe/XHwUJNh2QuBIJCuGunDLVkT2uY6/PFr/oANkC3KuGelxDGHI2l9XYeoTe1pQRGxlQCPeT7y@lists.infradead.org
-X-Gm-Message-State: AB4q+uGD942tjcSSp5jwQs8OjIddSVNlzh/RPRVNDWVnVivOtnqg5bRN
-	prNpQmQBPkwZ/gFulRDPXWdaxxqz89ttKbJzkpV2LfeS7Wkg01pE4L/7I0Kw/mJtbwHAL2ErQ0X
-	RpKALn7joNNci5cjIL8PgHxo2ars30QE6BpvIX5Cw9A==
-X-Gm-Gg: AZFdTZf/vpdT4EqFLVUE5DSuX26xdwY6gCf8WNrdNULLWEJLYGlqXFbO7Y0SXmGgElx
-	Nt4ksvt6TdimkIEguBzrJDObKtfwiMqBcNpsmDkpcIdMQEQhnMiPwEW5WwBL0G2O6EPvs7qgMdD
-	yEfZW0DAGlDcro923OBPLViNqcY4INxaQiyukSSIZGd7pJ2i6QZHnYTU4oAxMeWWB25NcXUjSO2
-	3zKtayspvHn1w344W+EPcJKH/4I8HH4IvCyLQG19oZZ270rgH7KgormR6EOTqnu7W5DJOmWSf1f
-	16odqX4ZTeikfprh1juFHrzXhQwb7ElG5qgZfP8STmMZVcW9axnozP0Uz4fmkjhfcI2UMOHrpVD
-	WzEv/EYiURx9vyxfwHdt1IF90uVDst4oazlopW4wecx4zv1iawZVixSB7xB68DPnHvbvWby68Hs
-	XrcmSXRnaNdnbflMY=
-X-Received: by 2002:a17:907:1ca6:b0:c55:48e6:d65e with SMTP id
- a640c23a62f3a-c55d11832d2mr117359066b.34.1796980222192; Fri, 11 Dec 2026
- 01:10:22 -0800 (PST)
+	id 1xbyK8-00000000VNt-04Sj;
+	Fri, 11 Dec 2026 10:58:00 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 7A9D2410AD;
+	Fri, 11 Dec 2026 10:57:59 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C682C1F0092B;
+	Fri, 11 Dec 2026 10:57:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796986679;
+	bh=LqtPg3Dll/PoXMpHnRwQdULpcDOG0H38xC/jLMKJrnA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ghUoRPVPgFe3butv/OfQVdOPqWvQrAX9FKXqTBm3LDEBTeE24MTD/rb6hVWd/58ZX
+	 lmtnYBk8xeZNoPDgMMiLEFLOVj2dJwKjNm5C7BeMS3zMbcg0FCOuPYBuLpDT8StLn/
+	 LYgP92DS+Lsmg0t2agmxvyoj6Y9ra9SCJlOhITuTGGIk2VqJGazWQuHHQWBn7xJ+wK
+	 D4d7jL/x1gXa8LNN/cb+KViJho3zLoBGGXkGe/80PEu1DOELAmhD0iN7LlHyTA9l2G
+	 CoW6C5lh4c6n2+zaO400fHg+89FUb6tSa+6+6EzMKznvVHoHjfDO5kdt8ZM2ZeIKpy
+	 SZcgUJfPPQrfg==
+Date: Fri, 11 Dec 2026 11:57:56 +0100
+From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
+To: linux-kernel-dev@aliel.fr
+Cc: Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Heiner Kallweit <hkallweit1@gmail.com>, Neil Armstrong <neil.armstrong@linaro.org>, 
+	Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
+	Martin Blumenstingl <martin.blumenstingl@googlemail.com>, linux-pwm@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-amlogic@lists.infradead.org, Conor Dooley <conor.dooley@microchip.com>
+Subject: Re: [PATCH v4 0/3] Add T7 PWM bus clock support
+Message-ID: <axvWDdU2ODQZtEHk@monoceros>
+References: <20261001-add-t7-sys-pwm-clk-v4-0-8ed2b1e0cdfe@aliel.fr>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261210-rk-dwmac-shutdown-v2-1-712cef3a9764@flipper.net> <3261c7ae-9fd0-47ad-98f7-0acfd77f17ff@bootlin.com>
-In-Reply-To: <3261c7ae-9fd0-47ad-98f7-0acfd77f17ff@bootlin.com>
-From: Alexey Charkov <alchark@flipper.net>
-Date: Fri, 11 Dec 2026 13:10:14 +0400
-X-Gm-Features: Aa3M54rvlOczYqxT9M0pokKvRL9DK_2gin0uIv-Gh1W5u17n_U9v6LQKilQPzkE
-Message-ID: <CAKTNdwEZMaXtS+qdG7Z=XqERJvVWcaKaCX+inXMZ2gb2TfCNwQ@mail.gmail.com>
-Subject: Re: [PATCH net v2] net: stmmac: Stop the DMA on shutdown of platform devices
-To: Maxime Chevallier <maxime.chevallier@bootlin.com>
-Cc: Heiko Stuebner <heiko@sntech.de>, Andrew Lunn <andrew+netdev@lunn.ch>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>, Alexandre Torgue <alexandre.torgue@foss.st.com>, 
-	Roger Chen <roger.chen@rock-chips.com>, Frank Li <Frank.Li@nxp.com>, 
-	Sascha Hauer <s.hauer@pengutronix.de>, Pengutronix Kernel Team <kernel@pengutronix.de>, 
-	Fabio Estevam <festevam@gmail.com>, Keguang Zhang <keguang.zhang@gmail.com>, 
-	Neil Armstrong <neil.armstrong@linaro.org>, Kevin Hilman <khilman@baylibre.com>, 
-	Jerome Brunet <jbrunet@baylibre.com>, 
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
-	Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>, 
-	Lad Prabhakar <prabhakar.mahadev-lad.rj@bp.renesas.com>, 
-	Romain Gantois <romain.gantois@bootlin.com>, Jan Petrous <jan.petrous@oss.nxp.com>, s32@nxp.com, 
-	Chen Wang <chen.wang@linux.dev>, Inochi Amaoto <inochiama@gmail.com>, Yixun Lan <dlan@kernel.org>, 
-	Troy Mitchell <troy.mitchell@linux.spacemit.com>, Emil Renner Berthing <kernel@esmil.dk>, 
-	Minda Chen <minda.chen@starfivetech.com>, Chen-Yu Tsai <wens@kernel.org>, 
-	Jernej Skrabec <jernej.skrabec@gmail.com>, Samuel Holland <samuel@sholland.org>, 
-	Thierry Reding <thierry.reding@kernel.org>, Jonathan Hunter <jonathanh@nvidia.com>, 
-	Drew Fustini <fustini@kernel.org>, Guo Ren <guoren@kernel.org>, Fu Wei <wefu@redhat.com>, 
-	Jia Wang <wangjia@ultrarisc.com>, 
-	Nobuhiro Iwamatsu <nobuhiro.iwamatsu.x90@mail.toshiba>, 
-	Matthias Brugger <matthias.bgg@gmail.com>, 
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
-	Giuseppe Cavallaro <peppe.cavallaro@st.com>, linux-arm-kernel@lists.infradead.org, 
-	linux-rockchip@lists.infradead.org, netdev@vger.kernel.org, 
-	linux-stm32@st-md-mailman.stormreply.com, imx@lists.linux.dev, 
-	linux-mips@vger.kernel.org, linux-amlogic@lists.infradead.org, 
-	linux-arm-msm@vger.kernel.org, linux-renesas-soc@vger.kernel.org, 
-	sophgo@lists.linux.dev, linux-riscv@lists.infradead.org, 
-	spacemit@lists.linux.dev, linux-sunxi@lists.linux.dev, 
-	linux-tegra@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-mediatek@lists.infradead.org, stable@vger.kernel.org
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261211_011024_719111_4DA7291F 
-X-CRM114-Status: GOOD (  24.14  )
-X-Spam-Score: -2.1 (--)
+In-Reply-To: <20261001-add-t7-sys-pwm-clk-v4-0-8ed2b1e0cdfe@aliel.fr>
 X-BeenThere: linux-amlogic@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -146,58 +68,101 @@ List-Post: <mailto:linux-amlogic@lists.infradead.org>
 List-Help: <mailto:linux-amlogic-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-amlogic>,
  <mailto:linux-amlogic-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: multipart/mixed; boundary="===============8631518395273811718=="
 Sender: "linux-amlogic" <linux-amlogic-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-9.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
 	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-SGkgTWF4aW1lLAoKT24gRnJpLCBEZWMgMTEsIDIwMjYgYXQgMTI6NDnigK9QTSBNYXhpbWUgQ2hl
-dmFsbGllcgo8bWF4aW1lLmNoZXZhbGxpZXJAYm9vdGxpbi5jb20+IHdyb3RlOgo+Cj4gSGkgQWxl
-eGV5LAo+Cj4gT24gMTIvMTAvMjYgMDk6NDIsIEFsZXhleSBDaGFya292IHdyb3RlOgo+ID4gQ2xv
-c2UgYSBydW5uaW5nIGludGVyZmFjZSBvbiBzaHV0ZG93biwgc28gdGhhdCB0aGUgRE1BIHN0b3Bz
-IGJlZm9yZQo+ID4ga2V4ZWMgaGFuZHMgaXRzIG1lbW9yeSB0byB0aGUgbmV4dCBrZXJuZWwuIERv
-IGl0IGluIGEgaGVscGVyIHNoYXJlZCBieQo+ID4gdGhlIHBsYXRmb3JtIGdsdWUgZHJpdmVycywg
-YXMgbm9uZSBvZiB0aGVtIGJ1dCBkd21hYy1zdW44aSBoYXMgYQo+ID4gLnNodXRkb3duIGNhbGxi
-YWNrIGFuZCBub3RoaW5nIGVsc2Ugb24gdGhlIHBsYXRmb3JtIGJ1cyBzdG9wcyB0aGUKPiA+IGNv
-bnRyb2xsZXI6IHJlY2VpdmVkIGZyYW1lcyBvdGhlcndpc2Uga2VlcCBsYW5kaW5nIGluIGJ1ZmZl
-cnMgdGhlIG9sZAo+ID4ga2VybmVsIGhhZCBwb3N0ZWQsIHVudGlsIHRoZSBuZXh0IGtlcm5lbCBw
-cm9iZXMgdGhlIGRldmljZSBhbmQgcmVzZXRzCj4gPiBpdC4gTGVhdmUgdGhlIFBDSSBnbHVlIGRy
-aXZlcnMgYWxvbmUsIGFzIHRoZSBQQ0kgY29yZSBjbGVhcnMgYnVzCj4gPiBtYXN0ZXJpbmcgYWhl
-YWQgb2Yga2V4ZWMuCj4gPgo+ID4gRG9uJ3QgcmVseSBvbiB1c2Vyc3BhY2UgdGFraW5nIHRoZSBp
-bnRlcmZhY2UgZG93biBmaXJzdCwgYXMga2V4ZWMtdG9vbHMKPiA+IGRvZXMgYnkgZGVmYXVsdCBi
-dXQgbm90IHdpdGggLS1uby1pZmRvd24sIG5vciBhbiBpbml0cmFtZnMgbG9hZGVyIHRoYXQKPiA+
-IGlzc3VlcyB0aGUga2V4ZWMgc3lzY2FsbHMgaXRzZWxmOiBvbiBhbiBSSzM1NzYgYm9hcmQgd2l0
-aCB0aGUgbGluayB1cAo+ID4gYW5kIExBTiB0cmFmZmljIGZsb3dpbmcsIHRoZSBuZXh0IGtlcm5l
-bCB0aGVuIGZhaWxzIHRvIHVucGFjayBpdHMKPiA+IGluaXRyYW1mcyAoIlpTVEQtY29tcHJlc3Nl
-ZCBkYXRhIGlzIGNvcnJ1cHQiKSBvciBvb3BzZXMgbGF0ZXIsIHdpdGgKPiA+IGZyYW1lcyBzZW50
-IGFmdGVyIHRoZSBoYW5kb3ZlciBmb3VuZCBpbiBpdHMgbWVtb3J5Lgo+ID4KPiA+IExlYXZlIGFu
-IGludGVyZmFjZSBhcm1lZCBmb3IgV2FrZS1vbi1MQU4gYWxvbmUgb24gcG93ZXItb2ZmLCBhcyBj
-bG9zaW5nCj4gPiBpdCBkZXRhY2hlcyB0aGUgUEhZIGFuZCBhc3NlcnRzIGl0cyByZXNldCwgd2hp
-bGUgYSBydW5uaW5nIERNQSBpcwo+ID4gaGFybWxlc3Mgb25jZSB0aGUgcG93ZXIgaXMgY3V0Lgo+
-ID4KPiA+IEhvb2sgdGhlIGhlbHBlciB1cCBpbiBldmVyeSBwbGF0Zm9ybSBnbHVlIGRyaXZlciwg
-YW5kIGNhbGwgaXQgZnJvbSB0aGUKPiA+IGR3bWFjLXN1bjhpIHNodXRkb3duIGNhbGxiYWNrIGFo
-ZWFkIG9mIHRoZSBQSFkgcG93ZXItZG93biB0aGVyZSwgd2hpY2gKPiA+IGxlYXZlcyB0aGUgRE1B
-IHJ1bm5pbmcuCj4gPgo+ID4gQ2M6IHN0YWJsZUB2Z2VyLmtlcm5lbC5vcmcKPiA+IEZpeGVzOiA0
-N2RkN2E1NDBiOGEgKCJuZXQ6IGFkZCBzdXBwb3J0IGZvciBTVE1pY3JvZWxlY3Ryb25pY3MgRXRo
-ZXJuZXQgY29udHJvbGxlcnMuIikKPiA+IFN1Z2dlc3RlZC1ieTogTWF4aW1lIENoZXZhbGxpZXIg
-PG1heGltZS5jaGV2YWxsaWVyQGJvb3RsaW4uY29tPgo+ID4gU2lnbmVkLW9mZi1ieTogQWxleGV5
-IENoYXJrb3YgPGFsY2hhcmtAZmxpcHBlci5uZXQ+Cj4KPiBUaGF0J3MgYmV0dGVyLCB0aGFua3Mu
-Cj4KPiBIb3dldmVyIEkgdGhpbmsgd2Ugc2hvdWxkIHNwbGl0IHRoYXQgOgo+Cj4gIC0gU2VuZCB0
-byAtbmV0IHRoZSBuZXcgaGVscGVyICsgcm9ja2NoaXAgdXNpbmcgaXQsIGFzIGl0J3MgdGhlIG9u
-ZQo+ICAgIHlvdSd2ZSB0ZXN0ZWQgb24uCj4KPiAgLSBBbGwgdGhlIG90aGVyIGdsdWUgY29udmVy
-c2lvbnMgc2hvdWxkIGdvIHRvIG5ldC1uZXh0IGluIGEgc2VwYXJhdGUKPiAgICBwYXRjaCAob25j
-ZSB0aGlzIG9uZSBpcyBtZXJnZWQgaW4gbmV0LCB0aGVuIG5ldCBtZXJnZWQgaW50byBuZXQtbmV4
-dCkuCj4KPiAgICBXZSBjYW4ndCB0ZXN0IG9uIGFsbCB0aGVzZSBhbmQgaGF2aW5nIGFsbCBvZiB0
-aGF0IGluIG9uZQo+ICAgIHBhdGNoIHdpbGwgbWFrZSBhIHBvdGVudGlhbCByZXZlcnQgYnJlYWsg
-UksgYWdhaW4uCgpTb3VuZHMgZ29vZCwgd2lsbCBkby4gVGhlcmUgYXJlIGFsc28gc29tZSB2YWxp
-ZCBzdWdnZXN0aW9ucyBmcm9tClNhc2hpa28sIHNvIEknbGwgcmVzZW5kIHYzIGZvciAtbmV0IHdp
-dGggdGhvc2UgZm9sZGVkIGluLCBhbmQgdGhlbgpmb2xsb3cgdXAgd2l0aCBub24tUksgcGxhdGZv
-cm1zIHNlcGFyYXRlbHkuCgpCZXN0IHJlZ2FyZHMsCkFsZXhleQoKX19fX19fX19fX19fX19fX19f
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX18KbGludXgtYW1sb2dpYyBtYWlsaW5nIGxpc3QK
-bGludXgtYW1sb2dpY0BsaXN0cy5pbmZyYWRlYWQub3JnCmh0dHA6Ly9saXN0cy5pbmZyYWRlYWQu
-b3JnL21haWxtYW4vbGlzdGluZm8vbGludXgtYW1sb2dpYwo=
+
+--===============8631518395273811718==
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="n77hwyd5ha4t3b2l"
+Content-Disposition: inline
+
+
+--n77hwyd5ha4t3b2l
+Content-Type: text/plain; protected-headers=v1; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH v4 0/3] Add T7 PWM bus clock support
+MIME-Version: 1.0
+
+Hello,
+
+On Thu, Oct 01, 2026 at 06:55:33PM +0200, Ronald Claveau via B4 Relay wrote:
+> The PWM controllers on the Amlogic S4 SoC have a system clock that
+> controls access to the controller, in addition to the two input
+> clocks of channels A and B. The A1,C3,T7 which fallback to S4 have
+> this third clock too.
+>=20
+> It is currently not described in the device tree, so it is neither
+> referenced nor enabled by the driver.
+>=20
+> This series adds support for it:
+>=20
+>   - patch 1 extends the binding with a third "bus" clock for
+>     amlogic,meson-s4-pwm, and makes clock-names required for it;
+>   - patch 2 makes the driver get and enable the optional "bus"
+>     clock, leaving existing DTS' unaffected;
+>   - patch 3 describes the system clock in the A1-C3-S4-T7
+>     device tree for all the PWM controllers.
+>=20
+> `dt_binding_check DT_SCHEMA_FILES=3Dpwm-amlogic.yaml` test is ok
+>=20
+>   CHKDT   ./Documentation/devicetree/bindings
+> warning: python package 'yamllint' not installed, skipping
+
+You could still improve that by installing yamllint :-)
+
+>   STYLE   ./Documentation/devicetree/bindings
+>   DTEX    Documentation/devicetree/bindings/pwm/pwm-amlogic.example.dts
+>   DTC [C] Documentation/devicetree/bindings/pwm/pwm-amlogic.example.dtb
+
+The series doesn't apply any more in the presence of commit 6da6d8beb27e
+("pwm: meson: Use bulk API for per-channel clocks") that is already in
+my pwm/for-next branch at
+
+	https://git.kernel.org/pub/scm/linux/kernel/git/ukleinek/linux.git
+
+I think the patch is still needed, but it needs adaption as
+devm_clk_bulk_get_all() covers the bus clock, too. Please rebase
+accordingly.
+
+Best regards
+Uwe
+
+--n77hwyd5ha4t3b2l
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsb1zEACgkQj4D7WH0S
+/k49tQf/dH5sWoq3Jd4cWhS9GfbVoB3d5PgY7Q/U/jSckLJ4+GYP9HXHl7ghoEmo
+d9b+6Nl6fAYUgGz8mqrC0OMWX+Zv6EsmDSpyajPTuiKgiC5FfhZlxzR/0SZKaq12
+AFRczT/XFjF1afa64t3cES4I3EIeIpz8oKul4l/t0WirSpIZN6hYSB3UG+ygZKY7
+MdpckLpPKLywgmjwixslX3D2FQhQG5yZrw1T4jAh9D5RuzsiqfZeV2+l24Juhbuy
+edN1V/ZZqP9b1aderEvzZnb/uLTS8F292/uQXU9VEtnO9kLibA11H26He9wwQUvy
+EEcWmqHlW6LMAtf8gNuxq+ZGStT84w==
+=ZXEU
+-----END PGP SIGNATURE-----
+
+--n77hwyd5ha4t3b2l--
+
+
+--===============8631518395273811718==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+
+_______________________________________________
+linux-amlogic mailing list
+linux-amlogic@lists.infradead.org
+http://lists.infradead.org/mailman/listinfo/linux-amlogic
+
+--===============8631518395273811718==--
+
