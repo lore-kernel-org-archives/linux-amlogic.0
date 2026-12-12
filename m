@@ -2,59 +2,67 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB5E1606A325
-	for <linux-amlogic@archiver.kernel.org>; Sat, 12 Dec 2026 07:53:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0E34606A329
+	for <linux-amlogic@archiver.kernel.org>; Sat, 12 Dec 2026 09:32:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=traFGrYR;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WSC0mrh5
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Q54XbAUY;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=Vwd6SoOb
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
-	List-Post:List-Archive:List-Unsubscribe:List-Id:Date:MIME-Version:References:
-	In-Reply-To:Cc:To:Subject:From:Message-ID:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-Id:Date:Subject:Cc
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=cJyBKE7BKqb6c/ZtEmMIpC+lEO8qQXYbq8crSuwJeio=; b=traFGrYRpianIK9HgiagOwc79T
-	cByY8Mt3W5Jxc2dEyiPSMqV5QAme78AaH92+Reb3S77166DpPnpLub0YHq1pV1BV0l/VY7lnON5lG
-	ZrBFLRKzKeh94sSQ1CT0acHIvMGkCYaW11ZTWCpuKlTnu9fYiIfB8Km0Q9jVwH5OTyRNpg05wVVMT
-	KaQkXflIQj9r+0RroPTrAAyHqHrCy94RZ591ppbu7QXdH5JBf/zBoW1AGrvzItDExrn6hMH6tHcLD
-	n+D2/XixWc+4omPlaSKrfxzc+1Xm1yMEItQ05I+S7RllGSInakEgHgHK0ChxiRjlz3WOoMljjOt2s
-	GqeIcwkw==;
+	bh=Q8ewxvG/cwwoX01cmilGocMol0dk9ZPHadR3oO6e25o=; b=Q54XbAUYYyuGZ65/0pUf8LBjgW
+	ZaKLceS0TYApdH8LvITF6PEheZcxN5OXLFvlnGXRrVZCHVVXmFZjp894nRudQpUND3U08ZAd22dWf
+	gztLaGoR+GU12YF4Iv453h9WTbNP1WsrO175dSj175IkgWGHJv87g543YB1Mlx265rCsHIxZb3mSR
+	OZK8OQWI72KDK16AVIexDFG0fzMPwvNMA5mxkUPPdU3gD9fZrNPw3cOY8zebf7Oy2Kl4bJlfRUTb+
+	irUDP1C17j1kiPhxhktNZ3Qaletlp83hZ2QdqO6R5mRgwIA+mUFHbz77OQEfeD1Ab8Crn2cNV7xwc
+	Ctv0gAyg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcHui-00000002eud-3wLi;
-	Sat, 12 Dec 2026 07:53:04 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xcJSd-00000002mCV-08oI;
+	Sat, 12 Dec 2026 09:32:11 +0000
+Received: from mail-m49198.qiye.163.com ([45.254.49.198])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcHug-00000002euW-3ck3
-	for linux-amlogic@lists.infradead.org;
-	Sat, 12 Dec 2026 07:53:02 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id EA67E4523A;
-	Sat, 12 Dec 2026 07:53:01 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AA7DC1F01565;
-	Sat, 12 Dec 2026 07:53:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797061981;
-	bh=68fwttetNKbEqoKeZFYVXJg9q6O7w0OKdlBQlOPXFmQ=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=WSC0mrh5oqCTfaYeXA5DcIx30kEEA3SV126v4/gC+Nl96T7mtU5DMZM1OoItoLq9c
-	 1T9DGWUSl7IrHERoMD1zuPQ2qVR0do1AYponTwliJH+ruUtV426CiNhmdKBrF1gMnk
-	 IL3nFZuutaxWC2gBGtZouBbc8yQYD4v80OTtDN/xJcA1OWZuDo70aIk4IGvVi8tR7A
-	 IIHV3Lw/DusrWRYMfMAon6AqayNQRA6sEmqjO4KARjmRR3mNT/rl0xYG4ARWRkHQ4k
-	 ZMgSzbCTjogbs7YKlz26lQRmZj7X/NMelGc9+LEmqDZ6cHVFhy/rMNrtKveCgdO2rE
-	 VGg6EglqUS3Iw==
-Message-ID: <sashiko-outbox-265181@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] drm/meson: dw-hdmi: fix NULL deref in HPD thread
- handler during bind
-To: "Yuanfu Xie" <yuanfuxie@stu.pku.edu.cn>
-Cc: dri-devel@lists.freedesktop.org, linux-amlogic@lists.infradead.org, neil.armstrong@linaro.org
-In-Reply-To: <20261212073814.3134592-1-yuanfuxie@stu.pku.edu.cn>
-References: <20261212073814.3134592-1-yuanfuxie@stu.pku.edu.cn>
+	id 1xcJSa-00000002mB9-0rQh;
+	Sat, 12 Dec 2026 09:32:09 +0000
+Received: from PKU.. (unknown [61.148.245.227])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70ad9c273;
+	Sat, 12 Dec 2026 17:32:04 +0800 (GMT+08:00)
+From: Hao Jiang <haojiang@stu.pku.edu.cn>
+To: Ulf Hansson <ulfh@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Kevin Hilman <khilman@baylibre.com>,
+	Jerome Brunet <jbrunet@baylibre.com>,
+	Martin Blumenstingl <martin.blumenstingl@googlemail.com>
+Cc: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>,
+	Hao Jiang <haojiang@stu.pku.edu.cn>,
+	linux-mmc@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-amlogic@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] mmc: meson-mx-sdhc: disable the IRQ before disabling the clocks
+Date: Sat, 12 Dec 2026 17:32:03 +0800
+Message-Id: <20261212093203.2754918-1-haojiang@stu.pku.edu.cn>
+X-Mailer: git-send-email 2.34.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 07:53:01 +0000
+X-HM-Tid: 0aa2699864ec03a1kunm2aff96c41113ae
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZQk9IVh9PSx5PHx9OTRhNSVYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKT0NVSU9OVUlJTFlXWRYaDxIVHRRZQVlPS0hVSktISk
+	9ITFVKS0tVSkJLS1kG
+DKIM-Signature: a=rsa-sha256;
+	b=Vwd6SoObtOE54kGci7QHjldkTIDj5MkWCzj0Pz90w4Oj9aqOfotpwnlpZFStGCQYycptURXhDDi3vD6mlQtwmijBApYf2q756s23oCBWfVIl/DlKiDXXkn6xT7m2MjFDyYFiylVrsfpCGawq9CfZAEj2cZuMatZ6KymrI780SeM=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=muKW0NqtL81JwdXtzbB4wX0tH0zC1xHnD+EA4NOpb34=;
+	h=date:mime-version:subject:message-id:from;
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261212_013208_504787_A202B9EF 
+X-CRM114-Status: GOOD (  18.12  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-amlogic@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -64,118 +72,104 @@ List-Post: <mailto:linux-amlogic@lists.infradead.org>
 List-Help: <mailto:linux-amlogic-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-amlogic>,
  <mailto:linux-amlogic-request@lists.infradead.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "linux-amlogic" <linux-amlogic-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-VGhhbmsgeW91IGZvciB5b3VyIGNvbnRyaWJ1dGlvbiEgU2FzaGlrbyBBSSByZXZpZXcgZm91bmQg
-MyBwb3RlbnRpYWwKaXNzdWVzIHRvIGNvbnNpZGVyOgotIFtNZWRpdW1dIGRybS9tZXNvbjogVE9D
-VE9VIHJlLXJlYWQgb2YgYnJpZGdlLT5kZXYgaW4KICBkd19oZG1pX3RvcF90aHJlYWRfaXJxKCkK
-LSBbTWVkaXVtXSBkcm0vbWVzb246IHVubWFya2VkIGNvbmN1cnJlbnQgcG9pbnRlciBjaGVja3Mg
-aW4KICBkd19oZG1pX3RvcF90aHJlYWRfaXJxKCkKLSBbTG93XSBkcm0vbWVzb246IG1pc3Npbmcg
-Rml4ZXMgdHJhaWxlciBmb3IgY29tbWl0IGU2N2Y2MDM3YWUxYgotLQoKY29tbWl0IDE5MjMzMjg3
-NjI2NzljYzkwN2NjZGU3MGJmYzkwMDBjOGM1ODkxYWYKQXV0aG9yOiBZdWFuZnUgWGllIDx5dWFu
-ZnV4aWVAc3R1LnBrdS5lZHUuY24+Cgo+IGRybS9tZXNvbjogZHctaGRtaTogZml4IE5VTEwgZGVy
-ZWYgaW4gSFBEIHRocmVhZCBoYW5kbGVyIGR1cmluZyBiaW5kCj4KPiBkd19oZG1pX3RvcF90aHJl
-YWRfaXJxKCkgY29uc3VtZXMgbWVzb25fZHdfaGRtaS0+aGRtaSBhbmQKPiBtZXNvbl9kd19oZG1p
-LT5icmlkZ2Ugd2l0aG91dCBjaGVja2luZyB0aGVtLCBidXQgdGhlIGhhbmRsZXIgaXMKPiBydW5u
-YWJsZSBsb25nIGJlZm9yZSBlaXRoZXIgaXMgYXNzaWduZWQ6IGRldm1fcmVxdWVzdF90aHJlYWRl
-ZF9pcnEoKQo+IGluIG1lc29uX2R3X2hkbWlfYmluZCgpIHB1Ymxpc2hlcyBpdCwgd2hpbGUgLT5o
-ZG1pIGlzIG9ubHkgc2V0IGJ5Cj4gZHdfaGRtaV9wcm9iZSgpIGFuZCAtPmJyaWRnZSBieSBvZl9k
-cm1fZmluZF9hbmRfZ2V0X2JyaWRnZSgpIGF0IHRoZQo+IGVuZCBvZiBiaW5kKCkuIGJyaWRnZS0+
-ZGV2IGlzIHNldCBsYXRlciBzdGlsbCwgYnkgZHJtX2JyaWRnZV9hdHRhY2goKQo+IHdoZW4gdGhl
-IGVuY29kZXIgYXR0YWNoZXMsIHNvIGl0IGlzIE5VTEwgZXZlbiBhZnRlciAtPmJyaWRnZSBpdHNl
-bGYKPiBpcyB2YWxpZC4KPgo+IEFuIEhQRCBldmVudCBsYXRjaGVkIGluc2lkZSB0aGF0IHdpbmRv
-dyB3YWtlcyB0aGUgdGhyZWFkIGFuZCBpdAo+IGRlcmVmZXJlbmNlcyBOVUxMLiBIUEQgaW50ZXJy
-dXB0cyBhcmUgdW5tYXNrZWQgaW5zaWRlIGR3X2hkbWlfcHJvYmUoKSwKPiBhbmQgdGhlIGxpbmUg
-aXMgcmVxdWVzdGVkIElSUUZfU0hBUkVELCBzbyBhbnkgb3RoZXIgZGV2aWNlIG9uIHRoZSBsaW5l
-Cj4gY2FuIGFsc28gcmFpc2UgaXQuIGR3X2hkbWlfc2V0dXBfcnhfc2Vuc2UoKSB0aGVuIHRha2Vz
-IGEgbXV0ZXggYXQKPiBOVUxMICsgb2Zmc2V0b2Yoc3RydWN0IGR3X2hkbWksIG11dGV4KSwgYW5k
-IGRybV9oZWxwZXJfaHBkX2lycV9ldmVudCgpCj4gcmVhZHMgZGV2LT5tb2RlX2NvbmZpZy5wb2xs
-X2VuYWJsZWQgYXQgTlVMTCArIDB4ODcwOyBib3RoIGFyZSBvb3BzZXMuCj4KPiBTZWVuIG9uIExp
-bnV4IDcuNC1yYzYgKEtBU0FOICsgTE9DS0RFUCkgdW5kZXIgUUVNVSwgZHJpdmVyIHVubW9kaWZp
-ZWQsCj4gYWZ0ZXIgYW4gaW50ZXJydXB0IHJhaXNlZCBpbnNpZGUgdGhlIHdpbmRvdzoKPgo+ICAg
-QlVHOiBLQVNBTjogdXNlci1tZW1vcnktYWNjZXNzIGluIF9fbXV0ZXhfbG9jaysweDEwNC8weDE1
-MTAKPiAgIFJlYWQgb2Ygc2l6ZSA4IGF0IGFkZHIgMDAwMDAwMDAwMDAwMTJhMCBieSB0YXNrIGly
-cS80LWR3X2hkbWlfdC84NAo+Cj4gICBDYWxsIFRyYWNlOgo+ICAgIDxUQVNLPgo+ICAgIF9fbXV0
-ZXhfbG9jaysweDEwNC8weDE1MTAKPiAgICBkd19oZG1pX3NldHVwX3J4X3NlbnNlKzB4MzcvMHgx
-MzAgW21lc29uX2IxNDldCj4gICAgZHdfaGRtaV90b3BfdGhyZWFkX2lycSsweGJhLzB4ZjAgW21l
-c29uX2IxNDldCj4gICAgaXJxX3RocmVhZF9mbisweDQ1LzB4YjAKPiAgICBpcnFfdGhyZWFkKzB4
-MjhmLzB4NGIwCj4gICAga3RocmVhZCsweDFkYy8weDIyMAo+ICAgIHJldF9mcm9tX2ZvcmsrMHgz
-Y2EvMHg1MzAKPiAgICA8L1RBU0s+Cj4KPiBSZXR1cm4gZWFybHkgZnJvbSBkd19oZG1pX3RvcF90
-aHJlYWRfaXJxKCkgdW50aWwgLT5oZG1pLCAtPmJyaWRnZSBhbmQKPiAtPmJyaWRnZS0+ZGV2IGFy
-ZSBhbGwgaW4gcGxhY2UuIEhQRCBlZGdlcyBhcnJpdmluZyBiZWZvcmUgYmluZAo+IGNvbXBsZXRl
-cyBhcmUgZHJvcHBlZCwgdGhlIHNhbWUgd2F5IHRoZSBTeW5vcHN5cyBkcml2ZXIga2VlcHMgaXRz
-IG93bgo+IEhQRCBoYW5kbGVyIG91dCB1bnRpbCBoZG1pLT5icmlkZ2UuZGV2IGlzIHNldC4gQSBz
-ZXBhcmF0ZWx5IHBvc3RlZAo+IGd1YXJkIG9uIC0+YnJpZGdlIGFsb25lIGRvZXMgbm90IGNvdmVy
-IHRoZSBicmlkZ2UtPmRldiA9PSBOVUxMIGNyYXNoLgo+Cj4gRml4ZXM6IGMzMjA0OGQ5ZTkzYSAo
-ImRybS9icmlkZ2Uvc3lub3BzeXM6IGR3LWhkbWk6IGZpeCBkd19oZG1pX3NldHVwX3J4X3NlbnNl
-IikKPiBDYzogc3RhYmxlQHZnZXIua2VybmVsLm9yZwo+IFNpZ25lZC1vZmYtYnk6IFl1YW5mdSBY
-aWUgPHl1YW5mdXhpZUBzdHUucGt1LmVkdS5jbj4KCltTZXZlcml0eTogTG93XQpDb21taXQgYzMy
-MDQ4ZDllOTNhICgiZHJtL2JyaWRnZS9zeW5vcHN5czogZHctaGRtaTogZml4CmR3X2hkbWlfc2V0
-dXBfcnhfc2Vuc2UiKSBpbnRyb2R1Y2VkIHRoZSBkd19oZG1pLT5oZG1pIGRlcmVmZXJlbmNlLCB3
-aGlsZQp0aGUgZHdfaGRtaS0+YnJpZGdlIGFuZCBkd19oZG1pLT5icmlkZ2UtPmRldiBkZXJlZmVy
-ZW5jZXMgd2VyZSBpbnRyb2R1Y2VkCndoZW4gdGhlIGVuY29kZXIgd2FzIHNwbGl0IG91dC4gIFNo
-b3VsZCB0aGlzIGFsc28gaW5jbHVkZToKCiAgRml4ZXM6IGU2N2Y2MDM3YWUxYiAoImRybS9tZXNv
-bjogc3BsaXQgb3V0IGVuY29kZXIgZnJvbSBtZXNvbl9kd19oZG1pIikKCj4gZGlmZiAtLWdpdCBh
-L2RyaXZlcnMvZ3B1L2RybS9tZXNvbi9tZXNvbl9kd19oZG1pLmMgYi9kcml2ZXJzL2dwdS9kcm0v
-bWVzb24vbWVzb25fZHdfaGRtaS5jCj4gaW5kZXggZWIzM2M3MGYyOWMzMS4uYmQ4MmNiYTYxMWNm
-ZiAxMDA2NDQKPiAtLS0gYS9kcml2ZXJzL2dwdS9kcm0vbWVzb24vbWVzb25fZHdfaGRtaS5jCj4g
-KysrIGIvZHJpdmVycy9ncHUvZHJtL21lc29uL21lc29uX2R3X2hkbWkuYwo+IEBAIC01MjQsNiAr
-NTI0LDEwIEBAIHN0YXRpYyBpcnFyZXR1cm5fdCBkd19oZG1pX3RvcF90aHJlYWRfaXJxKGludCBp
-cnEsIHZvaWQgKmRldl9pZCkKPiAgCQlpZiAoc3RhdCAmIEhETUlUWF9UT1BfSU5UUl9IUERfUklT
-RSkKPiAgCQkJaHBkX2Nvbm5lY3RlZCA9IHRydWU7Cj4gIAo+ICsJCWlmICghZHdfaGRtaS0+aGRt
-aSB8fCAhZHdfaGRtaS0+YnJpZGdlIHx8Cj4gKwkJICAgICFkd19oZG1pLT5icmlkZ2UtPmRldikK
-PiArCQkJcmV0dXJuIElSUV9IQU5ETEVEOwo+ICsKPiAgCQlkd19oZG1pX3NldHVwX3J4X3NlbnNl
-KGR3X2hkbWktPmhkbWksIGhwZF9jb25uZWN0ZWQsCj4gIAkJCQkgICAgICAgaHBkX2Nvbm5lY3Rl
-ZCk7Cj4gIAoKW1NldmVyaXR5OiBNZWRpdW1dCkNhbiBkd19oZG1pLT5icmlkZ2UtPmRldiBiZWNv
-bWUgTlVMTCBiZXR3ZWVuIHRoaXMgY2hlY2sgYW5kIHRoZSBjYWxsIHRvCmRybV9oZWxwZXJfaHBk
-X2lycV9ldmVudCgpPwoKZHdfaGRtaV9zZXR1cF9yeF9zZW5zZSgpIGlzIGFuIGV4dGVybmFsIGNh
-bGwgdGhhdCBhY3F1aXJlcyBoZG1pLT5tdXRleAphbmQgY2FuIHNsZWVwLCBzbyB0aGUgY29tcGls
-ZXIgcmVsb2FkcyBkd19oZG1pLT5icmlkZ2UtPmRldiBhZnRlcndhcmQuCkR1cmluZyBkcm1fYnJp
-ZGdlX2F0dGFjaCgpLCBicmlkZ2UtPmRldiBpcyBzZXQgYmVmb3JlIGNhbGxpbmcKZHdfaGRtaV9i
-cmlkZ2VfYXR0YWNoKCksIGFuZCByZXNldCB0byBOVUxMIGlmIHRoYXQgcmV0dXJucyAtRVBST0JF
-X0RFRkVSOgoKQ1BVMCAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIENQVTEgKGlycSB0aHJl
-YWQpCmRybV9icmlkZ2VfYXR0YWNoKCkKICBicmlkZ2UtPmRldiA9IGVuY29kZXItPmRldgogIGR3
-X2hkbWlfYnJpZGdlX2F0dGFjaCgpCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICBk
-d19oZG1pX3RvcF90aHJlYWRfaXJxKCkKICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAg
-ICAgaWYgKCFkd19oZG1pLT5icmlkZ2UtPmRldikgLy8gZmFsc2UKICAgICAgICAgICAgICAgICAg
-ICAgICAgICAgICAgICAgICAgZHdfaGRtaV9zZXR1cF9yeF9zZW5zZSguLi4pCiAgICByZXR1cm4g
-LUVQUk9CRV9ERUZFUgogIGJyaWRnZS0+ZGV2ID0gTlVMTAogICAgICAgICAgICAgICAgICAgICAg
-ICAgICAgICAgICAgICBkcm1faGVscGVyX2hwZF9pcnFfZXZlbnQoCiAgICAgICAgICAgICAgICAg
-ICAgICAgICAgICAgICAgICAgICAgICBkd19oZG1pLT5icmlkZ2UtPmRldikKICAgICAgICAgICAg
-ICAgICAgICAgICAgICAgICAgICAgICAgICA8LS0gTlVMTCBwb2ludGVyIGRlcmVmZXJlbmNlCgpJ
-ZiB0aGF0IHJlbG9hZCBzZWVzIE5VTEwsIGRybV9oZWxwZXJfaHBkX2lycV9ldmVudCgpIGltbWVk
-aWF0ZWx5CmRlcmVmZXJlbmNlcyBkZXYtPm1vZGVfY29uZmlnLnBvbGxfZW5hYmxlZCBhbmQgb29w
-c2VzLgoKQ2FjaGluZyBicmlkZ2UtPmRldiBpbiBhIGxvY2FsIGF2b2lkcyB0aGUgTlVMTCBkZXJl
-ZmVyZW5jZSBvbiBhdHRhY2gKcm9sbGJhY2suICBPbiB1bmJpbmQsIGRybV9kZXZfcHV0KCkgYWxz
-byBydW5zIGRybV9icmlkZ2VfZGV0YWNoKCkgYmVmb3JlCm1lc29uX2R3X2hkbWlfdW5iaW5kKCkg
-ZnJlZXMgdGhlIElSUSwgc28gZnJlZWluZyB0aGUgSVJRIGJlZm9yZQpkcm1fZGV2X3B1dCgpIGlz
-IHN0aWxsIG5lZWRlZCB0byBhdm9pZCBhIGRybV9kZXZpY2UgdXNlLWFmdGVyLWZyZWUuCgpbU2V2
-ZXJpdHk6IE1lZGl1bV0KRG8gdGhlc2UgcGxhaW4gcmVhZHMgb2YgZHdfaGRtaS0+aGRtaSwgZHdf
-aGRtaS0+YnJpZGdlLCBhbmQKZHdfaGRtaS0+YnJpZGdlLT5kZXYgY3JlYXRlIGRhdGEgcmFjZXMg
-d2l0aCB0aGVpciB3cml0ZXJzPwoKbWVzb25fZHdfaGRtaV9iaW5kKCkgcmVxdWVzdHMgdGhlIHNo
-YXJlZCBJUlEgYmVmb3JlIGFzc2lnbmluZwptZXNvbl9kd19oZG1pLT5oZG1pIGFuZCBtZXNvbl9k
-d19oZG1pLT5icmlkZ2Ugd2l0aCBwbGFpbiBzdG9yZXMsIGFuZApkcm1fYnJpZGdlX2F0dGFjaCgp
-IGFuZCBkcm1fYnJpZGdlX2RldGFjaCgpIHVwZGF0ZSBicmlkZ2UtPmRldiB3aXRoIHBsYWluCnN0
-b3JlcyBhcyB3ZWxsLiAgTmVpdGhlciB0aGUgSVJRIHRocmVhZCBub3IgdGhvc2Ugd3JpdGVycyBz
-aGFyZSBhIGxvY2sgb3IKdXNlIFJFQURfT05DRSgpL1dSSVRFX09OQ0UoKSBvciBhY3F1aXJlL3Jl
-bGVhc2Ugc2VtYW50aWNzLgoKVGhpcyB0cmlnZ2VycyBLQ1NBTiBkYXRhIHJhY2VzIG9uIGFsbCB0
-aHJlZSBwb2ludGVycyBhbmQgbGVhdmVzIHRoZQpjb21waWxlciBmcmVlIHRvIHJlb3JkZXIsIHRl
-YXIsIG9yIHJlbG9hZCB0aGVtIGFjcm9zcwpkd19oZG1pX3NldHVwX3J4X3NlbnNlKCkgb24gd2Vh
-a2x5IG9yZGVyZWQgQVJNL0FSTTY0IE1lc29uIHBsYXRmb3Jtcy4KVXNpbmcgUkVBRF9PTkNFKCkv
-V1JJVEVfT05DRSgpIChvciBzbXBfbG9hZF9hY3F1aXJlKCkvc21wX3N0b3JlX3JlbGVhc2UoKQpm
-b3IgcHVibGljYXRpb24pIGFuZCBob2xkaW5nIGxvY2FsIHNuYXBzaG90cyBvZiB0aGUgcG9pbnRl
-cnMgd291bGQKYWRkcmVzcyB0aGlzLgoKLS0gClNhc2hpa28gQUkgcmV2aWV3IMK3IGh0dHBzOi8v
-c2FzaGlrby5kZXYvIy9wYXRjaHNldC8yMDI2MTIxMjA3MzgxNC4zMTM0NTkyLTEteXVhbmZ1eGll
-QHN0dS5wa3UuZWR1LmNuP3BhcnQ9MQoKX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
-X19fX19fX19fX19fX18KbGludXgtYW1sb2dpYyBtYWlsaW5nIGxpc3QKbGludXgtYW1sb2dpY0Bs
-aXN0cy5pbmZyYWRlYWQub3JnCmh0dHA6Ly9saXN0cy5pbmZyYWRlYWQub3JnL21haWxtYW4vbGlz
-dGluZm8vbGludXgtYW1sb2dpYwo=
+meson_mx_sdhc_remove() turns the controller clock off and returns before the
+interrupt handler can no longer run.  The IRQ is requested with
+devm_request_threaded_irq() in meson_mx_sdhc_probe(), so it is released by
+devres_release_all() only after .remove() has returned.  Between
+clk_disable_unprepare(host->pclk) and that later free_irq() the handler stays
+installed, and nothing waits for a handler that is already running on another
+CPU.  An interrupt that arrives in this window, or a handler that was already
+entered, runs meson_mx_sdhc_irq(), which reads the controller registers ICTL
+and ISTA with regmap_read() while the module clock is off.  The comment above
+clk_prepare_enable(host->pclk) in probe says that accessing any register
+requires the module clock to be enabled, so these are register accesses to a
+clock-gated block.
+
+We observed this on 7.4-rc6 in QEMU with a stub platform device that provides
+a fake MMIO window, clocks and an IRQ; the driver module was unmodified.  A
+kprobe on meson_mx_sdhc_irq shows the handler entering 209-214 ms after
+clk_disable_unprepare(host->pclk), with the IRQ action still installed (the
+devres IRQ has not been freed yet).  In that run the register read returns all
+ones, the handler takes the RXFIFO_FULL/TXFIFO_EMPTY branch, and dereferences
+the command pointer at meson_mx_sdhc_irq+0xc7 (cmd->error = -EIO with
+cmd == NULL); the report is below.  The all-ones value is how the stub models
+the gated bus - the register access that happens after the clock was disabled
+is the defect this change prevents.
+
+Stop the interrupt before the clocks are turned off: in
+meson_mx_sdhc_remove(), after mmc_remove_host() has returned and before
+meson_mx_sdhc_disable_clks() and clk_disable_unprepare(host->pclk),
+disable the IRQ returned by platform_get_irq().  The handler stays
+registered with devm_request_threaded_irq(), so devres_release_all()
+still releases it after remove() returns; disable_irq() keeps
+meson_mx_sdhc_irq() from being invoked while the clocks are turned off
+and waits for both the hardirq and the threaded handler to finish.  The
+disable is deliberately after mmc_remove_host(): that function may
+issue commands and wait for their completion, which needs the
+interrupt, so the IRQ has to stay enabled while the host is removed.
+The clocks are still on during mmc_remove_host(), so the handler can
+run safely until then.  No handler is running when the clock is
+disabled and no later interrupt can enter it, and no explicit free_irq()
+is needed.
+
+
+Fixes: 8f4ab5abbbb6 ("mmc: meson-mx-sdhc: Use devm_mmc_alloc_host() helper")
+Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
+---
+Tested in QEMU on Linux 7.4-rc6 (292ac9b693fa) with CONFIG_KASAN=y,
+CONFIG_DEBUG_SHIRQ=y and CONFIG_DEBUG_OBJECTS=y. With the unmodified module
+the handler was entered 209-214 ms after the module clock was disabled in 3
+of 3 runs. With disable_irq() after mmc_remove_host() and before the clocks
+are disabled the handler is never entered; no crash
+report appears in 1 of 1 run, although the fake interrupt is still
+delivered inside the same teardown window (it is discarded because the IRQ
+is disabled). A reproducer is available privately on request.
+
+
+[   12.189964] BUG: KASAN: null-ptr-deref in meson_mx_sdhc_irq+0xc7/0x1a0 [meson_mx_sdhc]
+[   12.189989] Write of size 4 at addr 0000000000000020 by task reproducer/84
+[   12.190144]  meson_mx_sdhc_irq+0xc7/0x1a0 [meson_mx_sdhc]
+[   12.190238]  __handle_irq_event_percpu+0x110/0x430
+[   12.190496] BUG: kernel NULL pointer dereference, address: 0000000000000020
+[   12.245725] RIP: 0010:meson_mx_sdhc_irq+0xc7/0x1a0 [meson_mx_sdhc]
+
+ drivers/mmc/host/meson-mx-sdhc-mmc.c |    5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/drivers/mmc/host/meson-mx-sdhc-mmc.c b/drivers/mmc/host/meson-mx-sdhc-mmc.c
+index fb49ea712..68a0cc924 100644
+--- a/drivers/mmc/host/meson-mx-sdhc-mmc.c
++++ b/drivers/mmc/host/meson-mx-sdhc-mmc.c
+@@ -853,9 +853,14 @@ static int meson_mx_sdhc_probe(struct platform_device *pdev)
+ static void meson_mx_sdhc_remove(struct platform_device *pdev)
+ {
+ 	struct meson_mx_sdhc_host *host = platform_get_drvdata(pdev);
++	int irq;
+ 
+ 	mmc_remove_host(host->mmc);
+ 
++	irq = platform_get_irq(pdev, 0);
++	if (irq > 0)
++		disable_irq(irq);
++
+ 	meson_mx_sdhc_disable_clks(host->mmc);
+ 
+ 	clk_disable_unprepare(host->pclk);
+-- 
+2.34.1
+
+_______________________________________________
+linux-amlogic mailing list
+linux-amlogic@lists.infradead.org
+http://lists.infradead.org/mailman/listinfo/linux-amlogic
