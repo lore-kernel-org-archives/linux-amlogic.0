@@ -2,67 +2,59 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1D99606A32C
-	for <linux-amlogic@archiver.kernel.org>; Sat, 12 Dec 2026 09:32:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C92AD606A31D
+	for <linux-amlogic@archiver.kernel.org>; Sat, 12 Dec 2026 09:56:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=nnxxD/8V;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=K0ei03cY
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MMzXX/t0;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jf0J6uWy
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-Id:Date:Subject:Cc
-	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
+	List-Post:List-Archive:List-Unsubscribe:List-Id:Date:MIME-Version:References:
+	In-Reply-To:Cc:To:Subject:From:Message-ID:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=G4daAyhySgoGOEXj8FlPx4Ve9Ae4zLpgrw4K8dXIReY=; b=nnxxD/8VPTL2ghu8VrJdbZG1ZC
-	W2ioYPgFsZ8PSd9wI1fgtxpTLmB3qd27QvBKwduZ/4EuZ07z+zHIZH6ZrP1YZPCoSlmwSRhViCWiJ
-	8HdDCfA89/huAvj+OwceoPgw3DCnYQNvmtDh2jj/foDxM83/aYfWo81NUfEnkQanA0mSt+k3iCfaS
-	1YA0FGamM4W0RZUWIfttaayUIozonwS2Nr1MIy1ZP8jy0tFLqJezbBlDEByqdC+OZECjP8HgKH86C
-	aVHeBB/Ovt79UK4v4LTkR3s3VLGEazi51IPUWflyhVyexxIxm2A+H6X+SQt4fDr0dr3vFhB0XFFD4
-	2w8xHHOQ==;
+	bh=QVKx17xXqMaU8mud4XwyfBM15GDYckzv+xYS0etGK/Q=; b=MMzXX/t0tA1DPRtGdO3xN36YXS
+	Qw9qyR+dYYh4iHSUgInpV47cvWX3zX4k9P4j9RwXUSZstk0+SIZ7yi+tvL759sCEz0a8F3j0Du/hN
+	YVM8g/1Mpzbi7+RkpCAXihg+82rXIgRey9YcaPnQ0mgYqibW/N6PNNZYHRs9Kx2rOqBq3DErwyshO
+	qIV0/E76UHzDe+vtIPtc1wO4G7YBqcR4rbHH6Dug+bNJUd4UyczVtduMDvVN2UUQCEBwiSMesEgbG
+	g3KVuncuaGt0l49YdTFGC+XZikCLBujoYLFb8yQtknZAFAJMymPhRbJ+HPlMK6hWUewnbuEXXmfwc
+	/73kfxMg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcJSj-00000002mFV-0HqS;
-	Sat, 12 Dec 2026 09:32:17 +0000
-Received: from mail-m155101.qiye.163.com ([101.71.155.101])
+	id 1xcJqL-00000002o85-0BLH;
+	Sat, 12 Dec 2026 09:56:41 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcJSg-00000002mD9-05rJ;
-	Sat, 12 Dec 2026 09:32:15 +0000
-Received: from PKU.. (unknown [61.148.245.227])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 70ad9c99b;
-	Sat, 12 Dec 2026 17:32:10 +0800 (GMT+08:00)
-From: Hao Jiang <haojiang@stu.pku.edu.cn>
-To: Ulf Hansson <ulfh@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Kevin Hilman <khilman@baylibre.com>,
-	Jerome Brunet <jbrunet@baylibre.com>,
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>
-Cc: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>,
-	Hao Jiang <haojiang@stu.pku.edu.cn>,
-	linux-mmc@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-amlogic@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] mmc: meson-mx-sdio: disable the IRQ before disabling the clocks
-Date: Sat, 12 Dec 2026 17:32:09 +0800
-Message-Id: <20261212093209.2754935-1-haojiang@stu.pku.edu.cn>
-X-Mailer: git-send-email 2.34.1
+	id 1xcJqH-00000002o7z-3OS3
+	for linux-amlogic@lists.infradead.org;
+	Sat, 12 Dec 2026 09:56:38 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 33590419FA;
+	Sat, 12 Dec 2026 09:56:37 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EDF531F00936;
+	Sat, 12 Dec 2026 09:56:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797069397;
+	bh=c1go9aIFpR5tqBJSvEVDNrHXHJzGcbnnUBPqJY5OQts=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Jf0J6uWy8Hy89oUxrgrLFCmH7/dgle0N7ibQUTv91YxEVDX0jB/r4tCOA1im/73k0
+	 Z80GVH9yB6g7Xt99/pmAF/u9JCmAnMzsvW3zJBF7OTZtj5G4MqeIeAVVH+bWGdEvpv
+	 SFQ9lF8hoZXZs4C23eQhVutMXxvUm6lOLjlK+M1l1w+9TQ7Nir80JIgui+lZn1IL4m
+	 MMPYD0XdoT/XotAegeMMIGAjzTKinwN9/sOO9x9mCtr+h3qIi9Uk7m6zD+sxBG7VXF
+	 wrkDnRd59pY0vJK9PVdl713DwQXhJNS+qVltgcUztYMqKTrAyWiieyaNwvez+wcBGF
+	 F46OjXaGHQhUA==
+Message-ID: <sashiko-outbox-265336@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] mmc: meson-mx-sdio: disable the IRQ before disabling
+ the clocks
+To: "Hao Jiang" <haojiang@stu.pku.edu.cn>
+Cc: linux-amlogic@lists.infradead.org, neil.armstrong@linaro.org
+In-Reply-To: <20261212093209.2754935-1-haojiang@stu.pku.edu.cn>
+References: <20261212093209.2754935-1-haojiang@stu.pku.edu.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-HM-Tid: 0aa269987b9803a1kunmc40c27111113ba
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaTkMfVhofHhlNTksZTUMZH1YeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKT0NVSU9OVUlJTFlXWRYaDxIVHRRZQVlPS0hVSktISk
-	9ITFVKS0tVSkJLS1kG
-DKIM-Signature: a=rsa-sha256;
-	b=K0ei03cYWPUHCTo7apWKkJnHbPzevJPBvuAAFaoYSpi9d37VufvORzDc/bBDZ6uHIDNKERAM4XCh/sMIS9V9oBdulV3HQMggFaUu1dsXrsCR1a8oyjw5kCNvOKV2vzckTTqBtxPZCfdQNZ+O2w4ip3XP0i7L2PDfD5f8c5aoCSM=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
-	bh=RSIGZ3hPGbCzW/04YpW9+V12luaE3E+Gix1PQMgLRNA=;
-	h=date:mime-version:subject:message-id:from;
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261212_013214_316626_9EDF9E7A 
-X-CRM114-Status: GOOD (  17.20  )
-X-Spam-Score: -2.1 (--)
+Date: Sat, 12 Dec 2026 09:56:35 +0000
 X-BeenThere: linux-amlogic@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -72,133 +64,50 @@ List-Post: <mailto:linux-amlogic@lists.infradead.org>
 List-Help: <mailto:linux-amlogic-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-amlogic>,
  <mailto:linux-amlogic-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Reply-To: sashiko-reviews@lists.linux.dev
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Sender: "linux-amlogic" <linux-amlogic-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-9.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-meson_mx_mmc_probe() registers the threaded interrupt with
-devm_request_threaded_irq() and meson_mx_mmc_remove() only unregisters it
-implicitly by devres_release_all() after ->remove() has returned.  Since
-commit baa74c214427 ("mmc: meson-mx-sdio: Use devm_mmc_alloc_host()
-helper") the mmc host is a devres allocation of the slot device, so
-of_platform_device_destroy(slot_dev) in meson_mx_mmc_remove() frees the
-host before the IRQ is released.  The following clk_disable_unprepare()
-then reads host->cfg_div_clk from freed memory, and the interrupt handler
-can still be invoked with the freed host as its dev_id.  A successful
-probe followed by unbind therefore triggers a use-after-free every time;
-without KASAN the stale read usually does not fault, which is why this
-stayed unnoticed.  The failed-probe path has the same ordering problem:
-error_disable_div_clk disables cfg_div_clk while the IRQ is still
-registered, and of_platform_device_destroy(&slot_pdev->dev) frees the
-host before devres_release_all() gets to free the IRQ.
-
-A KASAN report from meson_mx_mmc_remove() is included below.  The same
-ordering shows up as a use-after-free in meson_mx_mmc_irq() when probe
-fails after the interrupt has been registered.
-
-Stop the interrupt before the host can go away: in the probe error path,
-disable the IRQ before clk_disable_unprepare(host->cfg_div_clk); in
-remove(), disable the IRQ after mmc_remove_host() and before
-clk_disable_unprepare(host->cfg_div_clk) and of_platform_device_destroy().
-The IRQ stays registered with devm_request_threaded_irq() and is
-released by devres_release_all() after the driver returns; disable_irq()
-keeps meson_mx_mmc_irq() from being invoked in the meantime and waits for
-a handler that is already running.  The disable in remove() is
-deliberately after mmc_remove_host(): that function may issue commands
-and wait for their completion, which needs the interrupt, so the IRQ has
-to stay enabled while the host is removed; the host is still alive and
-the clocks are still on at that point.  In remove(), disable cfg_div_clk
-before of_platform_device_destroy() destroys the slot device that owns
-the host, so the clk_disable_unprepare() no longer reads freed memory
-either.  No explicit free_irq() is needed.
-
-
-Fixes: baa74c214427 ("mmc: meson-mx-sdio: Use devm_mmc_alloc_host() helper")
-Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Signed-off-by: Hao Jiang <haojiang@stu.pku.edu.cn>
----
-Tested in QEMU on Linux 7.4.0-rc6 (CONFIG_KASAN=y, CONFIG_DEBUG_SHIRQ=y,
-x86_64, 2 vCPUs). Without this patch both the failed-probe path and the
-remove path trigger the KASAN reports (3/3 runs each); with disable_irq()
-before the clock is disabled in the error path and after mmc_remove_host()
-in remove(), neither path triggers any report (1/1 run each), while the
-failed-probe window and the interrupt injection inside it are still present
-(the handler is not entered because the IRQ is disabled). A reproducer is
-available privately on request.
-
-
- [   64.148485] BUG: KASAN: slab-use-after-free in meson_mx_mmc_remove+0x70/0x90 [meson_mx_sdio]
- [   64.148494] Read of size 8 at addr ffff88800c28e908 by task sh/2104
- [   64.148516] Call Trace:
- [   64.148519]  <TASK>
- [   64.148569]  meson_mx_mmc_remove+0x70/0x90 [meson_mx_sdio]
- [   64.148574]  device_release_driver_internal+0x21b/0x2e0
- [   64.148583]  unbind_store+0xac/0xb0
- [   64.148696] Allocated by task 36:
- [   64.148715]  devm_mmc_alloc_host+0x55/0x540
- [   64.148722]  meson_mx_mmc_probe+0x17f/0x690 [meson_mx_sdio]
- [   64.148783] Freed by task 2104:
- [   64.148837]  of_platform_device_destroy+0x102/0x120
- [   64.148843]  meson_mx_mmc_remove+0x67/0x90 [meson_mx_sdio]
- [   64.148848]  device_release_driver_internal+0x21b/0x2e0
-
-and from the failed-probe path:
-
- [   13.264241] BUG: KASAN: slab-use-after-free in do_raw_spin_lock+0x69/0x1a0
- [   13.264263] Read of size 4 at addr ffff88800c35a924 by task repro
- ...
- [   13.264518]  meson_mx_mmc_irq+0x7f/0x380 [meson_mx_sdio]
- ...
- [   13.265285]  of_platform_device_destroy+0x102/0x120
- [   13.265299]  meson_mx_mmc_probe+0x2b8/0x690 [meson_mx_sdio]
-
- drivers/mmc/host/meson-mx-sdio.c |    9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/mmc/host/meson-mx-sdio.c b/drivers/mmc/host/meson-mx-sdio.c
-index 5d48c8e7f..e231348b4 100644
---- a/drivers/mmc/host/meson-mx-sdio.c
-+++ b/drivers/mmc/host/meson-mx-sdio.c
-@@ -722,6 +722,8 @@ static int meson_mx_mmc_probe(struct platform_device *pdev)
- 	return 0;
- 
- error_disable_div_clk:
-+	if (irq > 0)
-+		disable_irq(irq);
- 	clk_disable_unprepare(host->cfg_div_clk);
- error_unregister_slot_pdev:
- 	of_platform_device_destroy(&slot_pdev->dev, NULL);
-@@ -732,14 +734,19 @@ static void meson_mx_mmc_remove(struct platform_device *pdev)
- {
- 	struct meson_mx_mmc_host *host = platform_get_drvdata(pdev);
- 	struct device *slot_dev = mmc_dev(host->mmc);
-+	int irq;
- 
- 	timer_delete_sync(&host->cmd_timeout);
- 
- 	mmc_remove_host(host->mmc);
- 
--	of_platform_device_destroy(slot_dev, NULL);
-+	irq = platform_get_irq(pdev, 0);
-+	if (irq > 0)
-+		disable_irq(irq);
- 
- 	clk_disable_unprepare(host->cfg_div_clk);
-+
-+	of_platform_device_destroy(slot_dev, NULL);
- }
- 
- static const struct of_device_id meson_mx_mmc_of_match[] = {
--- 
-2.43.0
-
-_______________________________________________
-linux-amlogic mailing list
-linux-amlogic@lists.infradead.org
-http://lists.infradead.org/mailman/listinfo/linux-amlogic
+VGhhbmsgeW91IGZvciB5b3VyIGNvbnRyaWJ1dGlvbiEgU2FzaGlrbyBBSSByZXZpZXcgZm91bmQg
+MSBwb3RlbnRpYWwKaXNzdWUgdG8gY29uc2lkZXI6Ci0gW0xvd10gbW1jOiBtZXNvbl9teF9tbWNf
+cmVtb3ZlKCkgcmUtcXVlcmllcyBwbGF0Zm9ybV9nZXRfaXJxKCkgaW5zdGVhZAogIG9mIGhvc3Qt
+PmlycQotLQoKY29tbWl0IGU5NjY3N2I1MGJjM2JkM2EyZDNhZDJkOWFiN2U3OTY4NjZhZDNkOTAK
+QXV0aG9yOiBIYW8gSmlhbmcgPGhhb2ppYW5nQHN0dS5wa3UuZWR1LmNuPgoKbW1jOiBtZXNvbi1t
+eC1zZGlvOiBkaXNhYmxlIHRoZSBJUlEgYmVmb3JlIGRpc2FibGluZyB0aGUgY2xvY2tzCgpUaGlz
+IHBhdGNoIGRpc2FibGVzIHRoZSBjb250cm9sbGVyIElSUSBiZWZvcmUgZGlzYWJsaW5nIGNmZ19k
+aXZfY2xrIGFuZApkZXN0cm95aW5nIHRoZSBzbG90IGRldmljZSBpbiBib3RoIHRoZSBwcm9iZSBl
+cnJvciBwYXRoIGFuZCByZW1vdmUoKS4KCj4gZGlmZiAtLWdpdCBhL2RyaXZlcnMvbW1jL2hvc3Qv
+bWVzb24tbXgtc2Rpby5jIGIvZHJpdmVycy9tbWMvaG9zdC9tZXNvbi1teC1zZGlvLmMKPiBpbmRl
+eCA1ZDQ4YzhlN2ZiZjlmLi5lMjMxMzQ4YjRhOWYzIDEwMDY0NAo+IC0tLSBhL2RyaXZlcnMvbW1j
+L2hvc3QvbWVzb24tbXgtc2Rpby5jCj4gKysrIGIvZHJpdmVycy9tbWMvaG9zdC9tZXNvbi1teC1z
+ZGlvLmMKClsgLi4uIF0KCj4gQEAgLTczMiwxNCArNzM0LDE5IEBAIHN0YXRpYyB2b2lkIG1lc29u
+X214X21tY19yZW1vdmUoc3RydWN0IHBsYXRmb3JtX2RldmljZSAqcGRldikKPiAgewo+ICAJc3Ry
+dWN0IG1lc29uX214X21tY19ob3N0ICpob3N0ID0gcGxhdGZvcm1fZ2V0X2RydmRhdGEocGRldik7
+Cj4gIAlzdHJ1Y3QgZGV2aWNlICpzbG90X2RldiA9IG1tY19kZXYoaG9zdC0+bW1jKTsKPiArCWlu
+dCBpcnE7Cj4gIAo+ICAJdGltZXJfZGVsZXRlX3N5bmMoJmhvc3QtPmNtZF90aW1lb3V0KTsKPiAg
+Cj4gIAltbWNfcmVtb3ZlX2hvc3QoaG9zdC0+bW1jKTsKPiAgCj4gLQlvZl9wbGF0Zm9ybV9kZXZp
+Y2VfZGVzdHJveShzbG90X2RldiwgTlVMTCk7Cj4gKwlpcnEgPSBwbGF0Zm9ybV9nZXRfaXJxKHBk
+ZXYsIDApOwo+ICsJaWYgKGlycSA+IDApCj4gKwkJZGlzYWJsZV9pcnEoaXJxKTsKPiAgCj4gIAlj
+bGtfZGlzYWJsZV91bnByZXBhcmUoaG9zdC0+Y2ZnX2Rpdl9jbGspOwo+ICsKPiArCW9mX3BsYXRm
+b3JtX2RldmljZV9kZXN0cm95KHNsb3RfZGV2LCBOVUxMKTsKPiAgfQoKW1NldmVyaXR5OiBMb3dd
+CkNhbiBtZXNvbl9teF9tbWNfcmVtb3ZlKCkgdXNlIHRoZSBleGlzdGluZyBob3N0LT5pcnEgZmll
+bGQgaW5zdGVhZCBvZgpyZS1xdWVyeWluZyBwbGF0Zm9ybV9nZXRfaXJxKCk/CgpwbGF0Zm9ybV9n
+ZXRfaXJxKCkgcmUtcnVucyBEVCBsb29rdXAgdmlhIG9mX2lycV9nZXQoKSBhbmQgbG9ncyBlcnJv
+cnMKd2l0aCB0aGUgcHJvYmUtb25seSBkZXZfZXJyX3Byb2JlKCkgaGVscGVyLiAgSWYgdGhlIGxv
+b2t1cCBmYWlscyBkdXJpbmcKdGVhcmRvd24sIHN1Y2ggYXMgd2hlbiB0aGUgcGFyZW50IGlycWRv
+bWFpbiBpcyBnb25lLCB0aGUgaXJxID4gMCBjaGVjawpzaWxlbnRseSBza2lwcyBkaXNhYmxlX2ly
+cSgpIGFuZCByZS1leHBvc2VzIHRoZSB1c2UtYWZ0ZXItZnJlZS4KClNhdmluZyBpcnEgaW50byBo
+b3N0LT5pcnEgaW4gbWVzb25fbXhfbW1jX3Byb2JlKCkgYXZvaWRzIHRoZSB0ZWFyZG93bgpsb29r
+dXAgYW5kIGd1YXJhbnRlZXMgdGhlIHJlZ2lzdGVyZWQgSVJRIGlzIGRpc2FibGVkLgoKLS0gClNh
+c2hpa28gQUkgcmV2aWV3IMK3IGh0dHBzOi8vc2FzaGlrby5kZXYvIy9wYXRjaHNldC8yMDI2MTIx
+MjA5MzIwOS4yNzU0OTM1LTEtaGFvamlhbmdAc3R1LnBrdS5lZHUuY24/cGFydD0xCgpfX19fX19f
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fXwpsaW51eC1hbWxvZ2ljIG1h
+aWxpbmcgbGlzdApsaW51eC1hbWxvZ2ljQGxpc3RzLmluZnJhZGVhZC5vcmcKaHR0cDovL2xpc3Rz
+LmluZnJhZGVhZC5vcmcvbWFpbG1hbi9saXN0aW5mby9saW51eC1hbWxvZ2ljCg==
