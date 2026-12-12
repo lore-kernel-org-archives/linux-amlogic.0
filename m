@@ -2,58 +2,70 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 432C3606A31A
-	for <linux-amlogic@archiver.kernel.org>; Sat, 12 Dec 2026 12:50:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8904606A331
+	for <linux-amlogic@archiver.kernel.org>; Sat, 12 Dec 2026 13:54:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=LTKJosDK;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GhYwVryh
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Dd3ZU2Nf;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=stu.pku.edu.cn header.i=@stu.pku.edu.cn header.a=rsa-sha256 header.s=default header.b=a51OB12j
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
-	List-Post:List-Archive:List-Unsubscribe:List-Id:Date:MIME-Version:References:
-	In-Reply-To:Cc:To:Subject:From:Message-ID:Content-ID:Content-Description:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:Cc:To:References:In-Reply-To:Message-Id
+	:MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=ax+sM/sg0Qop5W4y8f1qZLVrOjFyBCVCYUHQGR7Buek=; b=LTKJosDKa+oedQ09uN7AuGdkf9
-	lP9xk61K1m271StXsUQnqkaJcN8yEg5hlPMIlRYByfBlpkUsazPUQmCPKpMHbS75ENROryuw4Gnzx
-	/HTjDa95C/kOnrrT4252+AhTaD+VIdCdWRjIAYco9yxBeia3gmSaHGxXq/NmbBUZi6cWA3FftKG0V
-	sujGYXeUA7cRjRdtSaZAy36RpFVmUVas4AorRcC4l8uM8ncXD5bypMEKgIdN8MskNZDuN9Oy+1FxP
-	1DQkvFPENYLYc7CIMcZudH4W2GTIX79eHoI7bc2ef5mbh7oKxh4vMJq9PJOEWbgJEkPD7a9i1xjFy
-	mLFCGdSw==;
+	bh=QOcPKqm4X59T7OSDn3HJOw7KwbU1IJ8rp+IRTWUl/L0=; b=Dd3ZU2NfADAdpSyWFxNg8FF8rh
+	yZwUzBdDUJu23bx6WgbcQFyPWPCEpsdjIcx76N7A35UT2cDMf0Cc8Pwf51uL5ValsLS+AFAAOfjhM
+	CkmnEYZLw8m4IT2YqkGvaKnM6GtlmS4oeK1OcDL1Si2JDaZE0XQ3KV6rq3pD/ciHQR65LHmsJdYz1
+	JBHYxzCRB5n+qd/J6uZXotG51KLeqWGIZxiyUQXH/ZDKSqmIT649J+jLjH1Th/gZa7rQJtZxn9uBG
+	ZqYSB9BuciqFwP0k91NNQAHWvSlSP1TzkuhYMBzu3GcjSZqikQDk+4cuH/xaVIk2gmrZkIy9/udEk
+	Qk992w5w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcMY3-000000034eJ-06zz;
-	Sat, 12 Dec 2026 12:49:59 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xcNXz-0000000394Z-2smD;
+	Sat, 12 Dec 2026 13:53:59 +0000
+Received: from mail-m49197.qiye.163.com ([45.254.49.197])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcMY1-000000034dc-2ZtS
-	for linux-amlogic@lists.infradead.org;
-	Sat, 12 Dec 2026 12:49:58 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id F3B8740B90;
-	Sat, 12 Dec 2026 12:49:56 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B00061F00936;
-	Sat, 12 Dec 2026 12:49:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797079796;
-	bh=mOoYxb4A42i0INBtyNri4DbuRl1qG+a2VruX52X/Bsk=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=GhYwVryhpFCy2F6nFHob3/qONO1FX0dISEZPSxygUTBkjj0XLfZ5sSwF3Gh1uZVRL
-	 02XmW2yZTumsPaNfpf4uDHg9EaxENEJd5yGEJ6Jh1MIfGlj3fRmq/T0QrC9AEOSmpY
-	 j8UGBX1O/N2TjFxGMkRFCJvWDi2H1rx77C1fdjkPpwNot2rZenbw41E2ULBtXl9XY2
-	 L2qBSGcsPpINy+6qxPaOaMn4Xd5T+MRlyV5GtJz5uu0uL61dB0C7XBtuNTGLUweU3X
-	 SzUdqHW/kx2eHl5OIvgo6jIqyHrXLN1SzJJEuFRbJUqV8p4voXo3DKyHSnP3ufGo6O
-	 MiWRy9eCqhwlA==
-Message-ID: <sashiko-outbox-265550@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] media: ge2d: free the IRQ before releasing m2m_dev
-To: "Lingfei Cheng" <chenglingfei@foxmail.com>
-Cc: linux-amlogic@lists.infradead.org, neil.armstrong@linaro.org, media-ci@linuxtv.org
-In-Reply-To: <tencent_19455CFE4F15243398964E9868363613CF06@qq.com>
-References: <tencent_19455CFE4F15243398964E9868363613CF06@qq.com>
+	id 1xcNXv-0000000393e-2E3O;
+	Sat, 12 Dec 2026 13:53:58 +0000
+Received: from [127.0.1.1] (unknown [58.206.232.49])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70afe3835;
+	Sat, 12 Dec 2026 21:53:44 +0800 (GMT+08:00)
+From: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Date: Sat, 12 Dec 2026 21:53:44 +0800
+Subject: [PATCH v2] drm/meson: dw-hdmi: fix NULL deref in HPD thread
+ handler during bind
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Sat, 12 Dec 2026 12:49:56 +0000
+Message-Id: <20261212-b149-v2-v2-1-e64335963b8e@stu.pku.edu.cn>
+X-B4-Tracking: v=1; b=H4sIAOdRHWsC/z3MQQqDMBCF4avIrJvgTLSarnqP4kLjWEMhSmJEE
+ e/e1EWX/+PxHRDYWw7wyA7wvNpgJ5eCbhmYsXVvFrZPDZTTHQlJdFhosZKoyq7Dth60MRrSe/Y
+ 82O2SXk3q0YZl8vsFr/hb/0ZeqRoLqVAVpSaBYo+tG+Jm+RmWKOdPlNxHaRw053l+AQl9BoyjA
+ AAA
+In-Reply-To: <20261212073814.3134592-1-yuanfuxie@stu.pku.edu.cn>
+References: <20261212073814.3134592-1-yuanfuxie@stu.pku.edu.cn>
+To: neil.armstrong@linaro.org
+Cc: airlied@gmail.com, khilman@baylibre.com, 
+ linux-amlogic@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
+ dri-devel@lists.freedesktop.org, tzimmermann@suse.de, 
+ maarten.lankhorst@linux.intel.com, simona@ffwll.ch, jonas@kwiboo.se, 
+ martin.blumenstingl@googlemail.com, mripard@kernel.org, 
+ jbrunet@baylibre.com, stable@vger.kernel.org
+X-Mailer: b4 0.13.0
+X-HM-Tid: 0aa26a87f27b03a1kunmfb6ed20b11e126
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZSExJVh9PGkJDQ0lCHUlIGVYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJS01VSUhJVU9CWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
+	NMVUpLS1VLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=a51OB12jLnuZ388a2JzxWMYNeLyh5TTKasPwjfJVk/UFeyeFO+/HVt7BEBFqx3iO8/wDzMl4II3aCmMlx/Jv3w0vS8ZQin3sXzB3UZDlzNJ4FhFpqZOTKiQxlRpDF3EKgHdkiDRZebRSoNhXtvyDMeClVzhjyczQjx59VikzrF4=; s=default; c=relaxed/relaxed; d=stu.pku.edu.cn; v=1;
+	bh=sqhkXgeGEt784NnbkJWTxchog4b/knS1E0nwhX0wzwc=;
+	h=date:mime-version:subject:message-id:from;
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261212_055355_978409_27918B39 
+X-CRM114-Status: GOOD (  14.16  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-amlogic@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -63,54 +75,142 @@ List-Post: <mailto:linux-amlogic@lists.infradead.org>
 List-Help: <mailto:linux-amlogic-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-amlogic>,
  <mailto:linux-amlogic-request@lists.infradead.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "linux-amlogic" <linux-amlogic-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-9.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-VGhhbmsgeW91IGZvciB5b3VyIGNvbnRyaWJ1dGlvbiEgU2FzaGlrbyBBSSByZXZpZXcgZm91bmQg
-MSBwb3RlbnRpYWwKaXNzdWUgdG8gY29uc2lkZXI6Ci0gW0xvd10gbWVkaWE6IGdlMmQ6IG1peGlu
-ZyBkZXZtX3JlcXVlc3RfaXJxKCkgd2l0aCBtYW51YWwKICBkZXZtX2ZyZWVfaXJxKCkKLS0KCmNv
-bW1pdCAxYWI1YzRiNjE1MjhmMzE3MzFkMjdkN2RhNjE1OGRmZjY2OWZiNzFiCkF1dGhvcjogTGlu
-Z2ZlaSBDaGVuZyA8Y2hlbmdsaW5nZmVpQGZveG1haWwuY29tPgoKbWVkaWE6IGdlMmQ6IGZyZWUg
-dGhlIElSUSBiZWZvcmUgcmVsZWFzaW5nIG0ybV9kZXYKClRoaXMgY29tbWl0IHNhdmVzIHRoZSBJ
-UlEgbnVtYmVyIGluIHN0cnVjdCBtZXNvbl9nZTJkIGR1cmluZyBwcm9iZSBhbmQgY2FsbHMKZGV2
-bV9mcmVlX2lycSgpIGJlZm9yZSB2NGwyX20ybV9yZWxlYXNlKCkgaW4gZ2UyZF9yZW1vdmUoKSBh
-bmQgb24gdGhlCnJlbF9tMm0gZXJyb3IgcGF0aCBpbiBnZTJkX3Byb2JlKCkuCgo+IGRpZmYgLS1n
-aXQgYS9kcml2ZXJzL21lZGlhL3BsYXRmb3JtL2FtbG9naWMvbWVzb24tZ2UyZC9nZTJkLmMgYi9k
-cml2ZXJzL21lZGlhL3BsYXRmb3JtL2FtbG9naWMvbWVzb24tZ2UyZC9nZTJkLmMKPiBpbmRleCBj
-NWRjMDM5MDVjZTBmLi40MTgxODc1YmE2ZjVhIDEwMDY0NAo+IC0tLSBhL2RyaXZlcnMvbWVkaWEv
-cGxhdGZvcm0vYW1sb2dpYy9tZXNvbi1nZTJkL2dlMmQuYwo+ICsrKyBiL2RyaXZlcnMvbWVkaWEv
-cGxhdGZvcm0vYW1sb2dpYy9tZXNvbi1nZTJkL2dlMmQuYwoKWyAuLi4gXQoKPiBAQCAtMTAwOSw2
-ICsxMDExLDcgQEAgc3RhdGljIGludCBnZTJkX3Byb2JlKHN0cnVjdCBwbGF0Zm9ybV9kZXZpY2Ug
-KnBkZXYpCj4gIAlyZXR1cm4gMDsKPiAgCj4gIHJlbF9tMm06Cj4gKwlkZXZtX2ZyZWVfaXJxKCZw
-ZGV2LT5kZXYsIGdlMmQtPmlycSwgZ2UyZCk7Cj4gIAl2NGwyX20ybV9yZWxlYXNlKGdlMmQtPm0y
-bV9kZXYpOwo+ICByZWxfdmRldjoKPiAgCXZpZGVvX2RldmljZV9yZWxlYXNlKGdlMmQtPnZmZCk7
-Cj4gQEAgLTEwMjUsNiArMTAyOCw3IEBAIHN0YXRpYyB2b2lkIGdlMmRfcmVtb3ZlKHN0cnVjdCBw
-bGF0Zm9ybV9kZXZpY2UgKnBkZXYpCj4gIAlzdHJ1Y3QgbWVzb25fZ2UyZCAqZ2UyZCA9IHBsYXRm
-b3JtX2dldF9kcnZkYXRhKHBkZXYpOwo+ICAKPiAgCXZpZGVvX3VucmVnaXN0ZXJfZGV2aWNlKGdl
-MmQtPnZmZCk7Cj4gKwlkZXZtX2ZyZWVfaXJxKCZwZGV2LT5kZXYsIGdlMmQtPmlycSwgZ2UyZCk7
-Cj4gIAl2NGwyX20ybV9yZWxlYXNlKGdlMmQtPm0ybV9kZXYpOwo+ICAJdjRsMl9kZXZpY2VfdW5y
-ZWdpc3RlcigmZ2UyZC0+djRsMl9kZXYpOwo+ICAJY2xrX2Rpc2FibGVfdW5wcmVwYXJlKGdlMmQt
-PmNsayk7CgpbU2V2ZXJpdHk6IExvd10KU2hvdWxkIHRoaXMgYXZvaWQgbWl4aW5nIGRldm1fcmVx
-dWVzdF9pcnEoKSB3aXRoIG1hbnVhbCBkZXZtX2ZyZWVfaXJxKCk/CgpDYWxsaW5nIGRldm1fZnJl
-ZV9pcnEoKSB1bmNvbmRpdGlvbmFsbHkgaW4gZ2UyZF9yZW1vdmUoKSBhbmQgb25seSBhdCByZWxf
-bTJtCmluIGdlMmRfcHJvYmUoKSBkZWZlYXRzIGRldnJlcyBsaWZldGltZSBtYW5hZ2VtZW50IGFu
-ZCBsZWF2ZXMgcHJvYmUgZXJyb3IKdGVhcmRvd24gYXN5bW1ldHJpYzogZmFpbHVyZXMganVtcGlu
-ZyB0byByZWxfdmRldiwgdW5yZWdfdjRsMl9kZXYsIG9yCmRpc2FibGVfY2xrcyBzdGlsbCBkaXNh
-YmxlIGdlMmQtPmNsayB3aGlsZSBnZTJkX2lzcigpIHJlbWFpbnMgcmVnaXN0ZXJlZC4KClJlcXVl
-c3RpbmcgdGhlIElSUSB3aXRoIHJlcXVlc3RfaXJxKCkgYWZ0ZXIgY2xrX3ByZXBhcmVfZW5hYmxl
-KCkgYW5kCnY0bDJfbTJtX2luaXQoKSBhbmQgcmVsZWFzaW5nIGl0IHdpdGggZnJlZV9pcnEoKSB3
-b3VsZCBrZWVwIHRlYXJkb3duCnN5bW1ldHJpYyBhY3Jvc3MgcmVtb3ZhbCBhbmQgYWxsIHByb2Jl
-IGVycm9yIHBhdGhzLgoKLS0gClNhc2hpa28gQUkgcmV2aWV3IMK3IGh0dHBzOi8vc2FzaGlrby5k
-ZXYvIy9wYXRjaHNldC90ZW5jZW50XzE5NDU1Q0ZFNEYxNTI0MzM5ODk2NEU5ODY4MzYzNjEzQ0Yw
-NkBxcS5jb20/cGFydD0xCgpfX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
-X19fX19fXwpsaW51eC1hbWxvZ2ljIG1haWxpbmcgbGlzdApsaW51eC1hbWxvZ2ljQGxpc3RzLmlu
-ZnJhZGVhZC5vcmcKaHR0cDovL2xpc3RzLmluZnJhZGVhZC5vcmcvbWFpbG1hbi9saXN0aW5mby9s
-aW51eC1hbWxvZ2ljCg==
+dw_hdmi_top_thread_irq() consumes meson_dw_hdmi->hdmi and
+meson_dw_hdmi->bridge without checking them, but the handler is
+runnable long before either is assigned: devm_request_threaded_irq()
+in meson_dw_hdmi_bind() publishes it, while ->hdmi is only set by
+dw_hdmi_probe() and ->bridge by of_drm_find_and_get_bridge() at the
+end of bind(). bridge->dev is set later still, by drm_bridge_attach()
+when the encoder attaches, so it is NULL even after ->bridge itself
+is valid.
+
+An HPD event latched inside that window wakes the thread and it
+dereferences NULL. HPD interrupts are unmasked inside dw_hdmi_probe(),
+and the line is requested IRQF_SHARED, so any other device on the line
+can also raise it. dw_hdmi_setup_rx_sense() then takes a mutex at
+NULL + offsetof(struct dw_hdmi, mutex), and drm_helper_hpd_irq_event()
+reads dev->mode_config.poll_enabled at NULL + 0x870; both are oopses.
+
+Seen on Linux 7.4-rc6 (KASAN + LOCKDEP) under QEMU, driver unmodified,
+after an interrupt raised inside the window:
+
+  BUG: KASAN: user-memory-access in __mutex_lock+0x104/0x1510
+  Read of size 8 at addr 00000000000012a0 by task irq/4-dw_hdmi_t/84
+
+  Call Trace:
+   <TASK>
+   __mutex_lock+0x104/0x1510
+   dw_hdmi_setup_rx_sense+0x37/0x130 [meson_b149]
+   dw_hdmi_top_thread_irq+0xba/0xf0 [meson_b149]
+   irq_thread_fn+0x45/0xb0
+   irq_thread+0x28f/0x4b0
+   kthread+0x1dc/0x220
+   ret_from_fork+0x3ca/0x530
+   </TASK>
+
+Return early from dw_hdmi_top_thread_irq() until ->hdmi, ->bridge and
+->bridge->dev are all in place. HPD edges arriving before bind
+completes are dropped, the same way the Synopsys driver keeps its own
+HPD handler out until hdmi->bridge.dev is set. A separately posted
+guard on ->bridge alone does not cover the bridge->dev == NULL crash.
+
+The three pointers are loaded once into locals with READ_ONCE() and
+the handler works on those snapshots only. dw_hdmi_setup_rx_sense()
+sleeps, so re-reading ->bridge->dev afterwards could observe the NULL
+that drm_bridge_attach() stores when the attach callback returns
+-EPROBE_DEFER, and drm_helper_hpd_irq_event() would oops on it. The
+READ_ONCE() also marks the load side of the fields that
+meson_dw_hdmi_bind(), drm_bridge_attach() and drm_bridge_detach()
+update with plain stores.
+
+Fixes: c32048d9e93a ("drm/bridge/synopsys: dw-hdmi: fix dw_hdmi_setup_rx_sense")
+Fixes: e67f6037ae1b ("drm/meson: split out encoder from meson_dw_hdmi")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+---
+Changes in v2:
+- Read dw_hdmi->hdmi and dw_hdmi->bridge once with READ_ONCE(), sample
+  bridge->dev before dw_hdmi_setup_rx_sense() and use only those snapshots
+  afterwards, so an attach rollback that clears bridge->dev cannot reach
+  drm_helper_hpd_irq_event().
+- Add the Fixes: tag for e67f6037ae1b, which introduced the bridge->dev
+  dereference in the handler.
+
+Link to v1: https://lore.kernel.org/r/20261212073814.3134592-1-yuanfuxie@stu.pku.edu.cn
+
+Testing: v1 was run on 7.4-rc6 (KASAN + LOCKDEP) with the driver built
+out-of-tree from unmodified sources and the window held open by a 3000 ms
+kretprobe right after devm_request_threaded_irq() in the bind path: the
+unmodified driver crashed in 3/3 widened runs, and two further runs crashed
+at drm_helper_hpd_irq_event() when ->bridge->dev was still NULL, one of
+them without widening; with only the v1 change applied the same procedure
+completed bind() with no report. v2 compile-tested with default and W=1;
+v2 runtime negative control was not rerun.
+
+A reproducer is available privately on request.
+---
+ drivers/gpu/drm/meson/meson_dw_hdmi.c | 19 +++++++++++++++----
+ 1 file changed, 15 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/gpu/drm/meson/meson_dw_hdmi.c b/drivers/gpu/drm/meson/meson_dw_hdmi.c
+index eb33c70f29c3..795d19f43613 100644
+--- a/drivers/gpu/drm/meson/meson_dw_hdmi.c
++++ b/drivers/gpu/drm/meson/meson_dw_hdmi.c
+@@ -515,6 +515,9 @@ static irqreturn_t dw_hdmi_top_irq(int irq, void *dev_id)
+ static irqreturn_t dw_hdmi_top_thread_irq(int irq, void *dev_id)
+ {
+ 	struct meson_dw_hdmi *dw_hdmi = dev_id;
++	struct drm_bridge *bridge;
++	struct drm_device *drm;
++	struct dw_hdmi *hdmi;
+ 	u32 stat = dw_hdmi->irq_stat;
+ 
+ 	/* HPD Events */
+@@ -524,11 +527,19 @@ static irqreturn_t dw_hdmi_top_thread_irq(int irq, void *dev_id)
+ 		if (stat & HDMITX_TOP_INTR_HPD_RISE)
+ 			hpd_connected = true;
+ 
+-		dw_hdmi_setup_rx_sense(dw_hdmi->hdmi, hpd_connected,
+-				       hpd_connected);
++		hdmi = READ_ONCE(dw_hdmi->hdmi);
++		bridge = READ_ONCE(dw_hdmi->bridge);
++		if (!hdmi || !bridge)
++			return IRQ_HANDLED;
++
++		drm = READ_ONCE(bridge->dev);
++		if (!drm)
++			return IRQ_HANDLED;
++
++		dw_hdmi_setup_rx_sense(hdmi, hpd_connected, hpd_connected);
+ 
+-		drm_helper_hpd_irq_event(dw_hdmi->bridge->dev);
+-		drm_bridge_hpd_notify(dw_hdmi->bridge,
++		drm_helper_hpd_irq_event(drm);
++		drm_bridge_hpd_notify(bridge,
+ 				      hpd_connected ? connector_status_connected
+ 						    : connector_status_disconnected);
+ 	}
+
+---
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+change-id: 20261212-b149-v2-75bb1a8f9cc9
+
+Best regards,
+-- 
+Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+
+
+_______________________________________________
+linux-amlogic mailing list
+linux-amlogic@lists.infradead.org
+http://lists.infradead.org/mailman/listinfo/linux-amlogic
