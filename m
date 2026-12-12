@@ -2,61 +2,101 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1F58606A31A
-	for <linux-amlogic@archiver.kernel.org>; Fri, 11 Dec 2026 22:02:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19D17606A31D
+	for <linux-amlogic@archiver.kernel.org>; Sat, 12 Dec 2026 05:57:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=uQMvpBqZ;
-	dkim=fail reason="signature verification failed" (1024-bit key) header.d=iav.lv header.i=@iav.lv header.a=rsa-sha256 header.s=zoho header.b=gEro2H/f
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=L373XwOo;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ii/d3qOp
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=xTvPzJbH1d+fWIn/pCuVPUf0gMrkm7NuPTcWNFnhu3c=; b=uQMvpBqZeDdjwL5kHUinkjEVAC
-	JLlkE5FwNxrEDpkX2mXfFwjVjO+RcTdt1AstpYnab0pLTRjGP2jnPydQ77kDXwJetsBEGNTMCexo1
-	pnk6E8WQ6gKwcDKcq6pbKeT54+lAkK0o4fJpy/V0yqnhG6feTOR2HuchhTe/VeyWJVIE9QMBN3/T/
-	TYPg8SXHfaS8Sd3Nu6DVm4k2SkMHfmurlwU6d+r61jafuHL1kMDrDRUbfFLRa35AjPfcl157rHLAW
-	MFxe6ig/smdp7XEC0HkNWCeo4nDcQvn6SOjqkvF2okx61lEP6Up9rggC1+otsSuCtfN0cIMOuYvjk
-	HwoRPRiQ==;
+	bh=CueaOCktngPeKOY5kdNlGHOYt6ZMuNrkuAc+OQTRvms=; b=L373XwOo3aoBHGtbUgKUNAyHOp
+	nzo6God38+jEeN7PYg9wNx/8s1Lh4lHtZNXgVCJS7iwoix40UKBs/oPKghEMN128mG4E3s8F6JvcZ
+	Y6yuC5VQSOeLr2tvlkq5rSGCAy/N/FhXNzCdv/4+iJX1lwmuT25oO8Gn+Sj0lGmf11TI04IHbl9pv
+	4epe6V/rH9VcsSlTE0FkA3yHz4I/0ZqLW86uEVCgjiGEbqu4RW0YyoTlr7707aY4XOmphbSmcibLF
+	9hFOOqNXbXTgyIDH3/prgT+YMSqYntq24lvqwIXYQ5z4mAOyWfkSzXQLFi02pkJMipOIDw4m2zbEs
+	RqXjb6wg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc8gw-000000023Xp-0SQp;
-	Fri, 11 Dec 2026 22:02:14 +0000
-Received: from sender-op-o17.zoho.eu ([136.143.169.17])
+	id 1xcG6p-00000002ZRB-0gyj;
+	Sat, 12 Dec 2026 05:57:27 +0000
+Received: from mail-pg1-x530.google.com ([2607:f8b0:4864:20::530])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xc8gt-000000023X9-06pr;
-	Fri, 11 Dec 2026 22:02:12 +0000
-ARC-Seal: i=1; a=rsa-sha256; t=1797026522; cv=none; 
-	d=zohomail.eu; s=zohoarc; 
-	b=Gi/+p0w4YgP0c+RUMgKgLaJjPJlq2t6iHYEjj7jIIovvqYpVmw37ugnBxxDDum0nZUJsMu4G/jRD4ZW1m9cbm+Zd6lMAQC3eVgURxwE+fqFjPT8EX29pAHsNzJrtoXHMqIxrtCDOhUAxRMfy2HQYT2sTn4zZrUFz2anTmBwInnQ=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.eu; s=zohoarc; 
-	t=1797026522; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=AJDjArkj1z31Q0xBsF/2rTE39Vwo2u+f+L4S4dItjA8=; 
-	b=QQ7EOYyNAiNfaNbpoGrqdd1QbykVBZR0AAnDF6jfLHXxOLtCHB8ie81foO4YLp3GexnWzCOtQYG6A3oHLGMkYxmSghMzhltqgfOAzGAJrX63lEH0Z6xtBCpilldpfJqarEyTvEvgvmWCR4RB01rBIuDeYe7vPaa9LAvJtS2YyZo=
-ARC-Authentication-Results: i=1; mx.zohomail.eu;
-	dkim=pass  header.i=iav.lv;
-	spf=pass  smtp.mailfrom=iav@iav.lv;
-	dmarc=pass header.from=<iav@iav.lv>
-DKIM-Signature: a=rsa-sha256; b=gEro2H/fUv6gfNCqetszqTicATeTJtVYwGIsQTz2xiVvPFmYJUWPC8D+EAlnWrtHlUBLAbDkXoimkjAJc4dGUZy0LyiUQOZWUnCQG83E4PlJYhaVZQQQREXUBsHAC2synV08ZlbLsEtQVg1fyNHZyTwcjaybqUH9LUA7ImUzh1M=; c=relaxed/relaxed; s=zoho; d=iav.lv; v=1; bh=AJDjArkj1z31Q0xBsF/2rTE39Vwo2u+f+L4S4dItjA8=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zoho.eu with SMTPS id 1797026518010657.0078253553837;
-	Fri, 11 Dec 2026 23:01:58 +0100 (CET)
-Date: Sat, 12 Dec 2026 00:01:56 +0200
-From: Igor Velkov <iav@iav.lv>
-To: sashiko-reviews@lists.linux.dev
-Cc: Yue Wang <yue.wang@Amlogic.com>, Lorenzo Pieralisi <lpieralisi@kernel.org>, =?UTF-8?Q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>, Neil Armstrong <neil.armstrong@linaro.org>, Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, Martin Blumenstingl <martin.blumenstingl@googlemail.com>, Andrew Murray <amurray@thegoodpenguin.co.uk>, linux-pci@vger.kernel.org, linux-amlogic@lists.infradead.org, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, iav@iav.lv
-Subject: Re: [PATCH v2 2/2] PCI: meson: Add system suspend/resume support
-Message-ID: <20261211-re-sashiko-meson-pm-v2@iav.lv>
-In-Reply-To: <sashiko-outbox-264487@kernel.org>
-References: <20261211-b4-pci-meson-suspend-v2-0-cd4fa0495430@iav.lv> <20261211-b4-pci-meson-suspend-v2-2-cd4fa0495430@iav.lv> <sashiko-outbox-264487@kernel.org>
+	id 1xcG6l-00000002ZQV-36hL
+	for linux-amlogic@lists.infradead.org;
+	Sat, 12 Dec 2026 05:57:25 +0000
+Received: by mail-pg1-x530.google.com with SMTP id 41be03b00d2f7-ce1897021easo1408358a12.1
+        for <linux-amlogic@lists.infradead.org>; Fri, 11 Dec 2026 21:57:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797055043; x=1797659843; darn=lists.infradead.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=PbgQONY0VvcIDe7QsRku7gvtCj3NAHaNTOPiZRzUbqc=;
+        b=Ii/d3qOpBtoppIaVqDYnT6Q3uXLFdiTf3N+44xLxNI+ixaLzKQNeyJTptTz0pXQ2jq
+         Sxe8vS0emPN5Xz4rOZ3PpjoitwrRPt5hiPLJwgibpnX/Kw21Bonjo9ZLqcvW3brBZ55X
+         mb/x3tW40Q2FM5di0J2x5TPOm9DD2TVgZaYyJlJESirPliZ1ux0feUE0ObbijjhIT7ce
+         NcFp8XZ7JeYpY5nHqdJUoudKs6zHd3W2UFxcSA/EWb3Z5TfSSgDuX38dmK7ytpR//+Jy
+         GqwbQdqN2z1oGxWCwFqtuNGM1uRsdqNNHQgaxyAfmO3QK1s1cIlRUxtXrbuVKa62aowO
+         vOdQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797055043; x=1797659843;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=PbgQONY0VvcIDe7QsRku7gvtCj3NAHaNTOPiZRzUbqc=;
+        b=DjffbYfUKCn3UKUGupj747vS7ALuEVg+h2vgMVHifwpifeP6FqBPpBry9pnDq3XIuk
+         2r86g+H/dkcOOnT0xdU+rMB4daNjgfP9JFtEr7xgLbh7ez7trcRKz+/Rw3gcZ+7EwY8L
+         3Vl41yQLG22p29YL14HkUbzttsLVNZGqDuKxwiwU8NG8zbnRc629Dw52opJt8q1815Iu
+         4qICofplDnCbmM4FG8gEODWx/rbrJ55BBN25ZB3IHkDEB/XW5ieJSaG3IbMp3NftZ0y2
+         STRdEupemyh8DcUD9MYL/rLqjejWf/sfgSJh6Bamh1fZVm9APW8+Pky87yXhCVd3ZrWv
+         CxGA==
+X-Forwarded-Encrypted: i=1; AL+hErGjTxccfC/M2qNk0PoUGCfT71yeBiXBbywg+oINulzKdOMA87Bq87DT827gu5hsAaAsa9MYV5Psku9JOvH7@lists.infradead.org
+X-Gm-Message-State: APuU4Z8sgpDGqwdBk7SFpXlpxvMAjQwMWDMzD+m5F3lrtSA07FXV+xeK
+	ZTxSTFlPwebkNn/RzALK/W2JmmcjV6uAGkOf00dFDxizvQ6kLyqbQZTr
+X-Gm-Gg: AZFdTZftDIPOh0zJWYCjthi/cZ/9B8m2E0pPledIOwiKalbt5ln2TTm0TPAqBin3GdE
+	gpHSiMQZ3m7m8GOFKyt6VXOOEyj0yrdSXIhkHH4p1wOOvSRWu8zXNv2T9xvCkpiJuWxM6aNiRe5
+	iNt6pnm38XeCW0McbZhhmewLVTAgCIE+CeRx6lsV1xQ3zz0A5tA6PvZz8KQeFQQe4a+/Op0FjxJ
+	tLJWyFQ5TgFNhd/LozBf8EtXvvFCaONCEuxOaVRmVhIhQOtZzXB1LBwsjwKICO6vkoIJJQMBfSK
+	DOkaU+28obTDeBx9vEBXyg3BVrjrP6ipgbt9LGnstXixUcyBqlWWYRRQkyz5qocInbwqkKTdF14
+	XN12bTAZO00qKb0Nc7IJXyGDXH3mr9lQChZ4rVH07syxUp4p7qDUy+icAceVjQcwQiV6BnEkPFd
+	EY+w6BUIh/1mEOfWP8l2JZhnXptKujH/7xUjxPx3/LDJlT0izgbWUkzbFhb/o8aMca2I+p8O6mI
+	lguduFtPSnR3+aQIx1ds+wZD+NPZbLC2lH4nQzDyEzpnZWCkOKqVIQxfuWL0n6lY/OZUb9zJm5s
+	Lig4PLlRTe3m7DJ8KMgXSkW2lal6vpkez04KagnFYMOZGsRnM7FeK3tEFkKvPM3GrxJD68XiuPq
+	cLC8KmbO5046w3mcnDWQHxg==
+X-Received: by 2002:a05:6a20:c885:b0:41b:6817:2878 with SMTP id adf61e73a8af0-42340b23a57mr43558637.12.1797055042573;
+        Fri, 11 Dec 2026 21:57:22 -0800 (PST)
+Received: from shan-YTG-XXX.. (ec2-16-163-163-222.ap-east-1.compute.amazonaws.com. [16.163.163.222])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce195c871d3sm2858598a12.19.2026.12.11.21.57.12
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 11 Dec 2026 21:57:22 -0800 (PST)
+From: ShanShanZhang <shanshanzhang711@gmail.com>
+To: Ulf Hansson <ulfh@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Kevin Hilman <khilman@baylibre.com>,
+	linux-mmc@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-amlogic@lists.infradead.org
+Cc: Jerome Brunet <jbrunet@baylibre.com>,
+	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	Clark Williams <clrkwllms@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	linux-rt-devel@lists.linux.dev,
+	baijiaju1990@gmail.com
+Subject: [PATCH] mmc: meson-mx-sdio: Use raw locking for IRQ context
+Date: Sat, 12 Dec 2026 13:57:06 +0800
+Message-ID: <20261212055706.33695-1-shanshanzhang711@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261211_140211_359032_FED44758 
-X-CRM114-Status: UNSURE (   4.71  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261211_215723_847570_B1B460E3 
+X-CRM114-Status: GOOD (  13.61  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-amlogic@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -69,23 +109,122 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-amlogic>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-amlogic" <linux-amlogic-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-4.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-14.1 required=3.0 tests=BAYES_00,
+	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
+	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Thanks. The broken_l1ss_resume, freeze_noirq with force and the
-readback after the bit 12 pulse are real; fixed in v3, which will also
-use dev->pm_domain.
+meson_mx_mmc_irq() is the primary handler of a threaded IRQ, so it runs
+in hardirq context.  It reads the IRQ status and command state, reads
+the command response if a command has completed, and acks the pending
+interrupts through the MMIO regmap.
 
-The shared PHY reset on resume is real for a dual-port AXG (S400). I
-have no AXG board; I'll look at keeping that reset out of the resume
-path.
+On PREEMPT_RT the default regmap spinlock_t is sleeping, so those
+register accesses can sleep in hardirq context.  Set .use_raw_spinlock
+in the regmap config; the MMIO bus uses fast I/O, which makes regmap
+select the raw_spinlock implementation.  The critical sections only
+perform short register accesses.
 
-The double deinit after a failed resume is in dw_pcie_host_deinit(),
-common to DWC drivers; not addressed in this series.
+host->irq_lock serializes the command register sequences between
+meson_mx_mmc_start_cmd(), meson_mx_mmc_irq() and the timeout callback.
+Since the hardirq path also takes it, convert the lock to a
+raw_spinlock_t and use the raw lock variants.  Behavior on non-RT
+builds is unchanged.
+
+Fixes: 59472e8c2943 ("mmc: meson-mx-sdio: Switch to regmap for register access")
+Signed-off-by: ShanShanZhang <shanshanzhang711@gmail.com>
+---
+ drivers/mmc/host/meson-mx-sdio.c | 17 +++++++++--------
+ 1 file changed, 9 insertions(+), 8 deletions(-)
+
+diff --git a/drivers/mmc/host/meson-mx-sdio.c b/drivers/mmc/host/meson-mx-sdio.c
+index 5d48c8e7fbf9..b3eafed1826f 100644
+--- a/drivers/mmc/host/meson-mx-sdio.c
++++ b/drivers/mmc/host/meson-mx-sdio.c
+@@ -110,7 +110,7 @@ struct meson_mx_mmc_host {
+ 	struct clk			*cfg_div_clk;
+ 	struct regmap			*regmap;
+ 	int				irq;
+-	spinlock_t			irq_lock;
++	raw_spinlock_t			irq_lock;
+ 
+ 	struct timer_list		cmd_timeout;
+ 
+@@ -201,7 +201,7 @@ static void meson_mx_mmc_start_cmd(struct mmc_host *mmc,
+ 	send |= FIELD_PREP(MESON_MX_SDIO_SEND_COMMAND_INDEX_MASK,
+ 			   (0x40 | cmd->opcode));
+ 
+-	spin_lock_irqsave(&host->irq_lock, irqflags);
++	raw_spin_lock_irqsave(&host->irq_lock, irqflags);
+ 
+ 	regmap_update_bits(host->regmap, MESON_MX_SDIO_MULT,
+ 			   MESON_MX_SDIO_MULT_PORT_SEL_MASK | BIT(31),
+@@ -220,7 +220,7 @@ static void meson_mx_mmc_start_cmd(struct mmc_host *mmc,
+ 	regmap_write(host->regmap, MESON_MX_SDIO_EXT, ext);
+ 	regmap_write(host->regmap, MESON_MX_SDIO_SEND, send);
+ 
+-	spin_unlock_irqrestore(&host->irq_lock, irqflags);
++	raw_spin_unlock_irqrestore(&host->irq_lock, irqflags);
+ 
+ 	mod_timer(&host->cmd_timeout, jiffies + timeout);
+ }
+@@ -406,7 +406,7 @@ static irqreturn_t meson_mx_mmc_irq(int irq, void *data)
+ 	u32 irqs, send;
+ 	irqreturn_t ret;
+ 
+-	spin_lock(&host->irq_lock);
++	raw_spin_lock(&host->irq_lock);
+ 
+ 	regmap_read(host->regmap, MESON_MX_SDIO_IRQS, &irqs);
+ 	regmap_read(host->regmap, MESON_MX_SDIO_SEND, &send);
+@@ -419,7 +419,7 @@ static irqreturn_t meson_mx_mmc_irq(int irq, void *data)
+ 	/* finally ACK all pending interrupts */
+ 	regmap_write(host->regmap, MESON_MX_SDIO_IRQS, irqs);
+ 
+-	spin_unlock(&host->irq_lock);
++	raw_spin_unlock(&host->irq_lock);
+ 
+ 	return ret;
+ }
+@@ -457,13 +457,13 @@ static void meson_mx_mmc_timeout(struct timer_list *t)
+ 	unsigned long irqflags;
+ 	u32 irqs, argu;
+ 
+-	spin_lock_irqsave(&host->irq_lock, irqflags);
++	raw_spin_lock_irqsave(&host->irq_lock, irqflags);
+ 
+ 	/* disable the CMD interrupt */
+ 	regmap_clear_bits(host->regmap, MESON_MX_SDIO_IRQC,
+ 			  MESON_MX_SDIO_IRQC_ARC_CMD_INT_EN);
+ 
+-	spin_unlock_irqrestore(&host->irq_lock, irqflags);
++	raw_spin_unlock_irqrestore(&host->irq_lock, irqflags);
+ 
+ 	/*
+ 	 * skip the timeout handling if the interrupt handler already processed
+@@ -633,6 +633,7 @@ static int meson_mx_mmc_probe(struct platform_device *pdev)
+ 		.val_bits = 32,
+ 		.reg_stride = 4,
+ 		.max_register = MESON_MX_SDIO_EXT,
++		.use_raw_spinlock = true,
+ 	};
+ 	struct platform_device *slot_pdev;
+ 	struct mmc_host *mmc;
+@@ -660,7 +661,7 @@ static int meson_mx_mmc_probe(struct platform_device *pdev)
+ 	host->mmc = mmc;
+ 	host->controller_dev = &pdev->dev;
+ 
+-	spin_lock_init(&host->irq_lock);
++	raw_spin_lock_init(&host->irq_lock);
+ 	timer_setup(&host->cmd_timeout, meson_mx_mmc_timeout, 0);
+ 
+ 	platform_set_drvdata(pdev, host);
+-- 
+2.43.0
+
 
 _______________________________________________
 linux-amlogic mailing list
