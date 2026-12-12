@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8F9660A2620
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E03F360A2607
 	for <linux-amlogic@archiver.kernel.org>; Sat, 12 Dec 2026 20:46:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=y7fRAMna;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LERAYonU
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=S4pHQXnW;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B4DhzsDz
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
@@ -14,71 +14,71 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-Id:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=1v8cbVIjxiXHHhDq91Z397rT8mXNCaAHFoPmsstbsi0=; b=y7fRAMnae7DHO0dEIaw2syXKKE
-	flY1IHXQeNltSpx/zDMLepM3xBNYC2DAX3Ju5I8BXMJXc0YlwlZ5SXekeU8bBU+ej82nfRf8+HcIA
-	hL+14JtwqtCUJjWT7RPsWDWPlg0wo6fSDsE1wq9/HYhjAU2dYJga+nywqtpcexDjbAFfxOSYCbcks
-	E/+Ar8S4z8AoXgJFvfOrzAK/MvSb5nnj45NeU1/lPNtp/pIMlu5V1KGN1XkowedL8NHsMB2cryqAz
-	DXI5mKBdw/vjK+TznyHAtydshRtqA6zqSQbDuWjk4AfacBWTy2mNXUeawTpVoIuXZi5wxQ8TF+zbd
-	vLTeAx3A==;
+	bh=C2LCKuls6/L9YgWHq0XzUdTvNVi5JQifMraHosLc4Y0=; b=S4pHQXnWcZmjXm/0lXRlPqbMQR
+	7q2tsZTX6adQXzomBL4OzD5vM1CL/aYz039S8ZgsaUgGF8k2Ya25WoYgaoBnsI0q26985JX2k3Ct1
+	0l1zIItem+0ngwniBoVkYalUHHxnsIKSAJ1vrEn8zRFLoQyM/NZtQkZAKAgmFaZQf0MMg36pIzr5R
+	Bl7G1zcuqblxQN79ACWv8ezhtqcpOWlmIfUiqGYQxobsgwhmGRsZhVTmqbMmSsGI8RaOux2j2uxUN
+	jW135lBvxttqKeb32U22DH4+uQltjyz3Cb9o8xIGzWvMvcfkKo1O9cYzS3FXYSSxHBfQs01PBTCFD
+	qS2L6SBg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcTyf-00000003bD3-43PL;
-	Sat, 12 Dec 2026 20:45:57 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xcTyh-00000003bDr-2BjN;
+	Sat, 12 Dec 2026 20:45:59 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcTyd-00000003bBl-4Al1;
-	Sat, 12 Dec 2026 20:45:56 +0000
+	id 1xcTye-00000003bC4-3sKB;
+	Sat, 12 Dec 2026 20:45:57 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 61B6E44F8C;
-	Sat, 12 Dec 2026 20:45:55 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 01BE761528;
+	Sat, 12 Dec 2026 20:45:56 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797108355;
-	b=tfRX3B1n0LPSrNPKCC+I2as0ngHPDx00E6D9GtHiI8UiEJuDwfM4qguj+UdlifTtgT2Y
-	 PcHZGqwMgp0u/1QPCNtCIaC6iI9Yxys3CL+yo2s2oTJ7swo7U+vRJqvgxnPw570jJ0vGu
-	 KNV6Z3b4WJpY6cRk8wbOFYPLho1+3A4hgzN/+DhOAsr1yFGlc/RkPSsPgH2lU9EFE8CiO
-	 B+BbpN+hmdr+9e6MeQWI26dfYeZ3BDwnrLFNnfSTJ3RhSw62Y8mcNfeQX93BT8BtTWYnC
-	 v35cnWF2Sjk0t/BECk1O1t/R5PuZbSBPSUMtiCl5w4vF0Y/nw15Fv56ZM6kez9cCU2w==
+	b=GNRT7uxLZgHcW27XSYR6dd1e6Q9Hqt7lgfHLsPckZBHJzlt33jP8cpaE2p3byqRfbfRs
+	 Tb3HKQEBYUwGPtQlBQbRSlzbaegsAl7Z5NK/5nMlQuDaOtEgOsBXnHrKpl3wZpvxZifSD
+	 sHtyz9z9AJaOlYEkKtNe3sxu0TqhdQv/DApv2O2CamB7tkxv7NgSzAQLN+F+ZdKLn3zPQ
+	 FjB7e6r83W5RgyF78sJxGF7jMCdh7EBZumDjKYlTEToJFhgjyIrdCrssaHu5Ea6FsB3Ta
+	 +EtLjZ7f+pZpZzcdMiGiVZdjALOVAfl4VrZTGTnKaDmrTvr71VHKPAN/ywAgy00gxGA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1797108355;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=GYrAEiaq9sauXK0K/NKlWrgI5GvqQHCz15tr4t5QI9I=;
-	b=GlmGSbcPj+345C2H6NK5s7BHl9Y5O9yJgoYFG1YMTY0S0LTGH5AqabwTPoWKUERNKBeW
-	 QtCIKpvsaZKcvLQP4OlFB5niYNo1SddTa7TKHkuC0EBLTnOixN9WvjHdqgu8hdOiDU4X7
-	 Ecd1JCA+RjVjYcks7OxPJbSP2q3oLFfbvvM5rLJu9oYt2ufIFQovAUHLFwzEcJ+pBokLd
-	 Nv/79p8NHonzmklmV8fOenhKcK1Efbzg/n5k82pdLTQ7myY6e884P0XOhx1vTY7JJO4Bv
-	 4ITNi+iXjtoEsov2FIeeDy5ItEqD/Li6j+BJf3EoOS+Tf52huzm/o2OQEH/vAFAUBaw==
+	bh=XLiswDqN+NMrMFKdSlO9y6InycJ18GzOQJiiPIrKVGA=;
+	b=NRgZaAybrawT7o3qc5z2SBhLLxVOfwcDIXIeAKSgnJ4J28DN2dxfBkr88mTJlnm32kqg
+	 Cld7BreYM6BRrCDLav7vz/mUYt4IkyQI4tIzIU3ItAZCyp1uMSEtGTGBMSeW7hJ7EIsT4
+	 f/LNkzHggf14IsJL6mIFjf61c4mPoKZqbcnB+1Z1x3fBXBz8CcqCHLKsq7OQqFftpj2jJ
+	 j4Q+fgBte7SxBY0Aa7CR6Zv8xQjNxU9oVatDsdKqBcpaFwOOlOfaUfevILv4i+6cQt1CG
+	 c5YjP9GiKZfcZtTym7l48oh3kwEIpMO88rDE6usHzOxxSTFocLoJCZHQe8SI1ZMxFdQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 0A99E1F01564;
+	by smtp.kernel.org (Postfix) with ESMTPS id 76F411F01567;
 	Sat, 12 Dec 2026 20:45:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797108355;
-	bh=GYrAEiaq9sauXK0K/NKlWrgI5GvqQHCz15tr4t5QI9I=;
+	bh=XLiswDqN+NMrMFKdSlO9y6InycJ18GzOQJiiPIrKVGA=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=LERAYonUZdgVJAwNgaB7eeD7q10ryJKjQA4pVwrpmgT00fzfC3AgPGm0m+tlPye+u
-	 gsTj7jhTM91dDkCkfUR95AW85oXFbjy2Pim6VTglCUyd6U9vB0r4j2V0yu0apjm9DU
-	 bSnCIGyKvLAu/sq2Li06dXHOluWq9ROkk5Zll1QJKFGXO6aFQ9I2+HX10CVlOGjsn1
-	 TkSSt5K8imz2g7EZZPfP2pRK2ElPhlNIFGgAoz9P4OkTP4EXtOLToo3qk9Hf+O5aO6
-	 0yXBkCMLG1dhun/jMfx5Ykz1vqk+2Tcrs7cL8IKDx0AZCQ7LjSkCDnQ/R//VXSoxjC
-	 OvY8lMO8jF4Hg==
+	b=B4DhzsDz8e98EZr1MakmKz0N5TYdPRg2vwEIZYWHjUos4+umSFW2Z1yvTqttUYbSi
+	 rzhZnRVV0sZsR7mZ9u84BkIlpv5RK199xkT193/WM6HzCYlYcS5MlZmReC4f2k2DhD
+	 MYqvAzjeDkfapsIvxLsCscteIJxpFHGQbFrIAUbnvh0HcXfmOoBrc7udNxlQVxDDtF
+	 yK2SQ4LeC7cKA9hwDPkIDWCnC3eJLDPkgO+fV8SFQ356MUMmWAUkqjhXgapFeFUKvS
+	 1fh5pUnaGt72mczrdmLqWXibsRmYkqjnZgkE+kFtbxDQiDIFB9vzjp6Tq5IgIP9zLh
+	 oHnjhdDDbn0VA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 8972953079;
+	by lkml.kernel.org (Postfix) with ESMTP id F301D53081;
 	Sat, 12 Dec 2026 20:45:53 +0000 (UTC)
 From: Ronald Claveau via B4 Relay <devnull+linux-kernel-dev.aliel.fr@kernel.org>
-Date: Sat, 12 Dec 2026 21:44:59 +0100
-Subject: [PATCH RFC/RFT v2 02/18] clk: meson: pll: add support for
- fractional mode enable bit
+Date: Sat, 12 Dec 2026 21:45:01 +0100
+Subject: [PATCH RFC/RFT v2 04/18] clk: meson: gxbb: enable rate setting for
+ HDMI PLL
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261212-aml_pll_clock-v2-2-e23b60e8a3d8@aliel.fr>
+Message-Id: <20261212-aml_pll_clock-v2-4-e23b60e8a3d8@aliel.fr>
 References: <20261212-aml_pll_clock-v2-0-e23b60e8a3d8@aliel.fr>
 In-Reply-To: <20261212-aml_pll_clock-v2-0-e23b60e8a3d8@aliel.fr>
 To: Neil Armstrong <neil.armstrong@linaro.org>, 
@@ -96,13 +96,13 @@ Cc: linux-amlogic@lists.infradead.org, linux-clk@vger.kernel.org,
  linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
  dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1451;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3897;
  i=linux-kernel-dev@aliel.fr; h=from:subject:message-id;
- bh=0hKqE8XN4dFeNySSOQGjFkqEMXRJHzDvYuii+4V7+/U=;
- b=owGbwMvMwCWm1SvKXP3cUInxtFoSQ7bspmzHsFNptyyf8FzRsM5gi+bQ63HL8J1065GARrjhb
- 1+jqws7SlkYxLgYZMUUWfrnWp54d/noma971FNg5rAygQxh4OIUgIk0MDP8r7o4u1u6RyA0IVpR
- 51bDIu13brW1MYd/z/GIeeWk06txmeEPb3BozwWXPZOWb+36Y1JTdK32CpP8/jsJx7+w+D3vbrT
- hAAA=
+ bh=IrvPjPUbSFkor3uds/TszxMYFCHhHQtX/gfYVHTT2iA=;
+ b=owGbwMvMwCWm1SvKXP3cUInxtFoSQ7bsptyTSa5Pj2+07c6d/9pupUmk5P9rC5Lf8O1fXvrhZ
+ NO3qhcWHaUsDGJcDLJiiiz9cy1PvLt89MzXPeopMHNYmUCGMHBxCsBEZJ8z/Pc/KJraznXo3Yqf
+ x+QVPL2uHxF/wmAS2m57IvHY+e8cMr8Z/jtMWGwusvhzs8jqJflrxLemf676nHA7nbOWkXHlXbu
+ UrRwA
 X-Developer-Key: i=linux-kernel-dev@aliel.fr; a=openpgp;
  fpr=DFD863F61375BF917F0012173953305EF1D0EC3E
 X-Endpoint-Received: by B4 Relay for linux-kernel-dev@aliel.fr/default with
@@ -130,45 +130,129 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Ronald Claveau <linux-kernel-dev@aliel.fr>
 
-Some Amlogic PLLs require an explicit enable bit to be set when the
-fractional divider is used.
+Currently, the GXBB HDMI PLL and its output dividers are registered
+with read-only operations, leaving HDMI clock configuration to the
+display driver via direct register writes.
 
-Add a new `frac_mode` parameter to `struct meson_clk_pll_data` and
-update `meson_clk_pll_set_rate()` to set or clear it depending on
-whether the calculated `frac` value is non-zero.
+Configure the multiplier range, initialization register sequence, and
+`frac_mode` parameter for `gxbb_hdmi_pll_dco`, and switch it along with
+the `hdmi_pll_od`, `hdmi_pll_od2`, and `hdmi_pll` dividers from read-only
+to read-write clock ops.
+
+Also drop `CLK_SET_RATE_PARENT` from the output dividers so they can
+scale independently without always propagating rate changes up to the
+DCO.
 
 Signed-off-by: Ronald Claveau <linux-kernel-dev@aliel.fr>
 ---
- drivers/clk/meson/clk-pll.c | 3 +++
- drivers/clk/meson/clk-pll.h | 1 +
- 2 files changed, 4 insertions(+)
+ drivers/clk/meson/gxbb.c | 37 +++++++++++++++++++++++++++++--------
+ 1 file changed, 29 insertions(+), 8 deletions(-)
 
-diff --git a/drivers/clk/meson/clk-pll.c b/drivers/clk/meson/clk-pll.c
-index c7ef84c8a23f..2caca36f7105 100644
---- a/drivers/clk/meson/clk-pll.c
-+++ b/drivers/clk/meson/clk-pll.c
-@@ -490,6 +490,9 @@ static int meson_clk_pll_set_rate(struct clk_hw *hw, unsigned long rate,
- 	if (MESON_PARM_APPLICABLE(&pll->frac)) {
- 		frac = __pll_params_with_frac(rate, parent_rate, m, pll);
- 		meson_parm_write(clk->map, &pll->frac, frac);
-+
-+		if (MESON_PARM_APPLICABLE(&pll->frac_mode))
-+			meson_parm_write(clk->map, &pll->frac_mode, !!frac);
- 	}
+diff --git a/drivers/clk/meson/gxbb.c b/drivers/clk/meson/gxbb.c
+index 69ba06c367f2..e33d35505692 100644
+--- a/drivers/clk/meson/gxbb.c
++++ b/drivers/clk/meson/gxbb.c
+@@ -233,6 +233,18 @@ static struct clk_regmap gxbb_hdmi_prediv = {
+ 	},
+ };
  
- 	/* If the pll is stopped, bail out now */
-diff --git a/drivers/clk/meson/clk-pll.h b/drivers/clk/meson/clk-pll.h
-index 1100bd795056..c8ca0a037413 100644
---- a/drivers/clk/meson/clk-pll.h
-+++ b/drivers/clk/meson/clk-pll.h
-@@ -24,6 +24,7 @@ struct meson_clk_pll_data {
- 	struct parm en;
- 	struct parm m;
- 	struct parm frac;
-+	struct parm frac_mode;
- 	struct parm l;
- 	struct parm rst;
- 	struct parm current_en;
++static const struct pll_mult_range gxbb_hdmi_pll_mult_range = {
++	.min = 53,
++	.max = 123,
++};
++
++static const struct reg_sequence gxbb_hdmi_pll_init_regs[] = {
++	{ .reg = HHI_HDMI_PLL_CNTL3, .def = 0x0d5c5091 },
++	{ .reg = HHI_HDMI_PLL_CNTL4, .def = 0x801da72c },
++	{ .reg = HHI_HDMI_PLL_CNTL5, .def = 0x71486980 },
++	{ .reg = HHI_HDMI_PLL_CNTL6, .def = 0x00000e55 },
++};
++
+ static struct clk_regmap gxbb_hdmi_pll_dco = {
+ 	.data = &(struct meson_clk_pll_data){
+ 		.en = {
+@@ -250,6 +262,11 @@ static struct clk_regmap gxbb_hdmi_pll_dco = {
+ 			.shift   = 0,
+ 			.width   = 12,
+ 		},
++		.frac_mode = {
++			.reg_off = HHI_HDMI_PLL_CNTL2,
++			.shift   = 14,
++			.width   = 1,
++		},
+ 		.l = {
+ 			.reg_off = HHI_HDMI_PLL_CNTL,
+ 			.shift   = 31,
+@@ -260,10 +277,14 @@ static struct clk_regmap gxbb_hdmi_pll_dco = {
+ 			.shift   = 28,
+ 			.width   = 1,
+ 		},
++		.range = &gxbb_hdmi_pll_mult_range,
++		.init_regs = gxbb_hdmi_pll_init_regs,
++		.init_count = ARRAY_SIZE(gxbb_hdmi_pll_init_regs),
++		.flags = CLK_MESON_PLL_ROUND_CLOSEST,
+ 	},
+ 	.hw.init = &(struct clk_init_data){
+ 		.name = "hdmi_pll_dco",
+-		.ops = &meson_clk_pll_ro_ops,
++		.ops = &meson_clk_pll_ops,
+ 		.parent_hws = (const struct clk_hw *[]) {
+ 			&gxbb_hdmi_prediv.hw
+ 		},
+@@ -272,7 +293,7 @@ static struct clk_regmap gxbb_hdmi_pll_dco = {
+ 		 * Display directly handle hdmi pll registers ATM, we need
+ 		 * NOCACHE to keep our view of the clock as accurate as possible
+ 		 */
+-		.flags = CLK_GET_RATE_NOCACHE,
++		.flags = CLK_GET_RATE_NOCACHE | CLK_IGNORE_UNUSED,
+ 	},
+ };
+ 
+@@ -360,12 +381,12 @@ static struct clk_regmap gxbb_hdmi_pll_od = {
+ 	},
+ 	.hw.init = &(struct clk_init_data){
+ 		.name = "hdmi_pll_od",
+-		.ops = &clk_regmap_divider_ro_ops,
++		.ops = &clk_regmap_divider_ops,
+ 		.parent_hws = (const struct clk_hw *[]) {
+ 			&gxbb_hdmi_pll_dco.hw
+ 		},
+ 		.num_parents = 1,
+-		.flags = CLK_GET_RATE_NOCACHE | CLK_SET_RATE_PARENT,
++		.flags = CLK_GET_RATE_NOCACHE,
+ 	},
+ };
+ 
+@@ -378,12 +399,12 @@ static struct clk_regmap gxbb_hdmi_pll_od2 = {
+ 	},
+ 	.hw.init = &(struct clk_init_data){
+ 		.name = "hdmi_pll_od2",
+-		.ops = &clk_regmap_divider_ro_ops,
++		.ops = &clk_regmap_divider_ops,
+ 		.parent_hws = (const struct clk_hw *[]) {
+ 			&gxbb_hdmi_pll_od.hw
+ 		},
+ 		.num_parents = 1,
+-		.flags = CLK_GET_RATE_NOCACHE | CLK_SET_RATE_PARENT,
++		.flags = CLK_GET_RATE_NOCACHE,
+ 	},
+ };
+ 
+@@ -396,12 +417,12 @@ static struct clk_regmap gxbb_hdmi_pll = {
+ 	},
+ 	.hw.init = &(struct clk_init_data){
+ 		.name = "hdmi_pll",
+-		.ops = &clk_regmap_divider_ro_ops,
++		.ops = &clk_regmap_divider_ops,
+ 		.parent_hws = (const struct clk_hw *[]) {
+ 			&gxbb_hdmi_pll_od2.hw
+ 		},
+ 		.num_parents = 1,
+-		.flags = CLK_GET_RATE_NOCACHE | CLK_SET_RATE_PARENT,
++		.flags = CLK_GET_RATE_NOCACHE,
+ 	},
+ };
+ 
 
 -- 
 2.56.1
