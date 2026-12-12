@@ -2,10 +2,10 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6B9D60A3828
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF4AB60A3826
 	for <linux-amlogic@archiver.kernel.org>; Sat, 12 Dec 2026 10:31:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=v77PdInr
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=GrLwLxeD
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -13,54 +13,54 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=5g4gKnkYNGZP6/S+7Yd+HjQMyB8X7XQv5bnMWQv8/VY=; b=v77PdInryAkyfus3ZLaiQROSa2
-	INd4IhBgWTZLHgB1SBppDE+lG7A/bCKH4wUZ6UAJRo/Tvk4oK84Lf+CndD5+/RrHZmNH4y9k188w3
-	Y8QEXsXO1OkryrRF6GHZ7ljCMJMuQUhQz3fkta5ZOVP4PkUq5tddQolB3dVfgozDkusoFHPRrE4F+
-	Rjfet+GkBXHVgGOJytS+PAN8iGTZz8YHsTo0geo5B0gwq73G5TL5WXqswwhZt+TVGr2QmXJYr1hdZ
-	nkKoLlWr9syAJ2z1itvGlgnK5zKNJGG1GfiChu424LD3HfB+B47veDMdmAyFw/ny4ul40hqMQhIuF
-	+W8Mb4gA==;
+	bh=spm+0hI2VzMoSGRksb8w22drNMkdfS8K1LeTZ2RYGsI=; b=GrLwLxeDSBA+lCNiS+RfLcWcyp
+	53fI2Lp3g1XcyWiW0w5f0f9plazTP/xpozvs6EDDfP+xjPwohvzbVMdv3AmMNc8H31hQLxo3IswVc
+	a1YprJhJP253kuJgU+oadEuyxjm0BjaivtE3fPYcdsyNoEEOYIJADWIr7RVCqvIhg6j+YCEXyUUBH
+	4Oi+9kdDOvAuxHRrTdlADroa+L39UheL7LI6bOgccoiCBeQaV5ahQlg/Z6uqcdKPsTddz8b1dn/wX
+	CkJaq+ubXZvwQp1fbjnvfa2D3CRccEe7sWclPTNlX0MY6xOOr9RG5ffZw8eGsWg/MHQdcXi6LnCbE
+	xKJuTMCg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcKNf-00000002qBa-1l8u;
-	Sat, 12 Dec 2026 10:31:07 +0000
-Received: from mail-wm1-f42.google.com ([209.85.128.42])
+	id 1xcKNl-00000002qIM-0Tcv;
+	Sat, 12 Dec 2026 10:31:13 +0000
+Received: from mail-wm1-f45.google.com ([209.85.128.45])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcKNY-00000002q4J-450d
+	id 1xcKNZ-00000002q5H-3JSM
 	for linux-amlogic@lists.infradead.org;
-	Sat, 12 Dec 2026 10:31:02 +0000
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bc254f61cdso13749825e9.2
-        for <linux-amlogic@lists.infradead.org>; Sat, 12 Dec 2026 02:31:00 -0800 (PST)
+	Sat, 12 Dec 2026 10:31:03 +0000
+Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bc36889656so1233265e9.0
+        for <linux-amlogic@lists.infradead.org>; Sat, 12 Dec 2026 02:31:01 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797071459; x=1797676259;
+        d=1e100.net; s=20260707; t=1797071460; x=1797676260;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=nGIeRZpY7Ph8f2PfZhuxV+fR7VSIHUelo4zIKWG4gOQ=;
-        b=w3JyOGf50XcjJPMydDEYgVFWD9ErC6fP+RNwA8EAYRHDzTnxeGAVwsZ7JPZONGr0TU
-         CMTBm04+xd+wLJlN0oGKz5RMl/7vZW599RU0QM5ysgQORhiLRPe9tJpJERMW5oYfHSJD
-         DqyKu+Fqn4zfT/85dMi6v9gWBzYex41GlWS0Hd2ffSC4o2xK8TnWPVqGyVWxAF7SDwGB
-         TCmXjvaWTsN4nUwFwfqtiaMeJq+pwgU8s/h3gnKeYYIxKhyn9nMOjkrYfiIXfWgiIAuN
-         08Ir7F88zAnkk6Ax53wGqIbUENoIZCy+INQuEiFb3qvXfSGIj2Xfv5XEfJCe33lbbtxV
-         YuUg==
-X-Forwarded-Encrypted: i=1; AL+hErHsXwEmtKoR+BmIg7iTIORWNVJwT9k/r9ynOSZqVdFR8PObkF6nNho8BNj7GteHTuzaX5IJ9kDtHxG/b5f2@lists.infradead.org
-X-Gm-Message-State: APuU4Z9/ZLhDg8NlpUf0UMNLkNRPdJNNpCDYimQtCvhlQ7J0aC765E5T
-	o/WJNTXXvs9R4GFlcEKwqJqSlnJJ/j6pPNE6ByhUWozGViHSsB8G06HG
-X-Gm-Gg: AZFdTZdh5PMlLCvW5FjABN3bcir+RSBSSSFwTD0U30c7pIJPRrjhV6K4MjF7TR9OGO1
-	Iw0PD99sB2z1SjL53mw3iEwtgtUlj8OM3cSFYnvUyBQ6ld39Cl3WVotWzQWamq0jXGOBaILmsyW
-	Ydxt+d804qPB67FURXP2TbTUec9Zc8gEXjxB5uWDv9g3I52zP4Y+vIn53Qes11bso3X/wl16m4N
-	Npc+9eNR8JmnojeUfjTrz78sHFJWbNWLNkiaGUcdiRssbkorfBrspReB4X1S5uO1ZCGI21rw7n9
-	MVVctbDYBDp+L+iSqiy7sTJXNyteOBNS99UoajRw6bvftNIiA7S2Zpy7KVaNYo6M0/pBY8DKLUk
-	uDLKthEVCQXpAyebmNKgsixSoZNEumNdUlFlKz9NScUvtb72YqkSsMoI5N4fQFbmlml2/iR9KNF
-	X0xoAmNzr6CheYNfnAOGNozPboB6WPLmz/CwW+qNcIkzEWUF1/oKU/xn1zFjvJZRAPK/TAEVsfJ
-	4rddvpoe6xIYMlmvM2LrWM/XsQr4cVJ3dEStHYolWkA8WzNhdfPnNPO8vkttNbupJfZeY4ZTEDC
-	LIUYRxyMz5hC7Db+aPnFrnLsaPmztE8oa860GgtpHDlhg75d9eefCSEKbuuS26aW14Zf95RIUxI
-	jHHb8yhUm7/EATQZkuA3Jdk+C
-X-Received: by 2002:a05:600d:82d0:b0:4bb:d924:fc00 with SMTP id 5b1f17b1804b1-4bc34d95228mr27131395e9.33.1797071458935;
-        Sat, 12 Dec 2026 02:30:58 -0800 (PST)
+        bh=IQNiodbK3645v8GMP2KzIb6JQSL8JDv7xx7bgdfl12g=;
+        b=UZKnnySV/LP8PXkI2uvJHwenGyZdXW9oE4dbr5yuUbALID8jxruy6XZFMOrfAmEzR0
+         H17CeApJxh1ZwVxmXLsU76L3VbbVviHYQEu81QNdCNx688H9L6vJiSiJjfjx4Z/Ta7Lo
+         TRC1fxQu7A0DcINmkdYzMkCVu13y7khpar/j3c0ACj+FX4bDzbREpVLvSHosQlddWLX+
+         XO51htd+Y7pfCMUJYY9UNLMhOZV+RDA9oYWAQ6PyGHjQwy4HGhg+h7zw9rHWtEV3xxwj
+         pQiwaIUZd1io1eF0n8Hl8B8RT+7IvX8eAooA4BFuIowe6X6iB8FVbVajtzdBi/Wei96V
+         nbSA==
+X-Forwarded-Encrypted: i=1; AL+hErF/CC8WRf+7qNduZqGwgCMOCRYvnu0Wi8Sio7fa7BwAvvGtyuW3tB+tLpEX9iR1bdVnSpRgS9S0XzmglPlc@lists.infradead.org
+X-Gm-Message-State: APuU4Z+FCLU36VuZhMvca87a4GBznrgG4sVSvI3I5VIwreHIi8Rr+kwl
+	vBfGK5jeVyu9zpV7k9lgZVOI6+lvZfNHo2cd+ZJooRTXsHVM8h6EO1cu
+X-Gm-Gg: AZFdTZe5Us/KMOTZ/rsmo/7cpLeSa81cXWEJAPixD4r1DrR0u4MF3Q34JM1loTiBYPh
+	UFDVOMpbp8yJWn8ENm2I950tkL5AmRdxikaGuxWLXFMEqOEtM5GMUdmgrxOAm7qT0ofLFKauv6Q
+	iOPjWe1jEl1yNxGvELseHGUb7QfTN1vA0NWuf8A7OYVEtSEq1Z2gljYeLdScWsY0YfnQYhPLQZI
+	HIpZXMoVZt+THIUgB1wVruCYxRktRWrRTMnoBo4kbt3/thiALku48cs6cpL/T1zZvGEuiq12Kb6
+	5URt4uEwoBA+cZOezixRKrp9X2P7eczYTqFiaK0if7JL7xwiCHR3m8sczEWmU7to8FM86vtPx73
+	jXb/tHux/BEUoh7QRI0LZrdwsZXfKNX8i42rGVzED6wTYV3gDtCXDQtWji61gVxJtH4JnHRirgd
+	vg64dCu1ICcKZ34h5kqDNny2U2UeKK7/7si1WR7+G/ZwAOkGxOR9Z6e6ymOlPF3xaGM+p8Re2xO
+	MpxEGRx+mrZd7+4ceC87LozUHfwA/zEsIvO1mf3+aAPtkD8VH+3Swmw9nyktc+U7XOIkDl7yq6O
+	NIa6ozEk4bGQpN2BpgXQUfu0QrVHJqNonnZMpZ/UIZkkVmOmk8xxVBTeUSClhvMxSnyoOA9rxP5
+	7laUZLxxRrR8JrPPUAOZhBiZb
+X-Received: by 2002:a05:600c:34c9:b0:4bc:2406:bfc3 with SMTP id 5b1f17b1804b1-4bc36876bcamr13420555e9.8.1797071459855;
+        Sat, 12 Dec 2026 02:30:59 -0800 (PST)
 Received: from threads.localdomain ([84.68.176.78])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc30be4985sm26842455e9.4.2026.12.12.02.30.57
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc30be4985sm26842455e9.4.2026.12.12.02.30.59
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sat, 12 Dec 2026 02:30:58 -0800 (PST)
+        Sat, 12 Dec 2026 02:30:59 -0800 (PST)
 From: Lucas Tanure <tanure@linux.com>
 To: Neil Armstrong <neil.armstrong@linaro.org>,
 	Kevin Hilman <khilman@baylibre.com>,
@@ -79,18 +79,17 @@ Cc: Jerome Brunet <jbrunet@baylibre.com>,
 	devicetree@vger.kernel.org,
 	linux-usb@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v2 1/9] dt-bindings: phy: amlogic,g12a-usb2-phy: add the T7 compatible
-Date: Sat, 12 Dec 2026 10:30:47 +0000
-Message-ID: <20261212103055.170862-2-tanure@linux.com>
+Subject: [PATCH v2 2/9] phy: amlogic: phy-meson-g12a-usb2: add T7 support
+Date: Sat, 12 Dec 2026 10:30:48 +0000
+Message-ID: <20261212103055.170862-3-tanure@linux.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261212103055.170862-1-tanure@linux.com>
 References: <20261212103055.170862-1-tanure@linux.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261212_023101_023871_2C253DA0 
-X-CRM114-Status: UNSURE (   9.96  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261212_023101_962548_CC85C04F 
+X-CRM114-Status: GOOD (  22.47  )
 X-Spam-Score: -1.0 (-)
 X-BeenThere: linux-amlogic@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -111,97 +110,220 @@ X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The Amlogic T7 carries the G12A USB 2 PHY with different tuning values,
-so it needs its own compatible.
+USB does not work on the Amlogic T7. The chip has the G12A USB 2 PHY,
+but some tuning values differ, and the port also has to be released
+from reset and set to host mode in its own control registers. Without
+this the port never becomes ready. The T7 values come from the vendor
+kernel and are close to the S4 ones.
 
-On the T7 each port also has a small block of control registers that
-take the port out of reset and select host mode. They are per port and
-sit outside the PHY register range, so the T7 PHY takes them as a second
-register range.
+A warm restart also leaves the PHY stuck: USB works after power-on but
+fails after a reboot with "Host took too long to start", until the
+power is removed. A short reset pulse does not clear this state. The
+PHY must be held in reset for a moment and then released.
 
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
 Signed-off-by: Lucas Tanure <tanure@linux.com>
 ---
- .../bindings/phy/amlogic,g12a-usb2-phy.yaml   | 53 ++++++++++++++-----
- 1 file changed, 40 insertions(+), 13 deletions(-)
+ drivers/phy/amlogic/phy-meson-g12a-usb2.c | 95 ++++++++++++++++++++---
+ 1 file changed, 83 insertions(+), 12 deletions(-)
 
-diff --git a/Documentation/devicetree/bindings/phy/amlogic,g12a-usb2-phy.yaml b/Documentation/devicetree/bindings/phy/amlogic,g12a-usb2-phy.yaml
-index 54058d2e6053..d80821ab8eab 100644
---- a/Documentation/devicetree/bindings/phy/amlogic,g12a-usb2-phy.yaml
-+++ b/Documentation/devicetree/bindings/phy/amlogic,g12a-usb2-phy.yaml
-@@ -16,9 +16,13 @@ properties:
-       - amlogic,g12a-usb2-phy
-       - amlogic,a1-usb2-phy
-       - amlogic,s4-usb2-phy
-+      - amlogic,t7-usb2-phy
+diff --git a/drivers/phy/amlogic/phy-meson-g12a-usb2.c b/drivers/phy/amlogic/phy-meson-g12a-usb2.c
+index 5fe9d484d349..d0ef75439493 100644
+--- a/drivers/phy/amlogic/phy-meson-g12a-usb2.c
++++ b/drivers/phy/amlogic/phy-meson-g12a-usb2.c
+@@ -13,6 +13,7 @@
+ #include <linux/clk.h>
+ #include <linux/delay.h>
+ #include <linux/io.h>
++#include <linux/iopoll.h>
+ #include <linux/module.h>
+ #include <linux/of.h>
+ #include <linux/regmap.h>
+@@ -147,10 +148,21 @@
+ #define RESET_COMPLETE_TIME					1000
+ #define PLL_RESET_COMPLETE_TIME					100
  
-   reg:
--    maxItems: 1
-+    minItems: 1
-+    items:
-+      - description: PHY registers
-+      - description: port control registers
++#define U2P_R0							0x0
++	#define U2P_R0_HOST_DEVICE				BIT(0)
++	#define U2P_R0_POWER_ON_RESET				BIT(3)
++	#define U2P_R0_ID_PULLUP				BIT(4)
++	#define U2P_R0_DRV_VBUS					BIT(5)
++#define U2P_R1							0x4
++	#define U2P_R1_PHY_READY				BIT(0)
++
++#define PHY_READY_TIMEOUT_US					1000
++
+ enum meson_soc_id {
+ 	MESON_SOC_G12A  = 0,
+ 	MESON_SOC_A1,
+ 	MESON_SOC_S4,
++	MESON_SOC_T7,
+ };
  
-   clocks:
-     maxItems: 1
-@@ -54,18 +58,31 @@ required:
-   - reset-names
-   - "#phy-cells"
+ struct phy_meson_g12a_usb2_priv {
+@@ -158,9 +170,31 @@ struct phy_meson_g12a_usb2_priv {
+ 	struct regmap		*regmap;
+ 	struct clk		*clk;
+ 	struct reset_control	*reset;
++	void __iomem		*port_ctrl;
+ 	int                     soc_id;
+ };
  
--if:
--  properties:
--    compatible:
--      enum:
--        - amlogic,meson-a1-usb-ctrl
--
--then:
--  properties:
--    power-domains:
--      maxItems: 1
--  required:
--    - power-domains
-+allOf:
-+  - if:
-+      properties:
-+        compatible:
-+          enum:
-+            - amlogic,meson-a1-usb-ctrl
-+    then:
-+      properties:
-+        power-domains:
-+          maxItems: 1
-+      required:
-+        - power-domains
-+  - if:
-+      properties:
-+        compatible:
-+          contains:
-+            const: amlogic,t7-usb2-phy
-+    then:
-+      properties:
-+        reg:
-+          minItems: 2
-+    else:
-+      properties:
-+        reg:
-+          maxItems: 1
++static int phy_meson_t7_usb2_port_init(struct phy_meson_g12a_usb2_priv *priv)
++{
++	u32 val;
++
++	val = readl(priv->port_ctrl + U2P_R0);
++	val |= U2P_R0_POWER_ON_RESET;
++	writel(val, priv->port_ctrl + U2P_R0);
++
++	val |= U2P_R0_HOST_DEVICE | U2P_R0_ID_PULLUP | U2P_R0_DRV_VBUS;
++	writel(val, priv->port_ctrl + U2P_R0);
++
++	usleep_range(10, 20);
++
++	val &= ~U2P_R0_POWER_ON_RESET;
++	writel(val, priv->port_ctrl + U2P_R0);
++
++	return readl_poll_timeout(priv->port_ctrl + U2P_R1, val,
++				  val & U2P_R1_PHY_READY, 10,
++				  PHY_READY_TIMEOUT_US);
++}
++
+ static const struct regmap_config phy_meson_g12a_usb2_regmap_conf = {
+ 	.reg_bits = 8,
+ 	.val_bits = 32,
+@@ -178,7 +212,15 @@ static int phy_meson_g12a_usb2_init(struct phy *phy)
+ 	if (ret)
+ 		return ret;
  
- additionalProperties: false
+-	ret = reset_control_reset(priv->reset);
++	if (priv->soc_id == MESON_SOC_T7) {
++		ret = reset_control_assert(priv->reset);
++		if (!ret) {
++			udelay(RESET_COMPLETE_TIME);
++			ret = reset_control_deassert(priv->reset);
++		}
++	} else {
++		ret = reset_control_reset(priv->reset);
++	}
+ 	if (ret) {
+ 		clk_disable_unprepare(priv->clk);
+ 		return ret;
+@@ -224,7 +266,8 @@ static int phy_meson_g12a_usb2_init(struct phy *phy)
+ 	 * (0xac5f69e5) is the G12A R18 value with MPLL_DCO_CLK_SEL (bit 13)
+ 	 * set, which is exactly what the A1 path adds here.
+ 	 */
+-	if (priv->soc_id == MESON_SOC_A1 || priv->soc_id == MESON_SOC_S4)
++	if (priv->soc_id == MESON_SOC_A1 || priv->soc_id == MESON_SOC_S4 ||
++	    priv->soc_id == MESON_SOC_T7)
+ 		value |= PHY_CTRL_R18_MPLL_DCO_CLK_SEL;
  
-@@ -80,3 +97,13 @@ examples:
-           reset-names = "phy";
-           #phy-cells = <0>;
-     };
-+  - |
-+    phy@3c000 {
-+          compatible = "amlogic,t7-usb2-phy";
-+          reg = <0x3c000 0x2000>, <0x3a000 0x20>;
-+          clocks = <&xtal>;
-+          clock-names = "xtal";
-+          resets = <&phy_reset>;
-+          reset-names = "phy";
-+          #phy-cells = <0>;
-+    };
+ 	regmap_write(priv->regmap, PHY_CTRL_R18, value);
+@@ -248,14 +291,14 @@ static int phy_meson_g12a_usb2_init(struct phy *phy)
+ 		FIELD_PREP(PHY_CTRL_R20_USB2_BGR_ADJ_4_0, 0) |
+ 		FIELD_PREP(PHY_CTRL_R20_USB2_BGR_VREF_4_0, 0) |
+ 		FIELD_PREP(PHY_CTRL_R20_USB2_BGR_DBG_1_0, 0);
+-	/* S4 uses edge-drive trim 2; other SoCs use 3 */
+-	if (priv->soc_id == MESON_SOC_S4)
++	/* S4 and T7 use edge-drive trim 2; other SoCs use 3 */
++	if (priv->soc_id == MESON_SOC_S4 || priv->soc_id == MESON_SOC_T7)
+ 		value |= FIELD_PREP(PHY_CTRL_R20_USB2_EDGE_DRV_TRIM_1_0, 2);
+ 	else
+ 		value |= FIELD_PREP(PHY_CTRL_R20_USB2_EDGE_DRV_TRIM_1_0, 3);
+ 	regmap_write(priv->regmap, PHY_CTRL_R20, value);
+ 
+-	if (priv->soc_id == MESON_SOC_G12A)
++	if (priv->soc_id == MESON_SOC_G12A || priv->soc_id == MESON_SOC_T7)
+ 		regmap_write(priv->regmap, PHY_CTRL_R4,
+ 			     FIELD_PREP(PHY_CTRL_R4_CALIB_CODE_7_0, 0xf) |
+ 			     FIELD_PREP(PHY_CTRL_R4_CALIB_CODE_15_8, 0xf) |
+@@ -263,13 +306,15 @@ static int phy_meson_g12a_usb2_init(struct phy *phy)
+ 			     PHY_CTRL_R4_TEST_BYPASS_MODE_EN |
+ 			     FIELD_PREP(PHY_CTRL_R4_I_C2L_BIAS_TRIM_1_0, 0) |
+ 			     FIELD_PREP(PHY_CTRL_R4_I_C2L_BIAS_TRIM_3_2, 0));
+-	else if (priv->soc_id == MESON_SOC_A1 ||
+-		 priv->soc_id == MESON_SOC_S4) {
++
++	if (priv->soc_id == MESON_SOC_A1 || priv->soc_id == MESON_SOC_S4 ||
++	    priv->soc_id == MESON_SOC_T7)
+ 		regmap_write(priv->regmap, PHY_CTRL_R21,
+ 			     PHY_CTRL_R21_USB2_CAL_ACK_EN |
+ 			     PHY_CTRL_R21_USB2_TX_STRG_PD |
+ 			     FIELD_PREP(PHY_CTRL_R21_USB2_OTG_ACA_TRIM_1_0, 2));
+ 
++	if (priv->soc_id == MESON_SOC_A1 || priv->soc_id == MESON_SOC_S4) {
+ 		/* Analog Settings */
+ 		value = FIELD_PREP(PHY_CTRL_R13_MIN_COUNT_FOR_SYNC_DET, 7);
+ 		if (priv->soc_id == MESON_SOC_S4) {
+@@ -287,23 +332,39 @@ static int phy_meson_g12a_usb2_init(struct phy *phy)
+ 	}
+ 
+ 	/* Tuning Disconnect Threshold */
+-	value = FIELD_PREP(PHY_CTRL_R3_SQUELCH_REF, 0) |
++	value = FIELD_PREP(PHY_CTRL_R3_SQUELCH_REF,
++			   priv->soc_id == MESON_SOC_T7 ? 3 : 0) |
+ 		FIELD_PREP(PHY_CTRL_R3_DISC_THRESH, 3);
+-	/* S4 wants a higher HS disconnect reference than the other SoCs */
+-	if (priv->soc_id == MESON_SOC_S4)
++	/* S4 and T7 want a higher HS disconnect reference than the other SoCs */
++	if (priv->soc_id == MESON_SOC_S4 || priv->soc_id == MESON_SOC_T7)
+ 		value |= FIELD_PREP(PHY_CTRL_R3_HSDIC_REF, 3);
+ 	else
+ 		value |= FIELD_PREP(PHY_CTRL_R3_HSDIC_REF, 1);
+ 	regmap_write(priv->regmap, PHY_CTRL_R3, value);
+ 
+-	if (priv->soc_id == MESON_SOC_G12A) {
++	if (priv->soc_id == MESON_SOC_G12A || priv->soc_id == MESON_SOC_T7) {
+ 		/* Analog Settings */
+-		regmap_write(priv->regmap, PHY_CTRL_R14, 0);
++		if (priv->soc_id == MESON_SOC_T7)
++			regmap_update_bits(priv->regmap, PHY_CTRL_R14,
++					   PHY_CTRL_R14_DISCONNECT_THRESHOLD_S4,
++					   FIELD_PREP(PHY_CTRL_R14_DISCONNECT_THRESHOLD_S4,
++						      2));
++		else
++			regmap_write(priv->regmap, PHY_CTRL_R14, 0);
+ 		regmap_write(priv->regmap, PHY_CTRL_R13,
+ 			     PHY_CTRL_R13_UPDATE_PMA_SIGNALS |
+ 			     FIELD_PREP(PHY_CTRL_R13_MIN_COUNT_FOR_SYNC_DET, 7));
+ 	}
+ 
++	if (priv->soc_id == MESON_SOC_T7) {
++		ret = phy_meson_t7_usb2_port_init(priv);
++		if (ret) {
++			dev_err(priv->dev, "PHY not ready\n");
++			clk_disable_unprepare(priv->clk);
++			return ret;
++		}
++	}
++
+ 	return 0;
+ }
+ 
+@@ -348,6 +409,12 @@ static int phy_meson_g12a_usb2_probe(struct platform_device *pdev)
+ 
+ 	priv->soc_id = (uintptr_t)of_device_get_match_data(&pdev->dev);
+ 
++	if (priv->soc_id == MESON_SOC_T7) {
++		priv->port_ctrl = devm_platform_ioremap_resource(pdev, 1);
++		if (IS_ERR(priv->port_ctrl))
++			return PTR_ERR(priv->port_ctrl);
++	}
++
+ 	priv->regmap = devm_regmap_init_mmio(dev, base,
+ 					     &phy_meson_g12a_usb2_regmap_conf);
+ 	if (IS_ERR(priv->regmap))
+@@ -391,6 +458,10 @@ static const struct of_device_id phy_meson_g12a_usb2_of_match[] = {
+ 		.compatible = "amlogic,s4-usb2-phy",
+ 		.data = (void *)MESON_SOC_S4,
+ 	},
++	{
++		.compatible = "amlogic,t7-usb2-phy",
++		.data = (void *)MESON_SOC_T7,
++	},
+ 	{ /* Sentinel */ }
+ };
+ MODULE_DEVICE_TABLE(of, phy_meson_g12a_usb2_of_match);
 -- 
 2.56.1
 
