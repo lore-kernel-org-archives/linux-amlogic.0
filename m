@@ -2,10 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05A06606A68C
-	for <linux-amlogic@archiver.kernel.org>; Sun, 13 Dec 2026 10:05:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13676606A690
+	for <linux-amlogic@archiver.kernel.org>; Sun, 13 Dec 2026 10:06:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=OsFd1lHH
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=hbBrICol;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=nFQZMyUK
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -13,54 +14,69 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=UaANgjjJ4cPgzIAbfaq8SXqnMCscLndsn7qyKTZZ7zA=; b=OsFd1lHHVFys17sTwt8xasfNkj
-	wY0fgvQvLqft68PfhOsLOuYviFzF/EyDDYdjU1MWjV9UZhqBZvQ/Un2+mBsQyU9o+7mkcuAtWfUiR
-	9aTdalh3J/2LW3gFrA155K1EJMAxyndDTS8yxeVR1TUOxKn+BvpaaJ828SPPGOyjBVPhueomsN2J0
-	FsgVyyKlAATXGdURFvdfL+lCO1jkTT9qBvjQBaPW92pG4ENjnkOSQ4OiyHtaVBhlxQLxwFtzyqLAy
-	cJUS+MukDVCSFWRBydxthRg7GyTG/SMQUYnIZ53/85MGN4h0F71xlv0M+SpxnZgOwp+xvn5jLZxFc
-	Xmq8I6EA==;
+	bh=HE98+9Px1ZIBl7ikKmTVfKWYi8m7E+RH6tmIGXcvDP8=; b=hbBrIColms6ARDtxMuwJexmeR2
+	qvNVz6yzd+ruJ5zX8UMyIFqoB3lcfmUcbYS1gbism9s9eD3Gs5BXXt2iotN9mMrkm4uf8AcB4y7sv
+	Xkg+smETiCo89BXxGoGl0vC+CYSuGbTkdz2aLhHmAkEc59CfkhX3VR5tKdr4BcatB032K8OZ+WXFc
+	fXg9bhKuZfVvyPrFpWrs/H0mWS+xypWAdKu/3XSea3q5YVxipWpOeUUuTK8XymSNLN0poAp5sHemP
+	BN25Rl4QY+BuVXut0LrVK4rLC5wXw1A04tO6LkTmJij/Ltgyp3OhqIWb0obb8ahrTjx+QbE/BJup2
+	lqrDgrRg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcgST-00000004WvL-2ssz;
-	Sun, 13 Dec 2026 10:05:33 +0000
-Received: from mail-wm1-f51.google.com ([209.85.128.51])
+	id 1xcgT2-00000004Xje-2uAi;
+	Sun, 13 Dec 2026 10:06:08 +0000
+Received: from casper.infradead.org ([2001:8b0:10b:1236::1])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcgRi-00000004Vcr-3RJO
+	id 1xcgRs-00000004VrY-32Mh
+	for linux-amlogic@bombadil.infradead.org;
+	Sun, 13 Dec 2026 10:04:56 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=casper.20170209; h=Content-Transfer-Encoding:MIME-Version:
+	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:
+	Content-Type:Content-ID:Content-Description;
+	bh=CZQUhN9TkjkUit1aIVub8JdXJn7w1FAWqYuRj9r/ZU8=; b=nFQZMyUK2NOvGKoRrMoPOH8KnC
+	5vi8/AJMeKPjvROETFkXsUHFHymIkW20ojSHwMYQxn3OPID2W9QJ+UtML+zz8Zcj4xaIIv/Ns9WIW
+	nR12MIU+MRHSddetynsq89YgFY8gslVNgTpHW+HZhGs4FR4jhp/2BQHor2CqRFSJasl3VGOP34Tv7
+	mwQkt+xqUsnpm1EV8SZrdrU5GgHTJPpEOm2fNs+ijHdzJTMYRK3B/57QYOW9sOWrDqrQ2W3IEDX3z
+	d1VR9rracC4ghmF9DBr4NwDAB4ht7IEeOzfn0lPY4IXX9PYOgCmt6EKiIKClODYwvTa8dZ/30qRe6
+	LqXqqhPg==;
+Received: from mail-wm1-f41.google.com ([209.85.128.41])
+	by casper.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xcgRk-00000001VMt-1j8D
 	for linux-amlogic@lists.infradead.org;
-	Sun, 13 Dec 2026 10:04:53 +0000
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bc1c346855so27726885e9.1
-        for <linux-amlogic@lists.infradead.org>; Sun, 13 Dec 2026 02:04:46 -0800 (PST)
+	Sun, 13 Dec 2026 10:04:51 +0000
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4a35a60499eso18829765e9.0
+        for <linux-amlogic@lists.infradead.org>; Sun, 13 Dec 2026 02:04:48 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797156285; x=1797761085;
+        d=1e100.net; s=20260707; t=1797156287; x=1797761087;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=v+kR2qnNxLT1aoW0eongongq3PsthQbYu/MNujujT48=;
-        b=2FNehnSuWOUiZyd8vyo77R0WZLim/qdiCXCGCb/tPfL8wggbxYrGwaiGpFYANV2l6R
-         EvBUugqELhDAvinkEHZW0cbGP4b99LsdwVz7hogGdewhSGapUetvdbhiA+NABKb1khNX
-         8S5m+mTEdpuoQ0I5MXv+uqYpZAio9QS9cakH1ttB4xoMqvJb4Dy5auPwp4QPFM+Z1nJB
-         kpWQek9sN5gvJKesC2TVxQl3PU/34LvJ5lmbObLxEBQkpvSMCPQgEsGBWrI5NkrGtRd8
-         b8TngNGUabUSuPF6paIw50ixOOFwVSIwDiYjfxfndmyUuMBZOH2Mq7nuz66g18L6aPMJ
-         J4kA==
-X-Forwarded-Encrypted: i=1; AL+hErHqvtASAX6/fYI/TIMKqwjhwOKyVYmjKOxpc6EKdH3ckDj9VkE2dhe5Yf8yfx99P5JWYT51fys7KtiJskeY@lists.infradead.org
-X-Gm-Message-State: APuU4Z9b0XxudZfTARGSYhpZgsIGHByAxiR+Ku0iD3IYfMw7fjJcakAI
-	X7KkLwJimGMqmk7ZvDXUZ0jx5VC3gyunYjqkdA0dVnik3id8jnAfbgXe
-X-Gm-Gg: AZFdTZdvJIXjVBnOBA4xOQpsnScdzLMXcfag6Cb1/RwhlAF9NV33TYLg345g6slsHj0
-	EspLt8MFTRCNKaoDZyw5/CgQgkfkcKOw2YfMP4XD9Qnh8BVoOb8cQhmfWOs3ogAgJLsDFcd3N+S
-	fZxzCaK5MWuZWADNIuPqjE79jKxXPua+fyg/fNXRVnxFQ75IzWN5TfqSnGhVZUA0LWeYd+jTyVC
-	NfADpzKn1zMPL8LKVQcaQyqlfo8C8tKgvRtI/pdv6J/BZsHEwuD5OHR4G5cxdCnnaw9jwHWzBe9
-	DIjWD6g1vSsFzvH7C9idwXXCi1ijkhRA5fgaRZkquUj+A/4UGo9pZj6wT5GtwGBOc2S1U3dUHnT
-	xMLxz7tpOLxpD3lMq2BFqTobMb/zK/Tah9dKnnmqz1gL7793Lj1sS8RSYV/G9WeNW0rhZcwcr9T
-	vs57EJNySAsx6GwzoJtb0i5OnbDflBzyURGBkuKYt7BYKeFo/PRNgnnggigYeBEPrsOHuQasKa7
-	bpjsNlhr2pV+ARH8EbqsAezdbHN9RPSetqXwJ1H8ycvEB/rjhwhG8ZppQ5alyTY4Y/CovFgKzP1
-	DzI6slAbZwQsFgbgAQWJr1qf/YQOicV+f5FkVgXBz4Wn1U2rN6EDLfDd7+pZxpL0wll507lOLyK
-	1HwOxrbDTDddYT/cTvAiZxI85
-X-Received: by 2002:a05:600c:3b09:b0:4a6:eca1:7d5c with SMTP id 5b1f17b1804b1-4bc368d1299mr57301385e9.32.1797156284932;
-        Sun, 13 Dec 2026 02:04:44 -0800 (PST)
+        bh=CZQUhN9TkjkUit1aIVub8JdXJn7w1FAWqYuRj9r/ZU8=;
+        b=GdcxlLq7RsoxK+w1faCV1SD2kHx03n216tFK0XYdT/7IzSbkO9bhZwk2KNg2NFbJIJ
+         xHfrMWqlVPuHUcFqyi0hI37TGejL2xVXbBstdbaeuUfPi3qketsM2llFjbnRm0TkBBQq
+         4vnYQBWhSRgD7NrONoewLhnmAZkNMvHnvL0/N927sVjXvRmlVR+F+YZsagBwcRXSsQ5k
+         jG/WTUUObbWyABLMrGhK6e9Rd87+MJ9pa2Ios6f4BkmkAd/B8fm9SbZ4x16qeaR1i9QD
+         Xhbn3ZBEEMiPkZwNneIFtHacK5p+qzvjGOtMipPmC4XZKWKQvUeWIXNajtHRqev0SI5P
+         5lgg==
+X-Forwarded-Encrypted: i=1; AL+hErHp7ssQ6w2Dg7aWtYRi4vdoucxmU3+KoShLp5Bb7//XQjfMyjfdAVo92WiSOaUgAmGTlwpOLB/lPeF+XZtO@lists.infradead.org
+X-Gm-Message-State: APuU4Z+Y9Ji2bO8lEawVcIvGqzwSjxzo2OON7mG/0XRpFJ5Y2MRa65dC
+	rleiE4oHYvwA+SDJxkVlp+eQWlRkgG1V3xzgS79mtG9gDY/Wi1ibsWy/
+X-Gm-Gg: AZFdTZd8EI1zta/awsZueBwcCG1JvyRphDBsg9jkY4mxwbeOPsVnoR6nM6FT93VJ280
+	dHj7wVm7lZx68o7apettnTgHdLhbnSvDWS0NLAp7nuYFJ0m/++9qgykp39yeMMf3JeCyW411Bdu
+	hOniYdHMHSi9K59YyEImslVWQv7uumidFfE987rmO4Lc7V/r27oKcYala1x3JbMXOvacaxjWq7A
+	WesW42hlzJxiCu0+XD2mm2mLkcIJXsc/QaG1eiZLTi2JiYt/8gj0ZhYmfmu5ET5tcy6/PM0a2Qf
+	PAaOpBt++RougRCa/nzpPnsJNn284Ab672K8C2d0RK6jrfrNvXjxoOahY7TOLUrsHvvEt65oaBd
+	qtkKzNf8Ao+PvWmx151/W3HR00xQQcDsFUZPyivnESnAnUpdd8LiSeCNWON3lW5QQGFwcP2neC6
+	m+JLrIdVtyZUbU+w+YdvL9ohBjnhJ9sotMNQSNUpscUxY1XOrVUnLOUSkBzmnLK0GUDvEqEGnuN
+	QsOoEesbk9zcEfq3wte908+rOjHEpokpE1X6C8cENoQ8ZOu3CVtK6nwmufPfOmnmZ/X1GUwgYm/
+	UjL9lYulM+T6ZOEu8Y+HtQtMVSgSnZOV6J9yJrHYK0w6V3eAsUFRxe7TGtkvc8K1ufqI+8lqonP
+	Am9HBypO6Vdb9lVhu9QdRhCkM
+X-Received: by 2002:a05:600c:4513:b0:4bb:e992:1ddc with SMTP id 5b1f17b1804b1-4bc368de066mr57707975e9.31.1797156286957;
+        Sun, 13 Dec 2026 02:04:46 -0800 (PST)
 Received: from threads.localdomain ([84.68.176.78])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a7ba3e4sm195143905e9.15.2026.12.13.02.04.44
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a7ba3e4sm195143905e9.15.2026.12.13.02.04.45
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 02:04:44 -0800 (PST)
+        Sun, 13 Dec 2026 02:04:46 -0800 (PST)
 From: Lucas Tanure <tanure@linux.com>
 To: Neil Armstrong <neil.armstrong@linaro.org>,
 	Jerome Brunet <jbrunet@baylibre.com>,
@@ -92,17 +108,17 @@ Cc: Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
 	linux-phy@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	linux-pm@vger.kernel.org
-Subject: [RFC PATCH 18/22] arm64: dts: amlogic: t7: khadas-vim4: enable HDMI
-Date: Sun, 13 Dec 2026 10:04:17 +0000
-Message-ID: <20261213100421.907799-19-tanure@linux.com>
+Subject: [RFC PATCH 20/22] dt-bindings: gpu: mali-bifrost: add the Amlogic T7 compatible
+Date: Sun, 13 Dec 2026 10:04:19 +0000
+Message-ID: <20261213100421.907799-21-tanure@linux.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261213100421.907799-1-tanure@linux.com>
 References: <20261213100421.907799-1-tanure@linux.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261213_020446_979909_108B06B9 
-X-CRM114-Status: UNSURE (   8.78  )
+X-CRM114-CacheID: sfid-20261213_100448_486899_C7981406 
+X-CRM114-Status: UNSURE (   7.72  )
 X-CRM114-Notice: Please train this message.
 X-Spam-Score: -1.0 (-)
 X-BeenThere: linux-amlogic@lists.infradead.org
@@ -124,47 +140,31 @@ X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Enable the HDMI output. The display allocates its buffers from CMA,
-and the default 32 MB is not enough for a desktop, so reserve 256 MB.
-Keep the pool below 4 GB, where the default CMA area also is, so that
-devices with 32-bit DMA masks can still use it.
+The T7 has a Mali-G52 GPU, like the G12A, and needs the same Amlogic
+power-up sequence in the driver, so it falls back to the G12A
+compatible. A T7 compatible first in the list lets the driver handle
+a T7 difference later without a device tree change.
 
 Signed-off-by: Lucas Tanure <tanure@linux.com>
 ---
- .../dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts   | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+ Documentation/devicetree/bindings/gpu/arm,mali-bifrost.yaml | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts b/arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts
-index 91f81f7949bf..7409f3b51d89 100644
---- a/arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts
-+++ b/arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts
-@@ -43,6 +43,15 @@ secmon_reserved_bl32: secmon@5300000 {
- 			reg = <0x0 0x05300000 0x0 0x2000000>;
- 			no-map;
- 		};
-+
-+		linux,cma {
-+			compatible = "shared-dma-pool";
-+			reusable;
-+			size = <0x0 0x10000000>;
-+			alignment = <0x0 0x400000>;
-+			alloc-ranges = <0x0 0x0 0x0 0xe0000000>;
-+			linux,cma-default;
-+		};
- 	};
- 
- 	dc_in: regulator-dc-in {
-@@ -475,6 +484,10 @@ &uart_a {
- 	clock-names = "xtal", "pclk", "baud";
- };
- 
-+&vpu_hdmi {
-+	status = "okay";
-+};
-+
- &vpu_thermal {
- 	trips {
- 		vpu_active: vpu-active {
+diff --git a/Documentation/devicetree/bindings/gpu/arm,mali-bifrost.yaml b/Documentation/devicetree/bindings/gpu/arm,mali-bifrost.yaml
+index ece2b637cd41..dc26e2a9871f 100644
+--- a/Documentation/devicetree/bindings/gpu/arm,mali-bifrost.yaml
++++ b/Documentation/devicetree/bindings/gpu/arm,mali-bifrost.yaml
+@@ -36,6 +36,10 @@ properties:
+               - rockchip,rk3576-mali
+               - samsung,exynos850-mali
+           - const: arm,mali-bifrost # Mali Bifrost GPU model/revision is fully discoverable
++      - items:
++          - const: amlogic,t7-mali
++          - const: amlogic,meson-g12a-mali
++          - const: arm,mali-bifrost # Mali Bifrost GPU model/revision is fully discoverable
+       - items:
+           - enum:
+               - mediatek,mt8195-mali
 -- 
 2.56.1
 
