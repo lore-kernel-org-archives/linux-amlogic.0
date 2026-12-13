@@ -2,119 +2,109 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E681606A31D
-	for <linux-amlogic@archiver.kernel.org>; Sun, 13 Dec 2026 00:11:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37E7060A3817
+	for <linux-amlogic@archiver.kernel.org>; Sun, 13 Dec 2026 10:04:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=vyTrERx1;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=googlemail.com header.i=@googlemail.com header.a=rsa-sha256 header.s=20260707 header.b=t/irW3jE
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Et0ZXFbB
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:Cc:To:Subject:Message-ID:Date:From:
-	In-Reply-To:References:MIME-Version:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
+	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=zDx5XKDQFHqRm5QUtfEq59PNUgzt3u/gi9zHLM16Zyc=; b=vyTrERx1FaPWyKR6ovQQxztLnE
-	01CgTySTsYZrL/kHKG+L2c6qc3WJEceOPC6PpHSmkj71+KaUjlKipp4lkWBS9pyQjxPruuiZ4PKDb
-	hMDK8il2qiUNQJ/lSJfxUu9D3hk6sK6u3EepgvHTXZSFsdZVBPyCXBHhGP3QBkSpCZ6k714Kbt22Y
-	5tfpknwlt9iwc62T3bZau4wkBcMlal8qKievU1SiJWPLFoLsF29oa8aWK9ZcyaQIT29kCEXXrgWpd
-	yJNpH7NARM0K3Mf66DjCOndwn1aDXYih1OrIN7kU+8E2bkkdnNm4nl1+NZa77E1fzYpWZXpivkd9L
-	MFJIfsLQ==;
+	bh=XU5WGMeQhhe82fy4yQYHeupc9ubOUVkXMZr5HMG9a1A=; b=Et0ZXFbBMGIS/OxYrI7UydtIwa
+	c7zv4/SmigLdLRyuzge0gerTr579A2fNXkI+BjlrxqvKaI56K5Wk1lffd7AKULPy8ufbp0Rohr5G/
+	59X/iNE8jHXq/2gOOwlM/kIheGXityPlfhuNw+nbQqdVjEcIIyINUlZh8B0MO76NQRBpaMyzuk1I1
+	NJ3vjD14iLkaUO2YGZ+gR7jll9PKIub2tA9RyXJrOQNlkh6mViRxQcVZBFBzZs20ADBj91ny2NOIW
+	AsWb0H4A7R+fjx59R7Rik0uNYruLwWVUN4AvQ0ZwpbQbRE6IyBhHcyGTFzCAJNkGkhy7VDyMHum5i
+	YBcBczDw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcXBD-00000003lTU-1Hmq;
-	Sun, 13 Dec 2026 00:11:07 +0000
-Received: from mail-yw1-x1131.google.com ([2607:f8b0:4864:20::1131])
+	id 1xcgRU-00000004VFa-0CDX;
+	Sun, 13 Dec 2026 10:04:32 +0000
+Received: from mail-wm1-f42.google.com ([209.85.128.42])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcXB8-00000003lSP-2vtm
+	id 1xcgRQ-00000004VAN-2rIn
 	for linux-amlogic@lists.infradead.org;
-	Sun, 13 Dec 2026 00:11:05 +0000
-Received: by mail-yw1-x1131.google.com with SMTP id 00721157ae682-8b4d5e645d1so13216937b3.1
-        for <linux-amlogic@lists.infradead.org>; Sat, 12 Dec 2026 16:11:01 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797120661; cv=none;
-        d=google.com; s=arc-20260327;
-        b=RnIkHsJvh5hdZ92IFEif8qUnzREN/xNagKvIo0MofmNN753l5wIVOVCc2affShQyvl
-         Sr28l8KuH4fTBHrmcx+LvmhsTzrNTOwwtnD0FQDHApTbEaBOxPPf1Me3iyVGm/6fowWi
-         wfz/1jXXgtwtnRCFSMamYIfJ0sP8TSihISkCG3n81zOcq2Z9nm+Y2AHrK/tscOQC5V7H
-         WEoFIbVV5aIEV/D+x+C1hxn2K92lC+StdxNJoRMpz46e9XiOyS1ukBJbK6+CNLLXEsfM
-         Wn2PlRCavDgw/t2ggv72kbW+nj1TVRh7pzlYzmIgY6TloDfl0piX8rmGnQj9VFUfL+BL
-         UooQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=I7OpKlg2KEjizT33XRCqMYtbTEbDZJ+7RTD9pEPm3gc=;
-        fh=QvzU7+YOY102K9Iq04/Ud0621WgS6khePpByx2tiFxM=;
-        b=fmkmg4xJ2IYsM7+0qM8ur7wyjkM1+uenOwcr7Dgg3vQjIxYCaJx0Vy0RlSgVLXm/zV
-         UFGNFUPHEgjp+69fGvti7gI3vglqAHnQPQprIlVe3Q2lwDw68pNE9w5Ckd4FCP2az6gm
-         BYCnkG+liU6ABJ+HRReojri/f/IfCodnIL+LyIIlI8/Om6Um9F7wPAdpbPbO18kyYEYz
-         WzWMwVppEXBIisrAyhC5WjVmujxpI09vId6lHH07lKaqOWruBzF1FJnCerwGeo2oWSKQ
-         JtJ1Z0ukAyfVbwFC/SHL7JlCRO90zEZc3TnzQ7cIBGa3XpmiUvN+lPZHik1fjEPp7v6d
-         c1Yg==;
-        darn=lists.infradead.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=googlemail.com; s=20260707; t=1797120661; x=1797725461; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=I7OpKlg2KEjizT33XRCqMYtbTEbDZJ+7RTD9pEPm3gc=;
-        b=t/irW3jEbZJQ2u3Cw7+wLmSimQ+XEDP7ZM2sqwz4BvTvyxbWOR7AKqrarcLlo+ndAF
-         9txf+b3YzmCulP1aevxcZlf9kK+siEMQ6S3K9klupwucKAu72a91edcq7C+heqDx+M5F
-         UK4U7+Fi79yk1DuWFl5zq8dW1ui/YvheLvNh7Xr+XfuhtSDOipbg9IqUihz+IpUWfPLy
-         T4eurTgVMfudJPOVLDwXlwrjJvnn8IICsrnPjDbDlNSnDWCSAWhp9Hp/VPpHffnHB7mm
-         W53OfwJfAi/X3xnCWhXlbpxXfFty2fnZPAiT8eCxZAQyIh7wt54Y5gQLz3ka6/pJLJcv
-         M0qw==
+	Sun, 13 Dec 2026 10:04:30 +0000
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bd8159a322so200945e9.1
+        for <linux-amlogic@lists.infradead.org>; Sun, 13 Dec 2026 02:04:28 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797120661; x=1797725461;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=I7OpKlg2KEjizT33XRCqMYtbTEbDZJ+7RTD9pEPm3gc=;
-        b=QNSHLG6uiu7jqMssRDLZUXFx8hcTKp0uAAmB4xBactvDiOBlvi/M9cqkta0OzibsdV
-         GCKUgOUssA4QtR+L9G3MVDHUvJAsrxIqm6YhqLIEHyVO/2uZex12FHB9rr9ZA6m5meLc
-         pCacmNtN2omUU9DQIvow0H0HSg74Ql4DxgJX7BEmJLPiNyeX9F8AuYvfqcCbQVQd794T
-         QFAn+zOVl2iuisGOnxjCgTqMt1QPwzbbeIgUGOXmjT1UQN7vKgNeo53WZWjkt8lfRCEp
-         prRVKxr7WlAw1DxlnSGdH43HKVAD6lRWHZ4u7FEYTANwcVMsl7HSMsDaS6x2K9N9dpUr
-         76lg==
-X-Forwarded-Encrypted: i=1; AL+hErE+PKn6Ufbh6jqmy+YHgO9f2NAYHZR4sVMHOHY+m3LOx0+aTzKoK0f50ATDeLffZEQDAKmvQaiV6fwdwW/8@lists.infradead.org
-X-Gm-Message-State: AB4q+uHeTly1CkKOPgvViQ7Xh1t8PoI6DKhcVtkVKbf4UA7QSn3JQO+p
-	Ddn8VS0oIpkFIfXF+5Xhco5GeGokBZcI2lH15v2ycQH3rGYFwkUNsAHWmicC76D0BK83t3LRzbq
-	/UKmiNM5jW0XYIjep3AprgP5aQW7urQM=
-X-Gm-Gg: AZFdTZdFUDHK+YGFAyZc7POAhSwLrnW1hQbJhcVz7pjCKoXcAPmgatmb6MGR6i2izuR
-	Ad4jBf4Tuh8gnMHmVrgJIHpk288Q2XTORV7iaXf04zK4Nu5n/U4cRGYCxeTyb48aNgw/lqufftP
-	dlsIBDL5F/n5d6qmQgDWJQ4YtDvecCxt0gnOfJ5+WWokZDh3EOtxNvxqeuvlFLDUuUm8RUwTqVi
-	7HynXhJUW4VDsTrGY72TsoBzsQNAHX8hGxCG3+zsYav4Uy8BknuCIGSGEu0IcsbLAZv5/9iiCfJ
-	avx/vSq/w1wKd2sSJRI0vLCRMLv0M6ejQiEgfrG95zTLsk17THYqfKbFNWnvXiU9SoJ3GgLYkPT
-	V/v3m5crb14+EtlYtfeio64iZROsJnn5Ak9r/JoRorJTuG1AoZfgURFv2yTYpmIcDRb3lbQ==
-X-Received: by 2002:a05:690c:6d81:b0:8b1:368b:391f with SMTP id
- 00721157ae682-8b772760955mr11136917b3.61.1797120660667; Sat, 12 Dec 2026
- 16:11:00 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797156267; x=1797761067;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ev8aKZ1+BmtZjh//Ay5jgqu2QkLr/Ka7xMgrWdwT0Uc=;
+        b=XpHqvThAWaZXh0qvcK9GbEqYndAatw4nPPjkCdaoEDdngYbDRY7Tq7VTn4xpZUBRUV
+         QaTYUj9Dd6KmnuLTvGpGF65cON2zISvmcRaFYH/mzs+e+mpYsechB8buHI1zsRUavHu8
+         jYP2Q0SM0hr5re47o635KxHF+dYIcViZXfhES84n8i3GfmofFNwtiBn1TsoguUj16Ijo
+         zxTi65TH44cKKzsZIVj6D8PlPkV58c1v0fgK9WIg6d3RgxtQO2yKXQ445pkACCrjF5kZ
+         FNZKFt53iyeVYzHinGTAlFUygywfXdKT9aCg2gDLtM9Hr8umIS6uHM+K2OxirEvVjwO3
+         En9w==
+X-Forwarded-Encrypted: i=1; AL+hErHQxRsf7BsPq8EG7+If5z0uOHywZyUfu5YoWUq2Nb+9CsLtAcBdlE+ETNlHOP8nfkNy3j6lhoq3wrLa4/kx@lists.infradead.org
+X-Gm-Message-State: APuU4Z+l0OiDI3FvmQrAnNSSl0h5xa3zyGHFns9EYkmUIdu62QeyOoib
+	voKX0I4FCxDYodmHeR7R/AuK9Uokr8/gPyAujTZAbx8Ird+l//bYphpD
+X-Gm-Gg: AZFdTZcPmxbwVrC2+IY5324xwFkFQGzUv0OEBR/+PYmySl5yhVfDCVuybT4dj2VKszq
+	w4rNSTo5plWKdOXi4oq0iBNAKi2oiX+EFfXwy19+bWzSjur22BHOXtf9/XAHsZPgrp/iXcHJHRX
+	wSU7e/Z+L0ufGlfYfWrY5XZcDa43Y65+CHEYYkYpTpAGBTbS9qfxAomU/WLxFpP64vMZYLkkha4
+	Zg4ry5cNGC7mWr4T7OrMkHOYTkHZVMI4lnlUE2hgwlYI6rQBpwDJq5qd/vaDLeoQgw0NCBJ/cjQ
+	UK8rN4dELPOGKYU0lEgyw2yMCUhKSc6NinuNG94BggGgb/NwNXkOOaKZXx8CXqaTOaiD0gHG2U6
+	yMxde2BE3BRN/RSnkiF+XDROHeGLRGJWaYYVGGv6gJqAcBmt7p4gSE2iTnl20xEHE/HLHPcqUwA
+	tGZrubRkCriwRx2fG1iol0GUYeYYwyRnD1SiowCgStOgKN5FKSSExAzmo3+9ajq+tfG+fEo+Uoj
+	CrQudi4uE1SBXR9u/rwbgdwlmeKA4nbxdu2Hdf/1gi2Di2pO+HSHWjShFaNSAg+FxkihjQoXjhn
+	n+zUM2EQ0dpbEjP3iAlUzWsyil2PNFPO2PRqqR2RhNC5V8bbch+JY7shnewls9gfCBk0htXm2SP
+	kXCxmVrxi2rXyWCXR/VUtUPrA
+X-Received: by 2002:a05:600c:b90:b0:4bc:29f5:f2b9 with SMTP id 5b1f17b1804b1-4bc368a49a1mr52692125e9.15.1797156266632;
+        Sun, 13 Dec 2026 02:04:26 -0800 (PST)
+Received: from threads.localdomain ([84.68.176.78])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a7ba3e4sm195143905e9.15.2026.12.13.02.04.25
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Sun, 13 Dec 2026 02:04:26 -0800 (PST)
+From: Lucas Tanure <tanure@linux.com>
+To: Neil Armstrong <neil.armstrong@linaro.org>,
+	Jerome Brunet <jbrunet@baylibre.com>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Lee Jones <lee@kernel.org>,
+	Kevin Hilman <khilman@baylibre.com>,
+	Vinod Koul <vkoul@kernel.org>,
+	Ulf Hansson <ulfh@kernel.org>
+Cc: Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Xianwei Zhao <xianwei.zhao@amlogic.com>,
+	Jian Hu <jian.hu@amlogic.com>,
+	Jianxin Pan <jianxin.pan@amlogic.com>,
+	linux-amlogic@lists.infradead.org,
+	linux-clk@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	mfd@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-phy@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	linux-pm@vger.kernel.org
+Subject: [RFC PATCH 01/22] firmware: meson_sm: add the HDMI TX encoder routing command
+Date: Sun, 13 Dec 2026 10:04:00 +0000
+Message-ID: <20261213100421.907799-2-tanure@linux.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261213100421.907799-1-tanure@linux.com>
+References: <20261213100421.907799-1-tanure@linux.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-References: <20261201-meson-drm-create-hdmitx-phy-v6-0-5ccdf57a6cf5@aliel.fr> <20261201-meson-drm-create-hdmitx-phy-v6-5-5ccdf57a6cf5@aliel.fr>
-In-Reply-To: <20261201-meson-drm-create-hdmitx-phy-v6-5-5ccdf57a6cf5@aliel.fr>
-From: Martin Blumenstingl <martin.blumenstingl@googlemail.com>
-Date: Sun, 13 Dec 2026 01:10:50 +0100
-X-Gm-Features: Aa3M54pH6cKjaepHrXYnZrWUbFekFUpT-h89r_ytCVZsFn7RqKchrjKqAjqiEbQ
-Message-ID: <CAFBinCD0DrA_pb8gGDSdNKDHDbXfUYG1eo0Si70pdFY7tfbaoQ@mail.gmail.com>
-Subject: Re: [PATCH v6 05/13] phy: amlogic: meson-hdmi-tx: Add GXBB, GXL, GXM
- and G12A support
-To: linux-kernel-dev@aliel.fr
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>, 
-	Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
-	Vinod Koul <vkoul@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>, 
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
-	Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
-	Ulf Hansson <ulfh@kernel.org>, devicetree@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-amlogic@lists.infradead.org, 
-	linux-kernel@vger.kernel.org, linux-phy@lists.infradead.org, 
-	dri-devel@lists.freedesktop.org, linux-pm@vger.kernel.org
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261212_161103_723841_AFBBE078 
-X-CRM114-Status: GOOD (  17.31  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261213_020428_747073_DD21BC24 
+X-CRM114-Status: UNSURE (   9.91  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -1.0 (-)
 X-BeenThere: linux-amlogic@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -124,49 +114,57 @@ List-Post: <mailto:linux-amlogic@lists.infradead.org>
 List-Help: <mailto:linux-amlogic-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-amlogic>,
  <mailto:linux-amlogic-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "linux-amlogic" <linux-amlogic-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-1.1 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-SGkgUm9uYWxkLAoKdGhhbmtzIGZvciB5b3VyIGdyZWF0IHdvcmshCgpPbiBUdWUsIERlYyAxLCAy
-MDI2IGF0IDk6MTPigK9QTSBSb25hbGQgQ2xhdmVhdSB2aWEgQjQgUmVsYXkKPGRldm51bGwrbGlu
-dXgta2VybmVsLWRldi5hbGllbC5mckBrZXJuZWwub3JnPiB3cm90ZToKPgo+IEZyb206IFJvbmFs
-ZCBDbGF2ZWF1IDxsaW51eC1rZXJuZWwtZGV2QGFsaWVsLmZyPgo+Cj4gRXh0ZW5kIHRoZSBNZXNv
-bjggSERNSSBUWCBQSFkgZHJpdmVyIGZvciB0aGUgSERNSSBUWCBQSFkgZm91bmQgb24KPiBBbWxv
-Z2ljIEdYQkIsIEdYTCwgR1hNIGFuZCBHMTJBIFNvQ3MuIFRoZSBQSFkgaXMgY29udHJvbGxlZCB0
-aHJvdWdoCj4gdGhlIEhISV9IRE1JX1BIWV9DTlRMMC4uNSByZWdpc3RlcnMgb2YgdGhlIHNhbWUg
-SEhJIHN5c3RlbSBjb250cm9sbGVyLAo+IGJ1dCBkaWZmZXJzIGluIHRoZSBhbmFsb2cgc2V0dGlu
-Z3MsIGluIHRoZSBDTlRMMSBlbmFibGUgYml0cwo+IChGSUZPIGVuYWJsZSBhbmQgRklGTyB3cml0
-ZSBlbmFibGUgb24gR1hCQiBhbmQgbmV3ZXIpIGFuZCBpbiB0aGUKPiBwcmVzZW5jZSBvZiBDTlRM
-MyB0byBDTlRMNS4gT24gTWVzb244LCB0aGUgUEhZIG5vZGUgaXMgYSBjaGlsZCBvZiB0aGUKPiBI
-SEkgc3lzY29uLCBzbyB0aGUgcmVnbWFwIGlzIHN0aWxsIG9idGFpbmVkIGZyb20gdGhlIHBhcmVu
-dCBzeXNjb24uCj4gR1hCQiwgR1hMLCBHWE0gYW5kIEcxMkEgYXJlIGluc3RlYWQgcHJvYmVkIGFz
-IGF1eGlsaWFyeSBkZXZpY2VzCj4gY3JlYXRlZCBieSB0aGUgbWVzb24tZ3gtaGhpLXN5c2N0cmwg
-ZHJpdmVyLgo+Cj4gVG8gc3VwcG9ydCB0aGlzLCBtb3ZlIHRoZSBNZXNvbjggaGFyZGNvZGVkIHZh
-bHVlcyBpbnRvIHBlci1Tb0MgbWF0Y2gKPiBkYXRhIChyZWdpc3RlciBpbml0IHZhbHVlcywgcmF0
-ZSB0YWJsZSBhbmQgbWF4aW11bSBUTURTIGNoYXJhY3Rlcgo+IHJhdGUpLiBUaGUgVE1EUyBjbG9j
-ayBpcyBub3cgb25seSByZXF1ZXN0ZWQgb24gTWVzb244LCB0aGUgb25seSBTb0MKPiB3aGVyZSBp
-dCBpcyBuZWVkZWQuCkEgd2hpbGUgYmFjayBOZWlsIGhhcyBzaGFyZWQgYSBkaWFncmFtIHdpdGgg
-bWUgd2hpY2ggZXhwbGFpbnMgdGhlCndob2xlIHZpZGVvIGNsb2NrIGhpZXJhcmNoeS4gSSdtIG5v
-dCBzdXJlIGlmIEkgY2FuIHNoYXJlIGl0LCBidXQgaW4gbXkKd29yZHM6Ci0gSERNSSBQTEwgaXMg
-dGhlIHJvb3Qgb2YgYWxsIGNsb2NrcyByZWxldmFudCBmb3IgdmlkZW8gc2lnbmFscwotIHRoZSBI
-RE1JIHBpeGVsIGNsb2NrIGlzIGRlcml2ZWQgZnJvbSBpdCAodmlhIE9EMSwgT0QyLCBPRDMsIFZJ
-RF9QTEwsClZDTEssIC4uLikKLSBFTkNQIEhETUkgZmVlZHMgdmlkZW8gZGF0YSB0byB0aGUgSERN
-SSBjb250cm9sbGVyCi0gSERNSSBjb250cm9sbGVyIGNyZWF0ZXMgVE1EUyBwYWNrZXRzCi0gYXQg
-dGhlIHNhbWUgdGltZSBIRE1JIFBMTCBPRDIgaXMgdGhlIFRNRFMgY2xvY2sgd2hpY2ggZmVlZHMg
-dGhlIEhETUkgUEhZCi0gSERNSSBQSFkgcmVjZWl2ZXMgdGhlIFRNRFMgcGFja2V0cyBmcm9tIHRo
-ZSBIRE1JIGNvbnRyb2xsZXIgYW5kCnNlbmRzIGl0IG91dCBvdmVyIHRoZSB3aXJlCgpTbyBteSB1
-bmRlcnN0YW5kaW5nIGlzIHRoYXQgSERNSSBQSFkncyBUTURTIGlucHV0IGlzIHN0aWxsIHByZXNl
-bnQgb24KdGhlIG5ld2VyIFNvQ3MuClRoYXQgZG9lc24ndCBtZWFuIHRoYXQgd2UgaGF2ZSB0byB1
-c2UgaXQgYXQgYWxsOiBldmVuIG9uIE1lc29uOC84Yi84bTIKd2UgY2FuIG9taXQgcmVxdWVzdGlu
-Zy9lbmFibGluZyBpdCBzaW5jZSBpdCdzIGltcGxpY2l0bHkgcmVxdWVzdGVkIGFuZAplbmFibGVk
-IHRocm91Z2ggdGhlIEhETUkgcGl4ZWwgY2xvY2sgdHJlZS4KCgpCZXN0IHJlZ2FyZHMsCk1hcnRp
-bgoKX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KbGludXgt
-YW1sb2dpYyBtYWlsaW5nIGxpc3QKbGludXgtYW1sb2dpY0BsaXN0cy5pbmZyYWRlYWQub3JnCmh0
-dHA6Ly9saXN0cy5pbmZyYWRlYWQub3JnL21haWxtYW4vbGlzdGluZm8vbGludXgtYW1sb2dpYwo=
+On the T7, the selection of the video encoder that feeds the HDMI
+transmitter is made by a secure monitor call; the Amlogic vendor
+kernel does it this way. The firmware names the call for HDCP. Add it
+to the GXBB command table, which the T7 also uses, so display drivers
+reach it through meson_sm_call() rather than with a raw SMC call.
+
+Signed-off-by: Lucas Tanure <tanure@linux.com>
+---
+ drivers/firmware/meson/meson_sm.c       | 1 +
+ include/linux/firmware/meson/meson_sm.h | 1 +
+ 2 files changed, 2 insertions(+)
+
+diff --git a/drivers/firmware/meson/meson_sm.c b/drivers/firmware/meson/meson_sm.c
+index 36ef089f7146..c47918ae1495 100644
+--- a/drivers/firmware/meson/meson_sm.c
++++ b/drivers/firmware/meson/meson_sm.c
+@@ -49,6 +49,7 @@ static const struct meson_sm_chip gxbb_chip = {
+ 		CMD(SM_A1_PWRC_SET,		0x82000093),
+ 		CMD(SM_A1_PWRC_GET,		0x82000095),
+ 		CMD(SM_LOAD_VIDEO_FW,		0xb200000f),
++		CMD(SM_HDCPTX_IOOPR,		0x820000ab),
+ 		{ /* sentinel */ },
+ 	},
+ };
+diff --git a/include/linux/firmware/meson/meson_sm.h b/include/linux/firmware/meson/meson_sm.h
+index 3b90b49d0552..cf48453a1bb0 100644
+--- a/include/linux/firmware/meson/meson_sm.h
++++ b/include/linux/firmware/meson/meson_sm.h
+@@ -16,6 +16,7 @@ enum {
+ 	SM_A1_PWRC_SET,
+ 	SM_A1_PWRC_GET,
+ 	SM_LOAD_VIDEO_FW,
++	SM_HDCPTX_IOOPR,
+ };
+ 
+ struct meson_sm_firmware;
+-- 
+2.56.1
+
+
+_______________________________________________
+linux-amlogic mailing list
+linux-amlogic@lists.infradead.org
+http://lists.infradead.org/mailman/listinfo/linux-amlogic
