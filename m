@@ -2,10 +2,10 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A00860A263F
-	for <linux-amlogic@archiver.kernel.org>; Sun, 13 Dec 2026 10:04:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AD4E606AD13
+	for <linux-amlogic@archiver.kernel.org>; Sun, 13 Dec 2026 10:04:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qqaAISG0
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=wzNhedhk
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -13,54 +13,54 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=n+JQtUDCoFgHSE8JUUxOmtR4qTBEwMcxnorjGF5HS3w=; b=qqaAISG0GlV0JWkcrnPfAMO92C
-	7tP4rgadZ45ZBxpDCVQHfVAF7XgYwCMSo8RqwSeIHv6S7fs3cMH4w5AKBSycgbFe5GGlX9voXgova
-	d5xJ8n6Nx5J7YORWchUcH7IhbWfG3pfiJbNSZVdazOMMZDO8k3zDjq/ABZbV7PMLLvdZ58uH+Z34y
-	IGSxZRniEdf42j/2vxxNYC04ajK7xkfCHvad3+M0yGu0TIlIpFzQFIPOP8yJk1wohx3QXLCIRSF9j
-	gIQQK0rJrW99yDsO5NQotagktBz6xF8ayTH6XHjBRFBC+TvX6MErN7zvUfkn8nqJXKyoRxaOEHdsP
-	q1af5Ebw==;
+	bh=kLBbVSVxkVYO/XhKknElnaewusy/drB6MufaF3bCezM=; b=wzNhedhk6XJiEdamM3mNIAj1fV
+	iVNJjsEYU8oG++fXc8bOqZcm7IT8IUUgQR2JlxgzPIY9lA64M9iWpwAq8fNqq342KZVGNuisvzp3r
+	HlygeVmperTMzh11j+sNdoT9u+u4sGCig1I38gy12rMqlJD8MDXFmvQlk1MvZGwvRd7JrSQ/1PLAw
+	2s2aMFlc4Rr8z651X+t3wJdX2eQRUn2HeKF8j1ncieKBv8O9SZzdXPJTQSIYEI3CGcMTrS3KdZXB7
+	dJgTURwFgLMeUInfx1G8e7bGlVRu73nAigTntgTpigpqtTq6Z/Bmn8XqWjTQKaBeR51dZda6VBPA9
+	o1Eiy9fQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcgRi-00000004Veo-2uP0;
-	Sun, 13 Dec 2026 10:04:46 +0000
-Received: from mail-wm1-f53.google.com ([209.85.128.53])
+	id 1xcgRj-00000004ViE-3DFg;
+	Sun, 13 Dec 2026 10:04:47 +0000
+Received: from mail-wm1-f51.google.com ([209.85.128.51])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcgRT-00000004VD6-3OWJ
+	id 1xcgRV-00000004VGA-2trr
 	for linux-amlogic@lists.infradead.org;
-	Sun, 13 Dec 2026 10:04:34 +0000
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4bbd2c5931bso16444425e9.2
-        for <linux-amlogic@lists.infradead.org>; Sun, 13 Dec 2026 02:04:31 -0800 (PST)
+	Sun, 13 Dec 2026 10:04:35 +0000
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4ba013938d7so23297625e9.2
+        for <linux-amlogic@lists.infradead.org>; Sun, 13 Dec 2026 02:04:33 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797156270; x=1797761070;
+        d=1e100.net; s=20260707; t=1797156272; x=1797761072;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=cCUwxkC02Ed4kN0cm/sNMB6B6wdTpWLWk8/XjorOvDQ=;
-        b=BeG+M2xwW3+LsG4PKZNSAdJ+lCclKsaeH5nPDk8Iy3KLAD0RZFlbT7TDs4bwjB9+4K
-         qsRyGO8/pACAVetLsxl4NrfcYklCKyrgpa0xmQAWY7Nw8yologzEFzSX7bLtmUuW1sXj
-         FhfZLqRIt1UTRW2yS0JoqEpyjShFmf9D3jT9hzUGwiUs+HejEazXTisoIMk8TKfK35Sj
-         VvsOMma0+S6RSknwGswb4569FMivEp90gg6IDpXOJMEErkR4DtFbOr2nTML/V68gptXA
-         bMXBEvy8+x622bzzdaL6dmHkbNXXzm2FHuRZY5XvmFxvp0zXNIDbxT0Fff7vFzyY3rg9
-         jYQQ==
-X-Forwarded-Encrypted: i=1; AL+hErEUnTmi8kQFiyoSdLa/6qxEE2ok9Nc4EYVDYtMBZl0ze6DLo18m7b+8kOHBwBXGfnnmI8dTDl9nNgCgtOik@lists.infradead.org
-X-Gm-Message-State: APuU4Z/n5bkNcViApPrCeFd7XKCr86ZmkgA8Fx9xGF80tq/Q6ia+uIIK
-	DNibG65AUZITD3cf4wWTpLaaeZUda5VfW7J/9mPfLcbFhF/gY8unEIzJ
-X-Gm-Gg: AZFdTZdQeYeU1Xf9u+AezXRIUaeZFqbGPaWqW9/aDAa9gbLCCVIUImObMPGUFLctZbO
-	o0QMvjkNTWva0mKV8xoTo0/UQg9ze71OWZoCgdVPPPSjZYtVnl6m/Ju62H8gxl79c187kENpNqI
-	9aSwCwmy5/dPnLDd5ab+14vnaLHGc7sLI3UHMzA5tJJQmpk3zhVReliSEK/spLZsuLNOMN9pgRu
-	QgvwKFGc/tqtOISID1jKjW6zl7xPeQgdkLKgRmDPXv+xpRiw2SFaWjew38SKstRNwhZryKYz7CT
-	2xSngRvJZi7jF4nk06tCpl8RGGPKXYJcVfgvzyQ6pa7/NSeR6Z6lISl8uasyMdfiCGGV5vXDeSk
-	adK6NuS0CNwuBKtHrjEYYBvHJiFgX5S1gm7Ij/64GTYLHx313+amKyxJXyVL23ZfnQriEiDsjxL
-	gOJhv7zg9kkaOMCvN+rv4oYs2nBbfsLZm3uvwawVv1HQ6CeEFLyLV3D7Tkl24Vw5nCovXplV93m
-	KFkWpndI4Hk3KH2Qs7tXXAAWd58eZdvz0HUCS72POQASeVKeR/CK1n0YX+3hh/UkF7t3mdKuFmv
-	E7Rppcd8I6wvtgXrwasA5zfZ3PeizkJX2AFGEfirPiF7CRhT5urbjctgTZMg201EykAweCIaun5
-	hyCVxKdUs9/2idQQGr0AV1nPj
-X-Received: by 2002:a05:600c:3508:b0:4bc:7c4:2348 with SMTP id 5b1f17b1804b1-4bc34d23d5cmr68279695e9.15.1797156269768;
-        Sun, 13 Dec 2026 02:04:29 -0800 (PST)
+        bh=ySr+XkMUw9Rc4RC1DrO+6nXQAtEXJ3HjeUgD0tsjOfE=;
+        b=w9QXrEvDuPqQMOV//eivZECYtQB2DMdINmyGfVqW8TZTLyREXnqACqamxcr3cPYdB4
+         1nQ6tS/k1EXjROCBq/akdpC8mUqiki88Elc9a8kci1w25uRsAM3BLkjdzVYFp35fKx/m
+         ekcevokPkzj85PnFrMkxG6pyaNWSJ1lVuuUdPPAlB/Y/z/uC5Uft5tq4LD/ZW1fBa6Mj
+         PZ4hTetPaFojqPds4jI+xJnBtS0M1qDRlBhy/VrK+oNaOQ6X3oC+ckWQc+ZM6u0aYGyv
+         TzAQHneGXhluaN4ZRbyqsME/Fdai2WMqIw5JwLPzqgorBRLUYRnGZgE4zVw2AXAZUC8U
+         T44Q==
+X-Forwarded-Encrypted: i=1; AL+hErHQk5/9bADcZ7IwG2c9TPlwN45e5HinAfJjHZ5rTnC6v9KNiEr7ZF8dbEHz2ywM+rGYJzlvm+16oioYLjYn@lists.infradead.org
+X-Gm-Message-State: APuU4Z9D0mfSnBya4CBCFZG2N1Lz+OVSAcORpe7lqSJMpzsUCMu5H8Ef
+	M7v3KNoBTUo1EJNAMrP7I7BsCKw2hgzLAbPue4ReSU258EcDSScmTnts
+X-Gm-Gg: AZFdTZenV9p+OR4+UGXl8FmmlfKrp2sdI4Xtb/cKAoT2MaFXBRJ4492jBc+YVVSTPxh
+	rkUZWD1Y9uk0qn4qIgDyOONW0RrrNSsmrMrAt27A3Cu3lfQHxE4rns/HXEGEDA9euQTqDH9ldEP
+	Oc4GgBqVuzNajTsIvJBPn7qrM4FALGv/zo95qpb3REPr3aZz3KYYTFd0Hq0fkb35shaV4I7LhbK
+	+Dr3M7nOfQAsXAcMeVlrmCVmXAuE11gZEtjRZxCEk9DkPW6mWN5jzNVHr/juW90ibZpIg57yDVi
+	PmgxwQlKUkZUrW8jVVfYiHijZKgib0d2qfQhLLooX9g4+JOcC4P8MX0IqRpvwgG3uHhoFBeiHaO
+	3RxBJTHk9fh/0MymgPbEM4dAvKicbO+NQDKFfCsizZ+ese9JxjZfnKOgdkw4bR7iRcPLXnhC/rp
+	9dauqiXF4YusHrxVEBv7T3nd405bfc1vmBJHy14EhRnkdEMQeV8N/Pyri7/yQRd902TbnxiCXH2
+	SyfzCaP7Ng+idA9a9bRTriI0L36b1yqMmvzcCDdbUxMAI1gFaTfZkplPkErHfVhwRqN8w53ObI0
+	adbeJ8iWuAP/RL7h19jn5OKQ92addp0OGM0lUINTIuJ5paIZK642nC4NEzAV/jGQkT+dS9wlWRL
+	/amCsMfhAjDmLMcVhiEvDr6+cZX0cKUk+oQ82vuRYd68qug==
+X-Received: by 2002:a05:600c:1f8c:b0:4bc:155d:bf55 with SMTP id 5b1f17b1804b1-4bc368b7d77mr58768865e9.26.1797156271821;
+        Sun, 13 Dec 2026 02:04:31 -0800 (PST)
 Received: from threads.localdomain ([84.68.176.78])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a7ba3e4sm195143905e9.15.2026.12.13.02.04.28
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a7ba3e4sm195143905e9.15.2026.12.13.02.04.30
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 02:04:29 -0800 (PST)
+        Sun, 13 Dec 2026 02:04:31 -0800 (PST)
 From: Lucas Tanure <tanure@linux.com>
 To: Neil Armstrong <neil.armstrong@linaro.org>,
 	Jerome Brunet <jbrunet@baylibre.com>,
@@ -92,17 +92,17 @@ Cc: Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
 	linux-phy@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	linux-pm@vger.kernel.org
-Subject: [RFC PATCH 04/22] pmdomain: amlogic: t7: power the HDMI transmitter memories with their domain
-Date: Sun, 13 Dec 2026 10:04:03 +0000
-Message-ID: <20261213100421.907799-5-tanure@linux.com>
+Subject: [RFC PATCH 06/22] phy: amlogic: add the T7 HDMI TX PHY driver
+Date: Sun, 13 Dec 2026 10:04:05 +0000
+Message-ID: <20261213100421.907799-7-tanure@linux.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261213100421.907799-1-tanure@linux.com>
 References: <20261213100421.907799-1-tanure@linux.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261213_020431_936850_39F83F39 
-X-CRM114-Status: GOOD (  21.15  )
+X-CRM114-CacheID: sfid-20261213_020433_880136_87DE8EB5 
+X-CRM114-Status: GOOD (  22.51  )
 X-Spam-Score: -1.0 (-)
 X-BeenThere: linux-amlogic@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -123,215 +123,196 @@ X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The secure firmware switches the T7 VPU and HDMI power domain, but it
-leaves the memory power-down bits of the HDMI transmitter set. With the
-bits set, the transmitter memories stay off, and the HDMI output cannot
-work even with the domain on.
+The T7 HDMI transmitter needs its PHY switched on before it sends TMDS
+data, and there is no driver for it. The PHY registers sit in the
+analog control block, next to the HDMI PLL registers.
 
-Clear the bits after the domain is on, and set them again before it goes
-off, when the device tree gives the power controller.
+Add a PHY driver that switches the transmitter on and off. The register
+values are the ones the Amlogic vendor U-Boot uses for TMDS output up
+to 165 MHz.
 
 Signed-off-by: Lucas Tanure <tanure@linux.com>
 ---
- drivers/pmdomain/amlogic/Kconfig             |  1 +
- drivers/pmdomain/amlogic/meson-secure-pwrc.c | 72 ++++++++++++++++++--
- 2 files changed, 68 insertions(+), 5 deletions(-)
+ drivers/phy/amlogic/Kconfig                |  14 +++
+ drivers/phy/amlogic/Makefile               |   1 +
+ drivers/phy/amlogic/phy-meson-t7-hdmi-tx.c | 132 +++++++++++++++++++++
+ 3 files changed, 147 insertions(+)
+ create mode 100644 drivers/phy/amlogic/phy-meson-t7-hdmi-tx.c
 
-diff --git a/drivers/pmdomain/amlogic/Kconfig b/drivers/pmdomain/amlogic/Kconfig
-index e72b664174af..a5a13d2721cf 100644
---- a/drivers/pmdomain/amlogic/Kconfig
-+++ b/drivers/pmdomain/amlogic/Kconfig
-@@ -19,6 +19,7 @@ config MESON_SECURE_PM_DOMAINS
- 	depends on HAVE_ARM_SMCCC
+diff --git a/drivers/phy/amlogic/Kconfig b/drivers/phy/amlogic/Kconfig
+index ce7ba3eb2a8e..a5bb4485d69c 100644
+--- a/drivers/phy/amlogic/Kconfig
++++ b/drivers/phy/amlogic/Kconfig
+@@ -12,6 +12,20 @@ config PHY_MESON8_HDMI_TX
+ 	  Meson8b and Meson8m2 SoCs.
+ 	  If unsure, say N.
+ 
++config PHY_MESON_T7_HDMI_TX
++	tristate "Amlogic T7 HDMI TX PHY driver"
++	depends on ARCH_MESON || COMPILE_TEST
++	depends on OF
++	select GENERIC_PHY
++	select REGMAP_MMIO
++	help
++	  Enable this to support the HDMI TX PHY found in the Amlogic T7
++	  SoC. The PHY drives the TMDS lines of the HDMI output, and the
++	  T7 display driver needs it to send a picture.
++	  To compile this driver as a module, choose M here: the module
++	  will be called phy-meson-t7-hdmi-tx.
++	  If unsure, say N.
++
+ config PHY_MESON8B_USB2
+ 	tristate "Meson8, Meson8b, Meson8m2 and GXBB USB2 PHY driver"
  	default ARCH_MESON
- 	select PM_GENERIC_DOMAINS
-+	select MFD_SYSCON
- 	select PM_GENERIC_DOMAINS_OF
- 	help
- 	  Support for the power controller on Amlogic A1/C1 series.
-diff --git a/drivers/pmdomain/amlogic/meson-secure-pwrc.c b/drivers/pmdomain/amlogic/meson-secure-pwrc.c
-index 53e3fa10328e..e26c6e64235b 100644
---- a/drivers/pmdomain/amlogic/meson-secure-pwrc.c
-+++ b/drivers/pmdomain/amlogic/meson-secure-pwrc.c
-@@ -6,10 +6,13 @@
- 
- #define pr_fmt(fmt) KBUILD_MODNAME ": " fmt
- 
+diff --git a/drivers/phy/amlogic/Makefile b/drivers/phy/amlogic/Makefile
+index 91e3b9790c03..cade5cb44005 100644
+--- a/drivers/phy/amlogic/Makefile
++++ b/drivers/phy/amlogic/Makefile
+@@ -1,5 +1,6 @@
+ # SPDX-License-Identifier: GPL-2.0-only
+ obj-$(CONFIG_PHY_MESON8_HDMI_TX)		+= phy-meson8-hdmi-tx.o
++obj-$(CONFIG_PHY_MESON_T7_HDMI_TX)		+= phy-meson-t7-hdmi-tx.o
+ obj-$(CONFIG_PHY_MESON8B_USB2)			+= phy-meson8b-usb2.o
+ obj-$(CONFIG_PHY_MESON_GXL_USB2)		+= phy-meson-gxl-usb2.o
+ obj-$(CONFIG_PHY_MESON_G12A_USB2)		+= phy-meson-g12a-usb2.o
+diff --git a/drivers/phy/amlogic/phy-meson-t7-hdmi-tx.c b/drivers/phy/amlogic/phy-meson-t7-hdmi-tx.c
+new file mode 100644
+index 000000000000..687823adb97e
+--- /dev/null
++++ b/drivers/phy/amlogic/phy-meson-t7-hdmi-tx.c
+@@ -0,0 +1,132 @@
++// SPDX-License-Identifier: GPL-2.0-or-later
++
 +#include <linux/bits.h>
- #include <linux/io.h>
-+#include <linux/mfd/syscon.h>
- #include <linux/of.h>
- #include <linux/platform_device.h>
- #include <linux/pm_domain.h>
++#include <linux/delay.h>
++#include <linux/mod_devicetable.h>
++#include <linux/module.h>
++#include <linux/phy/phy.h>
++#include <linux/platform_device.h>
 +#include <linux/regmap.h>
- #include <dt-bindings/power/meson-a1-power.h>
- #include <dt-bindings/power/amlogic,c3-pwrc.h>
- #include <dt-bindings/power/meson-s4-power.h>
-@@ -28,10 +31,16 @@
- #define PWRC_OFF	0
- #define PWRC_NO_PARENT	UINT_MAX
- 
-+struct meson_secure_pwrc_mem_pd {
-+	unsigned int reg;
-+	unsigned int mask;
++
++#define T7_HDMI_PHY_CTRL0		0x00
++#define T7_HDMI_PHY_CTRL0_ON		0x33eb4252
++
++#define T7_HDMI_PHY_CTRL1		0x04
++#define T7_HDMI_PHY_CTRL1_CFG		GENMASK(31, 16)
++#define T7_HDMI_PHY_CTRL1_CFG_ON	(0x0390 << 16)
++#define T7_HDMI_PHY_CTRL1_ENABLE	GENMASK(3, 1)
++#define T7_HDMI_PHY_CTRL1_SOFT_RESET	BIT(0)
++
++#define T7_HDMI_PHY_CTRL3		0x0c
++#define T7_HDMI_PHY_CTRL3_ON		0x2ab0ff3b
++
++#define T7_HDMI_PHY_CTRL5		0x14
++#define T7_HDMI_PHY_CTRL5_ON		0x3
++
++#define T7_HDMI_PHY_RESET_CYCLES	2
++
++struct phy_meson_t7_hdmi_tx {
++	struct regmap *regmap;
 +};
 +
- struct meson_secure_pwrc_domain {
- 	struct generic_pm_domain base;
- 	unsigned int index;
- 	unsigned int parent;
-+	const struct meson_secure_pwrc_mem_pd *mem_pd;
- 	struct meson_secure_pwrc *pwrc;
- };
- 
-@@ -39,6 +48,7 @@ struct meson_secure_pwrc {
- 	struct meson_secure_pwrc_domain *domains;
- 	struct genpd_onecell_data xlate;
- 	struct meson_sm_firmware *fw;
-+	struct regmap *pwrctrl;
- };
- 
- struct meson_secure_pwrc_domain_desc {
-@@ -47,6 +57,7 @@ struct meson_secure_pwrc_domain_desc {
- 	unsigned int flags;
- 	char *name;
- 	bool (*is_off)(struct meson_secure_pwrc_domain *pwrc_domain);
-+	const struct meson_secure_pwrc_mem_pd *mem_pd;
- };
- 
- struct meson_secure_pwrc_domain_data {
-@@ -65,15 +76,32 @@ static bool pwrc_secure_is_off(struct meson_secure_pwrc_domain *pwrc_domain)
- 	return is_off;
- }
- 
-+/* Power the memories of a domain up or down, if it has any. */
-+static int meson_secure_pwrc_mem_power(struct meson_secure_pwrc_domain *pwrc_domain,
-+				       bool on)
++static int phy_meson_t7_hdmi_tx_power_on(struct phy *phy)
 +{
-+	const struct meson_secure_pwrc_mem_pd *mem_pd = pwrc_domain->mem_pd;
-+	struct regmap *pwrctrl = pwrc_domain->pwrc->pwrctrl;
++	struct phy_meson_t7_hdmi_tx *priv = phy_get_drvdata(phy);
++	unsigned int i;
 +
-+	if (!mem_pd || !pwrctrl)
-+		return 0;
++	regmap_write(priv->regmap, T7_HDMI_PHY_CTRL0, 0);
++	regmap_write(priv->regmap, T7_HDMI_PHY_CTRL1, T7_HDMI_PHY_CTRL1_CFG_ON);
 +
-+	return regmap_update_bits(pwrctrl, mem_pd->reg, mem_pd->mask, on ? 0 : mem_pd->mask);
++	for (i = 0; i < T7_HDMI_PHY_RESET_CYCLES; i++) {
++		regmap_write(priv->regmap, T7_HDMI_PHY_CTRL1,
++			     T7_HDMI_PHY_CTRL1_CFG_ON |
++			     T7_HDMI_PHY_CTRL1_ENABLE |
++			     T7_HDMI_PHY_CTRL1_SOFT_RESET);
++		usleep_range(2000, 2500);
++		regmap_write(priv->regmap, T7_HDMI_PHY_CTRL1,
++			     T7_HDMI_PHY_CTRL1_CFG_ON |
++			     T7_HDMI_PHY_CTRL1_ENABLE);
++		usleep_range(2000, 2500);
++	}
++
++	regmap_write(priv->regmap, T7_HDMI_PHY_CTRL5, T7_HDMI_PHY_CTRL5_ON);
++	regmap_write(priv->regmap, T7_HDMI_PHY_CTRL0, T7_HDMI_PHY_CTRL0_ON);
++	regmap_write(priv->regmap, T7_HDMI_PHY_CTRL3, T7_HDMI_PHY_CTRL3_ON);
++
++	return 0;
 +}
 +
- static int meson_secure_pwrc_off(struct generic_pm_domain *domain)
- {
- 	int ret = 0;
- 	struct meson_secure_pwrc_domain *pwrc_domain =
- 		container_of(domain, struct meson_secure_pwrc_domain, base);
- 
-+	meson_secure_pwrc_mem_power(pwrc_domain, false);
++static int phy_meson_t7_hdmi_tx_power_off(struct phy *phy)
++{
++	struct phy_meson_t7_hdmi_tx *priv = phy_get_drvdata(phy);
 +
- 	if (meson_sm_call(pwrc_domain->pwrc->fw, SM_A1_PWRC_SET, NULL,
- 			  pwrc_domain->index, PWRC_OFF, 0, 0, 0) < 0) {
- 		pr_err("failed to set power domain off\n");
-+		/* The domain stays on, so must its memories. */
-+		meson_secure_pwrc_mem_power(pwrc_domain, true);
- 		ret = -EINVAL;
- 	}
- 
-@@ -82,17 +110,16 @@ static int meson_secure_pwrc_off(struct generic_pm_domain *domain)
- 
- static int meson_secure_pwrc_on(struct generic_pm_domain *domain)
- {
--	int ret = 0;
- 	struct meson_secure_pwrc_domain *pwrc_domain =
- 		container_of(domain, struct meson_secure_pwrc_domain, base);
- 
- 	if (meson_sm_call(pwrc_domain->pwrc->fw, SM_A1_PWRC_SET, NULL,
- 			  pwrc_domain->index, PWRC_ON, 0, 0, 0) < 0) {
- 		pr_err("failed to set power domain on\n");
--		ret = -EINVAL;
-+		return -EINVAL;
- 	}
- 
--	return ret;
-+	return meson_secure_pwrc_mem_power(pwrc_domain, true);
- }
- 
- #define SEC_PD(__name, __flag)			\
-@@ -329,6 +356,24 @@ static const struct meson_secure_pwrc_domain_desc s7d_pwrc_domains[] = {
- 	SEC_PD(S7D_DDR,		GENPD_FLAG_ALWAYS_ON),
- };
- 
-+#define SEC_PD_MEM(__name, __flag, __mem_pd)	\
-+[PWRC_##__name##_ID] =				\
-+{						\
-+	.name = #__name,			\
-+	.index = PWRC_##__name##_ID,		\
-+	.is_off = pwrc_secure_is_off,		\
-+	.flags = __flag,			\
-+	.parent = PWRC_NO_PARENT,		\
-+	.mem_pd = __mem_pd,			\
++	regmap_write(priv->regmap, T7_HDMI_PHY_CTRL0, 0);
++	regmap_write(priv->regmap, T7_HDMI_PHY_CTRL3, 0);
++	regmap_write(priv->regmap, T7_HDMI_PHY_CTRL5, 0);
++
++	return 0;
 +}
 +
-+#define T7_PWRCTRL_MEM_PD11		0x6c
-+
-+static const struct meson_secure_pwrc_mem_pd t7_vpu_hdmi_mem_pd = {
-+	.reg = T7_PWRCTRL_MEM_PD11,
-+	.mask = GENMASK(15, 8),
++static const struct phy_ops phy_meson_t7_hdmi_tx_ops = {
++	.power_on	= phy_meson_t7_hdmi_tx_power_on,
++	.power_off	= phy_meson_t7_hdmi_tx_power_off,
++	.owner		= THIS_MODULE,
 +};
 +
- static const struct meson_secure_pwrc_domain_desc t7_pwrc_domains[] = {
- 	SEC_PD(T7_DSPA,		0),
- 	SEC_PD(T7_DSPB,		0),
-@@ -336,7 +381,7 @@ static const struct meson_secure_pwrc_domain_desc t7_pwrc_domains[] = {
- 	TOP_PD(T7_DOS_HEVC,	0, PWRC_T7_NIC3_ID),
- 	TOP_PD(T7_DOS_VDEC,	0, PWRC_T7_NIC3_ID),
- 	TOP_PD(T7_DOS_WAVE,	0, PWRC_T7_NIC3_ID),
--	SEC_PD(T7_VPU_HDMI,	0),
-+	SEC_PD_MEM(T7_VPU_HDMI,	0, &t7_vpu_hdmi_mem_pd),
- 	SEC_PD(T7_USB_COMB,	0),
- 	SEC_PD(T7_PCIE,		0),
- 	TOP_PD(T7_GE2D,		0, PWRC_T7_NIC3_ID),
-@@ -450,11 +495,18 @@ static int meson_secure_pwrc_probe(struct platform_device *pdev)
- 	if (!pwrc->domains)
- 		return -ENOMEM;
- 
-+	pwrc->pwrctrl = syscon_regmap_lookup_by_phandle_optional(pdev->dev.of_node,
-+								 "amlogic,pwrctrl");
-+	if (IS_ERR(pwrc->pwrctrl))
-+		return dev_err_probe(&pdev->dev, PTR_ERR(pwrc->pwrctrl),
-+				     "failed to get the power controller\n");
++static const struct regmap_config phy_meson_t7_hdmi_tx_regmap_config = {
++	.reg_bits = 32,
++	.val_bits = 32,
++	.reg_stride = 4,
++	.max_register = T7_HDMI_PHY_CTRL5,
++};
 +
- 	pwrc->xlate.num_domains = match->count;
- 	platform_set_drvdata(pdev, pwrc);
- 
- 	for (i = 0 ; i < match->count ; ++i) {
- 		struct meson_secure_pwrc_domain *dom = &pwrc->domains[i];
-+		bool is_off;
- 
- 		if (!match->domains[i].name)
- 			continue;
-@@ -462,6 +514,7 @@ static int meson_secure_pwrc_probe(struct platform_device *pdev)
- 		dom->pwrc = pwrc;
- 		dom->index = match->domains[i].index;
- 		dom->parent = match->domains[i].parent;
-+		dom->mem_pd = match->domains[i].mem_pd;
- 		dom->base.name = match->domains[i].name;
- 		dom->base.flags = match->domains[i].flags;
- 		dom->base.power_on = meson_secure_pwrc_on;
-@@ -470,7 +523,16 @@ static int meson_secure_pwrc_probe(struct platform_device *pdev)
- 		if (match->domains[i].is_off(dom) && (dom->base.flags & GENPD_FLAG_ALWAYS_ON))
- 			meson_secure_pwrc_on(&dom->base);
- 
--		ret = pm_genpd_init(&dom->base, NULL, match->domains[i].is_off(dom));
-+		is_off = match->domains[i].is_off(dom);
-+		/*
-+		 * The bootloader can leave a domain on with its memories
-+		 * powered down, and genpd does not power on a domain that is
-+		 * already on.
-+		 */
-+		if (!is_off)
-+			meson_secure_pwrc_mem_power(dom, true);
++static int phy_meson_t7_hdmi_tx_probe(struct platform_device *pdev)
++{
++	struct device *dev = &pdev->dev;
++	struct phy_meson_t7_hdmi_tx *priv;
++	struct phy_provider *provider;
++	void __iomem *base;
++	struct phy *phy;
 +
-+		ret = pm_genpd_init(&dom->base, NULL, is_off);
- 		if (ret)
- 			return ret;
- 		ret = devm_add_action_or_reset(&pdev->dev, meson_secure_pwrc_remove_domain,
++	priv = devm_kzalloc(dev, sizeof(*priv), GFP_KERNEL);
++	if (!priv)
++		return -ENOMEM;
++
++	base = devm_platform_ioremap_resource(pdev, 0);
++	if (IS_ERR(base))
++		return PTR_ERR(base);
++
++	priv->regmap = devm_regmap_init_mmio(dev, base,
++					     &phy_meson_t7_hdmi_tx_regmap_config);
++	if (IS_ERR(priv->regmap))
++		return PTR_ERR(priv->regmap);
++
++	phy = devm_phy_create(dev, dev->of_node, &phy_meson_t7_hdmi_tx_ops);
++	if (IS_ERR(phy))
++		return dev_err_probe(dev, PTR_ERR(phy), "failed to create PHY\n");
++
++	phy_set_drvdata(phy, priv);
++
++	provider = devm_of_phy_provider_register(dev, of_phy_simple_xlate);
++
++	return PTR_ERR_OR_ZERO(provider);
++}
++
++static const struct of_device_id phy_meson_t7_hdmi_tx_of_match[] = {
++	{ .compatible = "amlogic,t7-hdmi-tx-phy" },
++	{ }
++};
++MODULE_DEVICE_TABLE(of, phy_meson_t7_hdmi_tx_of_match);
++
++static struct platform_driver phy_meson_t7_hdmi_tx_driver = {
++	.probe	= phy_meson_t7_hdmi_tx_probe,
++	.driver	= {
++		.name		= "phy-meson-t7-hdmi-tx",
++		.of_match_table	= phy_meson_t7_hdmi_tx_of_match,
++	},
++};
++module_platform_driver(phy_meson_t7_hdmi_tx_driver);
++
++MODULE_AUTHOR("Lucas Tanure <tanure@linux.com>");
++MODULE_DESCRIPTION("Amlogic T7 HDMI TX PHY driver");
++MODULE_LICENSE("GPL");
 -- 
 2.56.1
 
