@@ -2,10 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F727606A699
-	for <linux-amlogic@archiver.kernel.org>; Sun, 13 Dec 2026 10:05:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8516606A681
+	for <linux-amlogic@archiver.kernel.org>; Sun, 13 Dec 2026 10:05:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Hb8jyy8d
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=hGsnDibx;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=Wp+2uRrJ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -13,54 +14,69 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=UH8T2GH3aittSg0Y/akN4eeFXz/0QBqACY5fWLXqpj4=; b=Hb8jyy8d72lYM9HHM3rnS1JNx9
-	hF0kN4A55QbSkx5C7XHqs3ftnpykFt5nybgPsdEIQFlgvfYgs30Wjuk9/0hkMptITP1VSK8H0ITYw
-	5RDuAuDSsUGhohuYx36KiCmkOoiV+rHWDNhoD4p4B9DyxbtH1avhhob0LnUFSDSOCkn2spH6ehaPq
-	NheFJNEeAy5JDWy5fMZt952Hwn9Ipc3aJbP4SG9nPq3GCjI61eeNlSPMccircFw6IuffXLtn6gGNE
-	ygGv1/MWAmueh1dmhI1zrnRwqxjtY2CuFaoLFaJqdp0pQDWueIbgYZaT7Ow6cTIEzttQfr+ZBMUm+
-	Rx+BM9yQ==;
+	bh=dxePZzJctMCEPLrKKHJwn6SRqVyPQW5dpcTky/Ngg74=; b=hGsnDibxl9KDq9bDEvynah7Ih+
+	/OjAmfOZBCEVV3fXKdbyzyJ956cfKj+AcpG1OBLhr1I3xoAhct2h3XdNPB5+iWUl6mhszav+r7z2G
+	6oxqICd475Xm4+3ZS92pZKgl4OXUDD7iJivEPkdW3XCBcvnrdScYiZPXmjFpg7Ic4A8jWILBbmMMz
+	/46lZ3tvgzbW08tILOUAuiFHNeaEQnrCnPBm06wm0eXptz9DzS+N2muiGQHGFYoyI/AimbGNyxMcw
+	0Zalg3NP03btDsSN+thnPKvSHyFuzNUL8a+CV3sKBmN3r32cctwAjFkhz++LQ7+vMFWK+E5l75bfT
+	rKZlFRww==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcgSK-00000004WYZ-1XRz;
-	Sun, 13 Dec 2026 10:05:24 +0000
-Received: from mail-wm1-f52.google.com ([209.85.128.52])
+	id 1xcgSS-00000004Wqe-0BB4;
+	Sun, 13 Dec 2026 10:05:32 +0000
+Received: from casper.infradead.org ([2001:8b0:10b:1236::1])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xcgRf-00000004VWZ-30Ak
+	id 1xcgRo-00000004Vnu-1cg9
+	for linux-amlogic@bombadil.infradead.org;
+	Sun, 13 Dec 2026 10:04:52 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=casper.20170209; h=Content-Transfer-Encoding:MIME-Version:
+	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:
+	Content-Type:Content-ID:Content-Description;
+	bh=r48xEZKkDA9Hc9FpyWW9a9tmbEcaNJgGropUxLn44mI=; b=Wp+2uRrJxprTIeVhTswyVHWoEf
+	OmuJhbyB0UV0zhQZPRN01/UIxxdCo+IDNcY0SgyrIpG9SW64A2JdMq+lVrC9OinTzNwuBktYeE90m
+	1JXLvtJTu+x5N1RPgaqbpP6SMzPSUjW32ccZSM7UpWXJSa4sOR7StKHm1Pkks+u8mg9wA8Q2kUv5S
+	ziuLrslkv0OFqttN3L6zVo/1kZqbrdAJByNCNRt3eFEJ+nTO8w6ZXW0wSLH0E8SYiPcfNQ49BCcuI
+	z9LaVskPW0/qAsTHHUNPLgpFEleo9x/NgBajjm9XR4fEw8Q2fHsHplF788v+hjZ+VtpYRZoBMpz7M
+	NqKCsNHg==;
+Received: from mail-wm1-f47.google.com ([209.85.128.47])
+	by casper.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xcgRk-00000001VLx-0gH4
 	for linux-amlogic@lists.infradead.org;
-	Sun, 13 Dec 2026 10:04:47 +0000
-Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bd81927addso36805e9.2
-        for <linux-amlogic@lists.infradead.org>; Sun, 13 Dec 2026 02:04:43 -0800 (PST)
+	Sun, 13 Dec 2026 10:04:50 +0000
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bd46dde6e3so1574365e9.3
+        for <linux-amlogic@lists.infradead.org>; Sun, 13 Dec 2026 02:04:47 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797156282; x=1797761082;
+        d=1e100.net; s=20260707; t=1797156286; x=1797761086;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=iOrsUCLrzK6n7CKxnfC/KURkPEKU5Jn9fLe/ESPNXgo=;
-        b=dm3Remm5OUnBusmy2XmdeFbnkcgON+g4gL8VDhF/T6f9im1rO07TIZezw4J6rnsLGr
-         fj4CfywHrDvhejcKc+gigSZHnw1P51QjsmH0c+Wj/pP4YsxxP9R/WzNLD+bBGesBKZYI
-         B9cCtdAxFvmIKkiIg3vPVTqKRrEmifFqfCBJThAawyb5U/wLQ+LEnDcNEqC/TKi/Kcm3
-         v9YC37/QNM5RWsf30dSq0peRur8e5M1ueba1aocCuhXXpxNnerqilm5AjoixAWqb93tw
-         OYTUuRyjcZLmDuj/vmNraVUWYclBDvDglUrJ2VexTr7gQGHLtXEUm0SoavqZ59/QK/Ii
-         XNFg==
-X-Forwarded-Encrypted: i=1; AL+hErEUOr3bK0ebtHRxwt9DLts9LsCLR4bdGFee86Lrz9bWs8ngjo+/4hv9+a1y5t8EfDUvw+ih9rRT9p7yDLU5@lists.infradead.org
-X-Gm-Message-State: APuU4Z+YTfFofHrDBHxy6OLnUfb7hKCuyrxJqTadvcMGevw9BXW1Z/v2
-	B9kDelhRmhnZgqY0/Ivebi9p0vgKFiGaqntZYuEBodPToEW3Vu8HoAO4
-X-Gm-Gg: AZFdTZemaS1UnRse35pFMsZPtvq/cxkpe9ATqlbZnTLJRzfvWycmarJSN2Dzlr8W6wo
-	FH66zdSwpKZcvmNceWiHAdPcufIiiqX3q+k6EwPYE6q2ITrjRun4mwnvsnxKE+KCFmztdn/LmE0
-	xsO5xwhMxteLkjV7L1EchB4iztuE7mXnUEyJ/RrpW95ODzqMTTlkJnMZRuQwMH2FirPb3EJLBRn
-	cbLiB9MJAOnJ0zIkaOL9Mc6s12wnM/vKunbZqFHo8USJd4+qXNpuJFvfIWB9iptHGCvu31AWuP2
-	eblHU1ETnuyscG7K9huy4C2tV0pyC2ZquORGsct1ZmyNdhNCA8kMLpbCM6pRqBguqMEw2z4j0GQ
-	wFHJZSA7xc8B2qaVxPJRHQCiDwvgtxRzppMuzXemuT/ie4GDF2EvkwMegBr9cWSj1JmnkLPVd0E
-	10QXJ4Vt5xrJHd8GjC29Mid/snqk3RKZ2wKvRpF4l/YudggKaUYxV67VSVDGGJMuofUC8/676Ss
-	Eo0uI/ynnpzmYojkfsVvTWn+P6A1xyIPmntWfPgWNqR3LYhXE+nipn+NPt5cjzm2lXvSO3CUuaX
-	QvIWVeALta0fMZKV1anwrDkiooFv3hkXHzypRA7DHrS5BG+Po6L2crqOdID5uI9ep7AFRO/T4Mt
-	SqtNwT9wWZeUjrWGiMXyrx9tU
-X-Received: by 2002:a05:600c:a217:b0:4bc:3877:c85e with SMTP id 5b1f17b1804b1-4bc3877cacemr31716605e9.4.1797156281978;
-        Sun, 13 Dec 2026 02:04:41 -0800 (PST)
+        bh=r48xEZKkDA9Hc9FpyWW9a9tmbEcaNJgGropUxLn44mI=;
+        b=EpgnbhlU7PZwt813QUtR57OXoq7HZfnHMS/pfrIHoAGThLknaYz3OeiYlddSssIE2t
+         7YFwhPR2oJTUrpqIF9mTsN7gYpMvEfZPCZBTj2bbHgaiU+I5gNErn0JgU6wB5ep6EXcK
+         usAqoqkY+RoFUFjEpCbujo3NtrR6bUOBw7ahYmWhbYqIsvnO+v4QBN0oFGiBBFNy1Lyy
+         sdImKZ0kV50NPPcCMEpBxK+LPgN4QxecZ1NkTPEaSvAi5bw40FnEBtRqstt3AIY7CfaF
+         1ZW1Lg1blrO90de+i/27aGEoyaWCeRSBUypuN/bczbKq2/pZNhYwrrb03gcDq/D/IGzO
+         gSeQ==
+X-Forwarded-Encrypted: i=1; AL+hErHKKIOvgU1IjZDPVamcXToKLq8lweXcc2Ok1+ZakAGr5xtA0TX6agDVTcyBtWmxts46MqZ+/onAabhg1x7v@lists.infradead.org
+X-Gm-Message-State: APuU4Z+mLdUaUe4zao952xOBRpLlaEUwP7OK6Y1JFwhsDdMlsTtsW/Qw
+	og3uV7QvSpDi+Qst79KQCYfECLVa+/975SJ6MxSV4OwSJdNpdvLtN4ap
+X-Gm-Gg: AZFdTZdNO3p8/9nb73ZnYHtkF0m8BFCm/5vZzx431dRagnEOpm7NufRvZGPkuEs18/6
+	42NvfW27aGxv97wxzcMbL09+kKppCYrT23UfZ1b26qd90NadY4bi2I+6Kb2R13DE7PDMwR6Hh22
+	AEKjznGkjKKpbbX3tcZwVLMXIYI9DXeFGl3UfsTIGmpmimh/U497FC4DjzqWmmNZ9d0Ack9i+iv
+	7Kpqm3jzwyPQDO0oopRm86nDkbJA4chIif0F8mR18s/VzSLYu1W0Jd6568/aOd5H7HYQUbzMu1p
+	+wPmXgZprCQtuSGIDbrJ1CGraUMnG3zptrpCqeouVMFpzG+u71hYbQPe+ZhKoHrK0jGrKM2DIoO
+	fLaoa8/iQTk5LXBSnnJ6eSE6HKvhACNPI0ZHbNoTEDYNHgiR9VKeYsT8JISEb4hd3KccyvIurYo
+	8u74jZmMjXugJB4t0y9Sz/a1HtQj/NDo0GAGqDnGjAwU0t1Hom05ENeGHVoyACnJERSiEZsDfTL
+	BLMH+iEg/GdkTLBIHhha48Yksa7fp7F5teerqOxex2RjKx+lPUFUnUUjdRTgQ9Zdl6qT372QkNT
+	bF361MNQrvwEEtzj3U6iS7RoSHriJIhYPUK7bySJ4eDATi2xfVRK4PdlbrlRJn2sLK53HVQuniJ
+	bhVaPvFRoyZkW6Qs2Juq9oYv4
+X-Received: by 2002:a05:600c:5397:b0:4bc:9068:fc5a with SMTP id 5b1f17b1804b1-4bc9068fde4mr24910885e9.19.1797156285892;
+        Sun, 13 Dec 2026 02:04:45 -0800 (PST)
 Received: from threads.localdomain ([84.68.176.78])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a7ba3e4sm195143905e9.15.2026.12.13.02.04.41
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc2a7ba3e4sm195143905e9.15.2026.12.13.02.04.45
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 02:04:41 -0800 (PST)
+        Sun, 13 Dec 2026 02:04:45 -0800 (PST)
 From: Lucas Tanure <tanure@linux.com>
 To: Neil Armstrong <neil.armstrong@linaro.org>,
 	Jerome Brunet <jbrunet@baylibre.com>,
@@ -92,17 +108,18 @@ Cc: Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
 	linux-phy@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	linux-pm@vger.kernel.org
-Subject: [RFC PATCH 15/22] drm/meson: t7: add a cursor plane
-Date: Sun, 13 Dec 2026 10:04:14 +0000
-Message-ID: <20261213100421.907799-16-tanure@linux.com>
+Subject: [RFC PATCH 19/22] arm64: defconfig: enable the Amlogic T7 display driver
+Date: Sun, 13 Dec 2026 10:04:18 +0000
+Message-ID: <20261213100421.907799-20-tanure@linux.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261213100421.907799-1-tanure@linux.com>
 References: <20261213100421.907799-1-tanure@linux.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261213_020444_505978_6EB835AD 
-X-CRM114-Status: GOOD (  19.40  )
+X-CRM114-CacheID: sfid-20261213_100448_332570_C682663B 
+X-CRM114-Status: UNSURE (   8.85  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -1.0 (-)
 X-BeenThere: linux-amlogic@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -123,243 +140,34 @@ X-Spam-Status: No, score=-17.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Without a cursor plane, compositors draw the mouse pointer into the
-primary plane, so every pointer move redraws and flips a full frame.
-
-Use OSD2 as a 256x256 cursor plane, on blend input 1. Blend input 3
-was tried first and made the whole screen black; the reason is not
-known. The bootloader leaves OSD2 dimmed to black, and the OSD2
-colour matrix must reorder RGB like the OSD1 one, otherwise the
-cursor shows wrong colours.
-
-A legacy cursor update does not wait for the previous flip, so a new
-flip event can replace one that is still pending; complete the older
-one then.
+Build the T7 VPU and HDMI TX driver and its HDMI TX PHY driver as
+modules, for the HDMI output of the Khadas VIM4.
 
 Signed-off-by: Lucas Tanure <tanure@linux.com>
 ---
- drivers/gpu/drm/meson/meson_t7.h     | 18 +++++++-
- drivers/gpu/drm/meson/meson_t7_drv.c | 61 ++++++++++++++++++++++++----
- 2 files changed, 71 insertions(+), 8 deletions(-)
+ arch/arm64/configs/defconfig | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/drivers/gpu/drm/meson/meson_t7.h b/drivers/gpu/drm/meson/meson_t7.h
-index 9a6aec48a381..89b005bc1367 100644
---- a/drivers/gpu/drm/meson/meson_t7.h
-+++ b/drivers/gpu/drm/meson/meson_t7.h
-@@ -35,6 +35,17 @@ struct regmap;
- #define VIU_OSD1_FIFO_CTRL_STAT		0x1a2b
- #define VIU_OSD1_MALI_UNPACK_CTRL	0x1a2f
- #define VIU_OSD2_CTRL_STAT		0x1a30
-+#define VIU_OSD2_BLK0_CFG_W0		0x1a3b
-+#define VIU_OSD2_BLK0_CFG_W1		0x1a3c
-+#define VIU_OSD2_BLK0_CFG_W2		0x1a3d
-+#define VIU_OSD2_BLK0_CFG_W3		0x1a3e
-+#define VIU_OSD2_FIFO_CTRL_STAT		0x1a4b
-+#define VIU_OSD2_CTRL_STAT2		0x1a4d
-+#define VIU_OSD2_BLK0_CFG_W4		0x1a64
-+#define VIU_OSD2_BLK1_CFG_W4		0x1a65
-+#define VIU_OSD2_BLK2_CFG_W4		0x1a66
-+#define VIU_OSD2_MALI_UNPACK_CTRL	0x1abd
-+#define VIU_OSD2_DIMM_CTRL		0x1acf
- #define VIU_OSD1_DIMM_CTRL		0x1adf
- #define VIU_OSD3_CTRL_STAT		0x3d80
- #define VIU_OSD4_CTRL_STAT		0x3dc0
-@@ -43,6 +54,7 @@ struct regmap;
- #define MALI_AFBCD1_TOP_CTRL		0x1a55
- #define MALI_AFBCD2_TOP_CTRL		0x1a56
- #define VPP_OSD1_SCALE_CTRL		0x1a73
-+#define VPP_OSD2_SCALE_CTRL		0x1a74
- #define VPP_VD1_DSC_CTRL		0x1a83
- #define VPP_VD2_DSC_CTRL		0x1a84
- #define VPP_VD3_DSC_CTRL		0x1a85
-@@ -50,6 +62,8 @@ struct regmap;
- #define VIU_OSD_BLEND_CTRL		0x39b0
- #define VIU_OSD_BLEND_DIN0_SCOPE_H	0x39b1
- #define VIU_OSD_BLEND_DIN0_SCOPE_V	0x39b2
-+#define VIU_OSD_BLEND_DIN1_SCOPE_H	0x39b3
-+#define VIU_OSD_BLEND_DIN1_SCOPE_V	0x39b4
- #define VIU_OSD_BLEND_DUMMY_DATA0	0x39b9
- #define VIU_OSD_BLEND_DUMMY_ALPHA	0x39ba
- #define VIU_OSD_BLEND_BLEND0_SIZE	0x39bb
-@@ -59,6 +73,7 @@ struct regmap;
- #define OSD1_HDR2_MATRIXO_EN_CTRL	0x38dc
- 
- #define T7_VPP_OSD_SC_CTRL0		0x5a08
-+#define T7_OSD2_SC_CTRL0		0x5a48
- 
- /* VPP */
- #define VPP_PREBLEND_H_SIZE		0x1d20
-@@ -75,6 +90,7 @@ struct regmap;
- #define OSD1_BLEND_SRC_CTRL		0x1dfd
- 
- #define VPP_WRAP_OSD1_MATRIX		0x3d60
-+#define VPP_WRAP_OSD2_MATRIX		0x3d70
- #define WRAP_MATRIX_COEF00_01		0x0
- #define WRAP_MATRIX_COEF02_10		0x1
- #define WRAP_MATRIX_COEF11_12		0x2
-@@ -216,7 +232,7 @@ struct t7_osd_state {
- 	u32 scope_v;
- };
- 
--#define T7_NUM_OSD	1
-+#define T7_NUM_OSD	2
- 
- #define T7_NUM_VID_CLKS	5
- 
-diff --git a/drivers/gpu/drm/meson/meson_t7_drv.c b/drivers/gpu/drm/meson/meson_t7_drv.c
-index c55f32c646d4..6d418046b0c1 100644
---- a/drivers/gpu/drm/meson/meson_t7_drv.c
-+++ b/drivers/gpu/drm/meson/meson_t7_drv.c
-@@ -58,6 +58,8 @@
- #define OSD_BLEND_HOLD_LINES(n)		((u32)(n) << 29)
- #define OSD_BLEND_SCOPE_NONE		0xffffffff
- 
-+#define T7_CURSOR_SIZE			256
-+
- #define VENC_INTCTRL_ENCP_VSYNC_EN	BIT(9)
- 
- #define OSD1_HDR2_TOP_EN		BIT(13)
-@@ -107,7 +109,27 @@ static const struct t7_osd t7_osd1 = {
- 	.id = 0,
- };
- 
--static const struct t7_osd *const t7_osds[T7_NUM_OSD] = { &t7_osd1 };
-+static const struct t7_osd t7_osd2 = {
-+	.ctrl_stat = VIU_OSD2_CTRL_STAT,
-+	.ctrl_stat2 = VIU_OSD2_CTRL_STAT2,
-+	.blk0_cfg_w0 = VIU_OSD2_BLK0_CFG_W0,
-+	.blk0_cfg_w1 = VIU_OSD2_BLK0_CFG_W1,
-+	.blk0_cfg_w2 = VIU_OSD2_BLK0_CFG_W2,
-+	.blk0_cfg_w3 = VIU_OSD2_BLK0_CFG_W3,
-+	.blk0_cfg_w4 = VIU_OSD2_BLK0_CFG_W4,
-+	.blk1_cfg_w4 = VIU_OSD2_BLK1_CFG_W4,
-+	.blk2_cfg_w4 = VIU_OSD2_BLK2_CFG_W4,
-+	.fifo_ctrl_stat = VIU_OSD2_FIFO_CTRL_STAT,
-+	.mali_unpack_ctrl = VIU_OSD2_MALI_UNPACK_CTRL,
-+	.dimm_ctrl = VIU_OSD2_DIMM_CTRL,
-+	.wrap = VPP_WRAP_OSD2_MATRIX,
-+	.scope_h = VIU_OSD_BLEND_DIN1_SCOPE_H,
-+	.scope_v = VIU_OSD_BLEND_DIN1_SCOPE_V,
-+	.din = 1,
-+	.id = 1,
-+};
-+
-+static const struct t7_osd *const t7_osds[T7_NUM_OSD] = { &t7_osd1, &t7_osd2 };
- 
- static void t7_osd_disable(struct meson_t7_drm *t7, const struct t7_osd *osd)
- {
-@@ -265,7 +287,9 @@ static void t7_vpp_init(struct meson_t7_drm *t7)
- 	t7_vpu_bits(t7, MALI_AFBCD2_TOP_CTRL, 0, 20, 1);
- 
- 	t7_vpu_bits(t7, VPP_OSD1_SCALE_CTRL, 2, 0, 3);
-+	t7_vpu_bits(t7, VPP_OSD2_SCALE_CTRL, 3, 0, 3);
- 	t7_vpu_write(t7, T7_VPP_OSD_SC_CTRL0, 0);
-+	t7_vpu_write(t7, T7_OSD2_SC_CTRL0, 0);
- 
- 	t7_osd1_hdr2_bypass(t7);
- 	t7_osd_matrix_set(t7, false);
-@@ -280,10 +304,11 @@ static void t7_vpp_init(struct meson_t7_drm *t7)
- 	t7_vpu_write(t7, VIU_OSD_BLEND_CTRL,
- 		     OSD_BLEND_HOLD_LINES(4) | OSD_BLEND2_PREMULT |
- 		     OSD_BLEND_DIN_MUX(0, 1) |
--		     OSD_BLEND_DIN_MUX(1, OSD_BLEND_DIN_NONE) |
-+		     OSD_BLEND_DIN_MUX(1, 2) |
- 		     OSD_BLEND_DIN_MUX(2, OSD_BLEND_DIN_NONE) |
- 		     OSD_BLEND_DIN_MUX(3, OSD_BLEND_DIN_NONE));
- 	t7_osd_disable(t7, &t7_osd1);
-+	t7_osd_disable(t7, &t7_osd2);
- 	t7_vpu_write(t7, VIU_OSD_BLEND_DUMMY_DATA0, 0);
- 	t7_vpu_write(t7, VIU_OSD_BLEND_DUMMY_ALPHA, 0);
- 
-@@ -327,6 +352,7 @@ static int t7_plane_atomic_check(struct drm_plane *plane,
- 				 struct drm_atomic_commit *state)
- {
- 	struct drm_plane_state *ps = drm_atomic_get_new_plane_state(state, plane);
-+	bool cursor = plane->type == DRM_PLANE_TYPE_CURSOR;
- 	struct drm_crtc_state *cs = NULL;
- 	int ret;
- 
-@@ -334,8 +360,7 @@ static int t7_plane_atomic_check(struct drm_plane *plane,
- 		cs = drm_atomic_get_new_crtc_state(state, ps->crtc);
- 
- 	ret = drm_atomic_helper_check_plane_state(ps, cs, DRM_PLANE_NO_SCALING,
--						  DRM_PLANE_NO_SCALING, false,
--						  true);
-+						  DRM_PLANE_NO_SCALING, cursor, true);
- 	if (ret || !ps->visible)
- 		return ret;
- 
-@@ -343,6 +368,10 @@ static int t7_plane_atomic_check(struct drm_plane *plane,
- 	if (ps->fb->offsets[0] & 0xf || ps->fb->pitches[0] & 0xf)
- 		return -EINVAL;
- 
-+	if (cursor && (drm_rect_width(&ps->src) >> 16 > T7_CURSOR_SIZE ||
-+		       drm_rect_height(&ps->src) >> 16 > T7_CURSOR_SIZE))
-+		return -EINVAL;
-+
- 	return 0;
- }
- 
-@@ -544,6 +573,7 @@ static void t7_crtc_atomic_disable(struct drm_crtc *crtc,
- 
- 	drm_crtc_vblank_off(crtc);
- 
-+	t7_osd_disable(t7, &t7_osd2);
- 	t7_osd_disable(t7, &t7_osd1);
- 	t7_vpu_write(t7, VPU_HDMI_SETTING, 0);
- 	t7_vpu_write(t7, ENCP_VIDEO_EN, 0);
-@@ -588,8 +618,16 @@ static void t7_crtc_atomic_flush(struct drm_crtc *crtc,
- 		drm_crtc_vblank_put(crtc);
- 	t7->vbl_held = true;
- 
--	if (event)
-+	/*
-+	 * A legacy cursor update does not wait for the previous flip, so an
-+	 * older event can still be pending here. Its frame is replaced by
-+	 * this one, so complete it now.
-+	 */
-+	if (event) {
-+		if (t7->event)
-+			drm_crtc_send_vblank_event(crtc, t7->event);
- 		t7->event = event;
-+	}
- 	spin_unlock_irq(&crtc->dev->event_lock);
- }
- 
-@@ -893,7 +931,7 @@ static struct drm_plane *t7_plane_create(struct meson_t7_drm *t7,
- static int t7_kms_init(struct meson_t7_drm *t7)
- {
- 	struct drm_device *drm = &t7->drm;
--	struct drm_plane *primary;
-+	struct drm_plane *primary, *cursor;
- 	int ret;
- 
- 	ret = drmm_mode_config_init(drm);
-@@ -904,6 +942,8 @@ static int t7_kms_init(struct meson_t7_drm *t7)
- 	drm->mode_config.min_height = 64;
- 	drm->mode_config.max_width = 4096;
- 	drm->mode_config.max_height = 4096;
-+	drm->mode_config.cursor_width = T7_CURSOR_SIZE;
-+	drm->mode_config.cursor_height = T7_CURSOR_SIZE;
- 	drm->mode_config.funcs = &t7_mode_config_funcs;
- 	drm->mode_config.helper_private = &t7_mode_config_helpers;
- 
-@@ -913,7 +953,14 @@ static int t7_kms_init(struct meson_t7_drm *t7)
- 	if (IS_ERR(primary))
- 		return PTR_ERR(primary);
- 
--	ret = drmm_crtc_init_with_planes(drm, &t7->crtc, primary, NULL,
-+	cursor = t7_plane_create(t7, &t7_osd2, DRM_PLANE_TYPE_CURSOR,
-+				 BIT(DRM_MODE_BLEND_PIXEL_NONE) |
-+				 BIT(DRM_MODE_BLEND_PREMULTI) |
-+				 BIT(DRM_MODE_BLEND_COVERAGE));
-+	if (IS_ERR(cursor))
-+		return PTR_ERR(cursor);
-+
-+	ret = drmm_crtc_init_with_planes(drm, &t7->crtc, primary, cursor,
- 					 &t7_crtc_funcs, "venc0");
- 	if (ret)
- 		return ret;
+diff --git a/arch/arm64/configs/defconfig b/arch/arm64/configs/defconfig
+index 2b815cdf0b63..ab5d84911fd3 100644
+--- a/arch/arm64/configs/defconfig
++++ b/arch/arm64/configs/defconfig
+@@ -1027,6 +1027,7 @@ CONFIG_DRM_MEDIATEK_DP=m
+ CONFIG_DRM_MEDIATEK_HDMI=m
+ CONFIG_DRM_MEDIATEK_HDMI_V2=m
+ CONFIG_DRM_MESON=m
++CONFIG_DRM_MESON_T7=m
+ CONFIG_DRM_MSM=m
+ CONFIG_DRM_MXSFB=m
+ CONFIG_DRM_IMX_LCDIF=m
+@@ -1654,6 +1655,7 @@ CONFIG_PHY_NXP_PTN3222=m
+ CONFIG_PHY_SNPS_EUSB2=m
+ CONFIG_PHY_XGENE=y
+ CONFIG_PHY_SUN4I_USB=y
++CONFIG_PHY_MESON_T7_HDMI_TX=m
+ CONFIG_PHY_CADENCE_TORRENT=m
+ CONFIG_PHY_CADENCE_DPHY=m
+ CONFIG_PHY_CADENCE_DPHY_RX=m
 -- 
 2.56.1
 
