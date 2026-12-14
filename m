@@ -2,106 +2,81 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B11D606A31D
-	for <linux-amlogic@archiver.kernel.org>; Mon, 14 Dec 2026 21:02:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F9E3606A31F
+	for <linux-amlogic@archiver.kernel.org>; Mon, 14 Dec 2026 22:53:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Ghpj3LRU;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XtqedDcq
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=N9dji2vC;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZpCgzuPb
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
-	List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:Message-Id:MIME-Version
-	:Subject:Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Date:Message-Id:Subject:
+	References:In-Reply-To:Cc:To:From:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=9WJ2CWv8N2Q19SGvvGngynNhtv/MEEDSwMkNYRFtQmI=; b=Ghpj3LRUrBjLNBmmMIPfR/tWTI
-	xP3loN1lM2IfdFHlqCnDInFn7mN9/DoVVvB3c7uAXYBEHiYuDuxHpVVnnJyNWqUOTkY3EvY15sBmb
-	dtl42+EYjZq0Ph3Fph5EC0Ia5l6RupHJDrJ3vS2oKuw+rePcNdqKhU3JN8EvkFfMENcea09wYVW2/
-	5Z9eVYcFuy9laFM1Up7SfStvLbxEeKXryaylLOlmN1RZSyEwsNborxTNkemFNNsymUXnS6Kj9ncda
-	8ILAO7tSvmE+2GIPiOjf3jjo/6tMIlDHZa0ta9wX4qvm8AIMIxNn6j93lBA39TcHd8vl376GGRwZ4
-	S0sLrnEQ==;
+	bh=t6FLP7E0nSpo6cdvhnM4UaD8wr+n+qdvBCGeWLr550c=; b=N9dji2vCtOhynCQ1jC1aVYYWX+
+	bh/J6JJyoz6pht5UEzF/mivCr/IH2++oCZCO+RHo7gpwoodYKSYLjFg+juq2SagNGe8nvEbMICfMM
+	KKoWMMtgEa01XpePHCfZFvG/hTY60tVIg7fzGyLX3aoFpHCZGy1dEpOeOk0HMDJn12WQ6MIxGpk8h
+	fMJo/nkz14Yzxh5Bmp7MAKnnHnDGp/4EdapDLMeEgrSlY1IKIygRpmRPtuvktLJbkFknZZV09f4+G
+	X8cDveTiRgg8yWuG7mPbIF7cJQRb/3FKAkOcGLB610pkTKcO6g7t7jzhS0cJ0qmhftzFeoHcSbOzV
+	Va7SJnVQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdDC4-00000008vtJ-0BxN;
-	Mon, 14 Dec 2026 21:02:48 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xdEv2-000000095sr-27FL;
+	Mon, 14 Dec 2026 22:53:20 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdDC3-00000008vt1-12vr;
-	Mon, 14 Dec 2026 21:02:47 +0000
+	id 1xdEv0-000000095se-2RH0;
+	Mon, 14 Dec 2026 22:53:18 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id AB1B6415C3;
-	Mon, 14 Dec 2026 21:02:46 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797282166;
-	b=WZ4cgICtYCFQXrr/SgFT1cckzxBrPdw9TX5TMkv6Koj9rKRzBAGutXfId6GXZpKevVMu
-	 Oyp7mHbYlVu0cLPGl4d6bMexMNlm5C+k1hWlCZuikEoKax/STCAAUP/9PBe54hQTFECzx
-	 pNodAMPPkhAarOfI1bbCr6ojZ5hSPWWu7u0NhzogYHzsL05xnX8Ezv9aqyo3Dr/ZKDLBb
-	 RmjMM2l/2Y8HY/bf+ncukTkURrHT8uWrocZHi0dSDSWtTbsMBXnvBUFsFDpJTxVjFeS+X
-	 Errf6m+MhciBOi/RpJPRXz0spGB1/w6G/QLqCflol6Hx3qqQReKDmEhEbin88IFj03A==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797282166;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=0HjA7QuIMzngMc3OyHM3N+5TU8es7wojG3mSq/Hf1QE=;
-	b=fwogY9JwCiwDZaQZcH+JjjhwARQnhCILftaZ+8/TWYotQ2tnLEV8gBmp4sCAj5PvnyBH
-	 mfpTuTAYsTJsZEuFwLzk3UZ6nujz5QuItPgGR6o26woA+rAVmbbHMuSmBAPVxCsMFYEJS
-	 8MirkGfehIlo1GZg0BDGGCALgHDfQnfaQk5PJbvZGKUmeNSDpZ+GuEVt3YxffHNKYroHQ
-	 YZRrIugH1RoJvffE4YeOOGBpVFZ8Ztl0FuBjnIYIyHEarcGoNE43rK1ZBS2JmlRjZEjIu
-	 HiBRW0EkF20BnzFkqzGNWzCrMUPhxHCQMGFCI91BMU0NEMBP5VK3U6U6BGTKAFTeccg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id DE0071F00936;
-	Mon, 14 Dec 2026 21:02:45 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 4D0B760BFB;
+	Mon, 14 Dec 2026 22:53:17 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 636011F01566;
+	Mon, 14 Dec 2026 22:53:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797282166;
-	bh=0HjA7QuIMzngMc3OyHM3N+5TU8es7wojG3mSq/Hf1QE=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=XtqedDcqt/Y8ONihocK57eZfBPQy5GrHsLHv8wyjV7AG2W/G8tE/C1PlAZtG9ccEQ
-	 Pz3MFuyu3hCfn4uPGeT4jZxdAdZDySerhLtWWgE7/V8QR/jwPZVLAy45shOjHgSs+L
-	 3c6DIjyBKy7+o4VMb1Ad8Pco+2zlOljHjGPkLG7/98fNcRaxphWTYaFJPuUxQSvW3B
-	 nE/IzHPGSS84yKEDA2wQn9r4g0DtutxSbMWG/N4BYYJlqONsr8e8rmsdIn57buTCKL
-	 ZAYrVlNnGKesC7uzOTCbASbh4/gfg9RXS8WsNR3Nbs4ej7Ukg48aSJt76CFV9RT7Jx
-	 0fVo5/xO75aLw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 3E5D553D1D;
-	Mon, 14 Dec 2026 21:02:45 +0000 (UTC)
-From: Zijie Zhao via B4 Relay <devnull+zzjas98.gmail.com@kernel.org>
-Date: Mon, 14 Dec 2026 15:02:45 -0600
-Subject: [PATCH] media: meson-ge2d: Limit bytesperline to avoid sizeimage
- overflow
+	s=k20260515; t=1797288797;
+	bh=kIjvR1X/gNViSLeMHSP9uj2IV2oCq09c7gPo6NeTzxw=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=ZpCgzuPbTTIO+dMQh4aOrigocDH5iN/APs4HmppZpKRbNvR9PNg1741QkhA0ja8EK
+	 7fAIyBqbjawQSQPutdYzH7mhEioPbRqAZRyVBivpUNYmk7DRingyUovCsRXMgZGdan
+	 m1SVkVUyDP0eL3GYCNcYLMurSXLMC6tYtJoELSa9odB/w95A7KJex76fiuvM/9PLnv
+	 Iu8ogrfrZLqSgp2QxqTQwxIO9HhXHUBgWj5nmnXf6ZpXVW8yIpimuqxKt7KMRbcYh4
+	 KwSXH3PG8Wy354e930Ep4Z/X4DLj86m4MF8JdBFt4TR6ROSfXsn3uKZeScZ4pWD8MP
+	 vXsZOfCtZ5Lyw==
+From: Srinivas Kandagatla <srini@kernel.org>
+To: Lee Jones <lee@kernel.org>
+Cc: linux-kernel@vger.kernel.org, 
+ Alexandre Torgue <alexandre.torgue@foss.st.com>, 
+ Anatolij Gustschin <agust@denx.de>, 
+ Andrew Morton <akpm@linux-foundation.org>, 
+ Baolin Wang <baolin.wang@linux.alibaba.com>, 
+ Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, 
+ Carlo Caione <carlo@endlessm.com>, Chunyan Zhang <zhang.lyra@gmail.com>, 
+ Dan Carpenter <error27@gmail.com>, Dmitry Baryshkov <lumag@kernel.org>, 
+ Etienne Carriere <etienne.carriere@linaro.org>, 
+ Freeman Liu <freeman.liu@spreadtrum.com>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Jerome Brunet <jbrunet@baylibre.com>, Joy Chakraborty <joychakr@google.com>, 
+ Kevin Hilman <khilman@baylibre.com>, linux-amlogic@lists.infradead.org, 
+ linux-arm-kernel@lists.infradead.org, 
+ linux-stm32@st-md-mailman.stormreply.com, 
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
+ Maxime Ripard <mripard@kernel.org>, 
+ Miquel Raynal <miquel.raynal@bootlin.com>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, 
+ Orson Zhai <orsonzhai@gmail.com>, 
+ Patrick Delaunay <patrick.delaunay@foss.st.com>, 
+ Randy Dunlap <rdunlap@infradead.org>
+In-Reply-To: <20261210134717.2443039-1-lee@kernel.org>
+References: <20261210134717.2443039-1-lee@kernel.org>
+Subject: Re: [PATCH v2 0/9] nvmem: Fix Critical and High issues reported by
+ Sashiko
+Message-Id: <179728879220.421093.3878366255626818055.b4-ty@kernel.org>
+Date: Mon, 14 Dec 2026 22:53:12 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261214-kbug-l2265-v1-1-0f12a5c627a2@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAHRZIGsC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
- vPSU3UzU4B8JSMDIzNDI0MT3eyk0nTdHCMjM1PdlNRkQ2NzQwtLI6NEJaCGgqLUtMwKsGHRsRB
- +cWlSVmpyCcgEpdpaAAtwpaxuAAAA
-X-Change-ID: 20261214-kbug-l2265-dec13718922a
-To: Neil Armstrong <neil.armstrong@linaro.org>, 
- Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: Hans Verkuil <hverkuil@kernel.org>, Kevin Hilman <khilman@baylibre.com>, 
- Jerome Brunet <jbrunet@baylibre.com>, 
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
- linux-media@vger.kernel.org, linux-amlogic@lists.infradead.org, 
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org, Zijie Zhao <zzjas98@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797282165; l=3518;
- i=zzjas98@gmail.com; s=20261209; h=from:subject:message-id;
- bh=B1IqG7sCcuZZA7IueEe7054uNJEqlK+3R1+cR5pi90k=;
- b=r3WN+iUuXCT/QVmtpxSU7QBVCpzgCesFBrgeypia9vQeqhFdvUNnYOTpcsE/LXpFVn4u3DBqJ
- E/lu0LBYoDNB2V7OkXzu05DZ6ykEd5tvX2fjfgx2qQPA7g3BAm0HOxP
-X-Developer-Key: i=zzjas98@gmail.com; a=ed25519;
- pk=HjBxYGLAafapgD/ZkFAPuZPQft4Em3KsG+24pbfhdm4=
-X-Endpoint-Received: by B4 Relay for zzjas98@gmail.com/20261209 with
- auth_id=1816
-X-Original-From: Zijie Zhao <zzjas98@gmail.com>
+X-Mailer: b4 0.14.3
 X-BeenThere: linux-amlogic@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -111,112 +86,54 @@ List-Post: <mailto:linux-amlogic@lists.infradead.org>
 List-Help: <mailto:linux-amlogic-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-amlogic>,
  <mailto:linux-amlogic-request@lists.infradead.org?subject=subscribe>
-Reply-To: zzjas98@gmail.com
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-amlogic" <linux-amlogic-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_REPLYTO_END_DIGIT,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
+X-Spam-Status: No, score=-8.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Zijie Zhao <zzjas98@gmail.com>
 
-TRY_FMT/S_FMT accept any bytesperline from user space and compute
-sizeimage as height * bytesperline in 32 bits. With a large stride the
-product wraps, so the vb2 plane is allocated much smaller than the area
-described by the stride and height programmed into the GE2D, which then
-reads or writes past the end of the buffer.
+On Thu, 10 Dec 2026 13:46:20 +0000, Lee Jones wrote:
+> These issues were reported by Sashiko.
+> 
+> This series addresses nine Critical and High severity reports across
+> nvmem core and provider drivers, rebased onto linux-next (which carries
+> the clean char-misc-next nvmem tree).  The fixes cover Amlogic Meson
+> SMC size and short-transfer validation, nvmem sysfs attr read
+> underflow, Spreadtrum partial-write OOB reads, multi-byte bit offset
+> and word-aligned cell writes in nvmem core, 93xx46 alignment, locking,
+> and DMA-safe command buffers, and STM32 OP-TEE session teardown.
+> 
+> [...]
 
-Limit bytesperline on both queues to what the stride register can hold
-and to the largest value whose product with the height fits sizeimage,
-and round it up to the 8 byte unit the stride is programmed in.
+Applied, thanks!
 
-Found by a static analysis tool.
-
-Fixes: 59a635327ca7 ("media: meson: Add M2M driver for the Amlogic GE2D Accelerator Unit")
-Cc: stable@vger.kernel.org
-Signed-off-by: Zijie Zhao <zzjas98@gmail.com>
----
-The fix and the changelog were drafted with AI assistance (Claude Code,
-with a second review by OpenAI Codex), then reviewed by the submitter.
-
-Testing:
-- Compile-tested on x86_64 (allmodconfig, W=1):
-  drivers/media/platform/amlogic/meson-ge2d/ge2d.o; no new warnings.
-- checkpatch.pl --strict: no errors or warnings.
----
- drivers/media/platform/amlogic/meson-ge2d/ge2d.c | 24 ++++++++++++++++++++----
- 1 file changed, 20 insertions(+), 4 deletions(-)
-
-diff --git a/drivers/media/platform/amlogic/meson-ge2d/ge2d.c b/drivers/media/platform/amlogic/meson-ge2d/ge2d.c
-index c5dc03905ce0..efbfbf3d00f9 100644
---- a/drivers/media/platform/amlogic/meson-ge2d/ge2d.c
-+++ b/drivers/media/platform/amlogic/meson-ge2d/ge2d.c
-@@ -35,6 +35,7 @@
- 
- #define MAX_WIDTH	8191
- #define MAX_HEIGHT	8191
-+#define MAX_STRIDE	(FIELD_MAX(GE2D_STRIDE_SIZE) * 8)
- 
- /*
-  * Missing features:
-@@ -560,6 +561,20 @@ static int vidioc_s_selection(struct file *file, void *priv,
- 	return ret;
- }
- 
-+/*
-+ * The stride is programmed in units of 8 bytes and sizeimage must be able to
-+ * hold height lines of it.
-+ */
-+static u32 ge2d_stride(u32 stride, const struct ge2d_fmt *fmt, u32 width,
-+		       u32 height)
-+{
-+	u32 min_stride = ALIGN((width * fmt->depth) >> 3, 8);
-+	u32 max_stride = round_down(min(MAX_STRIDE, U32_MAX / max(height, 1U)),
-+				    8);
-+
-+	return ALIGN(clamp(stride, min_stride, max_stride), 8);
-+}
-+
- static void vidioc_setup_cap_fmt(struct ge2d_ctx *ctx, struct v4l2_pix_format *f)
- {
- 	struct ge2d_frame *frm_out = get_frame(ctx, V4L2_BUF_TYPE_VIDEO_OUTPUT);
-@@ -582,8 +597,8 @@ static int vidioc_try_fmt_cap(struct file *file, void *priv, struct v4l2_format
- 
- 	fmt_cap.pixelformat = fmt->fourcc;
- 
--	fmt_cap.bytesperline = max(f->fmt.pix.bytesperline,
--				   ALIGN((fmt_cap.width * fmt->depth) >> 3, 8));
-+	fmt_cap.bytesperline = ge2d_stride(f->fmt.pix.bytesperline, fmt,
-+					   fmt_cap.width, fmt_cap.height);
- 
- 	fmt_cap.sizeimage = max(f->fmt.pix.sizeimage,
- 				fmt_cap.height * fmt_cap.bytesperline);
-@@ -654,8 +669,9 @@ static int vidioc_try_fmt_out(struct file *file, void *priv, struct v4l2_format
- 	if (f->fmt.pix.height > MAX_HEIGHT)
- 		f->fmt.pix.height = MAX_HEIGHT;
- 
--	f->fmt.pix.bytesperline = max(f->fmt.pix.bytesperline,
--				      ALIGN((f->fmt.pix.width * fmt->depth) >> 3, 8));
-+	f->fmt.pix.bytesperline = ge2d_stride(f->fmt.pix.bytesperline, fmt,
-+					      f->fmt.pix.width,
-+					      f->fmt.pix.height);
- 
- 	f->fmt.pix.sizeimage = max(f->fmt.pix.sizeimage,
- 				   f->fmt.pix.height * f->fmt.pix.bytesperline);
-
----
-base-commit: 8fd1cd28e9f96e85d2381a046ba2519dbd46c606
-change-id: 20261214-kbug-l2265-dec13718922a
+[1/9] nvmem: meson-efuse: Reject negative or zero SMC size in meson_efuse_probe()
+      commit: 2acc090dad0e350b6c4af0f432f812939d05ad26
+[2/9] nvmem: core: Prevent integer underflow in nvmem_cell_attr_read()
+      commit: 2bdbc3500fe96789eb9360b9738a71cde00dc5ab
+[3/9] nvmem: sprd: Avoid out-of-bounds read on partial writes in sprd_efuse_raw_prog()
+      commit: 708608d43ebb06311e7f72e5e52e1986b3d263c5
+[4/9] nvmem: core: Handle multi-byte bit offsets in nvmem_cell_prepare_write_buffer()
+      commit: 135bc3e339c9d82acd5ec657c60bf94eba6bdc06
+[5/9] nvmem: eeprom_93xx46: Reject unaligned writes on 16-bit devices
+      commit: faecf6833113be7e513b42c0283b1914bbd4c7aa
+[6/9] nvmem: eeprom_93xx46: Hold device lock across erase/write enable sequences
+      commit: 03b12f9cc2b5f952dba0a9cabe80674858da6e27
+[7/9] nvmem: eeprom_93xx46: Use DMA-safe command buffer for SPI transfers
+      commit: 2a5fc36b55ee02795534fbbd9451abbc1cb1d4bc
+[8/9] nvmem: meson-efuse: Detect short reads and writes from Secure Monitor
+      commit: 95b8bfa5001288da1eb52ddf689a00ea4fa05677
+[9/9] nvmem: stm32: Avoid OP-TEE session leak on unaligned writes
+      commit: 63b268a54b726430b613a61fd1582d8b20edfe3d
 
 Best regards,
---  
-Zijie Zhao <zzjas98@gmail.com>
-
+-- 
+Srinivas Kandagatla <srini@kernel.org>
 
 
 _______________________________________________
