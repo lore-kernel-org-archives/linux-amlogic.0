@@ -2,65 +2,106 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40609607F4C3
-	for <linux-amlogic@archiver.kernel.org>; Mon, 14 Dec 2026 09:08:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73DE0606A31D
+	for <linux-amlogic@archiver.kernel.org>; Mon, 14 Dec 2026 14:01:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=RdaFbeNc;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EnDeh1Lv
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=eMHurPye;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uxJLttM5
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
-	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
+	Content-Transfer-Encoding:List-Subscribe:List-Help:List-Post:List-Archive:
+	List-Unsubscribe:List-Id:In-Reply-To:From:References:Cc:To:Subject:
+	MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=UMejjAEcUquMxF5gTxJoKTKvNzmq9Ize7gRYSafscMw=; b=RdaFbeNc0RCmtBm0dTEn8cJNck
-	THsUa1ca7V8kfNCKYNTccqAOMJCw7kaqkLtEBVDZTPLkpGnwkBUTQKi7XCXxotKNQMKp2hm5tPGOE
-	hmuYX1q4xZoWx7VREkCI0VfG6s2cd6oO90wEJkPCMeNMUtrv83y0494ItZbZkwjN4xKxu4TVwIpcz
-	VeqyWGx5PKW3wzY5DKBuGZ42dp0Te9uTr4oFfkrkxH3tqLJE7VFXesep9B94YCFkJQtg/Ka0uXNRH
-	AKcaqDgkSFiLZhy14lYDK1Kt8Z5StPN0XUMmqjj0vK8I/qqy7+5DJfcS93rPc6xAzqjiLOW+//vHN
-	WWg7fSwg==;
+	bh=rvwXlk+t3fJ1H13fsIfO+a/df6K+5ws6cMJtYgf/Dsc=; b=eMHurPyeshf6XAFKcWO2q5ZohZ
+	lV7yDq8U7QyczGREqoYmk8DxKSrSZZI/DSNGbIIbCt3kGE7RGnv8Olz9Zu1Ecsq3gPMAQ+UXRlMaU
+	uTRqb9szHw1tDYr6WCAUdPqUocylEYLF44e/1nWD6WekY2Zov1o0eYEI2J18LHzGAw0U+g6qPk+rW
+	nvqTnQV9PMYS+FAg+Fjin8gsY9iA3jWoiwVIZo9iq7auZW+YcT/4swmZJll96Yn2f5NqBa6AwrzLb
+	XPzbJMHtd4jecjjFOkWEjiOX31yX/p/dLiw/tIHx76RLOdv6C+0n8fvuUk2vSWkRvWVIFj3NFKaX0
+	Z2pyfHnw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd22f-00000006oSZ-11Wb;
-	Mon, 14 Dec 2026 09:08:21 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xd6cF-00000007lSS-1WWq;
+	Mon, 14 Dec 2026 14:01:23 +0000
+Received: from mail-pi2-x0a.google.com ([2607:f8b0:4864:3a::a])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xd22L-00000006nnu-1FOl;
-	Mon, 14 Dec 2026 09:08:01 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id D6DDC439DC;
-	Mon, 14 Dec 2026 09:07:58 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D8BF61F01D7E;
-	Mon, 14 Dec 2026 09:07:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797239278;
-	bh=cs1zFd01PKM2857d4QAz1eHHW6W5Jtys9xgjllLJpAE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=EnDeh1LvFyG9Ya9DaDNpaZwnexIKTDNst9uD5Bo53AA1kAVqgDa37MzolFm8QH4MO
-	 0QV/SO2s/U4kymRUcBCawOhc5qkfEbo/hLFLGyvgz04crOo1uTKtsTSUs1M8dQRN90
-	 +Fv10gE2FhdKbf4kiNDZEbMj2QJ/h+c1e1UBiJFKJn2aAV/zVbSZWRSgVQNJnKmu6K
-	 BCFwsIbF+ybrf3LUOPNZNszt0iJkMzWEm+Mn8iaRVeB4+t+6PxsY9t6Z5Pqrd7GZ+z
-	 QE52kMP9yi9eJ7+7ZsHvtsqpsURNVJor3KNVzKixzm8CxyyesLJ7MKfy9h+DXFgUuV
-	 GlJ00/EmWUpOg==
-Date: Mon, 14 Dec 2026 10:07:55 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: linux-kernel@vger.kernel.org, Thomas Zimmermann <tzimmermann@suse.de>, 
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>, David Airlie <airlied@gmail.com>, 
-	Jerome Brunet <jbrunet@baylibre.com>, linux-arm-kernel@lists.infradead.org, 
-	linux-amlogic@lists.infradead.org, Neil Armstrong <neil.armstrong@linaro.org>, 
-	Maxime Ripard <mripard@kernel.org>, Simona Vetter <simona@ffwll.ch>, 
-	Kevin Hilman <khilman@baylibre.com>, Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
-	dri-devel@lists.freedesktop.org
-Subject: Re: [PATCH] drm/meson: encoder_cvbs: assign priv before
- drm_bridge_add()
-Message-ID: <20261214-chivalrous-cherubic-parakeet-cc23b0@quoll>
-References: <20261212150211.3838439-1-yuanfuxie@stu.pku.edu.cn>
+	id 1xd6cB-00000007lRk-3mgr
+	for linux-amlogic@lists.infradead.org;
+	Mon, 14 Dec 2026 14:01:21 +0000
+Received: by mail-pi2-x0a.google.com with SMTP id 41be03b00d2f7-ce116651417so1924064a12.0
+        for <linux-amlogic@lists.infradead.org>; Mon, 14 Dec 2026 06:01:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797256878; x=1797861678; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from:references
+         :cc:to:subject:user-agent:mime-version:date:message-id:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=WQPUrEVZWsh2tp0kr0jAQzST0U9Htl8oWHmSdK7tYfs=;
+        b=uxJLttM5gffOEz5WMOMYvP25BFQ6hQVypJu4DyvNPr9BDROowinxK494ItYOz1FlR2
+         1GSd4rHCDkCSbO+rHdYhv93AfRsxm7gFkGJ0wxv3o8SOg0zj/jU8po0hLF7D8lor9a4l
+         r2WVuCC500PGL1DWV2+vNlYAuusVY/ZMCuJ5CnzA+E+atsY4n5LTN0lWdzXlusW7qQ8L
+         mGARzM1+XL82gxNOUQos7tG6A/3SBvcsDPKHn3HANG5VcH/gGHcl3r0jOqTz1RTOTOcd
+         1kl6f5Ogyumkl5D8QNtwGDS7AmeFy6NPcK9SfrqUzHIXbFNoWmZXaScTyJOyoPFUVUpV
+         K64g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797256878; x=1797861678;
+        h=content-transfer-encoding:content-type:in-reply-to:from:references
+         :cc:to:subject:user-agent:mime-version:date:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=WQPUrEVZWsh2tp0kr0jAQzST0U9Htl8oWHmSdK7tYfs=;
+        b=uYPGVaz0p86dLnd15CrIDTipZwFZa8L+zfMKf5UfwAxrBKDRTY+rCAZmzEcSyZe7WV
+         U/8YXyNYN3HwoJ2RfXtTzhAO+pEB/UaQDHjU6oqTdRGM8Rbz42ov87QA0TV1dv7KOTps
+         FmeZey5fspyKoGXAIvLp7f+ixkSHQIezbTLdHz1TtD2BE5HhC18TRVe8gkIdU0xjq00N
+         tlcC664jsYsltsAqoU3Ux8wPlyCzPbX+zw2MVXlSPZWpvOgX6AlV0c1bV2IWCDczuEZ4
+         kbpzyO32QoVXY/ConDOYw2NnQ4d/2PTdF1WdwzgU2cXOXwGpjytKd+2H2oTOebrU2HJ/
+         zyAQ==
+X-Gm-Message-State: AB4q+uEtlAg71S9pxoO6sbvJSu3qSdw6hoMyOMGTAuWrBh5ydH6JDqVF
+	lss/iVo0AcUI5BsPjTUKb1wrMozijMUKJe03nyXfvTWtimbbAXLdoznH
+X-Gm-Gg: AZFdTZd9yyy4pDuJFdZRMzwubaXDO9gwg5wvkWTI2Z6eDJsKLe+nylebvCrR5Rg0WrS
+	KDPpLiH7y7Y2cy9B41OK6wnQ8MY3mnGHq+eKb0sCNftG1X62oyvq9BGOlEv9xLqIEnfE7Wgf7zR
+	r9BnlrI/uxUd41U+Rml7YR8uS+wJAXUdfzepon0IqV0BtnNURntwzXciTh3w+C5PIcQy9bE2dJj
+	avVKuQfrgluIfuJQseHKmU0jv7hYUHglq3pBPrqAfb3rvRLM0EGgZQ/6fyYXq6TgJByCWcp4xoj
+	T/J6+mC/N+xOHiheGqZfx8Cj8ED9N9vn096sPHMta9Zwjq0tKtq0WrM9qgx48neSjB4jZgKq4GJ
+	BbCDGSJNrOyAaRFbeblmD7Siz7eNrXCoyKK3m4ot9rMHwY3mOSR1HlqevmbhivKDkg8qhsChe/T
+	oua6/6obiM6zjzEReS69Jr9eQaGVKyGXjzcBGgLtsXA6yz+Uj67rbvI3aj4AHCCFeR4+jCwDMyT
+	7+VVSD7ENAhuKEpRxQqYYVsrNQ6OOkdYcslymkwWA/80V3ExE9SFIwbA/8NyB9PrEZSz4i2ohKe
+	UKVid0GcQSzO+A/9ppFaydRXiMbJ09H2bkGigB9P+MTG4e2zjSY=
+X-Received: by 2002:a05:6a00:2e93:b0:8e1:3062:d2c2 with SMTP id d2e1a72fcca58-8e9e97178dbmr4532808b3a.27.1797256878237;
+        Mon, 14 Dec 2026 06:01:18 -0800 (PST)
+Received: from [0.0.0.0] ([129.126.71.118])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ea451741d2sm3645516b3a.34.2026.12.14.06.01.10
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 14 Dec 2026 06:01:17 -0800 (PST)
+Message-ID: <d0ae66b8-582b-4bfa-9e92-ef25d5e04cf2@gmail.com>
+Date: Mon, 14 Dec 2026 22:01:08 +0800
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Disposition: inline
-In-Reply-To: <20261212150211.3838439-1-yuanfuxie@stu.pku.edu.cn>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RFC/RFT v2 02/18] clk: meson: pll: add support for
+ fractional mode enable bit
+To: Ronald Claveau <linux-kernel-dev@aliel.fr>,
+ Neil Armstrong <neil.armstrong@linaro.org>,
+ Jerome Brunet <jbrunet@baylibre.com>, Stephen Boyd <sboyd@kernel.org>,
+ Brian Masney <bmasney+clk@redhat.com>, Kevin Hilman <khilman@baylibre.com>,
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+ Jian Hu <jian.hu@amlogic.com>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>
+Cc: linux-amlogic@lists.infradead.org, linux-clk@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org
+References: <20261212-aml_pll_clock-v2-0-e23b60e8a3d8@aliel.fr>
+ <20261212-aml_pll_clock-v2-2-e23b60e8a3d8@aliel.fr>
+From: Chuan Liu <chuan.liu686@gmail.com>
+In-Reply-To: <20261212-aml_pll_clock-v2-2-e23b60e8a3d8@aliel.fr>
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261214_060119_963863_271EC025 
+X-CRM114-Status: GOOD (  20.27  )
+X-Spam-Score: -1.9 (-)
 X-BeenThere: linux-amlogic@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -70,114 +111,96 @@ List-Post: <mailto:linux-amlogic@lists.infradead.org>
 List-Help: <mailto:linux-amlogic-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-amlogic>,
  <mailto:linux-amlogic-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="us-ascii"; Format="flowed"
 Sender: "linux-amlogic" <linux-amlogic-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-12.6 required=3.0 tests=BAYES_00,
+	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
+	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
+Hi Ronald,
 
-On Sat, 12 Dec 2026 23:02:10 +0800, Yuanfu Xie wrote:
-> meson_encoder_cvbs_probe() publishes the CVBS bridge before storing the
-> driver private data: drm_bridge_add() runs at
-> drivers/gpu/drm/meson/meson_encoder_cvbs.c:255 and the assignment
-> "meson_encoder_cvbs->priv = priv" follows at :257 on v7.3 (both are at
-> :259 and :261 on master b3b75d4f18c4).  The bridge comes from
-> devm_drm_bridge_alloc(), which zero-initializes the whole container, so
-> ->priv is NULL until the assignment.
+On 12/13/2026 4:44 AM, Ronald Claveau wrote:
+> Some Amlogic PLLs require an explicit enable bit to be set when the
+> fractional divider is used.
 > 
-> drm_bridge_add() links the bridge into the global bridge_list and
-> releases bridge_lock before it returns, so from that point a concurrent
-> of_drm_find_and_get_bridge() can obtain the bridge and call its ops.
-> meson_encoder_cvbs_get_modes() loads ->priv and then dereferences
-> priv->drm with no check in between; an atomic_disable() would likewise
-> read priv->compat.  A callback that runs while ->priv is still NULL
-> reads NULL + 56 (offsetof(struct meson_drm, drm)) and the calling task
-> dies in the oops.
+> Add a new `frac_mode` parameter to `struct meson_clk_pll_data` and
+> update `meson_clk_pll_set_rate()` to set or clear it depending on
+> whether the calculated `frac` value is non-zero.
 > 
-> A v7.3 KASAN kernel with the unmodified driver, with a test module
-> looking the bridge up from another CPU and calling get_modes() inside
-> the window held open by a kretprobe for 1000 ms:
-> 
->  BUG: KASAN: null-ptr-deref in meson_encoder_cvbs_get_modes+0x32/0xb0 [meson_drm]
->  Read of size 8 at addr 0000000000000038 by task repro/81
->  CPU: 1 UID: 0 PID: 81 Comm: repro Tainted: G           O        7.3.0 #1 PREEMPT(lazy)
->  Call Trace:
->   <TASK>
->   meson_encoder_cvbs_get_modes+0x32/0xb0 [meson_drm]
->   b84_kicker_thread+0x13d/0x1c0 [b84_kick]
->   kthread+0x1dc/0x220
->   ret_from_fork+0x3ca/0x530
->   ret_from_fork_asm+0x1a/0x30
->   </TASK>
->  BUG: kernel NULL pointer dereference, address: 0000000000000038
->  Oops: Oops: 0000 [#1] SMP KASAN NOPTI
-> 
-> No in-tree caller reaches this bridge inside the window: the CVBS
-> bridge's consumers are created later in the same probe
-> (drm_bridge_attach() and drm_bridge_connector_init()), and the bridge
-> becomes reachable through atomic commit paths only after
-> drm_dev_register().  The window itself is two statements of probe
-> time; the report above was produced by an out-of-tree, root-loadable
-> test module that looks the bridge up and calls get_modes(), with a
-> kretprobe widening the window for testing.
-> 
-> Assign ->priv before drm_bridge_add() so that the bridge is only
-> published once its private pointer is set.
-> 
-> Fixes: 318ba02cd8a8 ("drm/meson: encoder_cvbs: switch to bridge with ATTACH_NO_CONNECTOR")
-> Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+> Signed-off-by: Ronald Claveau <linux-kernel-dev@aliel.fr>
 > ---
-> Tested in a QEMU guest on a v7.3 kernel with KASAN and lockdep, with
-> the meson modules built from the unmodified v7.3 sources and bound to
-> stub platform devices (no Meson hardware in the guest): a test module
-> looked the bridge up with of_drm_find_and_get_bridge() from another CPU
-> and called .get_modes inside the window held open by a kretprobe for
-> 1000 ms after drm_bridge_add(), producing the report above in 3/3
-> runs.  With this patch applied, the same flow gave no report in 1/1
-> run and the callback returned normally.  The probe order is the same
-> on master b3b75d4f18c4, where this patch applies; checkpatch --strict
-> is clean once the submitter's Signed-off-by line is added.
+>   drivers/clk/meson/clk-pll.c | 3 +++
+>   drivers/clk/meson/clk-pll.h | 1 +
+>   2 files changed, 4 insertions(+)
 > 
-> A reproducer is available privately on request.
+> diff --git a/drivers/clk/meson/clk-pll.c b/drivers/clk/meson/clk-pll.c
+> index c7ef84c8a23f..2caca36f7105 100644
+> --- a/drivers/clk/meson/clk-pll.c
+> +++ b/drivers/clk/meson/clk-pll.c
+> @@ -490,6 +490,9 @@ static int meson_clk_pll_set_rate(struct clk_hw *hw, unsigned long rate,
+>   	if (MESON_PARM_APPLICABLE(&pll->frac)) {
+>   		frac = __pll_params_with_frac(rate, parent_rate, m, pll);
+>   		meson_parm_write(clk->map, &pll->frac, frac);
+> +
+> +		if (MESON_PARM_APPLICABLE(&pll->frac_mode))
+> +			meson_parm_write(clk->map, &pll->frac_mode, !!frac);
+
+For additional context:
+   1. On older Amlogic SoCs, DCO-based PLLs supporting fractional 
+division or Spread Spectrum (SS) typically have an explicit control bit 
+to enable the fractional functionality. Newer SoCs have generally moved 
+to VCO-based PLL designs, which do not have this control bit.
+   2. The frac_mode bit enables the fractional functionality, which is 
+needed in two scenarios:
+     - To achieve finer PLL output frequency resolution.
+     - To enable Spread Spectrum for EMI reduction, where the fractional 
+value is dynamically modulated.
+
+Since our PLL ops do not currently implement set_spread_spectrum() [0], 
+setting frac_mode based on whether frac is non-zero is sufficient for 
+the current implementation.
+
+However, once SS support is added, this logic will need to be extended 
+to account for the SS enable state as well. The condition would be 
+conceptually similar to:
+
+if (MESON_PARM_APPLICABLE(&pll->frac_mode) &&
+     (frac || (MESON_PARM_APPLICABLE(&pll->ss_en) &&
+               meson_parm_read(clk->map, &pll->ss_en))))
+         meson_parm_write(clk->map, &pll->frac_mode, 1);
+
+In other words, frac_mode must remain enabled when either fractional 
+division is in use or SS is enabled.
+
+[1] 
+https://elixir.bootlin.com/linux/v7.4-rc4/source/include/linux/clk-provider.h#L293
+
+>   	}
+>   
+>   	/* If the pll is stopped, bail out now */
+> diff --git a/drivers/clk/meson/clk-pll.h b/drivers/clk/meson/clk-pll.h
+> index 1100bd795056..c8ca0a037413 100644
+> --- a/drivers/clk/meson/clk-pll.h
+> +++ b/drivers/clk/meson/clk-pll.h
+> @@ -24,6 +24,7 @@ struct meson_clk_pll_data {
+>   	struct parm en;
+>   	struct parm m;
+>   	struct parm frac;
+> +	struct parm frac_mode;
+>   	struct parm l;
+>   	struct parm rst;
+>   	struct parm current_en;
 > 
->  drivers/gpu/drm/meson/meson_encoder_cvbs.c | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
-> 
 
-You sent multiple independent patches, to multiple independent
-subsystems. The amount of these patches clearly suggest this was
-AI generated and most likely not tested.
-
-More importantly, you sent all this work without properly organizing
-relevant patches into patchsets. This makes reviewing difficult
-and might cause multiple reviewers to address the same issue.
-Replying to the entire set is impossible and requires handling each
-patch independently, instead of applying or discarding the set.
-Maintainers also won't see the bigger picture of your work. Quite
-worrying.
-
-Please read kernel documentation BEFORE posting more work. It will
-explain you how to identify subsystems, how to organize your work per
-subsystem (so a patchset grouping multiple patches with a short cover
-letter), how to document the issue discovery method and what was
-or was not tested.
-
-It looks like you are doing the same approach as infamous last try from vulab.
-To remind: some maintainers marked everything from vulab as spam. Lesson to
-learn for you (my expectation was that you should NOT repeat known and obvious
-mistakes, but clearly doing any homework before posting thousands of emails is
-too much to ask).
-
+-- 
 Best regards,
-Krzysztof
-
-
-
+Chuan
 
 
 _______________________________________________
