@@ -2,132 +2,106 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14880606A326
-	for <linux-amlogic@archiver.kernel.org>; Mon, 14 Dec 2026 17:48:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1AED606A31D
+	for <linux-amlogic@archiver.kernel.org>; Mon, 14 Dec 2026 19:59:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=EgZgpTLe;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=nWbkk+Yp
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jVoVsvDI;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OLB7Yzyt
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:In-Reply-To:References:
-	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
+	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
+	List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References:
+	Message-Id:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=GEuIfRpy+tPXCRaP9xmNVXYhok3KvhY1qk8jPphqQsQ=; b=EgZgpTLecrdagdXoHxs/e/PdqC
-	E0KC/nxdspEqrVjY/Fz5nnhLynrVB2a+Pttk+qSG/cEgZdTsfaOl/kX/pfOxXYBlpNFslFv6/GI5v
-	49xRsIUUpfwTvVhztWN7QVbKkTQVXa+/Twoo0kc5lYu0aEZV1Me1Rm2W/lIjnin+g4ShvAKpKA5xB
-	TzeNN9j+vz/dpyTodGLtie6ovnpyY9Z4ASvit4Xskwr9/tWQ8G6FpQDhgBXmoASBfrF+Lt7ZxX05I
-	wI/yRhnGdmhXBuhHSxb7DldoyCsWCB1yxpKssWiSZmgcuqFUluvfua2B/5Cbo5HetmE1DTNfd97UQ
-	R8QAfdAw==;
+	bh=WOlyLHuIWfpRQM59kjyFt8yKU7RoYoj/guWgn2L3osg=; b=jVoVsvDIa862oslKof56UAEBhP
+	UxyiEB+GACvY4gqP2EHMVR0fZgF7L6G83fxhh/iBE0e15C+IjAxyQrPt9gDYnxcC0O8nMWPB+cM8Q
+	PAuYQ3AT7UrZ7MCLDPqPTwKqLxQZliOy/kAsynUq0bZsY8XjIRPiV3kygMLAUBo5NUxWxTWSyaksi
+	/YomOGseOUsrLRXlISNvm57hC4M7Lk8uqvxpNj7mDmyQrepkpk8pWd45GirQ/5yw9mjmeYKCXmJJf
+	lpRb3aEQ+s6Thl+eJ/O52JaNGwv70J1mW0GX8ELSWi2FkP3xo1B57y8tAYDN2s2+RH6+Suiec2/vN
+	QnWeybSA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdA9h-00000008Q6T-0R5R;
-	Mon, 14 Dec 2026 17:48:09 +0000
-Received: from mail-northeuropeazlp170110003.outbound.protection.outlook.com ([2a01:111:f403:c200::3] helo=DU2PR03CU002.outbound.protection.outlook.com)
+	id 1xdCCo-00000008mKq-1PAd;
+	Mon, 14 Dec 2026 19:59:30 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdA9d-00000008Q5Z-2GFi
-	for linux-amlogic@lists.infradead.org;
-	Mon, 14 Dec 2026 17:48:06 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=ZegXaJV5xpZDRxGBO99bMDDnstElt3iABb4+biZTmTduTbvBvl79XISEtMJWDzgJjXwb0kyK/jTFoEdCCc73EF/KyYZgTywExCK5QlcmaPdWRERGowdciCkPCtGN5HPx55teH34lPkC5IEO+QC9nUiOIT0gTkNcb96jk5UFHbFn/dIHxmCXutX7LrbmsROVT/E5nggZUz6VguBGEiyDRPqURKteY4hI/491zWc4YI+/HZkVKEEOGCn2lNzA7HUNEnVK49X2mWiP1GqXz68ZkyrU6z0Cog7tUs8tFSaQccuwh+CM6pk72gVSTJXCsLUc+g4DMlvsYfQQCVNefoR345A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=iFrPUgdoBYLbCaodC+F0wCwekis/mimDYE2+8caxl4w=;
- b=CtMoZBEcEAPBnbPG0yq2AauyzF3Zt6DJW4/EQ7tRz06F/mD9NAuekZQ2/06PatOMt4oSdrYRVyjO/Cd34DHr0fc/whdIZEzWGS/6tGoJQq+yv0md+TTLKpw6ViPqhpEOPCNelWQBlDyp7TJaT7l2u5h10t4TbnrYYj1Eq8+ztSPYiMhWMIZ6diWdslEvWCn7XOXZ4/8WjpttFUf7mvh89fzaz3gifEJxtgGNr55DUeAvndj6I7005c6Rr6zv5XVeNnPFNt0UA06viZHgCiCGRk/chw4VBZAFH8+3pmiobcG375Tj1lXjoR1w3TYL0wwQtp29N3woyjAA81NgTnlNWQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=iFrPUgdoBYLbCaodC+F0wCwekis/mimDYE2+8caxl4w=;
- b=nWbkk+YpXIFITsOrwjSCwJjC25PVIcIl4IAIzQFVKrN63SF7/MpE7j0QOFg4TvEETHQLJOaZoPrBC3t4QtxFhPNzgCsxZ+veTwEUW0lUSteRiHHHNJsGgO586KINE97t9d9QbojoSe/tmBtd1TF1JaVquGqEC6Oao2FRd3Keu+FcDsdLRwr8EIoo4ME+2COihMBX8qKoL+5Jl53DMbuPxDNzm69htPpzw7tqhCUb6TmvOcSlY8zH6u2j17wmqEW1L/ElfVFV/TTVe6G2ntPPHBC+kxkObI7O0PT7W6VNI3fBG2MvmH6VEY5G13w1S44EVGEyKO48ksAdk4ar6bvTHg==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by MI9PR04MB574041.eurprd04.prod.outlook.com with HTTP via P2P; Mon, 14 Dec
- 2026 17:47:58 +0000
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.014; Mon, 14 Dec 2026
- 17:47:58 +0000
-Date: Mon, 14 Dec 2026 11:47:49 -0600
-From: Frank Li <Frank.li@oss.nxp.com>
-To: Lee Jones <lee@kernel.org>
-Cc: Xianwei Zhao <xianwei.zhao@amlogic.com>, Vinod Koul <vkoul@kernel.org>,
-	Frank Li <Frank.Li@kernel.org>, linux-amlogic@lists.infradead.org,
-	dmaengine@vger.kernel.org, linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v3 4/9] dmaengine: amlogic: Destroy free_wq after devres
- DMA device unregistration
-Message-ID: <ayArxZUeXGuIlh6A@SMW015318>
-References: <20261213165545.3432049-1-lee@kernel.org>
- <20261213165545.3432049-5-lee@kernel.org>
-Content-Disposition: inline
-In-Reply-To: <20261213165545.3432049-5-lee@kernel.org>
-X-ClientProxiedBy: PH0PR07CA0042.namprd07.prod.outlook.com
- (2603:10b6:510:e::17) To MI3PR04MB12438.eurprd04.prod.outlook.com
- (2603:10a6:290:76::14)
+	id 1xdCCk-00000008mJY-2ldv;
+	Mon, 14 Dec 2026 19:59:26 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 6910A4539B;
+	Mon, 14 Dec 2026 19:59:26 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797278366;
+	b=nEkHaSWxosgNJtSuiuEXp3kRIgvwI+s/d4iguriyWscw0HKGr6U9F6s94pKk9b4CGGI4
+	 v4vpqMl5jR63YfoHuEgqu0C7DnP6Xzja4kvj+JLt6m3omqpAu97pS+rxpeqd61ePhGLJS
+	 12lby46IY936LNMrEbLDzX0AhG3Ps+O0seVV4BWgklXM0xSXuD5IspDKdymtHpsLtvl/P
+	 FI4cqDls74cJdTywY+sRBnaXoC2qtp971HpjFU2b3VsRC3/Po3/nmQpj9PPhC77pFK25S
+	 qUIAkGU40dQv45it78feGTOkEBtQc/iUx4oDf52ETCjt5cHlYdNz6+QQcwDtSL1YYoA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797278366;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=mesa0wBsiTqpniIY/mBv9DlUlrBe/PMF2cs/cwPDB5Y=;
+	b=dZ2P7cPwJ4zRPIzzFBn8s5o+dY/wzhTU1+4pwzMedgA1s6HXnuLN/0mwDsnhOG/QzXuz
+	 JO7ZRjtxran+qhGHcqUTK0ym1QEUJunJy9eAzkmHyMSTYf1ijHinyXIRbzrDTaNpW20wV
+	 ecYP4X/QMQjRomM5G+yQ2vRSdjMZvzoAspq/3S7yvb6tHa4Em/hucdxUT0nKFprQUQhGd
+	 yX/j50dwEuBcGrmippRjrnjFhyTSd49EqW3nkyS64jYjmc44t+yHy/7Me5qYltjH9p4Ok
+	 cOn5cn9/Qz/0T9GWycuBdMCufm+LowTSItF7cYvrD6dy1mehVIE2Z473QUvmDkk7h1w==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id BED6F1F00936;
+	Mon, 14 Dec 2026 19:59:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797278366;
+	bh=mesa0wBsiTqpniIY/mBv9DlUlrBe/PMF2cs/cwPDB5Y=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=OLB7YzytXSU1Hfqoj/NBSSFU7KFtF3DwtKoZ7Ya5/ubhaq+U0KL0IX8nxftCgfrIe
+	 UG2MTG04CsqX8TSHMNavIcCNxMx57B+CyOGFdrMd0KHDwfkheAN7Zo39Hh3v95eTZh
+	 IYhDz0IZ8Sfswf5uBV+35pK3ZArqvMLrhxi3YmIWvpQwonbaywBo3g4YsMBTvIKlGT
+	 TwS02zsZaypCSUKW8B/pMSrUpUDxH2t7b+DnkDwuEgCd6ioRnYBCBal8XOvqtlk+oj
+	 vRco1DxWEHr9YybcC1xhlrcQmwYGaklIa0UxVX3R1pHBqLFfRtlS87UIr4iymN36uL
+	 /tnnFYjEjrtDA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 4B3EB53D05;
+	Mon, 14 Dec 2026 19:59:25 +0000 (UTC)
+From: Ronald Claveau via B4 Relay <devnull+linux-kernel-dev.aliel.fr@kernel.org>
+Date: Mon, 14 Dec 2026 20:59:15 +0100
+Subject: [PATCH v5 2/3] pwm: meson: Add optional bus clock for S4 PWM
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|MI9PR04MB574041:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: f64fc4ee-88dc-4445-a2cb-8eb807ef3897
-request-id: 4b961af7-1d87-4221-6940-08df5a0a63a8
-X-MS-Office365-Filtering-Correlation-Id: 4b961af7-1d87-4221-6940-08df5a0a63a8
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|1800799024|23010399003|366016|19092799006|376014|18002099003|22082099003|10067099003|261021123027099003|261021121427099003|261009223027099003|261026121527099003|261026140227099003|261022075727099003|261102123227099003|261028144727099003|261022105027099003|56012099006|4143699003|11063799006;
-X-Microsoft-Antispam-Message-Info: UXWR1Xn3vF/AnAn8Qlj/SXK/2jyLsj0GZnRXggsYtaQQvkZGAIOGl0dU89DZzhMKQXuS0oKJJMZTXHuFHL3efrkkI5/fKH2y8rTEoqwni5WTrTAR9twUGjxhN/iEjPevCbJPsRWHPMNEzR7SChfc+O2bRbheUGsx3XX5PDNL/CRaiSVaQsGw0Y6m0+8LUggjdHQXcEORUC8/cnwY1PvMgxBIAlLnEnkaHvy5GdzSIqUjhc70NUCNRcCNQOdLKWzgLD1LOmDAve/ZU/pgBkxJSqQKSGkLPUrP8EKO0PPiyBOFEeldagT+Cg0f7VBtYHvTj29PBBv65hgb0/vvr8Ubo7k6rUaOZfoOlutjBeNAMuWXOIwL4ke4tU23K2iHiZQFlAL4S7J7aTPCwXJFPySmw6K+vPa8HphE8IBrT0PJnP773tgyT6ZYnaGTjf5mqtg7+GK2uUeBWdb/7PlHMV+qtXH7Ifx8EpCFK7t+25/XVrcu9x2pnx/Mw+WKkxR698ANXXQHG5sUtXVUUDOOl6tHwBy2X5axIeuC2MEk68MLPxGPpCcOdz3hiPNLVhRVHafUgYrBBO38GNpG1A9HuM/wCmH+3+NkV/UiNaD1qZMRULA=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(366016)(19092799006)(376014)(18002099003)(22082099003)(10067099003)(261021123027099003)(261021121427099003)(261009223027099003)(261026121527099003)(261026140227099003)(261022075727099003)(261102123227099003)(261028144727099003)(261022105027099003)(56012099006)(4143699003)(11063799006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?J4WaTwD6AYjs0lllRHvIYB0goYhDm4v4mrmZMC7S2ot0YBLZGvd3QGTK0Qpv?=
- =?us-ascii?Q?uDRhdMkNbI2eONJrtaQjsFisGpHkghWgoAMG80NsJ5o0NlZDR509qEKXlb3r?=
- =?us-ascii?Q?i4oiqfYx93eaHNncj+LaIEuvguNVsH984kk/oBBwUzoCWcuhrsgr3KgJt+LC?=
- =?us-ascii?Q?eLe5IO/7VaqDkNjgdHGShkRQI451WepEouVG8p4Y/sej0QndTYJkZgEYBsuw?=
- =?us-ascii?Q?6svgBSKGz3lWUoDa5f3El4+AjYsV5a7C6kT6mn8ROXI0vDDJHpwq6EpkAj+T?=
- =?us-ascii?Q?v5D/0Pt0pdvq8fHTLrjHyqf4SPgPla6eJoDlaaWeTlUku1sQd9zVIaW6s/83?=
- =?us-ascii?Q?yFAlkOxMuyUC89zNfhv74LoUYhBo0WkXSqYHmlyfRJHCMRM+XGk3E3dX6O5u?=
- =?us-ascii?Q?ivOpmow058PpOhiCYIZD8wt5O5QTXDqseVTnmasJlAILC3qdGqgmqAP4Uo/3?=
- =?us-ascii?Q?N80P4aaGUbZcQ9pzSKnZ+o+qAX7xw6Zu/o3XZ7TjPnD0q8ZAf7jFGw1y6ow2?=
- =?us-ascii?Q?vZhqbo6TNfR+kTsjhuehFVYT+ShJrCU6sKXp+jak/v52N1swCeFAzRtv0HO5?=
- =?us-ascii?Q?lX/64lKI6RMeRCTiybzPpL7qgAVA493t+0rMKGociTIRVlQqsMraGFRiA4gP?=
- =?us-ascii?Q?t5w+UxNdvzCXbVxYlCyeF0mLl1BuErMoYPJxhJM77FVdozVZEgdnUhBPiFcU?=
- =?us-ascii?Q?LM1boCZYezfcoFaHBWMiRNxGYr+WsgH+Pj7Yr8728CMIlAMWaGHnlsbGb7Td?=
- =?us-ascii?Q?WhF0f4JLLgqu4vWD3gUujiMJdRkg/idEtZf7hLJSOKYVcKba6SIxq3qEd+Nd?=
- =?us-ascii?Q?pS8T4TTTPTjMEdhSBsxrkE0rNHdn11LTlklaeu1WgrCnVb3AdWYRjvUA3gaN?=
- =?us-ascii?Q?UCG7VWmGedBQbH9wha8Pzetc8ZPsvN4JLGCAQDHl3e4yXVyyjyhXq5819jCb?=
- =?us-ascii?Q?LUeXDwIBFSYrzyT0rEVQPrkp5baDbKbE5vVTa6cN+5lS4B2RgbikKOB+ebJv?=
- =?us-ascii?Q?t4o8mEbX+Aue9+7ReZvCib5YyafvDlRY2CQMYyuxTCVl6LdgqLSWJsx9w/jz?=
- =?us-ascii?Q?AeiMF+VZzIscMEWCl1EcDEgXKVlTWVMychXfsf0xE9h9Ba9XfWoTA8RH47OJ?=
- =?us-ascii?Q?QPUMiJev/Zn1XoilB3z7vDoEGzdKLEhyyJK8IaRH9XXzx4oSxbPl9/BRBSzV?=
- =?us-ascii?Q?H6Yws+RY9gK975CfNMl/5Deeu+g79BijrA70nEcDzRX6kooDSJbdV16qRJxk?=
- =?us-ascii?Q?OH2JM1j2a0ojEMWbvuMXdtAJiM7XEOlSlfgJD2WTmnQEX14QPhsaJ+oefzLK?=
- =?us-ascii?Q?VSBJ8c6Tl5NEZUWM3YeV7pmAJxXCmeExJhdSWxZWjgEZ5iSiZv3Hef1MGpmJ?=
- =?us-ascii?Q?aSiKFjDY3VsqFchAu6zl5shMja1pejlafzON/HH3paphN/TKaNIKut9PkQS1?=
- =?us-ascii?Q?qFbD+RFacSYMAxiOd0/3G0McusgJzyJXPFevjvdt2Za4w7zEAvlgoPGuZ6F0?=
- =?us-ascii?Q?Oh+Dc5Fo2bVjZD5NZBk60wM4o4BrEZaXZLys0sPeJa6ovbeRGohoJC3OXAMp?=
- =?us-ascii?Q?2ntwgajMuaegHkLeqN8KEx1RTRLsj5XBqIFz+eL3nW9Dygvnf0d56cRRh6Kc?=
- =?us-ascii?Q?6dEG/aH/jtebFE6GkxTT2WaHSALI4uf97rGNN696tEUM82y614mInYniRCkt?=
- =?us-ascii?Q?DHj/h+b/Aouj5aKSCUdFZXoexCAQyialwioPakf3MADC/JOBGQfFQPFz4m5P?=
- =?us-ascii?Q?h3FGJDzXwxYaotPE0sqPq9BPyZHmfMboTH1RqhgHA9frki4+AMye?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 4b961af7-1d87-4221-6940-08df5a0a63a8
-X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 17:47:57.9983
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 4zjL8FSrh98YRsZZpAr330DpmQqAqvwgX2vA1q5U+jZxXjNqlC4bxuI2RDwioDIDecZILFeRRJV25ZwGYEwKEDKmlGFFkEp+cY9BeCVgXnfRFVLJzp0KeopzN3KqmKPq
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MI9PR04MB574041
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261214_094805_591822_4B4268B5 
-X-CRM114-Status: GOOD (  17.08  )
-X-Spam-Score: 0.0 (/)
+Message-Id: <20261214-add-t7-sys-pwm-clk-v5-2-72108de3dd4e@aliel.fr>
+References: <20261214-add-t7-sys-pwm-clk-v5-0-72108de3dd4e@aliel.fr>
+In-Reply-To: <20261214-add-t7-sys-pwm-clk-v5-0-72108de3dd4e@aliel.fr>
+To: =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Heiner Kallweit <hkallweit1@gmail.com>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, 
+ Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>
+Cc: linux-pwm@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-amlogic@lists.infradead.org, 
+ Ronald Claveau <linux-kernel-dev@aliel.fr>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1701;
+ i=linux-kernel-dev@aliel.fr; h=from:subject:message-id;
+ bh=0HwKzkCNvDzRKsuMkaInzOKUTcvSEaeotS3UiTUc04c=;
+ b=owGbwMvMwCWm1SvKXP3cUInxtFoSQ7aC18zUXRdb9h99urd0H6dIe8mPoMart2/eX2glXBFh+
+ /NRnMz7jlIWBjEuBlkxRZb+uZYn3l0+eubrHvUUmDmsTCBDGLg4BWAi3JqMDBO+fkhbUvq93Nuh
+ 2fGQhLKEp7gy182QCJ6DyQlTE3bqazMyvI+1LHy7ynHXos3pVzx6BdfukXwU8/xsp+qJ6pXvlq/
+ 9zAsA
+X-Developer-Key: i=linux-kernel-dev@aliel.fr; a=openpgp;
+ fpr=DFD863F61375BF917F0012173953305EF1D0EC3E
+X-Endpoint-Received: by B4 Relay for linux-kernel-dev@aliel.fr/default with
+ auth_id=744
+X-Original-From: Ronald Claveau <linux-kernel-dev@aliel.fr>
 X-BeenThere: linux-amlogic@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -137,68 +111,74 @@ List-Post: <mailto:linux-amlogic@lists.infradead.org>
 List-Help: <mailto:linux-amlogic-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-amlogic>,
  <mailto:linux-amlogic-request@lists.infradead.org?subject=subscribe>
+Reply-To: linux-kernel-dev@aliel.fr
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-amlogic" <linux-amlogic-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Sun, Dec 13, 2026 at 04:54:44PM +0000, Lee Jones wrote:
-> aml_dma_probe() registers the DMA device with
-> dmaenginem_async_device_register(), so dma_async_device_unregister() is
-> deferred until devres release after aml_dma_remove() returns.  However,
-> aml_dma_remove() destroys aml_dma->free_wq directly, causing
-> aml_dma_free_desc() to queue work onto a destroyed workqueue when
-> channels and descriptors are released during devres teardown, and early
-> error returns in aml_dma_probe() also leak aml_dma->free_wq.
->
-> Allocate aml_dma->free_wq with devm_alloc_ordered_workqueue() so it is
-> destroyed on probe failure and after dmaenginem_async_device_register()
-> unwinds on removal.
->
-> Fixes: b84b5197e344 ("dmaengine: amlogic: Add general DMA driver for A9")
-> Closes: https://sashiko.dev/#/bug/linux-c216084a-f89a-48d5-bdea-584522d1bdda
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Lee Jones <lee@kernel.org>
-> ---
+From: Ronald Claveau <linux-kernel-dev@aliel.fr>
 
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
+On some SoCs (e.g. T7), the PWM controller has a system clock that must
+be enabled to access its registers, in addition to the per-channel
+input clocks.
 
->
-> v2 => v3:
->  - Rebase onto latest linux-next (no functional change)
->
->  drivers/dma/amlogic-dma.c | 3 +--
->  1 file changed, 1 insertion(+), 2 deletions(-)
->
-> diff --git a/drivers/dma/amlogic-dma.c b/drivers/dma/amlogic-dma.c
-> index 684121d13fca..791bd82743d3 100644
-> --- a/drivers/dma/amlogic-dma.c
-> +++ b/drivers/dma/amlogic-dma.c
-> @@ -620,7 +620,7 @@ static int aml_dma_probe(struct platform_device *pdev)
->  	if (!aml_dma)
->  		return -ENOMEM;
->
-> -	aml_dma->free_wq = alloc_ordered_workqueue("aml_dma_free", 0);
-> +	aml_dma->free_wq = devm_alloc_ordered_workqueue(&pdev->dev, "aml_dma_free", 0);
->  	if (!aml_dma->free_wq)
->  		return -ENOMEM;
->
-> @@ -712,7 +712,6 @@ static void aml_dma_remove(struct platform_device *pdev)
->  		if (aml_chan)
->  			tasklet_kill(&aml_chan->vchan.task);
->  	}
-> -	destroy_workqueue(aml_dma->free_wq);
->  }
->
->  static const struct of_device_id aml_dma_ids[] = {
-> --
-> 2.56.1.987.g2ec0ab4260-goog
->
+Get and enable it with devm_clk_get_optional_enabled() using the
+"bus" name. The clock is optional, so existing SoCs and device trees
+that do not provide it keep working unchanged.
+
+Signed-off-by: Ronald Claveau <linux-kernel-dev@aliel.fr>
+---
+ drivers/pwm/pwm-meson.c | 15 ++++++++++++---
+ 1 file changed, 12 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/pwm/pwm-meson.c b/drivers/pwm/pwm-meson.c
+index 3a28c853089f..9ddcb6d56b41 100644
+--- a/drivers/pwm/pwm-meson.c
++++ b/drivers/pwm/pwm-meson.c
+@@ -559,20 +559,29 @@ static int meson_pwm_init_channels_per_channel_clk(struct pwm_chip *chip)
+ 	struct device *dev = pwmchip_parent(chip);
+ 	struct meson_pwm *meson = to_meson_pwm(chip);
+ 	struct clk_bulk_data *clks;
++	struct clk *bus_clk;
+ 	unsigned int i;
+ 	int num;
+ 
++	bus_clk = devm_clk_get_optional_enabled(dev, "bus");
++	if (IS_ERR(bus_clk))
++		return dev_err_probe(dev, PTR_ERR(bus_clk), "Failed to get bus clock\n");
++
+ 	num = devm_clk_bulk_get_all(dev, &clks);
+ 	if (num < 0)
+ 		return dev_err_probe(dev, num, "Failed to get clocks\n");
+ 
+-	if (num != chip->npwm)
++	if (num != chip->npwm + (bus_clk ? 1 : 0))
+ 		return dev_err_probe(dev, -EINVAL,
+ 				     "expected %u clocks, got %d\n",
+-				     chip->npwm, num);
++				     chip->npwm + (bus_clk ? 1 : 0), num);
++
++	for (i = 0; i < chip->npwm; i++) {
++		if (clks[i].id && !strcmp(clks[i].id, "bus"))
++			continue;
+ 
+-	for (i = 0; i < chip->npwm; i++)
+ 		meson->channels[i].clk = clks[i].clk;
++	}
+ 
+ 	return 0;
+ }
+
+-- 
+2.56.1
+
+
 
 _______________________________________________
 linux-amlogic mailing list
