@@ -2,88 +2,85 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C213D606A31F
-	for <linux-amlogic@archiver.kernel.org>; Mon, 14 Dec 2026 19:59:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED2DA606A31F
+	for <linux-amlogic@archiver.kernel.org>; Mon, 14 Dec 2026 19:59:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=zQUqHouc;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PGESTlOP
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=zKNoRr2A;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SNY6bM2+
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
-	List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:MIME-Version:Message-Id
-	:Date:Subject:From:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References:
+	Message-Id:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=SyYDtOTJjMrRJRx2uD9RXFoIYdpHsOjgc6dS3pMvK5E=; b=zQUqHoucxt5grT9QEjXqau/r0Q
-	fskj6y7t/ONyauCHKmMRWzcU4i4UkoHcyQV+v4qXPY9K/psr6wa9gpYEZ/WoyRbgIRO/FD94xnh9G
-	k5VVSKNvtfvQzv4jflmw7Q75c85yWmWqAhATtP5jhs3EpYCCzSCzpyywji/dkHaLQMfDvtKw64skk
-	PqtSzWANLwTBB87xubu+VwVl/tpeNxtipYYz8mghyhLUjXgGslGWKJl0mCqABfUbVYivLIVBROxJL
-	F9m3rUTjXaIDmVk9tHlHKhdjMzDBAn4meCr2Erx2ssFZCqzvfLX1BlVMreIv6wspphFWhJQFqfIlO
-	KDnMJm4w==;
+	bh=VEHn6UsG36BN6+dJosZftyxU7DzZdtLH/Zfy7KxVqwU=; b=zKNoRr2AKQGkpjRtIoYaG6uwYY
+	5nVB8yzxPCX/jR/Cli+A41HIxKQo81IBB+RiDOsIkSKSV39AIGmImYU2bQEhYOn2/xHjF+x0Rhj59
+	YFG6S63l/AajeYdYUdE8yMB1blOpfmySuDvEFeMLBta+iHgnELCpnZ8kcWVi32iJnAyZaB6oF0Qs+
+	yqDVONlgezQij5rzSXdEPxfViwd+fmcvXa2zTtx/YT5b/pzE7RtHudohpiEl7kK3wPFsEXK+1Wefk
+	0p0riK61+fbdhw5ycmlGvsRMcasupHmNrbopnOCqfu+jI1T0V4HQGKAq/XouHnI61xUDLNAd7tRyT
+	gxnBzbjg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdCCl-00000008mJj-0kw0;
-	Mon, 14 Dec 2026 19:59:27 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xdCCs-00000008mMe-2g1T;
+	Mon, 14 Dec 2026 19:59:34 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdCCj-00000008mJK-2r2h;
-	Mon, 14 Dec 2026 19:59:25 +0000
+	id 1xdCCl-00000008mJZ-0tRT;
+	Mon, 14 Dec 2026 19:59:27 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 1F9C742D81;
-	Mon, 14 Dec 2026 19:59:25 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 5E1C961370;
+	Mon, 14 Dec 2026 19:59:26 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797278365;
-	b=bu5AK4CVg5tFqzaZmULPkV23gu1X5bGQDO/LiCNREbzOVOOUGOKvHwZmxH8luqIdw/+t
-	 pHendNSEEr5wzxs12d1eVLerXMwSd2k/0gK1dCqjTy2nsZrgPo26TPay6epHUOCWbeMiq
-	 KlX3I96R+mEeTW6XnKJBIC1q8QeBpTYdgjMwxfH8qH1P0erNu02qaLLno2JM8Qt/AX4lF
-	 GA17k19VjaewgzMOdrS7Nd69kBYd+XlhIl1XFCuVBmsLqGSlHff+H6IGghHGJC5mxxIt5
-	 s3E8fR5VH7/5eJjcUIdFnrc4qGfsL2c1/Nq2TLpwNVKxVZpyFOdrNrM4LieNJvDgA/A==
+	t=1797278366;
+	b=CX0jZoGVpPzKbmcIPEshTlzRjVbPlW8gwd9BmDQwWPE8xR8FaZ4vfOTPpS9zhhRpxNg9
+	 1meIgX2L5T1a17hz9z83SOdzGY0oH3O6/NOgFGyMDMo35MLCdckXX9MEaauOJ1Akrf6Fx
+	 hj0+d6PlrgLvdzpNzCTGMFFq3cMgw+7n63CaisgdV9aiya58hyBpKMCV19ZHzLttqr9LT
+	 if9p/tnzmJ5pkgJrycDTL5rSkJGEQCqo1xwn/DY8E86yGKmsV12SMR6M1g+pjj7dRYOqa
+	 vDSrLZb8r5l8sjqzxCSkv/MXxrP8VOLrC3TNoPrG38FEQ0+lDYn2emkMlWd88cOUaZA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797278365;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=CVZFIWdLz9/DDS1ZxYNfWD7gKoRNpEWNG/pi9U8rVx8=;
-	b=0xBQ3FD7gTHx2KVyd2yBVvTkpduTksdxupkCaF60k4+aBOQRrlmQnopMejaUWKo2zxyh
-	 uKcGatPAP5mH3ISsUnUas1nYa7OopugBAGB4HSjtnBosWPfSLonLwjqbe//2TPfvr2f9+
-	 QV2Kxpd9RrngTX+wLlBILKdKPna8O2vaipUHsStT5JgyoE46pjRFgbN8I4tCMjCYWjdBA
-	 7swCQw+Yn/iP+3T9vkqm4tA0HyIDXAx91lN5NAFaDoft+DOJIhNIE80eJBNakJR6RXk2c
-	 5rRncBFuCwYJ0ZlQDv+LZezkEWuV8KbSXETYDWxuMsiPe5TyYm4+SScjnqOI7sD1ZeQ==
+	c=relaxed/relaxed; t=1797278366;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=zT0RZKvmx7zn10JFVXVeCDh8eS4pzhbeAhvRUd3uwQI=;
+	b=sP0scZ+iKAesALKYMXyW00UXxAzjRnN4XvfKKm/n8k00OvDkhyk0jG5/PdadJlYdpnKp
+	 ICP5XU5g21BPrHcPW6oEgWcn3SM6no476mt5Wg3jJM3/qk7dRazY+Wm2NsDJbimmTStDW
+	 SooAibCbGNGV1yEOeB4UClhLaN7iiQc+0SCWJsSYM50MG/fGU2LRwiHcRqo0pvQ5PRNd8
+	 6zn/uPpfPAOuRGs+KwGUuxbSyW2KiTwAOWO/0iIZ4PZzjPIOhrZc1VhVwoZnPWgbPi9bD
+	 nzs5elKxKnykDKYaNUKnOoQdjut4m4P9xqWbF1pbdeadrFdKb/o53MyokR+ZwkOGIsg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 51E061F00936;
-	Mon, 14 Dec 2026 19:59:24 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 8A2F31F01564;
+	Mon, 14 Dec 2026 19:59:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797278364;
-	bh=CVZFIWdLz9/DDS1ZxYNfWD7gKoRNpEWNG/pi9U8rVx8=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=PGESTlOP8yJQvH1pJUsWryL2YvdXPEV4DEpDrnbFBrpgyK1IcJhqUgAWrG+nhCSHJ
-	 itEaPtFzC3BofAX34ANAOdHh1k4Z8MFMg0mmIxVuSAoEDJZkRrdt4HTYGpe2dHYnXJ
-	 uI1nhsN+O9EnNtO93Rzuiz4jy+BhoB9ucbsdAckd5iayCCFvSv7Wc0tJVJjuNwr8kt
-	 b+OclaHYuE8fgnBlq+8QylNNIizoqJpOn70Raq7/4pe2ziZjN0lXLpPYyWZ3HQxskc
-	 ptvfiu9JkcY/MFC6O41Hfuv4cnseX8Vin4T1KclaWN2SALM9UOHHUz/d4YL9MAeT2y
-	 B3ibCpGGmE8sA==
+	s=k20260515; t=1797278366;
+	bh=zT0RZKvmx7zn10JFVXVeCDh8eS4pzhbeAhvRUd3uwQI=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=SNY6bM2+UXINBB2tcQthC+MEdOZcs3TJhygxLnvNoG59l8lbOZ1cGhKPVmDQpSc56
+	 wjOV76EvpFN61k4ELUGoRSOuddy7eLFmv7c/aqYyf4d0lT3mUxLIRTvYIUpzDC2yYD
+	 T5DUK2spBlOq9o24D686fILfvkS6d4umPuIgOpiJgHDILYqPxIY9ChmAdlntF+XzWQ
+	 XBmd0LsWjB33+9UD/VL0iog58ZlPxt5Te12dwnTRQoGSVOOUTA1YOXCtPgDVs/B1hv
+	 sj2ktswJfb+ofKMnGVtEzm0bjlSBOdHvSPsehAPCg7x22hiKJzHtSeQn6xq2cjfd1i
+	 UQitHM+zfH64g==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id C5DBE53D01;
-	Mon, 14 Dec 2026 19:59:23 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 1767553CED;
+	Mon, 14 Dec 2026 19:59:25 +0000 (UTC)
 From: Ronald Claveau via B4 Relay <devnull+linux-kernel-dev.aliel.fr@kernel.org>
-Subject: [PATCH v5 0/3] Add T7 PWM bus clock support
-Date: Mon, 14 Dec 2026 20:59:13 +0100
-Message-Id: <20261214-add-t7-sys-pwm-clk-v5-0-72108de3dd4e@aliel.fr>
+Date: Mon, 14 Dec 2026 20:59:14 +0100
+Subject: [PATCH v5 1/3] dt-bindings: pwm: amlogic: Add bus clock for S4
+ like
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-B4-Tracking: v=1; b=H4sIAJFKIGsC/33NTQrCMBCG4atI1o7MTP9deQ9xkTQTDdYqiVRFe
- nejCylSXL4fzDNPFSV4iWq9eKogg4/+3KcolgvVHnS/F/A2tWLkEhvOQVsL1wriI8LldoK2O4J
- Dca4mI8Kk0uEliPP3D7rdpT74eD2Hx+fHQO/1LzcQIGBhGpK6cqibje68dCsX1FsbeCoUswInw
- XGmmU1Fumh/hGwqVLNClgSqbVlqIzq39CPkX4EQaVbIk1CLZUOCrXUyEcZxfAGtoPgYeQEAAA=
- =
-X-Change-ID: 20260924-add-t7-sys-pwm-clk-f0eff81bee21
+Message-Id: <20261214-add-t7-sys-pwm-clk-v5-1-72108de3dd4e@aliel.fr>
+References: <20261214-add-t7-sys-pwm-clk-v5-0-72108de3dd4e@aliel.fr>
+In-Reply-To: <20261214-add-t7-sys-pwm-clk-v5-0-72108de3dd4e@aliel.fr>
 To: =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>, 
  Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>, Heiner Kallweit <hkallweit1@gmail.com>, 
@@ -95,13 +92,13 @@ Cc: linux-pwm@vger.kernel.org, devicetree@vger.kernel.org,
  Ronald Claveau <linux-kernel-dev@aliel.fr>, 
  Conor Dooley <conor.dooley@microchip.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3419;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2017;
  i=linux-kernel-dev@aliel.fr; h=from:subject:message-id;
- bh=KGwWJrCmYADMqVO0hZMRbbV5m33notU5r1CbA0x1CQk=;
- b=owGbwMvMwCWm1SvKXP3cUInxtFoSQ7aC19QnO6Md5XLlQ12nJ3TyvU25cO/1FL2NkkdkQ74uP
- nX3xCOtjlIWBjEuBlkxRZb+uZYn3l0+eubrHvUUmDmsTCBDGLg4BWAiZ8UYGT5eZ5DxiJoinNsX
- GBrmn6HH/P/dKdVt7x/oGj2Yv2udozQjwx3jaRFRs7cc+7fKpneFHnPSW/YF/86afJO1nf17oVv
- OeWYA
+ bh=OL3lsH7L/m1k6xcf3Kd7fX7r8iN8tX6ARFE9/irrWd4=;
+ b=owGbwMvMwCWm1SvKXP3cUInxtFoSQ7aC14x5rnt+V2S9vKpY+ePwCd3avV7pH+3SL7vvfJl2x
+ zTgqJVURykLgxgXg6yYIkv/XMsT7y4fPfN1j3oKzBxWJpAhDFycAjCRdU8Y/ud58Jv4vDjKo2U2
+ hb+07dTxIg2P/3ZGWzdXRxfO4PQx9Gb4X/Mtxf5I6U6uE+52vdEh4pfCXthmqhrNWuh9vcOyWfQ
+ +JwA=
 X-Developer-Key: i=linux-kernel-dev@aliel.fr; a=openpgp;
  fpr=DFD863F61375BF917F0012173953305EF1D0EC3E
 X-Endpoint-Received: by B4 Relay for linux-kernel-dev@aliel.fr/default with
@@ -127,80 +124,68 @@ X-Spam-Status: No, score=-18.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The PWM controllers on the Amlogic S4 SoC have a system clock that
-controls access to the controller, in addition to the two input
-clocks of channels A and B. The A1,C3,T7 which fallback to S4 have
-this third clock too.
+From: Ronald Claveau <linux-kernel-dev@aliel.fr>
 
-It is currently not described in the device tree, so it is neither
-referenced nor enabled by the driver.
+The T7, A1, C3, and S4 PWM controllers have a bus system clock in
+addition to the two input clocks of channels A and B.
 
-This series adds support for it:
+The channel clocks are acquired by index in the pwm driver,
+where the bus clock is fetched by name, with optional get
+which is silent when not provided.
 
-  - patch 1 extends the binding with a third "bus" clock for
-    amlogic,meson-s4-pwm, and makes clock-names required for it;
-  - patch 2 makes the driver get and enable the optional "bus"
-    clock, leaving existing DTS' unaffected;
-  - patch 3 describes the system clock in the A1-C3-S4-T7
-    device tree for all the PWM controllers.
+Require clock-names and minimum 3 items for S4, and devices
+which fallback to S4, where the PWM devices do not work
+without all 3 clocks.
 
-`dt_binding_check DT_SCHEMA_FILES=pwm-amlogic.yaml` test is ok
-
-W=1 dt_binding_check DT_SCHEMA_FILES=pwm-amlogic.yaml
-  SCHEMA  Documentation/devicetree/bindings/processed-schema.json
-  CHKDT   /home/rony/CLionProjects/linux-khadas/Documentation/devicetree/bindings
-  LINT    /home/rony/CLionProjects/linux-khadas/Documentation/devicetree/bindings
-  STYLE   /home/rony/CLionProjects/linux-khadas/Documentation/devicetree/bindings
-  DTEX    Documentation/devicetree/bindings/pwm/pwm-amlogic.example.dts
-  DTC [C] Documentation/devicetree/bindings/pwm/pwm-amlogic.example.dtb
-
-Process finished with exit code 0
-
+Acked-by: Conor Dooley <conor.dooley@microchip.com>
+Reviewed-by: Martin Blumenstingl <martin.blumenstingl@googlemail.com>
 Signed-off-by: Ronald Claveau <linux-kernel-dev@aliel.fr>
-
 ---
-Changes in v5:
-- Rebase onto next-20261201
-- Patch 2: Manage "bus" clk retrieval with recently added
-  devm_clk_bulk_get_all(). Uwe's feedback.
-- Link to v4: https://patch.msgid.link/20261001-add-t7-sys-pwm-clk-v4-0-8ed2b1e0cdfe@aliel.fr
+ Documentation/devicetree/bindings/pwm/pwm-amlogic.yaml | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
-Changes in v4:
-- PATCH 1-2-3: Replace clock name "core" to "bus". Thanks to Chuan's feedback.
-- PATCH 1: Remove unnecessary duplicated example. Thanks to Conor's feedback.
-- Link to v3: https://lore.kernel.org/r/20260927-add-t7-sys-pwm-clk-v3-0-18d66abea4d1@aliel.fr
+diff --git a/Documentation/devicetree/bindings/pwm/pwm-amlogic.yaml b/Documentation/devicetree/bindings/pwm/pwm-amlogic.yaml
+index c337d85da40f..6d01adcfe897 100644
+--- a/Documentation/devicetree/bindings/pwm/pwm-amlogic.yaml
++++ b/Documentation/devicetree/bindings/pwm/pwm-amlogic.yaml
+@@ -62,7 +62,7 @@ properties:
+ 
+   clock-names:
+     minItems: 1
+-    maxItems: 2
++    maxItems: 3
+ 
+   power-domains:
+     maxItems: 1
+@@ -143,9 +143,15 @@ allOf:
+           items:
+             - description: input clock of PWM channel A
+             - description: input clock of PWM channel B
+-        clock-names: false
++            - description: Bus clock, gates register access to the PWM controller
++        clock-names:
++          items:
++            - const: channel-a
++            - const: channel-b
++            - const: bus
+       required:
+         - clocks
++        - clock-names
+ 
+   - if:
+       properties:
+@@ -179,6 +185,7 @@ examples:
+     pwm@1000 {
+       compatible = "amlogic,meson-s4-pwm";
+       reg = <0x1000 0x10>;
+-      clocks = <&pwm_src_a>, <&pwm_src_b>;
++      clocks = <&pwm_src_a>, <&pwm_src_b>, <&pwm_src_bus>;
++      clock-names = "channel-a", "channel-b", "bus";
+       #pwm-cells = <3>;
+     };
 
-Changes in v3:
-- PATCH 1: Require the third clock for S4 and all SoC which fallback to it.
-- PATCH 3: Add the third clock to A1, C3 and S4.
-- Link to v2: https://lore.kernel.org/r/20260925-add-t7-sys-pwm-clk-v2-0-f23a22b71a5c@aliel.fr
-
-Changes in v2:
-- PATCH 1: Permits to use "core" clock on S4 SoC and all the ones that fallback to it.
-           Rename "clk_a" and "clk_b" to "channel-a" and "channel-b". Thx to Conor's feedback.
-- PATCH 3: Rename channel clock-names as done on patch 1.
-- Link to v1: https://lore.kernel.org/r/20260924-add-t7-sys-pwm-clk-v1-0-05b91e87f0a9@aliel.fr
-
----
-Ronald Claveau (3):
-      dt-bindings: pwm: amlogic: Add bus clock for S4 like
-      pwm: meson: Add optional bus clock for S4 PWM
-      arm64: dts: amlogic: a1-c3-s4-t7: Add bus clock to PWM controller nodes
-
- .../devicetree/bindings/pwm/pwm-amlogic.yaml       | 13 +++++++---
- arch/arm64/boot/dts/amlogic/amlogic-c3.dtsi        | 28 ++++++++++++++++------
- arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi        | 28 ++++++++++++++++------
- arch/arm64/boot/dts/amlogic/meson-a1.dtsi          | 12 +++++++---
- arch/arm64/boot/dts/amlogic/meson-s4.dtsi          | 20 ++++++++++++----
- drivers/pwm/pwm-meson.c                            | 15 +++++++++---
- 6 files changed, 88 insertions(+), 28 deletions(-)
----
-base-commit: d138596e9f822033490b2e577ec2ea64f2aa246c
-change-id: 20260924-add-t7-sys-pwm-clk-f0eff81bee21
-
-Best regards,
---  
-Ronald Claveau <linux-kernel-dev@aliel.fr>
+-- 
+2.56.1
 
 
 
