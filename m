@@ -2,148 +2,60 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8343A606A31D
-	for <linux-amlogic@archiver.kernel.org>; Tue, 15 Dec 2026 02:43:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA482606A31D
+	for <linux-amlogic@archiver.kernel.org>; Tue, 15 Dec 2026 02:44:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=RanyetOd;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=amlogic.com header.i=@amlogic.com header.a=rsa-sha256 header.s=selector1 header.b=hC+zTMFo
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=1ZshUQ2X;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fqJFtTJF
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
-	Content-Transfer-Encoding:List-Subscribe:List-Help:List-Post:List-Archive:
-	List-Unsubscribe:List-Id:MIME-Version:In-Reply-To:From:References:Cc:To:
-	Subject:Date:Message-ID:Reply-To:Content-ID:Content-Description:Resent-Date:
-	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
+	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
+	List-Post:List-Archive:List-Unsubscribe:List-Id:Date:MIME-Version:References:
+	In-Reply-To:Cc:To:Subject:From:Message-ID:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=Uub1XONC/FsduKiURM103sO6t7hkmZsyUkK9SW0MgzU=; b=RanyetOd2jpQ9u56fobwkE2Cku
-	M528czc7C/ba8/h+qinwHFQGsQaq6VtiDjRNQMUyJW+xwawLYOAfausDuckvFSqKr2kBA5RaLz5Mg
-	XOSn25zUoL5AfA38X/U/D0K0uT5V3rRH/UHU7xrY8Uu0Ltx5khPcnJAUtPvsgxdV00THR7TR1fgNS
-	BRPeRM8CfTyYTJs/Rg8XVpM2dcbjMmvBaWt2KJQOvbosEoZTwhXK2LOJBkpo7Maghsi7UqYZBxlDo
-	2BPN/q690fgeSnzxxrVl1A1bsKfCNeyNJtLRfpCuvgqX+rZuf59beJzSUx8AuYxw29r1cJ/j9QQuH
-	q0fjJ7Tw==;
+	bh=aOKv7739aukfa2SsZhowhJMgYgBzA7NkvlqeYqiBz20=; b=1ZshUQ2XGZvrXuT1Wn6Go0ZCP4
+	jt9PQyDd1ad3Ouc+wP1yXB1PdB8+iw+fy40xqmPZVbPbvUug8G/XpDVdyvR3hZeCDZWsV8aM0bhrv
+	hJF/mrQhLnJrWDDJDUo4eU3BUB05YMiLFrj970mbcLfZ2HATC77yCnR0hCRSnixZMsvGkTRJ87Q8t
+	+JKRNMqb9cL5OR8A/8yLHDoUSThi5bKLuklMXsD++iUyO3RkEXoobbQdLErCibefi+WW7w/zeXLWk
+	byyOU/Fpx8yG2ZD/Kd60iSilT4T8rQJcPji+JLJZAcX7qDWMrep2D75rn/7c1DlMTP+Jc3ubHng59
+	X6OznLOA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdIWA-00000009TJF-2rVk;
-	Tue, 15 Dec 2026 02:43:54 +0000
-Received: from mail-japaneastazlp170120005.outbound.protection.outlook.com ([2a01:111:f403:c405::5] helo=TYPPR03CU001.outbound.protection.outlook.com)
+	id 1xdIWo-00000009TXE-1yz8;
+	Tue, 15 Dec 2026 02:44:34 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdIW6-00000009TIb-2vJW;
-	Tue, 15 Dec 2026 02:43:52 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=j/YkWz+sj/iYJ+qlxOiGG3GGyJRLJewoDLfMllXYKW7LB3slSjjSRC+9sq4CSJsIkg5irkHfBYZ1WNFMmx73uDS7L0enwejhV2Rj9dhvVgFtn2Fr1foa5XkDGATZ+whlLS9wPnkYSdhqYU/iz3a3amspwcHJ2j1jCHz372vFcfScM31506mV6rAB4oiP9IQN0FcaIvNXVWlnG4lnvqirbOwEuQCZh5FqUhpBBQiCzmDP0RoDk0WgXz/YRLQhWoLwGywlfOrhKDwHypZozv0Y39QULRFuyc4ptWwFipvwUChlQdA5cB6RTsd5p598fdZh9BVEK+FJS6q33zxfzY1NRQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Rfi+xpDb8f0BVopvRYY424DOKILJhHybaCDYdIwSVN8=;
- b=GTOmxCTgYcPVnne3ZfYRx0pCXalULQus96dgaJAfSS8Xz9gzvETDVycZsCmZD0yrYX0MnYlur7rM+H9llaaQk8g+HfTYpQ8EeK9QSHtuuRqw1q+CucbFTzBbWlkrnBMTU1FU7WVuRMGmeozMZ9eyZG9glxjRuF3Auok1YgL0N+XatjK7AifT54YgWnWZtBd1p3Juk1LRf8tPPDnPDJ20hVYnzJq83VIpAi5Q+1EIS5qEQvEl/cmdZkIf+J1PVaKMbNG8nlk1jQTGAN5ul4uckbxujeeNi9jS1gZMyCCX7UA7DIRW2PiG06GYL6FasGfuTmwrxrWJUKYfjstHbik0Sg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amlogic.com; dmarc=pass action=none header.from=amlogic.com;
- dkim=pass header.d=amlogic.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amlogic.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Rfi+xpDb8f0BVopvRYY424DOKILJhHybaCDYdIwSVN8=;
- b=hC+zTMFo9+OK4WgEl/YariUCjKbVkELGQPkzQRLVEPWUxWiTyQWC2+CHETUDyhQIGaM7+mvZs0/GA9cIXxlNnFM+TORTjVrEbicvwks2bDRVvh46NhZqKsTHW5fE2f8+VGMTDDAIzZekCsm1sYt88wndaEoQrcuIvtXkQNrbiUIiGDXG3tTdEVLXe76gYarpYar3ZYOitwdyuR0iJNKmHx2Osy9EL1hnP+duAh4g/1qMPed/vADaqY2/yb9KxqA6on/oBIquf9n135IPYATZmhO1gLFLilfDQ50EIWybOyaqOno/k003HOFlcNGNfUNa/rcC6iJ9A7buBoksLChkbg==
-Received: from KL1PR03MB5778.apcprd03.prod.outlook.com (2603:1096:820:6d::13)
- by KUYPR03MB10142.apcprd03.prod.outlook.com with HTTP via P2P; Tue, 15 Dec
- 2026 02:43:42 +0000
-Received: from KL1PR03MB5778.apcprd03.prod.outlook.com
- ([fe80::e1e:5c95:a889:828e]) by KL1PR03MB5778.apcprd03.prod.outlook.com
- ([fe80::e1e:5c95:a889:828e%4]) with mapi id 15.21.0709.014; Tue, 15 Dec 2026
- 02:43:42 +0000
-Message-ID: <141688ba-455f-44ac-aff8-970487df9720@amlogic.com>
-Date: Tue, 15 Dec 2026 10:43:38 +0800
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RFC/RFT v2 04/18] clk: meson: gxbb: enable rate setting
- for HDMI PLL
-To: Ronald Claveau <linux-kernel-dev@aliel.fr>
-Cc: linux-amlogic@lists.infradead.org, linux-clk@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
- Neil Armstrong <neil.armstrong@linaro.org>,
- Jerome Brunet <jbrunet@baylibre.com>, Stephen Boyd <sboyd@kernel.org>,
- Brian Masney <bmasney+clk@redhat.com>, Kevin Hilman <khilman@baylibre.com>,
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
- Jian Hu <jian.hu@amlogic.com>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>
-References: <20261212-aml_pll_clock-v2-0-e23b60e8a3d8@aliel.fr>
- <20261212-aml_pll_clock-v2-4-e23b60e8a3d8@aliel.fr>
- <c786ce18-b296-4908-9e39-9fdd03d55ef3@amlogic.com>
- <848a712e-c957-4bbd-a278-96c7eead57bb@aliel.fr>
-From: Chuan Liu <chuan.liu@amlogic.com>
-In-Reply-To: <848a712e-c957-4bbd-a278-96c7eead57bb@aliel.fr>
-X-ClientProxiedBy: SI2PR01CA0029.apcprd01.prod.exchangelabs.com
- (2603:1096:4:192::8) To KL1PR03MB5778.apcprd03.prod.outlook.com
- (2603:1096:820:6d::13)
+	id 1xdIWn-00000009TWo-1pFY
+	for linux-amlogic@lists.infradead.org;
+	Tue, 15 Dec 2026 02:44:33 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id C9C8B41AEC;
+	Tue, 15 Dec 2026 02:44:32 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 734531F00936;
+	Tue, 15 Dec 2026 02:44:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797302672;
+	bh=O3ErbZAYGOWvMcteuZyIXWpNjZYTSGZmr3CfhNJ2H1Q=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=fqJFtTJFt9G03Rk68/GxK+02O8TUj5Xxet3FIn78hWttTu1C/tpkc5YcctXkyc/BO
+	 HZvhYvn1obE+REiFbsl6C8dzps7uvT4ig0/J56ZVlMaDRF1eLnp8UvfgMPMonQUWTD
+	 2bOH2Te0et6jPmYwRpXblkRj2Cl0Kf54JCSzPNz1BGCHANRKcpx2hrnl6y+SyN0+5o
+	 9iyeEoOiiXg1DZ9F2l9FHysgEEl+9KM+6T1QhBLCySgip8YaxZBwDbiLGeDRHceB33
+	 Mv/8WsrMFSwuumySUNgO2IW7mXpsuaMC0QIKZcJ/SoLZhNLB417j6090A7Xt5pmVAV
+	 4iCwPJlmiGbEg==
+Message-ID: <sashiko-outbox-269842@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v5 2/2] arm64: dts: amlogic: c3: Add tempsensor
+ controller node
+To: "Xianwei Zhao" <xianwei.zhao@amlogic.com>
+Cc: linux-amlogic@lists.infradead.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, neil.armstrong@linaro.org
+In-Reply-To: <20261215-c3-thermal-v5-2-6f240546e666@amlogic.com>
+References: <20261215-c3-thermal-v5-0-6f240546e666@amlogic.com>
+ <20261215-c3-thermal-v5-2-6f240546e666@amlogic.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: KL1PR03MB5778:EE_|KUYPR03MB10142:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: f7cb456f-bd67-451e-a558-2e789e2571d5
-request-id: 8fa2bfd3-9adf-42d3-b5e9-08df5a553b02
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|7416014|376014|366016|1800799024|56012099006|11063799006|4143699003|261009223027099003|6133799003|3023799007|18002099003|22082099003|261102123227099003|261022105027099003|261021123027099003|261026121527099003|261026140227099003|261022075727099003|261028144727099003|261021121427099003|10067099003;
-X-Microsoft-Antispam-Message-Info: 3Tr+y9mgLwvOhi9wrNty65UezHwjCKqAMteEWIjNuaGBvgl5rzpPNDd5FKAI6kfrjZ7A3Rm8sNcb0e+3YOtjzBuHG9ROgiYLwfPi2KMCKOhMrdiuJ9iOFnS+20zhvDK/KUAiU1zCFMG9rH47CC51c77jmKWNTWVIEVCj0bHC9kXl97SztNe/O/gBpNozUA4XZaycWk/hRmaz3zfDHzwiKY+LLQbLFmh66NBMEhyy4ZGlGw9twiXbVx08CckhuZe1u4ixmHAg+lMTlbhiBFzfd14r0Jjcp4Tps0+591HYLf65T63ldFEzBYtNwNKLam2TZ5JGx7eEjZ0jhTt9PzU9e19xuWT0TEUqcDQ+CRwSEVrzdXFYHo6nQykHuL+F323D8Xk7KIgTs3foAEcqMRGv7llkvJbo8za7l3nYF+uinBdiqNTgbjkLGXKO3g4Zdb4+rIOZymUUybrhCX5e+g/Qb/h5eKAENwJeAq0RA3KKcqWcKRK7BQPEyxb8eamMnM7CPybRBqSsmqbJv5U1Rt6LSvVgM6hIgDz+hIs6OyQOY0iM1zOU0YKaD5/M6xH4DjKiHx3ozyEEfCcAQtZqtpTeOBLm+MkIxy/mx4P5QkDYETGtdlZEbC9eZbh/0V3R4ByNSXPKnK7Yixx+YKMGKu1sE7CIfqAQVJ+qUZrQa2ivRAw=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(366016)(1800799024)(56012099006)(11063799006)(4143699003)(261009223027099003)(6133799003)(3023799007)(18002099003)(22082099003)(261102123227099003)(261022105027099003)(261021123027099003)(261026121527099003)(261026140227099003)(261022075727099003)(261028144727099003)(261021121427099003)(10067099003);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?MTRsMFFTSHRTazVNL1ZaK0NhUGVLQ3lwb3BUcWYxQVA0WDQrOWJDMVlsdTJF?=
- =?utf-8?B?RDZ4UTVLLzV3YWhvL1AxL2t4WVMrd2VNMmFnUXpBZFF6Sit6MWxlbVBmTnZH?=
- =?utf-8?B?NXhXTGNYZWRTUWhJN3J1QXJvY3pBZ2tmU0VnYWdjeDdTUDQ4bERyVnRTNHQ3?=
- =?utf-8?B?OE1wSVdzZ1I0YzMrcC9ac3BsT2Jnd0piYlhqRHY3ek1DeTU2OGtCc1pNVEtJ?=
- =?utf-8?B?UDlQa3NvL05LM3VTRE9lZkdIQ1FMWVV4TERkeWhGNGE3ckd6dis3U3N5cWhR?=
- =?utf-8?B?eVNHY3kva0l0WjEvYWl4UEduRmE5MEJhYjIrcnVad0ZFT2hkbFJBT3VhSldw?=
- =?utf-8?B?UXR1OEtEZ2dCbE1qZWtWbTBNNXY0QU5uQkZUa3crcWZ4dWN3QXZrS1RJdGxU?=
- =?utf-8?B?RFFTZDdPdWxoTjFyMGM5TDhFT0FDNEtqM0NGYzd4TXBqemtJMmp4YU5xTmdn?=
- =?utf-8?B?aEp6OTFLQ1RJay9kUTFuNjlYeHU0ZHZQaG11UmNDSWdRWndEcko2L3JkUlRD?=
- =?utf-8?B?LzYzN3B6eW81T0RoNmtBb2d0L0drMnl2RTkxdkhKbklleDBLYW1kSU55NHhK?=
- =?utf-8?B?NW1tVWFiQ1VJRmRWZEFjWllDeml3d01GT05DRFJJcllzcTY5UDNkUGdlS05B?=
- =?utf-8?B?YzNVNGZ1SWxibjh4STBxbDNzU1pWdTlROWNXNnZaaHFNc1FYSFhoTnVVTThS?=
- =?utf-8?B?UVNxM0dRQ3F0bXFLekJuWlNiajh4NVNmUmVPVytPNkh1Q3BBekliV01ldDJo?=
- =?utf-8?B?cmhQVnVJVkpWM2lCS2lVaEtGRmRzTVNwZFBxYW13bk1SUEpKc3RZRHozNitk?=
- =?utf-8?B?YmdNc3lCM1UwYzBjV0hIZ0dTMHlFdWcvUlYrWWpuQ0ZDVjVsS1BQdjVoRzRl?=
- =?utf-8?B?NVVrMHY0cXppVHJZS0d1TUpHQmVDdlNIZ2Vjc3IveXU1bXAyZUR3N1lhdkFM?=
- =?utf-8?B?eEVmQ1N3M1o1WFQ0dWR6bkdXaVZUYU9IcHZiYkNLNVNTQmg0c09DNFA5SGFZ?=
- =?utf-8?B?WGhISHRXZDNjVFQxbGFNanZ4cnNYMGE2ZUs0YzkxaU9WU2Jpa1J1d1Z6NWsx?=
- =?utf-8?B?NmVySDVJZ1dIRFlpT2VuZE41aVhNTysyTWQycW9oVExxYWExeE1BUWNHSkw1?=
- =?utf-8?B?dDBpR1g2bUFWMUwxT0VmckdxTjUzMmZwSXVBRkxTZCtuenl0S1FtbXBOMThU?=
- =?utf-8?B?MnVTaDc4aXdIMXUvVjFZN1JWSnpxVzh0RFZZOGp3OTBrZlRWTGNTUmE2dWVh?=
- =?utf-8?B?OUpIaHd3cngzLythNVUxSUIzQVdOaTg2MS91SGVrY3FkT3hVZy95eWYrczU2?=
- =?utf-8?B?S3BIWThBYVJJSmVBOE9jWUVYV3A3bHhTazVPSFNGQ0YwZzRTWmdvV0NwKzY0?=
- =?utf-8?B?ajdiUFJCanhSRldWM2pTYktNbmJyWXVzUnRhMkNveVNhdVBEQU9IRXRJODNk?=
- =?utf-8?B?dkFVNDV0VDhZM3ZmeFVDak1SR1BZYmp2bFVRZEJWdGFDRmkvNm5TM3V5Mjkr?=
- =?utf-8?B?K0ptc1RNRVFCdkpMT0EyWm9NUisxOGg1NEo4Zkhab0RXMVJNQWdRV2U1c214?=
- =?utf-8?B?VzNiZkJkYjcrbjdpOGFQdzFubWFaYVpTU1YycjR6M3RHekptVUpTNVl5MjFp?=
- =?utf-8?B?d2ZYMXJFbDNNdDJleDNVbVE0ZldiQng1L0pDT1VINTNHbGVrMmtIcWRiaWkx?=
- =?utf-8?B?WmNCbUxpSDZiMTNRVUxRaVphYVBsU3dUWi9nTmVGVnNYRTJHaHlERjk2OGJS?=
- =?utf-8?B?MEp0S21vSVBzQk1GNHNFdU9jRVRHdEU1bVgwWEE2cHZCMXlZZUQrNHZQajRG?=
- =?utf-8?B?amxZZ3dCS0RhejI0UjRDd09zcG10cmplOHdkaDloODZBaDUyYjlxbGFMZlVh?=
- =?utf-8?B?MEM4dUlKcmpabU5DNndldFNkSEUzQ0NwY1ZKZGxtRWkrMTZ6TmR6aFdIZG13?=
- =?utf-8?B?Q2pZRVpuRUc1ZlZqNkJpS1p6c2VhWDRFOWN4OVNYdVZ4cVNvUGtQRnVRODlu?=
- =?utf-8?B?M2Q2dXQ1cDFWWEhrV1dmR29yRkJvaHkybFh6enhlaGVsME51T1QwaHJFY25r?=
- =?utf-8?B?cTY0MjdkZm5lam5iVHp5c3JqcnViTjEyb1E1MEVqMm9WYWhyUG1kNjFjLzFv?=
- =?utf-8?B?QXNzSUhaeENQWXY1SFdkUW1ZMFlIdkJLcFMvUzh1Z0lZdDc3RW1IYnNIRmlj?=
- =?utf-8?B?azd6VlFNLzlnL1E4aDUzeGZmMkJmcWxaR282b21OKzVpWXdiM25RVEZCYnJl?=
- =?utf-8?B?SDRacmdrMHdHMlFNODJjdHpqdnYwVk1ZdkxyUHBKT1kzZGw1Q0hHcWMwSS9L?=
- =?utf-8?B?cjdPbXBiNjhrWEpKOXhzdHRCdUZsWHd2ejZzbklGT2RKb3p2V3VzZz09?=
-X-OriginatorOrg: amlogic.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 8fa2bfd3-9adf-42d3-b5e9-08df5a553b02
-X-MS-Exchange-CrossTenant-AuthSource: KL1PR03MB5778.apcprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 02:43:42.0751
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 0df2add9-25ca-4b3a-acb4-c99ddf0b1114
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: Su6RwZoM1L6Z881sgVUvf/prIyns7QOaylZLHMOxuvgLXnZm+8/IIpy+cNz4tTHuEsqKj245aHEPY8tZ9qLDpg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: KUYPR03MB10142
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261214_184350_770340_E5D39042 
-X-CRM114-Status: GOOD (  18.90  )
-X-Spam-Score: -2.1 (--)
+Date: Tue, 15 Dec 2026 02:44:32 +0000
 X-BeenThere: linux-amlogic@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -153,103 +65,61 @@ List-Post: <mailto:linux-amlogic@lists.infradead.org>
 List-Help: <mailto:linux-amlogic-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-amlogic>,
  <mailto:linux-amlogic-request@lists.infradead.org?subject=subscribe>
-Content-Transfer-Encoding: 7bit
-Content-Type: text/plain; charset="us-ascii"; Format="flowed"
+Reply-To: sashiko-reviews@lists.linux.dev
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Sender: "linux-amlogic" <linux-amlogic-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-17.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-9.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_SANE_1 autolearn=ham autolearn_force=no
-	version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,NORMAL_HTTP_TO_IP,NUMERIC_HTTP_ADDR,
+	SPF_HELO_NONE,SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Ronald,
-
-On 12/14/2026 11:11 PM, Ronald Claveau wrote:
-> [ EXTERNAL EMAIL ]
-> 
-> On 12/14/26 15:12, Chuan Liu wrote:
-> 
-> Hi Chuan,
-> 
-> Thank you for your feedback and your help on this series.
-> 
->> Hi Ronald,
->>
->> On 12/13/2026 4:45 AM, Ronald Claveau wrote:
->>> Currently, the GXBB HDMI PLL and its output dividers are registered
->>> with read-only operations, leaving HDMI clock configuration to the
->>> display driver via direct register writes.
->>>
->>> Configure the multiplier range, initialization register sequence, and
->>> `frac_mode` parameter for `gxbb_hdmi_pll_dco`, and switch it along with
->>> the `hdmi_pll_od`, `hdmi_pll_od2`, and `hdmi_pll` dividers from read-only
->>> to read-write clock ops.
->>>
->>> Also drop `CLK_SET_RATE_PARENT` from the output dividers so they can
->>> scale independently without always propagating rate changes up to the
->>> DCO.
->>>
->>> Signed-off-by: Ronald Claveau <linux-kernel-dev@aliel.fr>
->>> ---
->>>    drivers/clk/meson/gxbb.c | 37 +++++++++++++++++++++++++++++--------
->>>    1 file changed, 29 insertions(+), 8 deletions(-)
->>>
->>> diff --git a/drivers/clk/meson/gxbb.c b/drivers/clk/meson/gxbb.c
->>> index 69ba06c367f2..e33d35505692 100644
->>> --- a/drivers/clk/meson/gxbb.c
->>> +++ b/drivers/clk/meson/gxbb.c
->>> @@ -233,6 +233,18 @@ static struct clk_regmap gxbb_hdmi_prediv = {
->>>        },
->>>    };
->>>    +static const struct pll_mult_range gxbb_hdmi_pll_mult_range = {
->>> +    .min = 53,
->>> +    .max = 123,
->>
->> Could you share where you got this parameter from? I may not be very
->> familiar with the background of these older SoCs, but the information I
->> have shows that the HDMI_PLL_DCO frequency range constraint for GXBB and
->> GXL is 3 GHz to 6 GHz. Converted here, it should be:
->>    .min = 125,
->>    .max = 250, /* HDMI PLL supports fractional, so 249 might be more
->> appropriate here */
->>
-> 
-> The values come from meson_hdmi_pll_validate_params() in the DRM driver,
-> where they are documented as "empiric supported min/max dividers". On
-> GXBB, the DCO parent in CCF is hdmi_prediv, fed by hdmi_pll_pre_mult
-> (fixed factor x2 on the 24 MHz xtal), so the DCO input is 48 MHz, which
-> matches meson_hdmi_pll_get_m() ("The GXBB PLL has a /2 pre-multiplier").
-> 53..123 therefore gives 2.54..5.90 GHz. On GXL there is no
-> pre-multiplier, the parent is the 24 MHz xtal, and the DRM range is
-> 106..247 (2.54..5.93 GHz).
-> 
->>> +};
->>> +
->>> +static const struct reg_sequence gxbb_hdmi_pll_init_regs[] = {
->>> +    { .reg = HHI_HDMI_PLL_CNTL3, .def = 0x0d5c5091 },
->>> +    { .reg = HHI_HDMI_PLL_CNTL4, .def = 0x801da72c },
->>> +    { .reg = HHI_HDMI_PLL_CNTL5, .def = 0x71486980 },
->>> +    { .reg = HHI_HDMI_PLL_CNTL6, .def = 0x00000e55 },
->>
->> Also the default timing of PLL configuration here is different from the
->> documentation I got.
->>
-> 
-> The values come from meson_hdmi_pll_set_params() and are the same in
-> meson_venci_cvbs_clock_config().
-
-Thank you for your feedback. I have been busy with other things 
-recently. I will sort out the historical background of these problems 
-later and give you feedback. Thanks!
-
--- 
-Best regards,
-Chuan
-
-
-_______________________________________________
-linux-amlogic mailing list
-linux-amlogic@lists.infradead.org
-http://lists.infradead.org/mailman/listinfo/linux-amlogic
+VGhhbmsgeW91IGZvciB5b3VyIGNvbnRyaWJ1dGlvbiEgU2FzaGlrbyBBSSByZXZpZXcgZm91bmQg
+MiBwb3RlbnRpYWwKaXNzdWVzIHRvIGNvbnNpZGVyOgotIFtMb3ddIGFybTY0OiBkdHM6IGFtbG9n
+aWM6IGMzOiB0cmlwLXBvaW50IG5vZGVzIHVzZSB1bml0IGFkZHJlc3NlcwogIHdpdGhvdXQgcmVn
+Ci0gW0xvd10gYXJtNjQ6IGR0czogYW1sb2dpYzogYzM6IGNwdV90c2Vuc29yIHJlZyBzaXplIHNt
+YWxsZXIgdGhhbgogIHJlZ21hcCBtYXhfcmVnaXN0ZXIKLS0KCmNvbW1pdCAyMjY3ZWU2M2I0MjVh
+OGZiYjQzMjk3NjhmOTk2ZmM0ZjVhNDg2ZWIyCkF1dGhvcjogWGlhbndlaSBaaGFvIDx4aWFud2Vp
+LnpoYW9AYW1sb2dpYy5jb20+Cgphcm02NDogZHRzOiBhbWxvZ2ljOiBjMzogQWRkIHRlbXBzZW5z
+b3IgY29udHJvbGxlciBub2RlCgpUaGlzIGNvbW1pdCBhZGRzIHRoZSBjcHVfdHNlbnNvciBub2Rl
+IHVzaW5nIHRoZSBhbWxvZ2ljLHQ3LXRoZXJtYWwgZmFsbGJhY2sKY29tcGF0aWJsZSBhbmQgZGVm
+aW5lcyB0aGUgc29jX3RoZXJtYWwgdGhlcm1hbCB6b25lIGZvciBBbWxvZ2ljIEMzLgoKPiBkaWZm
+IC0tZ2l0IGEvYXJjaC9hcm02NC9ib290L2R0cy9hbWxvZ2ljL2FtbG9naWMtYzMuZHRzaSBiL2Fy
+Y2gvYXJtNjQvYm9vdC9kdHMvYW1sb2dpYy9hbWxvZ2ljLWMzLmR0c2kKPiBpbmRleCA0ZTY3NTdh
+NTdmYjlhLi43NDYzOWY4MDQ2ZGI1IDEwMDY0NAo+IC0tLSBhL2FyY2gvYXJtNjQvYm9vdC9kdHMv
+YW1sb2dpYy9hbWxvZ2ljLWMzLmR0c2kKPiArKysgYi9hcmNoL2FybTY0L2Jvb3QvZHRzL2FtbG9n
+aWMvYW1sb2dpYy1jMy5kdHNpCj4gQEAgLTc1Nyw2ICs3NTcsMTkgQEAgY2xrY19wbGw6IGNsb2Nr
+LWNvbnRyb2xsZXJAODAwMCB7Cj4gIAkJCQkJICAgICAgImZpeCI7Cj4gIAkJCX07Cj4gIAo+ICsJ
+CQljcHVfdHNlbnNvcjogdGVtcGVyYXR1cmUtc2Vuc29yQDIwMDAwIHsKPiArCQkJCWNvbXBhdGli
+bGUgPSAiYW1sb2dpYyxjMy1jcHUtdGhlcm1hbCIsCj4gKwkJCQkJICAgICAiYW1sb2dpYyx0Ny10
+aGVybWFsIjsKPiArCQkJCXJlZyA9IDwweDAgMHgyMDAwMCAweDAgMHg1MD47CgpbU2V2ZXJpdHk6
+IExvd10KSXMgdGhlIDB4NTAtYnl0ZSByZWcgc2l6ZSB0b28gc21hbGwgZm9yIHRoZSBhbWxvZ2lj
+LHQ3LXRoZXJtYWwgZHJpdmVyPwoKYW1sb2dpY190aGVybWFsX3JlZ21hcF9jb25maWdfZzEyYSBz
+ZXRzIG1heF9yZWdpc3RlciB0byBUU0VOU09SX1NUQVQ5CigweDY0KSwgc3Bhbm5pbmcgMHg2OCBi
+eXRlcy4gIEJlY2F1c2UgZGV2bV9yZWdtYXBfaW5pdF9tbWlvKCkgZG9lcyBub3QKYm91bmQgYWNj
+ZXNzZXMgYnkgdGhlIERUIHJlc291cmNlIHNpemUsIHJlYWRpbmcgdGhlIHJlZ21hcCBkZWJ1Z2Zz
+CnJlZ2lzdGVycyBmaWxlIHJlYWRzIG9mZnNldHMgMHg1MC4uMHg2NCBwYXN0IHRoZSBkZWNsYXJl
+ZCByZWcgd2luZG93LgoKU2hvdWxkIHRoZSByZWcgc2l6ZSBjb3ZlciB0aHJvdWdoIFRTRU5TT1Jf
+U1RBVDkgKGF0IGxlYXN0IDB4NjgpIGlmIHRob3NlCnJlZ2lzdGVycyBiZWxvbmcgdG8gdGhpcyBi
+bG9jaywgb3Igc2hvdWxkIHRoZSBkcml2ZXIncyBtYXhfcmVnaXN0ZXIgbWF0Y2g/CgpbIC4uLiBd
+Cgo+ICsJCQl0cmlwcyB7Cj4gKwkJCQljcHVfc3dpdGNoX29uOiB0cmlwLXBvaW50QDAgewo+ICsJ
+CQkJCXRlbXBlcmF0dXJlID0gPDYwMDAwPjsKPiArCQkJCQloeXN0ZXJlc2lzID0gPDIwMDA+Owo+
+ICsJCQkJCXR5cGUgPSAicGFzc2l2ZSI7Cj4gKwkJCQl9Owo+ICsKPiArCQkJCWNwdV9jb250cm9s
+OiB0cmlwLXBvaW50QDEgewo+ICsJCQkJCXRlbXBlcmF0dXJlID0gPDc1MDAwPjsKPiArCQkJCQlo
+eXN0ZXJlc2lzID0gPDIwMDA+Owo+ICsJCQkJCXR5cGUgPSAicGFzc2l2ZSI7Cj4gKwkJCQl9Owo+
+ICsKPiArCQkJCWNwdV9jcml0aWNhbDogdHJpcC1wb2ludEAyIHsKPiArCQkJCQl0ZW1wZXJhdHVy
+ZSA9IDwxMDUwMDA+Owo+ICsJCQkJCWh5c3RlcmVzaXMgPSA8MTAwMD47Cj4gKwkJCQkJdHlwZSA9
+ICJjcml0aWNhbCI7Cj4gKwkJCQl9Owo+ICsJCQl9OwoKW1NldmVyaXR5OiBMb3ddCldpbGwgdGhl
+IEAwL0AxL0AyIHVuaXQgYWRkcmVzc2VzIG9uIHRoZXNlIHRyaXAtcG9pbnQgbm9kZXMgdHJpZ2dl
+ciBkdGMKdW5pdF9hZGRyZXNzX3ZzX3JlZyB3YXJuaW5ncyB3aXRoIFc9MSBhbmQgZHRic19jaGVj
+az8KClRoZSB0cmlwIG5vZGVzIGhhdmUgbm8gcmVnIHByb3BlcnR5LCBhbmQgdGhlcm1hbC16b25l
+cy55YW1sIGRpc2FsbG93cyByZWcKb24gdHJpcHMgY2hpbGQgbm9kZXMuICBEcm9wcGluZyB0aGUg
+QCBzdWZmaXhlcyAoZm9yIGV4YW1wbGUgdHJpcC1wb2ludDAvMS8yCm9yIGRlc2NyaXB0aXZlIG5h
+bWVzIGxpa2UgY3B1LXN3aXRjaC1vbikgYXZvaWRzIHRoZSB3YXJuaW5ncy4KCi0tIApTYXNoaWtv
+IEFJIHJldmlldyDCtyBodHRwczovL3Nhc2hpa28uZGV2LyMvcGF0Y2hzZXQvMjAyNjEyMTUtYzMt
+dGhlcm1hbC12NS0wLTZmMjQwNTQ2ZTY2NkBhbWxvZ2ljLmNvbT9wYXJ0PTIKCl9fX19fX19fX19f
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fCmxpbnV4LWFtbG9naWMgbWFpbGlu
+ZyBsaXN0CmxpbnV4LWFtbG9naWNAbGlzdHMuaW5mcmFkZWFkLm9yZwpodHRwOi8vbGlzdHMuaW5m
+cmFkZWFkLm9yZy9tYWlsbWFuL2xpc3RpbmZvL2xpbnV4LWFtbG9naWMK
