@@ -2,65 +2,65 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88EE1606A32C
-	for <linux-amlogic@archiver.kernel.org>; Tue, 15 Dec 2026 22:42:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4977606A31D
+	for <linux-amlogic@archiver.kernel.org>; Tue, 15 Dec 2026 22:42:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=WvtloA30
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=rg9RXrLb
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
-	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
+	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=6YqNlaSWhp1DNfnKfNUnfKhq5OgCoJUISc5ZDctujEM=; b=WvtloA30DuLvD2FP9Zbmc8/bYv
-	y8NsofkV63fpFbXdgP7Hf2ZGU2GKTS1czqsmzCi9lKn5ouIekmhuKLKiQgdoQfojpCOHsp80Ww4pS
-	ueVsgVoimYOqGb8zSwgREy4atCbhJJUI6z08FNUIcpfB8ZSmnUvy0znL+INhXLVlNyD/L9ZFtsC0s
-	xEyc6V/1lsjuKsp7R8anQBWsPDnGMpKMFCrMu6N8uuen32m25VTqABylLh5PQDthf5YZ9Ed8EQ100
-	WZd8dE7PAvaTSINyfR7FC3hqJfiyESpyGnKQCpBk5CcQyAHHYQvOylQHN+vzuWBaLA+Mxkpp5AJPx
-	SbanSwGA==;
+	bh=LyKt3Sv6xvjBuz3SXt18yQ9ruvufpFglyVmCfuAfUmw=; b=rg9RXrLbKaQKhfeef7jsIyOU86
+	gkx49YHAzByU/hzxPEpSwSGK4YVQsC/bqpvDJPNGIMYvE38xtxSjL9Hbxhp1eOsO+BEIrlp/gQrNM
+	itiGLxcya8EGB1Oy43lyucjlsC08kZFmNkUSj8t5xCh1KCBMYoLmnlFlNNrHCEH6UMfkOtLgFbydb
+	SXggoHVLigoeLFuu4UN2dlR+460y3Ihcde9gqTObpawt+VSARimOKiNpwZ8ikDjJUgVviWJj3omad
+	4K55vYPQoaWBcaNAlCvgJJFxtg/+l2TiviZ7jxS3UsZC6whIRvwDSAEes5VNJT2jK+8MlahI7FFUo
+	PiQv2yTw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdbEG-0000000BkHb-1iu9;
-	Tue, 15 Dec 2026 22:42:40 +0000
-Received: from mail-wm1-f42.google.com ([209.85.128.42])
+	id 1xdbEN-0000000BkMg-2Sf8;
+	Tue, 15 Dec 2026 22:42:47 +0000
+Received: from mail-wm1-f48.google.com ([209.85.128.48])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdbEE-0000000BkGh-0Y2x
+	id 1xdbEG-0000000BkH9-1WsB
 	for linux-amlogic@lists.infradead.org;
-	Tue, 15 Dec 2026 22:42:39 +0000
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bce42696e3so11874155e9.0
-        for <linux-amlogic@lists.infradead.org>; Tue, 15 Dec 2026 14:42:37 -0800 (PST)
+	Tue, 15 Dec 2026 22:42:41 +0000
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a14so13046265e9.1
+        for <linux-amlogic@lists.infradead.org>; Tue, 15 Dec 2026 14:42:39 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797374556; x=1797979356;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=kKul4c3LHxGtdDJwbF4gerO2O5FWNmZAG0W2fDxuinY=;
-        b=x4vCrPPyC2g1DyLUfoBbsweLrDpPVCPKnpqZK1PloF2e87YGPXv59w36N6dlnnThwB
-         DG1zozzMOijCqkiNc7/8hth1V9X1jHZW4z5KbbQ2EIgAa5mICvPR3JnbTsVycWh0dUyd
-         mT3y/NLmbRM8AhnBCAuUIieTQLWyVbztcZOw+CwGUaG+7OZREpwMO60TwswH3jBEHaez
-         L+QsQPUYpW/6mjSGYtpiBvyc9i/VMLDTl+gr7CtiP6Cm+sfrSDpMUEOfzn5ZRhUeKEzy
-         zeqWNoPbD2DiPiIa6/P11rmXjCj+cHNvBEMjxISuLpnwJ3qdwL9wYvsaRr7dEk1vBcp3
-         3EUg==
-X-Forwarded-Encrypted: i=1; AL+hErF4Q7PcYzzWgyUI0isXWrA/dUvukVRe5qt/aO3Sh1kC0NFu+8LHJYFuKNgfbh47jC+MsVYnYCVPQ91/sZqL@lists.infradead.org
-X-Gm-Message-State: AB4q+uE3kwqpl9wIQQ39suOWhlGT35PelBZ6idHiSM3n1rYKyR59oe2Y
-	TWnlfyCK8I5mR2Lpa26fXvVLK8oytVkoN0+gs/guKRCvQz3VyCf6vIT8
-X-Gm-Gg: AZFdTZe2lxhROJROW9fhef8fUwlt6PJxiK61W8+zPfSk4BxCpAemnQGmjPprhhuo6Wv
-	LhDLhiojxQ54xFBv+x6mKLXKF/UA6LjpPdmg1ghnZdEcGdTJYiAfj3vDU8KxgyoqBSRet/y+uKv
-	leJ9487P45OOoYb7gCf/PgEaGYxI89CudM13rssXVa0sCDwMIpvcejtOHRBcurXMEKVGrR0eMKN
-	D+yZu5sKJ9FlqF+1K4bdELUXhzd4VS5Zwjuv1gOsrp4kaUgsNCWET1wshWTsPtBDPUMqzMx4U2j
-	SA7H5wjUT4/B42Avj9nAX9F/bjU3ZEfJX8fUL6biQxaW5Mh6UuqbzorpZg3spf9D7kBofSxOwps
-	sjmkxSnZ/D540Q6jsM9d1QeXI2LvVIyaITAL0V3g7nbvMP+r7LFmJCEbSLXRdh3pMaa6EjkZ7EN
-	IdlW1hJlmI8j3T7PMeCmYnQSFuzT/vf+v2vp7KvC/BFyRBhRhaGxj7/c8bRuJ4okdsKby4ii/Li
-	J0QHVnCVQnDX8ylJRWUDqgK/QhYZz8m5EIqW9eVwy0a4zdoljrW4B902375puvLWx3DBsm6Kh/V
-	9qJ7fA/BBHSmvd09eeGvIkJZcbunLemM10KyPZ7abn/EAK3w7oeCqrSriNUko25726lhwf/IDV+
-	pC0KcfBc0YJULcc/SjtWLcpCY
-X-Received: by 2002:a05:600c:620b:b0:4bb:6a2d:b438 with SMTP id 5b1f17b1804b1-4bd9324d786mr8642115e9.0.1797374556336;
-        Tue, 15 Dec 2026 14:42:36 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797374558; x=1797979358;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=GTQH4LQSNR5L1IPafW1zmjvsgKxAR5iakANS/WFl9L4=;
+        b=B1ovJFTc//ALpc+K7Trt4h3wQvIDBqjQoR+wQEbtYlyJjV/idLAQJxCrPzUr43BLvm
+         144F83QfTHCSGxSBeISQG9P7Y97Yiq2HlyqJKvy3dOhRAIVKOIuMw4gWZ/DP3STaph3P
+         yMZNgEGUNIMDV19SFHeU9K8kmfKAn7yPI0CwUH1FvXcmPtAQ7Wmqn5bN+v4o456YvZ0d
+         MeHLoXkQILml3uxvBRH5yXcsvDC+uiok/JiGXahmxcUlVC4NKQk9x2gPC42VCPmPRIYA
+         Cm7jCSuo7UdsjgVo0JbDOPGIMlw8g/Wo9gTTyz+CuHsCFFUm7Tla9A3ES2SQlfRjtKV0
+         obUQ==
+X-Forwarded-Encrypted: i=1; AL+hErFqthS7cS+jUXXISPQqXSsUsfwixY8WVrxQVZnAllbOQOvb2yKOyOejXxtoa9+qFnEy08S+946ON9Q2l4do@lists.infradead.org
+X-Gm-Message-State: AB4q+uHmuE2SPn7n+3YvUMrnn3N6Gb8Nocq4EbSJREjD2f89sREwaOTP
+	6qubx0Dmm4zZhaejHqc0/i83o8fPCNG+dOt17QJCxsCWP6ptmVq30Z4e
+X-Gm-Gg: AZFdTZcD1IYiulnn4Q0rXPVlhOoFvv3GM7Nv7BFfYv2RrZXKC5ZoZ6mJCELoS9zz2Dk
+	OBZ2wwDQLl3lceb9vpvaPz1nJ+t0ednNN2syrh7mzrNyyyqGFR5Vdxz2DeJHHD3ClMtvLAyoTRe
+	0HZ/7kZP00UDqfQ9a+ugbSEwK1cYBHx+vfqqDfFnZFwSwpQt5toDUyCxZYL9bCijjhmcKUTSBX3
+	EQr3Hw3qUrwdYaOReKoH4ByuIF6nvJ60Sb0lsVei3+fvLGc7njFwBbNUXjc202cDBEWkRW3uwM+
+	nTIFhe11b6aRQE+7S5xZCJzR+/c+6hA8pA7Qj04l+xmirGU1nF+myBaVQwndflK7lPe5ha13sbb
+	LiHlZ5Uadrgk0jYe0wZhSL/l4sxyHlTi3cgDY9/aBm13OxVzhxj0s6BB8xzME4uTWSDSUUbtTiI
+	2HaiXYiSBU56XMbRyoDlIoJIOIFhbYCFbzWYfI5zD1I1qXNVHQ6rqsuxXUr2abfDVoBj3R4nguq
+	w1yeqxkFU7jlmzwwBrTFUkXUWOZG0Cx4+0yy/7XMKOODlMVpopJaF0D4uuPKUx49YGqUsuj2K9Q
+	RlHbNo3zvC95TnfiPGaUzJh5xUZPNxsCI6w8zxitYwTwwqKAMvlSvFHieCjuKigZKlcLXA1NHSk
+	PPS/uvIRDWbrj+3ZaxyTPPspc
+X-Received: by 2002:a05:600c:3f16:b0:4bd:8192:6e4c with SMTP id 5b1f17b1804b1-4bd936b2565mr7626425e9.13.1797374558534;
+        Tue, 15 Dec 2026 14:42:38 -0800 (PST)
 Received: from threads.localdomain ([84.68.176.78])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5b89efe9sm1268252f8f.20.2026.12.15.14.42.34
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5b89efe9sm1268252f8f.20.2026.12.15.14.42.36
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 14:42:35 -0800 (PST)
+        Tue, 15 Dec 2026 14:42:37 -0800 (PST)
 From: Lucas Tanure <tanure@linux.com>
 To: Ulf Hansson <ulfh@kernel.org>,
 	Neil Armstrong <neil.armstrong@linaro.org>,
@@ -71,16 +71,17 @@ Cc: Jerome Brunet <jbrunet@baylibre.com>,
 	linux-pm@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-amlogic@lists.infradead.org
-Subject: [PATCH 0/2] pmdomain: amlogic: two fixes for the T7 power domains
-Date: Tue, 15 Dec 2026 22:42:31 +0000
-Message-ID: <20261215224233.292859-1-tanure@linux.com>
+Subject: [PATCH 1/2] pmdomain: amlogic: fix the parent of the T7 Mali shader core domains
+Date: Tue, 15 Dec 2026 22:42:32 +0000
+Message-ID: <20261215224233.292859-2-tanure@linux.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261215224233.292859-1-tanure@linux.com>
+References: <20261215224233.292859-1-tanure@linux.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261215_144238_170834_3288BED0 
-X-CRM114-Status: UNSURE (   8.31  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261215_144240_418892_0AC1C086 
+X-CRM114-Status: GOOD (  10.81  )
 X-Spam-Score: -1.0 (-)
 X-BeenThere: linux-amlogic@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -94,40 +95,46 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-amlogic>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-amlogic" <linux-amlogic-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Two fixes for the T7 entries of the secure power domain driver.
+The four Mali shader core domains of the T7 have the NNA top domain
+as parent, but the Amlogic vendor kernel puts them under the Mali top
+domain. A user of a shader core domain would power up the NNA top
+domain instead, and the Mali top domain could turn off under it.
 
-Patch 1 moves the four Mali shader core domains under the Mali top
-domain, where the Amlogic vendor kernel puts them. Today they hang
-under the NNA top domain. No device tree uses these domains yet.
+No device tree node uses these domains yet: the Mali node only uses
+the Mali top domain.
 
-Patch 2 keeps the eMMC, SD and SDIO domains always on, as the vendor
-kernel does. When system suspend switches them off, the firmware
-switches the eMMC domain on again at resume, but the controller does
-not answer on the bus: the first register read never completes and
-the whole board stops. A driver resume step cannot fix this.
+Fixes: ca75e4b214c6 ("pmdomain: amlogic: Add support for T7 power domains controller")
+Signed-off-by: Lucas Tanure <tanure@linux.com>
+---
+ drivers/pmdomain/amlogic/meson-secure-pwrc.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Tested on the Khadas VIM4 with pm_test=platform, which runs every
-driver suspend step, including genpd switching the domains off. With
-patch 2 the board resumes and the eMMC, SD and SDIO hosts stay bound
-without errors; without it the board stops at the first eMMC register
-read after resume.
-
-Lucas Tanure (2):
-  pmdomain: amlogic: fix the parent of the T7 Mali shader core domains
-  pmdomain: amlogic: t7: keep the eMMC and SDIO domains on
-
- drivers/pmdomain/amlogic/meson-secure-pwrc.c | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
-
-
-base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
+diff --git a/drivers/pmdomain/amlogic/meson-secure-pwrc.c b/drivers/pmdomain/amlogic/meson-secure-pwrc.c
+index 53e3fa10328e..06603a72af1e 100644
+--- a/drivers/pmdomain/amlogic/meson-secure-pwrc.c
++++ b/drivers/pmdomain/amlogic/meson-secure-pwrc.c
+@@ -356,10 +356,10 @@ static const struct meson_secure_pwrc_domain_desc t7_pwrc_domains[] = {
+ 	SEC_PD(T7_SDIO_A,	0),
+ 	SEC_PD(T7_SDIO_B,	0),
+ 	SEC_PD(T7_EMMC,		0),
+-	TOP_PD(T7_MALI_SC0,	0, PWRC_T7_NNA_TOP_ID),
+-	TOP_PD(T7_MALI_SC1,	0, PWRC_T7_NNA_TOP_ID),
+-	TOP_PD(T7_MALI_SC2,	0, PWRC_T7_NNA_TOP_ID),
+-	TOP_PD(T7_MALI_SC3,	0, PWRC_T7_NNA_TOP_ID),
++	TOP_PD(T7_MALI_SC0,	0, PWRC_T7_MALI_TOP_ID),
++	TOP_PD(T7_MALI_SC1,	0, PWRC_T7_MALI_TOP_ID),
++	TOP_PD(T7_MALI_SC2,	0, PWRC_T7_MALI_TOP_ID),
++	TOP_PD(T7_MALI_SC3,	0, PWRC_T7_MALI_TOP_ID),
+ 	SEC_PD(T7_MALI_TOP,	0),
+ 	TOP_PD(T7_NNA_CORE0,	0, PWRC_T7_NNA_TOP_ID),
+ 	TOP_PD(T7_NNA_CORE1,	0, PWRC_T7_NNA_TOP_ID),
 -- 
 2.56.1
 
