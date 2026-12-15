@@ -2,10 +2,10 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 025D5606A68C
-	for <linux-amlogic@archiver.kernel.org>; Tue, 15 Dec 2026 22:40:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC535606A6A9
+	for <linux-amlogic@archiver.kernel.org>; Tue, 15 Dec 2026 22:40:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=3reRhQOu
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=NDqxLUcE
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -13,54 +13,54 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=hKkb8JRnMBYxBgwYXTn7xF4+/PpIfrv+jka7CJQ/ga0=; b=3reRhQOuyVatC/iX/r98NAtK1X
-	fyPf32r5l0vhslI2EBsfA3FhZBnRJjw+WKon4Q5bD4yhg8ty9wVrOWTKbsFr0VM3AAaInZukrs9Ei
-	yRO/mIN8MtGsiaAsRLRnzJu7j6UMwtoKw3WC+UtIwDa2M/MXCixS/niGWJW0I85gUTCbQr9nhzm2K
-	/vUfqM5g+LeVG+mTa7vxn2Mnh4z+zA87jljQGJc3zPLirEtQ87ncYYKE61FSNswyQfs06CDsUyElN
-	wTAeEopWESV2Ptp8E88EmoAezPI07JDzuuTuOwJtD0Y6LUCSCJglG42HLo9TWUrQVisFqqi3f9Olt
-	OI/gWXyw==;
+	bh=vn2Rbonw4WY1zSWwei5LHpiEcGFAQaIuu+4DwPbNEJw=; b=NDqxLUcEVb+vQCC+UgIuYFAvAl
+	XM3KbRX4n//QFujVn04cDL785VQOtL8IKfT6ck4dtj8Jq9G+HgQOmVlS1CCqFEhCPtlkYlY/4y1ll
+	Pg1lSDnxH7XCDe3/OLVjcY5boh52nVye1W71yVBe+SO3ywTm/vN+HoE4dgIv2Er4a5XJ7mzXl6Rtd
+	UwdTQixQqO02jBPzonH4Fvo2cyf6xLxM1/7WufIdV3YHh4nEbmG7pgy/GyQX7NqQ973Ci/Mr2Ah8A
+	hRi/TWq47ojTCnP+WNB57/GP1l3Y4KjcGTH2qlOuPz3evOcw1Z/LqvJtoupbli8/n9BgSPdF2zmmu
+	SckRgYgA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdbCU-0000000BjQG-2Eef;
-	Tue, 15 Dec 2026 22:40:50 +0000
-Received: from mail-wr1-f53.google.com ([209.85.221.53])
+	id 1xdbCa-0000000BjUi-1KrG;
+	Tue, 15 Dec 2026 22:40:56 +0000
+Received: from mail-wm1-f50.google.com ([209.85.128.50])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdbCJ-0000000BjID-3nnR
+	id 1xdbCM-0000000BjJd-30wD
 	for linux-amlogic@lists.infradead.org;
-	Tue, 15 Dec 2026 22:40:42 +0000
-Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-4ea2128ddc9so320987f8f.1
-        for <linux-amlogic@lists.infradead.org>; Tue, 15 Dec 2026 14:40:39 -0800 (PST)
+	Tue, 15 Dec 2026 22:40:43 +0000
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bc1c8e8e73so8327105e9.1
+        for <linux-amlogic@lists.infradead.org>; Tue, 15 Dec 2026 14:40:42 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797374438; x=1797979238;
+        d=1e100.net; s=20260707; t=1797374441; x=1797979241;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=zUW+yQx4+Z93WpgTA4WelE9EjCnf0/xUaw+0esBVAII=;
-        b=AKHgc+0mUmkOIxrjZRwXLSdKvzvU0InR2fskayUtjWPx8G5QLg6UfpCcBqEWsad8YM
-         bSXc9aG1qMhK69Lk4ysmHQK/sMiqDuNG3v2x8lIKrfDKZeIYWEp9FEMkhi3gVoaQ5jRc
-         A4CuVH93AlJP9XhM6bD/U3aOdgXjWliX4mjNfdmwoavBUNdTDW+zoYwZjiIZeyZE0moR
-         6IEgfUBwCblnBz1/kyCk9yAjitCBbaue8803300enVUlJKmSpShDxhUszLK2ZqlR3UtV
-         SozidEzFxtkzJpyipoRIQNJdAqox8ljHC4WXTpBpVx+1eOkbo3yZdk8EnUk+i9v5dftW
-         M3DQ==
-X-Forwarded-Encrypted: i=1; AL+hErGGS2/zSPUSEUkhtRfGfyjUk1nRJrwHUN3dZSSONoNH4Q2MsCFqADXEMZDfk5enraG85pgyH7gyActQavt7@lists.infradead.org
-X-Gm-Message-State: AB4q+uEWAJCgzqcit68mBLSyRKO7BLxHbziCXTPTs3hw+eEpTT90eV8W
-	cgi4k7xP9ysKPNBvFKBGHs7mgVAWGsbgObZ4JRBbE9iPQDaAzbTFWCzS
-X-Gm-Gg: AZFdTZeJ35Z2R5dcCb4lF5N55z8ADaXCti58LJLg3gJkOh3cQLrBPgozlCmvU8kiRxk
-	pg3VRrP9aXwNLsVkG+LbH4BclZabUlH61+EpWfWo9CXbOrYMRoFNbXJPgS87HxfBXaTBs52+mLs
-	Dwza4V1v4qDWnmZibgTvaT6TVBNVo8j0Dt9BdE4oZJOYoN4qcRuRQjjE3kLP1ijtyOw1X78f1G8
-	0yRcSuq9C9Igy7eV9tY7T1TD+a4ryEHAdMInHk2VyVyN+DzBEen8c88YUl1KD2iY74oyfOZWnQm
-	3pvTzAPQQ35GChRzXksJCJLfqV8gfEfjs1m9hOaZcOyByqP2ZWRsftgOuu/mDf249e2L7b5551+
-	BYew7ttwtk47Y3zCW3lYV700mhIH8Y3fg+wg7u7VzTcEbRrFLQYVQKWifjdOF2AzXqppB14UiS9
-	gefRk/PfH5KcgZKnf0xqlbwClIPhYNlpVY8FTkXr4oeBqnD76LSIzBSZDw7Gkdub+6ZsVUNtks+
-	ijfFaZ+aEXUHGVaKJJPe4pXb7wO/DBgsKMaflhRWZBCJmNstY34Mt1RHXswIeSlbHx2Vw42PkAJ
-	8crmwtrwVKOtlEIsJj8P0iTy9C8FZA5zKGkeBv2ufjMWGCiUgizcrnLkZdsScWTpq05XAxybvvL
-	MUV+q1d1oHOccf4h8rYvkhjSO
-X-Received: by 2002:a05:6000:41d3:b0:4c4:64b0:9379 with SMTP id ffacd0b85a97d-4ea801f2845mr566282f8f.57.1797374437927;
-        Tue, 15 Dec 2026 14:40:37 -0800 (PST)
+        bh=hzinG0haioFkGZaZJTZ5pd/0prV4U8tf6DLDsbqio2Y=;
+        b=Vi77LrEDHwdCiC8YB2PBOb2Y/ek5b3W+iOUak50aGW9u08V2WNR8MHTnOEaDmqefG1
+         ZuXjcFVW/dYcUceNhMbi/RQM4mHebP+vKd8Tp7ynpQkW5/Nduv+X0AUlJhB8tsHLggZE
+         bjGQng4QDuxP7cdKPXkp4OVvefjCwHMLwY43sg74KWxpFzJJvvlmX3N9H1NA5DbQAoHo
+         s+h+myA7Zl88DTkwc12SKbIbTYZ6sOHFWXayoeuUYHHcnO58x+8aeSG8C+L3K7mAaLuH
+         RYLkosK8AGR8DnnAZSkEXdz9WUFBDY2sno826zRNyJlwOF9PfiUSoMdU4BIkkp76fOMm
+         8dNQ==
+X-Forwarded-Encrypted: i=1; AL+hErGmUyPtyaciqk2/I2IovoUFM+KR4I/bR066oCWSU+O0+u8YA39esORH/sib48BIzFs4YOxA+7L/0wxvLLCF@lists.infradead.org
+X-Gm-Message-State: AB4q+uGsgN30LPtmMdASgZmFySwNsN3lfm5uVnhb2I7UWmbsMR7mS08a
+	qr2GfjDNOHgp/oXSfkqUovNqdFuUmDfFDO/WN99uZYNAGxzQc3kDNeLO
+X-Gm-Gg: AZFdTZdISFIseCbrQkT3nAyfYPPbNl/IbRU3aCha53uc6mNCgCfP3imLnhBQnhAKsYH
+	BaKk1asNqVVLbYVpRjnoA7fg1hKed8iq87KiYofXQ75y7Mql7bCxtptlKGMeEXVjOXkQNyuZ9H6
+	9XE3dm0vfRVdmgD/0D8FZpmw5RzKNEWipwz2jMN3sb/4SndLkl6r0874TyQNtg8c8+UodegpSad
+	DNKnK4K/Ql/p1rf+nBYfmFyl7AhoDwmbtQj6vXnN3nSApcyWyMtBip8QUM8C5a20ScVVyUQNxvU
+	Xf2y29j7NSRf2JwDxPFgZRFvXDsk8mZxXZdUH5NO/ZyBP//nTgk38Uq4kNn48KuICAofOgodpu4
+	t2slkOqqlPOoJrPpBjhzdSkL1Yvi4VPg3j93Pc2DNPY2LqCR0QAWTM5HglNrZgQPy+YfIzl4KU+
+	JDNkkjlW4NWtmF2BVTSBDaoeRLFe2RnLSElQ2Kf1CLzAZX2WSsXnTaSCK9UjdVKihcgP6GOhdnw
+	S/HhjiOD2vWFViTsUhcyg1xPi1HnrVOVI9WYKGyiPfsR6IwLXq60csz5YUdhpkkZryp7WDT29V/
+	6E9EvnibccmwTdQLMlPlrG5B1jzobhXTQX7aBYgA3KAsmYeccXw7aFsUxpzMi1YyuVbaGOnLlMY
+	e2EPF/66GPU3435eMlcWxzk+0
+X-Received: by 2002:a05:600c:524d:b0:4bd:81b8:d7dd with SMTP id 5b1f17b1804b1-4bd92d30348mr13022075e9.21.1797374440707;
+        Tue, 15 Dec 2026 14:40:40 -0800 (PST)
 Received: from threads.localdomain ([84.68.176.78])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5848aaf3sm1397219f8f.2.2026.12.15.14.40.37
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5848aaf3sm1397219f8f.2.2026.12.15.14.40.39
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 14:40:37 -0800 (PST)
+        Tue, 15 Dec 2026 14:40:40 -0800 (PST)
 From: Lucas Tanure <tanure@linux.com>
 To: Neil Armstrong <neil.armstrong@linaro.org>,
 	Kevin Hilman <khilman@baylibre.com>,
@@ -74,17 +74,17 @@ Cc: Jerome Brunet <jbrunet@baylibre.com>,
 	linux-amlogic@lists.infradead.org,
 	devicetree@vger.kernel.org,
 	linux-mmc@vger.kernel.org
-Subject: [PATCH 1/5] arm64: dts: amlogic: t7: khadas-vim4: describe the eMMC reset line
-Date: Tue, 15 Dec 2026 22:40:27 +0000
-Message-ID: <20261215224031.292008-2-tanure@linux.com>
+Subject: [PATCH 3/5] mmc: meson-gx: tune the CMD delay for HS400 on the T7
+Date: Tue, 15 Dec 2026 22:40:29 +0000
+Message-ID: <20261215224031.292008-4-tanure@linux.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261215224031.292008-1-tanure@linux.com>
 References: <20261215224031.292008-1-tanure@linux.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261215_144039_951435_B55007C0 
-X-CRM114-Status: GOOD (  10.98  )
+X-CRM114-CacheID: sfid-20261215_144042_885155_FB488181 
+X-CRM114-Status: GOOD (  15.39  )
 X-Spam-Score: -1.0 (-)
 X-BeenThere: linux-amlogic@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -105,44 +105,145 @@ X-Spam-Status: No, score=-18.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The eMMC reset pin is wired to GPIOB_9 through a 0 ohm resistor, but
-the device tree does not mention it, so Linux never resets the chip. It
-takes the card in whatever state the bootloader or the previous kernel
-left it in, which is what a warm reboot or a crashed kernel hands over.
-
-Every other Amlogic board with an eMMC describes this line through
-mmc-pwrseq-emmc, which pulses it before the card is initialised. Do the
-same here.
+The next patch runs HS400 at 200 MHz. At that clock every command
+response fails its CRC check, so the eMMC is not initialised. Tune the
+CMD input delay before the data strobe, as the vendor tree does.
 
 Signed-off-by: Lucas Tanure <tanure@linux.com>
 ---
- .../boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts      | 6 ++++++
- 1 file changed, 6 insertions(+)
+ drivers/mmc/host/meson-gx-mmc.c | 81 ++++++++++++++++++++++++++-------
+ 1 file changed, 64 insertions(+), 17 deletions(-)
 
-diff --git a/arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts b/arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts
-index 91f81f7949bf..124692c6914c 100644
---- a/arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts
-+++ b/arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts
-@@ -53,6 +53,11 @@ dc_in: regulator-dc-in {
- 		regulator-always-on;
- 	};
+diff --git a/drivers/mmc/host/meson-gx-mmc.c b/drivers/mmc/host/meson-gx-mmc.c
+index 9c5ace847586..a0655e04e028 100644
+--- a/drivers/mmc/host/meson-gx-mmc.c
++++ b/drivers/mmc/host/meson-gx-mmc.c
+@@ -63,6 +63,7 @@
  
-+	emmc_pwrseq: emmc-pwrseq {
-+		compatible = "mmc-pwrseq-emmc";
-+		reset-gpios = <&gpio GPIOB_9 GPIO_ACTIVE_LOW>;
-+	};
+ #define SD_EMMC_DELAY1 0x4
+ #define SD_EMMC_DELAY2 0x8
++#define   DELAY2_CMD_MASK GENMASK(29, 24)
+ #define SD_EMMC_V3_ADJUST 0xc
+ 
+ #define SD_EMMC_CALOUT 0x10
+@@ -608,6 +609,9 @@ static void meson_mmc_set_hs400(struct meson_host *host, bool enable)
+ 		val &= ~INTF3_SD_INTF3;
+ 	writel(val, host->regs + SD_EMMC_INTF3);
+ 
++	val = readl(host->regs + SD_EMMC_DELAY2);
++	writel(val & ~DELAY2_CMD_MASK, host->regs + SD_EMMC_DELAY2);
 +
- 	pwm-leds {
- 		compatible = "pwm-leds";
+ 	val = readl(host->regs + SD_EMMC_CLOCK);
+ 	val &= ~(CLK_CORE_PHASE_MASK | CLK_TX_DELAY_MASK(host));
+ 	if (enable) {
+@@ -621,25 +625,53 @@ static void meson_mmc_set_hs400(struct meson_host *host, bool enable)
+ 	host->hs400 = enable;
+ }
  
-@@ -463,6 +468,7 @@ &sd_emmc_c {
- 	no-sdio;
- 	no-sd;
+-static int meson_mmc_execute_hs400_tuning(struct mmc_host *mmc,
+-					  struct mmc_card *card)
++static int meson_mmc_hs400_cmd_test(struct mmc_card *card)
++{
++	struct mmc_command cmd = {
++		.opcode = MMC_SEND_STATUS,
++		.arg = card->rca << 16,
++		.flags = MMC_RSP_R1 | MMC_CMD_AC,
++	};
++	int i, err;
++
++	for (i = 0; i < 16; i++) {
++		err = mmc_wait_for_cmd(card->host, &cmd, 0);
++		if (err)
++			return err;
++	}
++
++	return 0;
++}
++
++static int meson_mmc_hs400_data_test(struct mmc_card *card)
+ {
+-	struct meson_host *host = mmc_priv(mmc);
+-	unsigned int best_start = 0, best_len = 0, start = 0, len = 0, i;
+ 	u8 *ext_csd;
++	int err;
++
++	err = mmc_get_ext_csd(card, &ext_csd);
++	if (!err)
++		kfree(ext_csd);
++
++	return err;
++}
++
++static int meson_mmc_hs400_walk(struct meson_host *host, struct mmc_card *card,
++				unsigned int reg, u32 mask, const char *name,
++				int (*test)(struct mmc_card *card))
++{
++	unsigned int best_start = 0, best_len = 0, start = 0, len = 0, i;
++	int err = 0;
+ 	u32 val;
  
-+	mmc-pwrseq = <&emmc_pwrseq>;
- 	power-domains = <&pwrc PWRC_T7_EMMC_ID>;
+-	for (i = 0; i <= FIELD_MAX(INTF3_DS_SHT_M_MASK); i++) {
+-		val = readl(host->regs + SD_EMMC_INTF3);
+-		val &= ~INTF3_DS_SHT_M_MASK;
+-		val |= FIELD_PREP(INTF3_DS_SHT_M_MASK, i);
+-		writel(val, host->regs + SD_EMMC_INTF3);
++	for (i = 0; i <= mask >> __ffs(mask); i++) {
++		val = readl(host->regs + reg) & ~mask;
++		writel(val | field_prep(mask, i), host->regs + reg);
  
- 	vmmc-supply = <&vddio_3v3>;
+-		if (mmc_get_ext_csd(card, &ext_csd)) {
++		err = test(card);
++		if (err) {
+ 			len = 0;
+ 			continue;
+ 		}
+-		kfree(ext_csd);
+ 
+ 		if (!len)
+ 			start = i;
+@@ -651,21 +683,36 @@ static int meson_mmc_execute_hs400_tuning(struct mmc_host *mmc,
+ 	}
+ 
+ 	if (!best_len) {
+-		dev_err(host->dev, "HS400: no data strobe shift gives good reads\n");
++		dev_err(host->dev, "HS400: no %s delay works, last error %d\n",
++			name, err);
+ 		return -EIO;
+ 	}
+ 
+-	val = readl(host->regs + SD_EMMC_INTF3);
+-	val &= ~INTF3_DS_SHT_M_MASK;
+-	val |= FIELD_PREP(INTF3_DS_SHT_M_MASK, best_start + best_len / 2);
+-	writel(val, host->regs + SD_EMMC_INTF3);
++	val = readl(host->regs + reg) & ~mask;
++	writel(val | field_prep(mask, best_start + best_len / 2), host->regs + reg);
+ 
+-	dev_dbg(host->dev, "HS400 data strobe shift %u, window %u to %u\n",
++	dev_dbg(host->dev, "HS400 %s delay %u, window %u to %u\n", name,
+ 		best_start + best_len / 2, best_start, best_start + best_len - 1);
+ 
+ 	return 0;
+ }
+ 
++static int meson_mmc_execute_hs400_tuning(struct mmc_host *mmc,
++					  struct mmc_card *card)
++{
++	struct meson_host *host = mmc_priv(mmc);
++	int ret;
++
++	ret = meson_mmc_hs400_walk(host, card, SD_EMMC_DELAY2, DELAY2_CMD_MASK,
++				   "CMD", meson_mmc_hs400_cmd_test);
++	if (ret)
++		return ret;
++
++	return meson_mmc_hs400_walk(host, card, SD_EMMC_INTF3,
++				    INTF3_DS_SHT_M_MASK, "strobe",
++				    meson_mmc_hs400_data_test);
++}
++
+ static int meson_mmc_prepare_ios_clock(struct meson_host *host,
+ 				       struct mmc_ios *ios)
+ {
 -- 
 2.56.1
 
