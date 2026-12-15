@@ -2,132 +2,75 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 988D5606A31D
-	for <linux-amlogic@archiver.kernel.org>; Mon, 14 Dec 2026 23:03:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC92B606A31F
+	for <linux-amlogic@archiver.kernel.org>; Tue, 15 Dec 2026 00:27:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Q9ULYfui;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=pCZf1Pcp
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=1qxeD4gn;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TDkVJ0gn
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:In-Reply-To:References:
-	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
+	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	In-Reply-To:MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:
+	Reply-To:Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date
+	:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=+YJMK8TL4WbPH1nammifqn34qs05hn47iRCw7Ux1x3U=; b=Q9ULYfuiHVLhaTzNAb8bnZOrgK
-	wYQWfNevPqa0jNWczOgfCJxdovMb/WvWwz7MUfhs9oBR3Ekb6RYqVCwd6q2qeolQXf6TY0vMkwH54
-	lUK3hhSbSh/P6tZnFXxnvAEmFkm0ShYA0iWlDHY9E6QZN+qqfthrz2iTsEO7uKFe65nOxSIDa5/WR
-	q+rWEBAaFfaDoK0kzwWdlUgqE10MiVFRb4u47RxpEfVVmh8J0bC4Bqtf2+goFpBU2cMxrnQsFcfEB
-	H3fhh1Kbfmfl0zriiT8pZsisNE5YlA4Nw7sFM5uQaIvSNjt/RCYbubNXKim7f6V5mD2BvkgJOk8Hv
-	SiJnWm9Q==;
+	bh=igDgjNi38EcUY8vspJ/qrxBgtoUoD6k1Vf6zftTfQUY=; b=1qxeD4gnPjmCPU9kGjlZoo7Pgz
+	/N1dOYanXM0Q3rxIYNr5DYg1eX9vbKBIQ/tAoWRhuH/oDxXfGIkCZqAKyAIKlxk1xX9cv0EoL+8Z/
+	Ue7LOe4d8FQ0WHmR8R1Vg2Q7tpDpr0JvOeovOgH74sTs9GmhKUDHeQQigZkjWA86Onj8ervwXdln1
+	rIdvFKahVXcDNOsCNmvOWbjNLTNgshILtAtUPxK2iIPmlC9B5V3zTm5fxcUUpBGaMqlL7XZ9nPGlb
+	dntywMVYmq5tKOjynC7pEjzdopb6uD/LC4UfNLj+ePUalciEgmFF1mb2UILXxVtZLPHfjknKUHFUh
+	hupce1Qg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdF5F-000000096lg-0ja2;
-	Mon, 14 Dec 2026 23:03:53 +0000
-Received: from mail-westeuropeazlp170130006.outbound.protection.outlook.com ([2a01:111:f403:c201::6] helo=AM0PR02CU008.outbound.protection.outlook.com)
+	id 1xdGNo-00000009JPB-04qH;
+	Tue, 15 Dec 2026 00:27:08 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdF5C-000000096kF-3LK2
-	for linux-amlogic@lists.infradead.org;
-	Mon, 14 Dec 2026 23:03:52 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=o9RcwdrfkDqqcsJEgI3rkZA2CUc5dEITWbeUis/0FDpF+ov04c2zY4eElbx5LmlIXQR3G/0e/kJGEoAyriMF42Nbs44j0PFPHC77wd4DIz+uRj5bykktDZ6znfrM9n5CjrBSUknby9agMohdKmIIPyUUymVtFCf9iNMhxZU3hT3Y0BB5pK8iSVkxzp7QsQ79UX022uUWXLVC9PL9oLEKwt8WajmYVJ/T8LUiTTPtrbg1CAtCgs0xTCrqB7+/LVtLqQ9AgRoUrjdaLuUB8wshvHGqJ5rMjTWtC+I/oCz8SxlKNMjYrWqwD8HB4Svf5of8j4Q/qUQlO5P7Olds/utr0Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=vE7UpLUIccD/eqiSpLYNCBmkJbo4cjBAVYEJF5UzU7c=;
- b=Zx8tr5ev0h8oxbTd/RBi2dg8xUwbGfGD3Go8wFIOyY+QCdfa9ujLoOX0MEJAef+ebo+/LGMMtvle6PaaRojvLa0uX+HZ90Pf/bzZNuByGyKb3Yqiej0oX9LIoHkxjJ6QhJmD6+f2e2rLs9er9risn6LqmAYAUEwq4OMwcthSu5RVGk9i+tikAY5JXyNKdz4VkXW9BeuxKlNIX8r528ZDO8P0xsZAx1XrLeT/qEouu3NnC2Hnf6tMqSBb/op9TMTlPfKUMhs+A7d/obfx76/pY42Ig9jXrkqrtAcGBV9k0Jjzp6WECvd+MvJpy9J+fq7l9WxlzlGKbOjqv3MznmfFfw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=vE7UpLUIccD/eqiSpLYNCBmkJbo4cjBAVYEJF5UzU7c=;
- b=pCZf1PcpU9xuPNC08equkfqmNZgZzfc2k6caFLTsP7A9C56Iu5M0+oL0oq1iDEirc0pbTPFPnJd5bA+Aw/TXfNJm40/B/KlWoJQNQrVKi1PZpxmg3/KJDebTqWMTMTDULiUaQvC+LAL//wDYD4KPfQcHYzHDEIO3Gsy+CYmcZNU+O205Mcni4gEfjvo+zyQHXRM87KYBRL1FK0POq0NKhrLpWDCx7qmdescwPUlG7DzH8dYce8lo9Q5QbGXEWb/DPW3bJ2GQA3hedI0RRBFAD5xZRDTLkOy0GhGXpLvVHFkWfVyvDkL56bBzLbT/Xf9f1UyPdXRqLQazGDqkN/vd2g==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by PA1PR04MB11011.eurprd04.prod.outlook.com with HTTP via P2P; Mon, 14 Dec
- 2026 23:03:45 +0000
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.014; Mon, 14 Dec 2026
- 23:03:45 +0000
-Date: Mon, 14 Dec 2026 18:03:38 -0500
-From: Frank Li <Frank.li@oss.nxp.com>
-To: Lee Jones <lee@kernel.org>
-Cc: Xianwei Zhao <xianwei.zhao@amlogic.com>, Vinod Koul <vkoul@kernel.org>,
-	Frank Li <Frank.Li@kernel.org>, linux-amlogic@lists.infradead.org,
-	dmaengine@vger.kernel.org, linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [RESEND v2 06/11] dmaengine: amlogic: Destroy free_wq after
- devres DMA device unregistration
-Message-ID: <ayB1ytYeB6K1yh19@lizhi-Precision-Tower-5810>
-References: <20261210200719.3541000-1-lee@kernel.org>
- <20261210200719.3541000-7-lee@kernel.org>
-Content-Disposition: inline
-In-Reply-To: <20261210200719.3541000-7-lee@kernel.org>
-X-ClientProxiedBy: PH8P221CA0061.NAMP221.PROD.OUTLOOK.COM
- (2603:10b6:510:349::17) To MI3PR04MB12438.eurprd04.prod.outlook.com
- (2603:10a6:290:76::14)
+	id 1xdGNl-00000009JP1-3dSa;
+	Tue, 15 Dec 2026 00:27:07 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 4D4B140B48;
+	Tue, 15 Dec 2026 00:27:05 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B5ACC1F00936;
+	Tue, 15 Dec 2026 00:27:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797294425;
+	bh=PZy3AP1ToDB5YVHJ72fAMocBe6oX8cBX7FQ7RIQZePg=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=TDkVJ0gnYUUBvhqwD2oV8uWxWq1Otnky2HG2iiLp3E5CDHrFsbAQ8IlhFO3xu6Keu
+	 yWvbHdJMRInoOeBYQ1zQYhCZNclHEJCY6UE22sWIK2gYI7Hbkz202Da7ryjqx8veHl
+	 o8gfTG5M7BzZBe9LsNunbXRTsCn7rPp8lO6XgUUS5lF9mHZ6ivXuqefppFwUTvoSUz
+	 EdCsb5q6/JZ2ovYgZNjhOYhTW3j6tM0cNS4XbQ7Xntmux2XKlFqtKyehIPY/6LSTJQ
+	 4DrqQxwRwVcAIW3CHkm0wX608gr3pTxpilbOSOwjElOazV9dANyTlm1odIgOd4Obn1
+	 5zKoT0Ap/ZUxA==
+Date: Tue, 15 Dec 2026 00:26:59 +0000
+From: Conor Dooley <conor@kernel.org>
+To: Xianwei Zhao <xianwei.zhao@amlogic.com>
+Cc: Guillaume La Roque <glaroque@baylibre.com>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Kevin Hilman <khilman@baylibre.com>,
+	Jerome Brunet <jbrunet@baylibre.com>,
+	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>,
+	linux-pm@vger.kernel.org, linux-amlogic@lists.infradead.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	Liming Xue <liming.xue@amlogic.com>
+Subject: Re: [PATCH v4 1/2] dt-bindings: thermal: amlogic: Add C3 CPU thermal
+ compatible
+Message-ID: <20261215-spousal-shucking-a631a800c8d3@spud>
+References: <20261210-c3-thermal-v4-0-ed58dd074bd0@amlogic.com>
+ <20261210-c3-thermal-v4-1-ed58dd074bd0@amlogic.com>
+ <20261210-transpose-preachy-279a708743c6@spud>
+ <2dae9610-0b8b-402d-b7d5-bba9598ed906@amlogic.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|PA1PR04MB11011:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: fdfb9407-dc29-4005-b7de-40444174b4cc
-request-id: df6e169a-2761-46c5-9cf8-08df5a368123
-X-MS-Office365-Filtering-Correlation-Id: df6e169a-2761-46c5-9cf8-08df5a368123
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|19092799006|366016|23010399003|1800799024|376014|11063799006|56012099006|4143699003|261009223027099003|18002099003|22082099003|261028144727099003|261102123227099003|261021123027099003|261026140227099003|261026121527099003|261022105027099003|261021121427099003|261022075727099003|10067099003;
-X-Microsoft-Antispam-Message-Info: o6kXIsQFwY1xz8eOOl61hImgALS1nMdleZYQArfDIxnVQa0QV76PZTZTKSEScBRFDnUNGFpiCccQxZT0sc6ZitWC34ETJw2VEU370EhJ2k8jt7oX27QSVntbk/SM85mHCCjt8nwWTnpSfKVZak7g+mrQeRGA3N5yedDwc22OPUR1nRMV+gY9ArRg7g80nqopumUXccqgRCl3t2e3jJq157exDdpaeN5pvNAmU6eVGpjeA4dPV1jeVUzWOtLo4m2fNtuztsHPiHu0xYNVF5W7lbff62XHMU0TPuefYczGZC0G9E9qlLfZuW9YmTyJiPk4FeEVgCFBamj/7Fyre8sa25WyNUw0W3c61q4H798F7GZsGALatsjDiq199FgcB5aj/KT0+a0MYsnTS0Gre4DGmzHR3KrjcE4mvLvy+9ylq3qEADR96GiZ03yh6jBWIWlEcHdik/2DkX47qSWSivQA21W5ipEYENlhpEYup/hETLibbA4pxqCJ3wZUUEqAiIAXDD+XKoBN4PLfuBFYRIx6eD1k8OcVIcADin1w2306B0cLKneabPR0QzY3hIdPjiinGzTXkCwc+hQLvTVVEfmX9Zc0YVcrsYmSHJAaOgONM6k=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(366016)(23010399003)(1800799024)(376014)(11063799006)(56012099006)(4143699003)(261009223027099003)(18002099003)(22082099003)(261028144727099003)(261102123227099003)(261021123027099003)(261026140227099003)(261026121527099003)(261022105027099003)(261021121427099003)(261022075727099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?MIR7h1Fx19vGpntY2xekz5Z/vL+sdLKcDPYSIFAa0Sk5M/aEFQkQEjxPsLW9?=
- =?us-ascii?Q?WHkkKYzFKF5CzGM94MRmy4Uw+r68kKw7Lh6tgOA2qGDc8slokBA2TvLQxM0k?=
- =?us-ascii?Q?zIsOELEr0wsdhqQMxM5/jpq89+edEQZTLt7MmdwT385jKkrwND9X7xnX6qIp?=
- =?us-ascii?Q?QwTdIqPHb4Np2jX+3pJbK13h2OlMAdA3DqenqHwoEXxMIWNyY8WjZFwdBG2j?=
- =?us-ascii?Q?pCwJASF9uqgMDjRgfWAh8Mmic4SmwulfVIZGRgSPMqj2KoB2UnYeeyoFhuig?=
- =?us-ascii?Q?pfgmgPhXEeTtYcPXEAiXTrweCv+1kf41QGOW4ieUS7Q6YtTJjQ62TEgQjFkZ?=
- =?us-ascii?Q?mJXPYnzcT3ivKHrv8u234joti91zpSgWd1YWN7h5AApTeYWKYdsGo8OQ9ySW?=
- =?us-ascii?Q?q/cy0mW3lb5cNMOTouXrTJhynP0LZrOqToi0DAAOIlWYXi4UXPS1Dc4MsxJV?=
- =?us-ascii?Q?wLw36CqzDjCpp5g3DB9HXonMiYqAz+qmlirv9PSC5otiDp+EvJEC8YXCvC8D?=
- =?us-ascii?Q?AAS6QIebTQMFTZ1Od+fcvhjI8jP9Q3XG8Zr2IR7mwulTtxuF3cXUXlHicybq?=
- =?us-ascii?Q?0hV/iOAo2tC0vlK2+jefysUV6Qn3h7maQQa1DNkjkdvTrL9CcaO56N1Usk7U?=
- =?us-ascii?Q?pDHxOhJHtff0GxSH8i8+7VKDE9FQa4vUtupd9SJ0VyCKdHJkfbqbmb0/Rfop?=
- =?us-ascii?Q?YDCT7+eyAYhn4n/TM6xFklavqUPBRbwTy2zS44696dndFi+3r7Gjb/0m6A/G?=
- =?us-ascii?Q?EgWxyjYP3Ou9vykFaApH2rfr80x5kf/eqhAP3k+uVdTySO8pRHgizwq//0u5?=
- =?us-ascii?Q?2c7gSL4ckAXORIx1awwIjP8R+dpuHZP51t9eudrZ6y9ryDJgGxgDGrKEHSj8?=
- =?us-ascii?Q?fudza/zbG27qqaX8pycrMy4UnHCxtDBf1J9sWTO/50DZAT15cGX7bVOH3za+?=
- =?us-ascii?Q?fE2RfQFO8Wl5AoCnTTr1EvEN7gn2bQNAeCAWp+FCsLMo42BU95uqXgJgTavo?=
- =?us-ascii?Q?yBstLf5x68O0Z4Pinc3dTHNYnDvA6F1jB8AQtny5XZzylxRp42GyfgCmFqh2?=
- =?us-ascii?Q?KW7bMBYnJyIng1+a5X0S5c5i5iVaYwjBnna9xyKyaxLOWh0Pas3XuDSjMiAJ?=
- =?us-ascii?Q?J/wL7JNvuANxLpILwQLO+WjrOMQPDmKinAwyMDjMamnNwHXpzvgBx3qe1SMn?=
- =?us-ascii?Q?SLmidokXDa3swfOK3r0wO4elMfHnu6m0WQ8x3c7OkBVL58Ro77hBWbiDuS2+?=
- =?us-ascii?Q?bA9fzZijHjf++pIIRJ6po1qvIbP5S5MmFc40dua3OEiSCLuvYPAggrt0xeR6?=
- =?us-ascii?Q?NqkRQPuzahqpsJ76ZDRZq2hUeigD+ympkfIfLJXHR7lyZ7tLoCo1vzFUg54f?=
- =?us-ascii?Q?jfu5lT2UdQl4bzxofHl8FJDp0eQosbrbAQDMeoidjK7M7Glf6UXRvaKw4tMP?=
- =?us-ascii?Q?KCDcpE0z7EoyUK6FZwr6SWll9CngTbvq4379owz46OcH9RlONLpgXFkn5tjB?=
- =?us-ascii?Q?13oLTsX9Yq8Kg3JjbOnlAL4LY2US7Gx7wQvbhX4KdAn7OrLyatGtUVOFAVvB?=
- =?us-ascii?Q?mgPxWYhUq8+YKfhCfxlxRZZzoA0s6lLmn5tgtkRjBw9GkbQ765bDSLEuWIUW?=
- =?us-ascii?Q?JygSdXMT2wiuEwSTrskeoI35/SfVZemBdGC7sO/+OJ6UoaLqTGiKpjtkBgsW?=
- =?us-ascii?Q?+HIZtl89taFczx4jrBrYuGXPnTa/hcY5YV3RNkZ3clRcX1lg5v8r220x9w8U?=
- =?us-ascii?Q?LcoiW/MV1P7uOmgX6FcSkFH067NWZQuD2+6i1eKNOjErGTcMZhvR?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: df6e169a-2761-46c5-9cf8-08df5a368123
-X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 14 Dec 2026 23:03:45.2419
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: NigbYbRvb+xOuuuYZSJrv30pxJia6NwvVoCLekyPI5clSp89oJkAH3gZAGYHJ2MfkQv1nbacoW6TT0T4IITVKfdwpPCtwhAI4cRiD8MlzUtI2t3WLCF4qGkI4MlHs8Z8
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PA1PR04MB11011
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261214_150350_837773_3F7B6F24 
-X-CRM114-Status: GOOD (  16.40  )
-X-Spam-Score: 0.0 (/)
+In-Reply-To: <2dae9610-0b8b-402d-b7d5-bba9598ed906@amlogic.com>
 X-BeenThere: linux-amlogic@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -137,66 +80,132 @@ List-Post: <mailto:linux-amlogic@lists.infradead.org>
 List-Help: <mailto:linux-amlogic-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-amlogic>,
  <mailto:linux-amlogic-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Content-Type: multipart/mixed; boundary="===============7388968867180337552=="
 Sender: "linux-amlogic" <linux-amlogic-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
 	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 10, 2026 at 08:06:08PM +0000, Lee Jones wrote:
-> aml_dma_probe() registers the DMA device with
-> dmaenginem_async_device_register(), so dma_async_device_unregister() is
-> deferred until devres release after aml_dma_remove() returns.  However,
-> aml_dma_remove() destroys aml_dma->free_wq directly, causing
-> aml_dma_free_desc() to queue work onto a destroyed workqueue when
-> channels and descriptors are released during devres teardown, and early
-> error returns in aml_dma_probe() also leak aml_dma->free_wq.
->
-> Allocate aml_dma->free_wq with devm_alloc_ordered_workqueue() so it is
-> destroyed on probe failure and after dmaenginem_async_device_register()
-> unwinds on removal.
->
-> Fixes: b84b5197e344 ("dmaengine: amlogic: Add general DMA driver for A9")
-> Closes: https://sashiko.dev/#/bug/linux-c216084a-f89a-48d5-bdea-584522d1bdda
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Lee Jones <lee@kernel.org>
-> ---
+--===============7388968867180337552==
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="V3WJndeXco59GnAt"
+Content-Disposition: inline
 
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
+--V3WJndeXco59GnAt
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
->  drivers/dma/amlogic-dma.c | 3 +--
->  1 file changed, 1 insertion(+), 2 deletions(-)
->
-> diff --git a/drivers/dma/amlogic-dma.c b/drivers/dma/amlogic-dma.c
-> index 684121d13fca..791bd82743d3 100644
-> --- a/drivers/dma/amlogic-dma.c
-> +++ b/drivers/dma/amlogic-dma.c
-> @@ -620,7 +620,7 @@ static int aml_dma_probe(struct platform_device *pdev)
->  	if (!aml_dma)
->  		return -ENOMEM;
->
-> -	aml_dma->free_wq = alloc_ordered_workqueue("aml_dma_free", 0);
-> +	aml_dma->free_wq = devm_alloc_ordered_workqueue(&pdev->dev, "aml_dma_free", 0);
->  	if (!aml_dma->free_wq)
->  		return -ENOMEM;
->
-> @@ -712,7 +712,6 @@ static void aml_dma_remove(struct platform_device *pdev)
->  		if (aml_chan)
->  			tasklet_kill(&aml_chan->vchan.task);
->  	}
-> -	destroy_workqueue(aml_dma->free_wq);
->  }
->
->  static const struct of_device_id aml_dma_ids[] = {
-> --
-> 2.56.1.987.g2ec0ab4260-goog
->
+On Fri, Dec 11, 2026 at 11:37:43AM +0800, Xianwei Zhao wrote:
+> Hi Conor,
+>    Thanks for your review.
+>=20
+> On 2026/12/11 02:57, Conor Dooley wrote:
+> > Subject:
+> > Re: [PATCH v4 1/2] dt-bindings: thermal: amlogic: Add C3 CPU thermal
+> > compatible
+> > From:
+> > Conor Dooley <conor@kernel.org>
+> > Date:
+> > 2026/12/11 02:57
+> >=20
+> > To:
+> > xianwei.zhao@amlogic.com
+> > CC:
+> > Guillaume La Roque <glaroque@baylibre.com>, "Rafael J. Wysocki"
+> > <rafael@kernel.org>, Zhang Rui <rui.zhang@intel.com>, Lukasz Luba
+> > <lukasz.luba@arm.com>, Rob Herring <robh@kernel.org>, Krzysztof
+> > Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Neil
+> > Armstrong <neil.armstrong@linaro.org>, Kevin Hilman
+> > <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, Martin
+> > Blumenstingl <martin.blumenstingl@googlemail.com>, Daniel Lezcano
+> > <daniel.lezcano@kernel.org>, linux-pm@vger.kernel.org,
+> > linux-amlogic@lists.infradead.org, devicetree@vger.kernel.org,
+> > linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+> > Liming Xue <liming.xue@amlogic.com>
+> >=20
+> >=20
+> > On Thu, Dec 10, 2026 at 05:59:49AM +0000, Xianwei Zhao via B4 Relay wro=
+te:
+> > > From: Xianwei Zhao<xianwei.zhao@amlogic.com>
+> > >=20
+> > > Add amlogic,c3-cpu-thermal as a variant of amlogic,t7-thermal in the
+> > > thermal binding.
+> > >=20
+> > > C3 follows the same thermal data access method as T7, allowing it to =
+reuse
+> > > the existing driver implementation without additional driver changes.
+> > >=20
+> > > Signed-off-by: Liming Xue<liming.xue@amlogic.com>
+> > What did Liming Xue do? You're submitter and author, are you missing a
+> > co-developed-by?
+> >=20
+>=20
+> Will add co-developed-by.
+>=20
+> > > Signed-off-by: Xianwei Zhao<xianwei.zhao@amlogic.com>
+> > > ---
+> > >   Documentation/devicetree/bindings/thermal/amlogic,thermal.yaml | 4 =
+++++
+> > >   1 file changed, 4 insertions(+)
+> > >=20
+> > > diff --git a/Documentation/devicetree/bindings/thermal/amlogic,therma=
+l.yaml b/Documentation/devicetree/bindings/thermal/amlogic,thermal.yaml
+> > > index e72cb39ac635..d125e92742a0 100644
+> > > --- a/Documentation/devicetree/bindings/thermal/amlogic,thermal.yaml
+> > > +++ b/Documentation/devicetree/bindings/thermal/amlogic,thermal.yaml
+> > > @@ -21,6 +21,10 @@ properties:
+> > >                 - amlogic,g12a-cpu-thermal
+> > >                 - amlogic,g12a-ddr-thermal
+> > >             - const: amlogic,g12a-thermal
+> > > +      - items:
+> > > +          - enum:
+> > > +              - amlogic,c3-cpu-thermal
+> > > +          - const: amlogic,t7-thermal
+> > >         - enum:
+> > >             - amlogic,a1-cpu-thermal
+> > >             - amlogic,t7-thermal
+> > The a1 falls back to t7 too, so please combine the entries.
+> >=20
+>=20
+> A1 cannot obtain the temperature value via SMC. A1 is an earlier chip, and
+> BL31 does not implement this functionality, so the temperature value can
+> only be obtained via registers. Therefore, it cannot fall back to T7 here
+> and must remain as is.
+
+Oh I screwed up here sorry. Obviously the enum is not something this can
+be folded into, I am not sure why I thought it could.
+
+Sorry,
+Conor.
+
+--V3WJndeXco59GnAt
+Content-Type: application/pgp-signature; name=signature.asc
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayCJUwAKCRB4tDGHoIJi
+0iSYAP4iYkMKy2SF5TkB9sXNzHBDL8GuNdt8yo4VFN3mUfwE1QEAgIBMIsgqkThj
+TeMpMkdTrzrCUojWZfxhAX9VqdoQUAY=
+=eIAW
+-----END PGP SIGNATURE-----
+
+--V3WJndeXco59GnAt--
+
+
+--===============7388968867180337552==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
 
 _______________________________________________
 linux-amlogic mailing list
 linux-amlogic@lists.infradead.org
 http://lists.infradead.org/mailman/listinfo/linux-amlogic
+
+--===============7388968867180337552==--
+
