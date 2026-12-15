@@ -2,10 +2,10 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E76A4606A31D
-	for <linux-amlogic@archiver.kernel.org>; Tue, 15 Dec 2026 23:01:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EC92606A31D
+	for <linux-amlogic@archiver.kernel.org>; Tue, 15 Dec 2026 23:01:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=v/Wfdi9B
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ggyLsZEV
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -13,54 +13,54 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=kWA3q2d7pjttks0uDTSzyZQx028P/Znchpz2TB6zp7Y=; b=v/Wfdi9B/t+QpTcct7ZbVnFD/5
-	n0zMJ0JBeOwwB2U8fNbUWK7vSf9DyeY57ZOaSu63EmvCYFMYc7v7GKQlZsRLQINPTud3Ozb7B4Vav
-	DxImfHOkCZm/+Yrd/930UnjhXRb+rWQw+iBkd8sGqsr6nOK7E/mz+ALYXJLoIbXdTzVG7yIshr8jb
-	Y7Zbb3YG2I3/2xnnk3IDfweweSI1p0dmWpWnmjRaC+HP+/ys3A/8a+Ly9OS3hd95PSQVnDOr3iu7L
-	py9aHnLeCwfh+hhhMZcfhJsJvgr/KtMN4bIiusGOMogW2Makpf5Gy5wpzKJUvFx5Jj1QbKGDpnblr
-	u5Lb7EHA==;
+	bh=aLjC/GBoxsJhtxZY/e1yLZ/BPGaSDYHMBbb1KxEHee4=; b=ggyLsZEVfkynG+pIFWaI9KuKMk
+	QRC0Way5I9LJjiPDO+OtDUyKZhqHRRiAELRWVbQBuRN0hdj9z0k2dxo26Ye5oHN02IIH40RAk4UCg
+	wAeko0T1wOaQUMbHRVAQNNIwsna9zlCDJxnuBSgeJCbOHrrYwTezxIrNmD7qaO6BcvRdOWzK+SKNT
+	pB2Tt7qgaBHr07mTjmhCX59TUx7vJSC2QaKTvsXDODUIGadezSGQbX4oHtI7xzp7G6lhZrLhqzA8A
+	lVlk7mS9beSu4eGX9idfFzyvbWUxvAdhIy6PNUTEkSLRQZIalcotWf6VYxp7IWM/o1LhoMdwNljDn
+	20WAP9NA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdbWN-0000000BnbF-2kuo;
-	Tue, 15 Dec 2026 23:01:23 +0000
-Received: from mail-wm1-f46.google.com ([209.85.128.46])
+	id 1xdbWT-0000000Bngd-3yY4;
+	Tue, 15 Dec 2026 23:01:29 +0000
+Received: from mail-wm1-f41.google.com ([209.85.128.41])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdbVq-0000000Bn5k-2qzz
+	id 1xdbVr-0000000Bn6B-3R2v
 	for linux-amlogic@lists.infradead.org;
 	Tue, 15 Dec 2026 23:00:53 +0000
-Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bc39f8eb98so9964855e9.3
-        for <linux-amlogic@lists.infradead.org>; Tue, 15 Dec 2026 15:00:50 -0800 (PST)
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bc39f8eb98so9965025e9.3
+        for <linux-amlogic@lists.infradead.org>; Tue, 15 Dec 2026 15:00:51 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797375649; x=1797980449;
+        d=1e100.net; s=20260707; t=1797375650; x=1797980450;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=7CaMIe1+32O9X27r3lfjHcAbHiKSVCfzCa7mHfQvd2U=;
-        b=LOH0yivbz20uhSw+qE3iwIY1NAt/Skf5y3IX9Nw3qZeNotGhrDN4Cn0YumfB5nmPCY
-         7T37E0xzicAoSq9+r1K0ILDIHostLJDF1Rn32L+KP3Z81qNqSBzeDATbAPemkQmDLK+v
-         Aj0HJrOxvEZEgxJMI253Oid/mBwDoHu9gmzmiQlSuB0gMjH8++H6S8aOcHGcPjYYS3C2
-         qrP3O1NE1c7yM3qt2qvlag0pVKP++Zka04/RKUSaiKluSbQLSiZr1UpfQdpkf2/ZWzH5
-         VgVxBaGml6mcIhD6JbBAnc6+GFky0FWdJ3L9tf8J7M1e/Qj5oJeT0aGivGs/zePzexlv
-         9rFg==
-X-Forwarded-Encrypted: i=1; AL+hErF4yxtqYRjMIBkU+OAEAvbiAZnEpcNfx4656tQ4ROek2yfJoeDTrp+leeiPPP4/kt7uVvNrs8y3+AOfOFGW@lists.infradead.org
-X-Gm-Message-State: AB4q+uFvRJpp51V6mJETaA2sGoHhjCnIhi95taj5G/x46GR1ybyN0u3g
-	Yw+NZkLiglZ1UF2E9qGDIzmZU1mqag3tlF++zdaLaCX3aTjk8D44oT5XZg/a/lMS
-X-Gm-Gg: AZFdTZd2E6FCOLXvgHtOKp/UEgkgaQcAHl6MBRLZtuAv3UrRstcDEJreklRIlnCL6oN
-	vgs4saw0T0VcGSJn4ZBnJk3WeJeCEaT5SFZjzWVvjYHZFuXUPZi69jyDhf51WJbgMyx99q1SVIt
-	x+0xjgLJQmC07fX0PlGJO7zfZyAXlA7TYxcL5LDTY8/QWMMeRH1HB6SYApQTcRJqbhqoRitB5OW
-	P88rWZeSNZJ/khZLQ+q0XWGeIIcEZouJy72oFaLvFKtWGLToRqv0W9/dtB7yF+iYB4qGi3iQ8ur
-	JxBjOgPLO7vs7IIIOH+ILd/4u/kbsWC5CWPR46FTsVZ4N8joffcwO6v/8q7UqB8pvs2G5luHaej
-	J+Y6PqFTstdQHRk38Q8zvd4pp3bxNvnA4e1oHs9gmAHXC4/9LThpoHA3xrNCVYuf/F9IDGRHmru
-	D+9e8XM8Bu4/XOF7QiCFOw/Pbh7IXDNFIbwmqpLXI5M02GRdlHkQNw3iWNLHPdQ5jEUgnh864YZ
-	8wgrJ2DkG9Mw9PMGk+Rz+ahcxKqVoCXdDSRXlVNqbRU6VDzfZisd7ahIzYKJVR3nVVE4eIxHvfS
-	NqOO+egv3l4GOxDgcSv+RmRetebgXC73qBKOqj/YGmle7OglKVKhOSZQEkVKUqiY8LXP+7uXK9z
-	gO42zcpi33jri2GQy4qp1J3IZ
-X-Received: by 2002:a05:600c:698d:b0:4bc:9068:fc57 with SMTP id 5b1f17b1804b1-4bd92d1f41amr11884855e9.14.1797375649005;
-        Tue, 15 Dec 2026 15:00:49 -0800 (PST)
+        bh=4SXNv4M4VQoX7mdg1ZOsSS8EKUw3jk1oqMolYQMcpxI=;
+        b=A0vuvkTzJCYU1yTuGqN8pI7kVNBCCVJTo2wXP01wHNR40aK1RJraf+B8MEQ3kgTdyf
+         SGee02OZ890Fje4XUnEndQbwziBSUMRZFxR+IUz2ax6sVPYbMEkhPbF+nYj1b8OUoUkO
+         v8vgEnm2q5x4vpeHKq0w6wPEoextCE73XYFHtH99MzAzV23wZavQxJzAzWBVuIhHDSHR
+         GWXNUOuJpHxnFlNogFBltS0v7f5ZHe77y4j6OsBdXycSNrJvPWXrBcE15R1XVtalkfPm
+         IHQIbkgFrUeA+U2LKce3OgdqoWOvfVxirlcOZBjLVr892AlMNajamG33Ndk/0nJLv8mj
+         5tPw==
+X-Forwarded-Encrypted: i=1; AL+hErEs6jrUO1EW8DaXBWyDDwentVwNtDeyJXO4j2Qxq2rLIZvstah0zFcP3E6B1DENG5hhF802jthG4IIAY5D0@lists.infradead.org
+X-Gm-Message-State: AB4q+uGssTOenXcrngYtdLzHnKzie1ZHwWewnflBSaueaa1JwcMsxS8a
+	8hOsMAaz1zaF3PGw7uy9dNdQqUTHNU6RLFoRnCJ0jybJ6tPAUSYnk9tYpoH9FeA/
+X-Gm-Gg: AZFdTZf/g0EvbnPMu4648N8gEsC+t7g/g/ii5Sn0e7bMvi95ctUKFr/raMu9YML5HBD
+	uloADt3jkHsBQXT4UOI3qisOhCeU4IQ3i6Z1Zc46+OS4DEPRdEGWPgy24Z42y8DMi3zphy/1xlT
+	BHeXa1XuAF3KLNLtV0pIT2VWdV0lluCMJo75Jtar8ZUC/RTYglfebVkhbXTfhAV0D6J8p23E2bW
+	s1mqhgeUDdI6Z+RKDgLY+OJVNLPzYMAuBJ42PBEmn6ASlIRBPRbezNGJ0UXUv/xsZOiuwPpzDKa
+	aXEwPZjJeSfV00INYLqj3uk4fqGHliE3MQCtX8Jat0DeKvPksXA525l9Ih/S/QshFOj5iFKnPRb
+	/7IjOk9bFQRNX/JA5OiVWaPdDHpiY/Q0iMB3Rwuo/HxYaZ8zM+9VOMBCa9gB1eoe15A+hiAEw3k
+	np71y3/ajFOJUv5qUBCqvryIKihH3DTavHB+nUXRO5u6AMz/I/L2UKPmDomFCDtMxqRkP4uBtkl
+	vj6+J+dm55fQmXDHdRaNPsvZpjRJlCh86suS3mycUES/Tnl8HUtCU8XO65ihXA7Iremb1O9wxIo
+	bwsenDlQ4ytMfAKbE5Q3YdaysNJMZX0XJr7hZZsowqJw+R3rs4fHTnPPk2bHw7jC9oNtna4f1CU
+	/F8E79iBgbNG/2FUu4dWCvV17
+X-Received: by 2002:a05:600c:4e12:b0:4bb:7987:fbc4 with SMTP id 5b1f17b1804b1-4bd92d2f8c9mr12003985e9.19.1797375650037;
+        Tue, 15 Dec 2026 15:00:50 -0800 (PST)
 Received: from threads.localdomain ([84.68.176.78])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd9348ec04sm8638465e9.4.2026.12.15.15.00.47
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd9348ec04sm8638465e9.4.2026.12.15.15.00.49
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 15:00:47 -0800 (PST)
+        Tue, 15 Dec 2026 15:00:49 -0800 (PST)
 From: Lucas Tanure <tanure@linux.com>
 To: Lorenzo Pieralisi <lpieralisi@kernel.org>,
 	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
@@ -85,17 +85,17 @@ Cc: Jerome Brunet <jbrunet@baylibre.com>,
 	linux-arm-kernel@lists.infradead.org,
 	linux-amlogic@lists.infradead.org,
 	linux-clk@vger.kernel.org
-Subject: [PATCH 6/7] arm64: dts: amlogic: t7: add the PCIe A controller
-Date: Tue, 15 Dec 2026 23:00:36 +0000
-Message-ID: <20261215230037.460215-7-tanure@linux.com>
+Subject: [PATCH 7/7] arm64: dts: amlogic: t7: khadas-vim4: enable the M.2 slot
+Date: Tue, 15 Dec 2026 23:00:37 +0000
+Message-ID: <20261215230037.460215-8-tanure@linux.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261215230037.460215-1-tanure@linux.com>
 References: <20261215230037.460215-1-tanure@linux.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261215_150051_275337_5F1B307A 
-X-CRM114-Status: UNSURE (   8.35  )
+X-CRM114-CacheID: sfid-20261215_150052_707908_BE33CAF6 
+X-CRM114-Status: UNSURE (   8.77  )
 X-CRM114-Notice: Please train this message.
 X-Spam-Score: -1.0 (-)
 X-BeenThere: linux-amlogic@lists.infradead.org
@@ -117,71 +117,52 @@ X-Spam-Status: No, score=-18.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Describe the PCIe 2.0 x1 controller of T7 and its PHY. Both stay
-disabled; a board that enables them must also give a DMA pool.
+The M.2 M-key slot of the VIM4 is wired to PCIe A, with PERST# on
+GPIOH_3. Enable it with a 64 MiB DMA pool below 4 GiB, the range that
+the firmware call can open.
+
+Tested with a Samsung SM951 NVMe SSD on the Khadas M2X board.
 
 Signed-off-by: Lucas Tanure <tanure@linux.com>
 ---
- arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi | 39 +++++++++++++++++++++
- 1 file changed, 39 insertions(+)
+ .../amlogic/amlogic-t7-a311d2-khadas-vim4.dts   | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
 
-diff --git a/arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi b/arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi
-index aacdd0db1ca2..bfae79fd4bf7 100644
---- a/arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi
-+++ b/arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi
-@@ -247,6 +247,37 @@ soc {
- 		#size-cells = <2>;
- 		ranges;
- 
-+		pcie_a: pcie@f5000000 {
-+			compatible = "amlogic,t7-pcie", "snps,dw-pcie";
-+			reg = <0x0 0xf5000000 0x0 0x400000>,
-+			      <0x0 0xfe02c000 0x0 0x2000>,
-+			      <0x0 0xf5400000 0x0 0x200000>;
-+			reg-names = "dbi", "cfg", "config";
-+			interrupts = <GIC_SPI 141 IRQ_TYPE_LEVEL_HIGH>;
-+			#interrupt-cells = <1>;
-+			interrupt-map-mask = <0 0 0 0>;
-+			interrupt-map = <0 0 0 0 &gic GIC_SPI 143 IRQ_TYPE_EDGE_RISING>;
-+			bus-range = <0x0 0xff>;
-+			#address-cells = <3>;
-+			#size-cells = <2>;
-+			device_type = "pci";
-+			ranges = <0x81000000 0x0 0x0 0x0 0xf5600000 0x0 0x100000>,
-+				 <0x82000000 0x0 0xf5700000 0x0 0xf5700000 0x0 0x1900000>;
-+			clocks = <&clkc_periphs CLKID_SYS_PCIE_PHY>,
-+				 <&clkc_periphs CLKID_SYS_PCIE>,
-+				 <&pcie CLKID_PCIE_PLL>;
-+			clock-names = "general", "pclk", "port";
-+			resets = <&reset RESET_PCIE_A>,
-+				 <&reset RESET_PCIE_APB>;
-+			reset-names = "port", "apb";
-+			power-domains = <&pwrc PWRC_T7_PCIE_ID>;
-+			num-lanes = <1>;
-+			max-link-speed = <2>;
-+			phys = <&pcie_a_phy>;
-+			phy-names = "pcie";
-+			status = "disabled";
+diff --git a/arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts b/arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts
+index 91f81f7949bf..99f442599737 100644
+--- a/arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts
++++ b/arch/arm64/boot/dts/amlogic/amlogic-t7-a311d2-khadas-vim4.dts
+@@ -43,6 +43,13 @@ secmon_reserved_bl32: secmon@5300000 {
+ 			reg = <0x0 0x05300000 0x0 0x2000000>;
+ 			no-map;
+ 		};
++
++		pcie_dma_pool: pcie-dma-pool {
++			compatible = "restricted-dma-pool";
++			size = <0x0 0x4000000>;
++			alignment = <0x0 0x400000>;
++			alloc-ranges = <0x0 0x0 0x0 0xe0000000>;
 +		};
-+
- 		gic: interrupt-controller@fff01000 {
- 			compatible = "arm,gic-400";
- 			#interrupt-cells = <3>;
-@@ -624,6 +655,14 @@ gpio_intc: interrupt-controller@4080 {
- 					<10 11 12 13 14 15 16 17 18 19 20 21>;
- 			};
+ 	};
  
-+			pcie_a_phy: phy@2a000 {
-+				compatible = "amlogic,t7-pcie-phy";
-+				reg = <0x0 0x2a000 0x0 0x2000>;
-+				resets = <&reset RESET_PCIE_PHY>;
-+				#phy-cells = <0>;
-+				status = "disabled";
-+			};
+ 	dc_in: regulator-dc-in {
+@@ -354,6 +361,16 @@ map {
+ 	};
+ };
+ 
++&pcie_a {
++	memory-region = <&pcie_dma_pool>;
++	reset-gpios = <&gpio GPIOH_3 GPIO_ACTIVE_LOW>;
++	status = "okay";
++};
 +
- 			uart_a: serial@78000 {
- 				compatible = "amlogic,t7-uart", "amlogic,meson-s4-uart";
- 				reg = <0x0 0x78000 0x0 0x18>;
++&pcie_a_phy {
++	status = "okay";
++};
++
+ &pwm_ab {
+ 	status = "okay";
+ 	pinctrl-0 = <&pwm_a_pins>;
 -- 
 2.56.1
 
