@@ -2,10 +2,10 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5998B606A321
-	for <linux-amlogic@archiver.kernel.org>; Tue, 15 Dec 2026 23:00:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1A01606A31D
+	for <linux-amlogic@archiver.kernel.org>; Tue, 15 Dec 2026 23:01:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=fN00w4ZF
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=S9mLSxn9
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -13,54 +13,54 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=k5H+AODBxzbePnj7vK2SFAmivmlRsGiGo18P3CXYlDQ=; b=fN00w4ZFKoZkVumdZX1jNxUVdl
-	V+OTB59RmEqEpfp44cOCy9sHnJPy6cyqUoBsm4KLs0rjNbIpDqwzisdyz2RAzsruyLIf/5tPomjwd
-	XMPa+S1nFc1u9EFuzLb1FRtxywTFo/gQMmFGJPoHuaZBbqP6LS9JEFFRnL8SDdefwGqr9p+Yhk5zm
-	PTyPOU0KckgMv0btkJFRhvebOVyqeh6+rsrxmdfhVSXyEVkMlHQtITLj00Ok52g0kNcBoLtkr12Vg
-	8n9vT7y4rS/9TLEBAcihKLqMU2dQKt34RQxidWP8h4MjTv9kchTIqnVYONegIVrMXPWgBZ39lPbSw
-	ol1ON0tQ==;
+	bh=3J2Ea9tYHrjY7ivIcVBSCXRytEgSKXXyAzbPF+Z5Kq8=; b=S9mLSxn9TKav15OfBtTbO3t6ux
+	oNJg4ehWrNd/04mLImoZDQqvXtDZLf9jKpxPx4df45kjIrvyOYdEZpONBjeUCqlYQXg7R8Db2NhBh
+	iy0mcvwk9+s+eHJu/ew2kE602r/AGDFG14h63r7bSgUx2LsjXwrzQ6y3z1Si9mxNLJ5ahsvgqb88R
+	DwPFAdg8txhx/Hxw43WCUvD3gqNkFJmKy+SR0xNLAcMeSySyu/eAxXWakUvWB2nQv3An+tAPGuuU/
+	yXVwXeURGRUyK8+tSWpTO1u5A5dX0EenDRhgrRXMfdGPVS+RfCmlbUtjj68cnXGAiWwGKXTat/5kh
+	EpBcVRkQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdbVw-0000000BnEl-41Hd;
-	Tue, 15 Dec 2026 23:00:56 +0000
-Received: from mail-wm1-f46.google.com ([209.85.128.46])
+	id 1xdbW4-0000000BnNe-2Uyb;
+	Tue, 15 Dec 2026 23:01:04 +0000
+Received: from mail-wm1-f54.google.com ([209.85.128.54])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdbVn-0000000BmzL-18oB
+	id 1xdbVo-0000000Bn0Z-17tP
 	for linux-amlogic@lists.infradead.org;
-	Tue, 15 Dec 2026 23:00:49 +0000
-Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bc254f61cdso12022825e9.2
-        for <linux-amlogic@lists.infradead.org>; Tue, 15 Dec 2026 15:00:46 -0800 (PST)
+	Tue, 15 Dec 2026 23:00:50 +0000
+Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bc287e4799so12602895e9.3
+        for <linux-amlogic@lists.infradead.org>; Tue, 15 Dec 2026 15:00:47 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797375645; x=1797980445;
+        d=1e100.net; s=20260707; t=1797375646; x=1797980446;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=4lOubShrO8WbFVpO27vIYKUop98mK90amIvf6w4iXhg=;
-        b=TOq3S2e1Fexm/f80aVXwzsmiibEDkB++IpRwIVsUSSe4W2R5AOM5OzhJYCOcOcS3eM
-         RVgAiouplxW3nNsyoOVcfh6J0r5NgxZba0AjbWO/K4J6lTGw8ZqL5zEwgRrfB/MPjNDW
-         eK3+jCy4xpP4hMVSirOFYDhoZ9Yn+leyUt+KlKmHZ5kN/5QoQwccHpL7t4pGKQUXq9/t
-         6N1c7pWov2akCxYEMAELRmZjGbwC2iCZSDYZ6rdjROoUREkhOuS3GIz/HEEjDc0zIdpt
-         G3JoJeCm11BEXJ6CNB+3HKrpNOzmN4V8w7VTUs/E8ENkuG4D/IRQ1bbMD0dgGjBArVa8
-         XrPg==
-X-Forwarded-Encrypted: i=1; AL+hErE94hpjk1Pk3WINIAuRX+nZQWFKfv6reocei2Bb4JU5FjO0fiMjvTjKKWjhPxr5OaGpGP3nR8HfgQ0cdtMk@lists.infradead.org
-X-Gm-Message-State: AB4q+uHEZgaUsixDz//EKr4RseBMSfXb0WvUc1oQzPRNpaeAa9jyuoHD
-	MX8/mvyl9SWNtzenmVv+Q1/p5FTYKcUpH720g/JCVANSbuoObtrGLHsQ
-X-Gm-Gg: AZFdTZdcd/z3pWyquijhmBjTzcm+KPZMJ9CNZiTa74xNxm0JnxOy+xllryz59XmCJYx
-	QkbGDSOgFkf1ozoxBkYUTIbfJBdKkh6cS9jf2ZzolIx62JzFKeeAKoAMue1ti7VAD3KWAqwsYGt
-	FRBnSsDmB9SpYAdMD15Ya9LjvzopfGVUjOFKFYSA66yC1P4qJNIB7/fpT2M1chkzYwGHLHrnfpr
-	lIJO4r7HZ8gpVX6ujttG+EYv3ap0WXb07mk/TbHgRkoxQz2PC90bEOgYmWcSWNRCMgOxi1NFw/U
-	ZLi/t89uDoorLsAWjpFfG7lw2FU7vflF8g7/zLlKEgmc9UsJ4UulDCjzSk5j/Kmm3m2GeyZ5Oqq
-	Dw3x4hthAcOKUuf8IRGs4QpEccz4d574JP+I4RsqUoo9p/tTzvfu0r83BJ4FxMS8eXqhKlF2RVX
-	ZZCjXQt1emxmVEROQsvp4u7wmb0p0EVlxMFEedAHP27qV6zenmVVD+9Xxbq/a4mMwn7DAqNJIYh
-	iGYjPR6DrAeEKFwT3q9u3jj0aKDJzt8xVngp2QpdNDUDQaILX3NEdIdF+Bkz4rMdrdYG5wt38xF
-	7PcqgUwst+1IpqnuKI+gEvCfytTWwutydttKFEva6rs9nXP/y5SkSpIsYQ/c7Vk4uvfr0dxf46O
-	HG8ZbHULtd7b2ay/cj3BwiOv1
-X-Received: by 2002:a05:600c:c0c6:b0:4a3:59c9:a756 with SMTP id 5b1f17b1804b1-4bd92d06f8fmr11036925e9.6.1797375645361;
-        Tue, 15 Dec 2026 15:00:45 -0800 (PST)
+        bh=M7lyGFl8L2I5Nlzw0vBZoi0BKSD/7fxqP1R48aifxwU=;
+        b=PHb+PzNbSBEGvppWn+/KJr3wjCt/YW8NlUWhrZn3YfGWf4eLOBtDxItk1hQ5sRcmG8
+         nAeeAWc760MuTXQVa31dmfZxEtAHSEh+DkMgWKUETjnrfS+VXWSrI1hd4FlEIeplt8p5
+         wV2z5g8oIpUtyV6vidHhP/cKXa7ua3fL+/vqSd+kYkHZVLdWU3Fc7mlwb/M4yUehZ7r0
+         HeyCf93Zmdi/4t9+sMVK0D819gjAEdiAfXgbOVseDb1K9kttGfHnXUnHmGoQ5ITQt4t2
+         8C1nfUsUOipLSPxTPen141WL+NGrprpPlOy1wZexkkx7az1im+4wWjN8FSVkau9uLYMK
+         HrXw==
+X-Forwarded-Encrypted: i=1; AL+hErGfB1cXf0JXDYNyvJsiYGug2HUl4X38hewKpWpED33Roub6lWb/WytzKUXUjftunA26aM/9sM/ogmO4gEg/@lists.infradead.org
+X-Gm-Message-State: AB4q+uFFlVtpmoRx21CNOaZ+kgveKBj3XoD/J9qPkSzixCksoymceeDw
+	n0LSOlIYeGwHa92LxIjTX6aPVoBiKiuqRGQgqf9HIOcqOXV4vb0mIWbQ
+X-Gm-Gg: AZFdTZcizwZKYodwOlPehEtpzHxAdGhXCjJj5Cj2Ltxpn6Sk8EQdN5aYMQEhLsAdqBG
+	fhDcDLIy5zcNWoFw/+Aks5ntudLXuylryxRmNFW9pL/eBfxBeLXCJO9L65ZAJFIyKtDaG43WkgS
+	Dc09GxQFq3R77UsUoxljCRPVJ+hrk1WDAZCmPadOokuNour/5yV7yfsxwVfYTFvgm/92bGYNC8Z
+	YN7cJtUnh+H9zBLR7fyenQXMYtta2XTinSnWakS02wqxMAbvaRnprXgQjTAzcsOPQZ/ap3RAgQ5
+	AOM2QPwLu+CYH9/ZBAPUSfhcadlkmjlxJ+f+O0VnDQfeirrcMNleJCwzCIoJ7tUoKFiy/yXKQoc
+	L7sIVUqNkYHE0eI/D87cc7kvgr/QUzzNdngU6SbTpMZXyrAC28tyy8PzwTKzgJp3x/HfFssC6f0
+	tOIztP8xWU7fgH53l9n0YoLCI37ZXk1IwXdIeWm/hseW5dYzPXFZ8MMrDrg5hmuxhiEUWwcwUc4
+	jbtK+n71ZpyzzJQZTG9NKHYZFx3nRuDDClsSKdU4oi7H6W3WMLKTVGX49mgRNu4c+fps1tcfttX
+	ffAd088F+zfQ/JbVUKwL2V9SeFWEkc/mk6QrCb72vsog47Hhi0Pm5IrhvRYGuD8IU/+b5E4vue1
+	w1GXn6gNG5EN6kSaLyZ+KXMnHfQ==
+X-Received: by 2002:a05:600c:3496:b0:4bd:8c0a:316c with SMTP id 5b1f17b1804b1-4bd936aa38cmr7370055e9.7.1797375646306;
+        Tue, 15 Dec 2026 15:00:46 -0800 (PST)
 Received: from threads.localdomain ([84.68.176.78])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd9348ec04sm8638465e9.4.2026.12.15.15.00.44
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd9348ec04sm8638465e9.4.2026.12.15.15.00.45
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 15:00:44 -0800 (PST)
+        Tue, 15 Dec 2026 15:00:45 -0800 (PST)
 From: Lucas Tanure <tanure@linux.com>
 To: Lorenzo Pieralisi <lpieralisi@kernel.org>,
 	=?UTF-8?q?Krzysztof=20Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
@@ -85,17 +85,18 @@ Cc: Jerome Brunet <jbrunet@baylibre.com>,
 	linux-arm-kernel@lists.infradead.org,
 	linux-amlogic@lists.infradead.org,
 	linux-clk@vger.kernel.org
-Subject: [PATCH 3/7] phy: amlogic: phy-meson-axg-pcie: add T7 support
-Date: Tue, 15 Dec 2026 23:00:33 +0000
-Message-ID: <20261215230037.460215-4-tanure@linux.com>
+Subject: [PATCH 4/7] dt-bindings: PCI: amlogic,axg-pcie: add T7
+Date: Tue, 15 Dec 2026 23:00:34 +0000
+Message-ID: <20261215230037.460215-5-tanure@linux.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261215230037.460215-1-tanure@linux.com>
 References: <20261215230037.460215-1-tanure@linux.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261215_150047_358107_859400D9 
-X-CRM114-Status: GOOD (  12.26  )
+X-CRM114-CacheID: sfid-20261215_150048_966855_94863202 
+X-CRM114-Status: UNSURE (   7.67  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -1.0 (-)
 X-BeenThere: linux-amlogic@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -116,38 +117,67 @@ X-Spam-Status: No, score=-18.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The driver always asks for an analog PHY, which T7 does not have, so it
-cannot probe on T7. Treat the analog PHY as optional and match the T7
-compatible.
+On T7 the memory controller blocks DMA from the PCIe controller,
+except into one region that the secure firmware opens for it. All
+device DMA must be bounced through that region, so a T7 node needs a
+restricted DMA pool in memory-region.
 
 Signed-off-by: Lucas Tanure <tanure@linux.com>
 ---
- drivers/phy/amlogic/phy-meson-axg-pcie.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ .../bindings/pci/amlogic,axg-pcie.yaml        | 19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
 
-diff --git a/drivers/phy/amlogic/phy-meson-axg-pcie.c b/drivers/phy/amlogic/phy-meson-axg-pcie.c
-index 63d2ffe2fee7..f880d7bd796f 100644
---- a/drivers/phy/amlogic/phy-meson-axg-pcie.c
-+++ b/drivers/phy/amlogic/phy-meson-axg-pcie.c
-@@ -148,7 +148,7 @@ static int phy_axg_pcie_probe(struct platform_device *pdev)
- 	if (IS_ERR(priv->reset))
- 		return PTR_ERR(priv->reset);
+diff --git a/Documentation/devicetree/bindings/pci/amlogic,axg-pcie.yaml b/Documentation/devicetree/bindings/pci/amlogic,axg-pcie.yaml
+index d67cb7a850a3..7565371cb83d 100644
+--- a/Documentation/devicetree/bindings/pci/amlogic,axg-pcie.yaml
++++ b/Documentation/devicetree/bindings/pci/amlogic,axg-pcie.yaml
+@@ -15,6 +15,17 @@ description:
+ allOf:
+   - $ref: /schemas/pci/pci-host-bridge.yaml#
+   - $ref: /schemas/pci/snps,dw-pcie-common.yaml#
++  - if:
++      properties:
++        compatible:
++          contains:
++            const: amlogic,t7-pcie
++    then:
++      required:
++        - memory-region
++    else:
++      properties:
++        memory-region: false
  
--	priv->analog = devm_phy_get(dev, "analog");
-+	priv->analog = devm_phy_optional_get(dev, "analog");
- 	if (IS_ERR(priv->analog))
- 		return PTR_ERR(priv->analog);
+ # We need a select here so we don't match all nodes with 'snps,dw-pcie'
+ select:
+@@ -24,6 +35,7 @@ select:
+         enum:
+           - amlogic,axg-pcie
+           - amlogic,g12a-pcie
++          - amlogic,t7-pcie
+   required:
+     - compatible
  
-@@ -168,6 +168,9 @@ static const struct of_device_id phy_axg_pcie_of_match[] = {
- 	{
- 		.compatible = "amlogic,axg-pcie-phy",
- 	},
-+	{
-+		.compatible = "amlogic,t7-pcie-phy",
-+	},
- 	{ },
- };
- MODULE_DEVICE_TABLE(of, phy_axg_pcie_of_match);
+@@ -33,6 +45,7 @@ properties:
+       - enum:
+           - amlogic,axg-pcie
+           - amlogic,g12a-pcie
++          - amlogic,t7-pcie
+       - const: snps,dw-pcie
+ 
+   reg:
+@@ -84,6 +97,12 @@ properties:
+   power-domains:
+     maxItems: 1
+ 
++  memory-region:
++    maxItems: 1
++    description:
++      restricted-dma-pool region that all device DMA is bounced through. The
++      memory controller blocks PCIe DMA everywhere else.
++
+ required:
+   - compatible
+   - reg
 -- 
 2.56.1
 
