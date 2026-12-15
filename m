@@ -2,86 +2,123 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E42AE606A31D
-	for <linux-amlogic@archiver.kernel.org>; Tue, 15 Dec 2026 09:52:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC1E3606A31D
+	for <linux-amlogic@archiver.kernel.org>; Tue, 15 Dec 2026 09:56:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=GxV1PlII;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d8HPclMl
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4pJk7YA/;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=ppq/fipn
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
-	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
+	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	In-Reply-To:MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:
+	Reply-To:Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date
+	:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=wmvB1UbZ05GvL0YJpe99PGRnPrq7FIvzCMLtr8/7faw=; b=GxV1PlIIV7z4XasVSc/Y0u5off
-	VHx+N1t5yHcQ812O1nmOVayMbg+VY+RoggZpYTaGJImJz4qcV9MoexIK/3JrjJS3cLwMKcJBBJYHy
-	LiwEqFOk3qK9ZM6UORMOTCAmcKdZgyBCFY5zAIMClq5UQJsiL7Maw5MZsiBno7xuKTb3RCYX2ihJk
-	LotnzNJJjliNb4hZTdNqefTB4YxCQtcqq3Jwka6OQ3YIInt/WclLl24Ojfei5+/ManSSg/ZzCNnix
-	zVpBET1eUohwX6/CXIe+MkGJNiQN9lETpYHOGVJsodv3AWaPFeOA/uL+SGd5vQdBXPE4mkqz74KH4
-	aI3Xszxg==;
+	bh=ZiWP+01Xor+UMxOYTdiTHCoxMifliLimGFwW4IBggHI=; b=4pJk7YA/MK7YEVlt8J4YDfb23d
+	umBSsYWzeC/iJ0hX0r6RF89K6huG6TpWNXRqjhbIATg47WgQawyGLg6g6OJEw/tFiQP2s7CSMk3SS
+	BA5xhk6J0J+CLeWUQrhUYbeBGRXfDSBg+/fglyiJQi1BJjDImQTWWYu056+r4EdQdlO9YTa6lsIOh
+	rSabbALBLM8kHYrCl7mgBRbvVlQPR10PEsxQyWt57mZzsyaDU9oM8exeNxxq7lI287++RK3vq0bnZ
+	sbaAWkhAlWl5/AfnLAgfHZa5+8sKwD0bNhNrwT8e1yMapkCBoEeubJqVMeoExWY668a5jeR4P/Men
+	TnkNogJw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdPCY-0000000A4pF-2cTd;
-	Tue, 15 Dec 2026 09:52:06 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xdPGj-0000000A5IC-3Zxj;
+	Tue, 15 Dec 2026 09:56:25 +0000
+Received: from mail-wr1-x42c.google.com ([2a00:1450:4864:20::42c])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdPCX-0000000A4p6-45uj;
-	Tue, 15 Dec 2026 09:52:06 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id B65BF41424;
-	Tue, 15 Dec 2026 09:52:05 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 524BD1F00936;
-	Tue, 15 Dec 2026 09:52:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797328325;
-	bh=9MD+j14H9C0qKj0z4g4dZZ3mPuWUcDAe0yy0Bg1fpIU=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=d8HPclMl+qHQktiYXPY3O+Ikk3duGXjBxoOk/CCK1eDn6VckQMAwqWBh38aF3oIRp
-	 cOT+QYTR2LNi/YSRwtxMw+DWYekfZ/P/3upi1ro6atJrMtC65/W2WpCI1UCC22PSWa
-	 zhgnHqbL90x4/yaKi+mC0f8J351qUczwQwNVjLnheIrVOLM7tCCdyIonfMZd1o0KGI
-	 Ux4hSloQvJiX2Rz+HnPl87V6GjVG4U+z+Em3x+vfKbVa/fIZfSNnzNL8QqIvBf5REy
-	 CGBgaXeQsnRqGj7A9xb2G99r1MlPdB1zpWp4x/s4HaCIRUs+2ImcIBHBS5u/Lc8PTT
-	 9h012OQ5UKzZA==
-Date: Tue, 15 Dec 2026 09:51:57 +0000
-From: Lee Jones <lee@kernel.org>
-To: Srinivas Kandagatla <srini@kernel.org>
-Cc: linux-kernel@vger.kernel.org,
-	Alexandre Torgue <alexandre.torgue@foss.st.com>,
-	Anatolij Gustschin <agust@denx.de>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Baolin Wang <baolin.wang@linux.alibaba.com>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
-	Carlo Caione <carlo@endlessm.com>,
-	Chunyan Zhang <zhang.lyra@gmail.com>,
-	Dan Carpenter <error27@gmail.com>,
-	Dmitry Baryshkov <lumag@kernel.org>,
-	Etienne Carriere <etienne.carriere@linaro.org>,
-	Freeman Liu <freeman.liu@spreadtrum.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jerome Brunet <jbrunet@baylibre.com>,
-	Joy Chakraborty <joychakr@google.com>,
-	Kevin Hilman <khilman@baylibre.com>,
-	linux-amlogic@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-stm32@st-md-mailman.stormreply.com,
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Miquel Raynal <miquel.raynal@bootlin.com>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Orson Zhai <orsonzhai@gmail.com>,
-	Patrick Delaunay <patrick.delaunay@foss.st.com>,
-	Randy Dunlap <rdunlap@infradead.org>
-Subject: Re: [PATCH v2 0/9] nvmem: Fix Critical and High issues reported by
- Sashiko
-Message-ID: <20261215095157.GW4353@kernel.org>
-References: <20261210134717.2443039-1-lee@kernel.org>
- <179728879220.421093.3878366255626818055.b4-ty@kernel.org>
+	id 1xdPGg-0000000A5FX-22Dr
+	for linux-amlogic@lists.infradead.org;
+	Tue, 15 Dec 2026 09:56:25 +0000
+Received: by mail-wr1-x42c.google.com with SMTP id ffacd0b85a97d-4deb7e5518aso391157f8f.2
+        for <linux-amlogic@lists.infradead.org>; Tue, 15 Dec 2026 01:56:21 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=baylibre.com; s=google; t=1797328580; x=1797933380; darn=lists.infradead.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=cZtLRe86eY/AO55U+HUMNP/0wRxUkPhh8UL+SePyv/0=;
+        b=ppq/fipnVlbcrmup77yoGGBlx29zoL8PsL+G4lV4I90lvXluxHmPEWIpoQKK79zle4
+         kXmjI3Ml9a1hu5ix/n53gJP7dGnO8b8JzY6tiBjQez66upEV0DV3eD38ZESJota8Rib8
+         dLrcacA3h6Wf37ne1PdrkMpyOaZOS4Uqw8MAVhBeqbkVo4+TsS7XZTNS1moxKsSEJRiZ
+         CakRqP4+3dRlBwRWUzh0+qw+seXQS1u7/ZmRunmPJJAUTeSl8pCLxIe/uNRYZfOznDzk
+         1QokZoth/ymgaMSkNLtqvQQOzcjz3JNYoy3Sk5ftcm0FcLae6xM7pc/obU/rphAZdEnx
+         ZFIQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797328580; x=1797933380;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=cZtLRe86eY/AO55U+HUMNP/0wRxUkPhh8UL+SePyv/0=;
+        b=PZ2JBDuENAqxNem0J6zTSMmFYh3dStFJLtl2u0hsZdVrDIoEAHXG77S3NxUFggsgZr
+         YwI82wzS5HsbQwynavfGrMXnaM3F7J4KcICzGjJgxoYrA0gQ7nfJfS9uNkdSA92gyzaN
+         uFkmNXwvOqYEF12qWn3MfIW+Q8Ct2AkK9VNHG20VHnCevP71fHBm3rZX/bGppawwleEv
+         +hzCdSG7y1eLkvlHxbU+7PSIJxNVfsOKu/JkQfpAz5JfhBc8fNCjdmRwkRWvbaH02U5z
+         wD2Ur5R/jaKiz0gYozoxOTb9KfQ6NgwltMBXrAdZrn8ts2sBbPiVdpBLkh0sRiUe0zBZ
+         iTXw==
+X-Forwarded-Encrypted: i=1; AL+hErGOp9F832rPaanxcnum1JqW5zhFc0RVuA/IUKX/5qFzthBBMp5GMS5oSDT+XVkTYOfV1In5tYDyty/iycpX@lists.infradead.org
+X-Gm-Message-State: APuU4Z8THdKHb3U10aN8kqcGwK7B9MScF/U+RP9jnViBCmqyQE6MEO6A
+	Ao253Kw/PHubXPOCSEij1hlXasn6X/oRkFEByD9lIlO1nqMHCrIwMkPHY16HsG4Quiw=
+X-Gm-Gg: AZFdTZcvBZIIZEg5Q5H+YyyH8B3NeBDdO7meEFVwYlY0auamdqbOgMg64xT4IKU30A1
+	6Ez/xlTOufNnBfbYXGbVRCbIEq9395baKJKz/nacU/60qf98i3a9uudrci8893nz8lLjyApQ4IZ
+	D/Uk51croGeeSOVSyelQAQ3AKhC03mgjZvBLrETFN03FUJvLZjLMmrIBrrta4gdHWU3FQdvo/db
+	0hrT33E1SPAv8IvZmGZIvddAqsmn5JiA/BevCqUXluClykK8R+dZ6i/eEdCe1rnNYEA2Dpr7DXr
+	blCr81JPZofKyQCPJPsBRZZKo5KLDsDYasakLnr0O2AQuFpH2SGVWjDkDN0pF3i1GZeX3zpvYWD
+	6YVjvjfFtUiAyrvnZ8k6gyrDgTMqUX2asA7x3eAzZRAxsUn0Z8krVFydbXwKeOusEbW8hOrr6lh
+	8TLA3OtHmBO+7FPf5xcDoFJfUAsa+MEC/TasJqedVz5XhzDnboynwP5H460HpKNJOaRARvtm6AI
+	+2Z/BYz0i7hyD8T2nJaXczyW5Tg/75tIWGmEiXJL0Y0Hs2EFs7dKSYx3n6lJjSPurONjux6yGrV
+	xojaCx9WWhMzYlS9svIWcqcmlohEX1ZnfJPHVUkjfwKrpng24xwJ0a1+KPpA70h9Ap2uNCwWPl+
+	Z6JJw50vHVur6cC/DSoF7I0BprhkCbjBQqXA/EQ==
+X-Received: by 2002:a05:600c:4e08:b0:4bc:2d18:a4a with SMTP id 5b1f17b1804b1-4bc368921aamr162845455e9.18.1797328580188;
+        Tue, 15 Dec 2026 01:56:20 -0800 (PST)
+Received: from localhost (p200300f65f125a087f80a665a2553fee.dip0.t-ipconnect.de. [2003:f6:5f12:5a08:7f80:a665:a255:3fee])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd897ce769sm91013855e9.15.2026.12.15.01.56.18
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 01:56:19 -0800 (PST)
+Date: Tue, 15 Dec 2026 10:56:17 +0100
+From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
+To: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
+Cc: Alex Deucher <alexander.deucher@amd.com>, 
+	Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>, Lijo Lazar <lijo.lazar@amd.com>, 
+	Mario Limonciello <mario.limonciello@amd.com>, "Mario Limonciello (AMD)" <superm1@kernel.org>, 
+	"Yo-Jung Leo Lin (AMD)" <Leo.Lin@amd.com>, Hugo Sales <hugo@hsal.es>, Wentao Liang <vulab@iscas.ac.cn>, 
+	Zhigang Luo <Zhigang.Luo@amd.com>, Srinivasan Shanmugam <srinivasan.shanmugam@amd.com>, 
+	amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
+	Marcus Folkesson <marcus.folkesson@gmail.com>, Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+	Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+	Neil Armstrong <neil.armstrong@linaro.org>, Jessica Zhang <jesszhan0024@gmail.com>, 
+	David Lechner <david@lechnology.com>, Kamlesh Gurudasani <kamlesh.gurudasani@gmail.com>, 
+	Alex Lanzano <lanzano.alex@gmail.com>, LiangCheng Wang <zaq14760@gmail.com>, 
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>, Dave Airlie <airlied@redhat.com>, 
+	Jani Nikula <jani.nikula@intel.com>, Kees Cook <kees+treewide@kernel.org>, 
+	Michael Walle <mwalle@kernel.org>, Dario Binacchi <dario.binacchi@amarulasolutions.com>, 
+	Linus Walleij <linusw@kernel.org>, Jagan Teki <jagan@amarulasolutions.com>, 
+	Iker Pedrosa <ikerpedrosam@gmail.com>, Lyude Paul <lyude@redhat.com>, 
+	Danilo Krummrich <dakr@kernel.org>, nouveau@lists.freedesktop.org, 
+	Dave Stevenson <dave.stevenson@raspberrypi.com>, =?utf-8?B?TWHDrXJh?= Canal <mcanal@igalia.com>, 
+	Raspberry Pi Kernel Maintenance <kernel-list@raspberrypi.com>, Jocelyn Falempe <jfalempe@redhat.com>, 
+	Yongbang Shi <shiyongbang@huawei.com>, Tian Tao <tiantao6@hisilicon.com>, 
+	Xinwei Kong <kong.kongxinwei@hisilicon.com>, Sasha Finkelstein <k@chaosmail.tech>, 
+	Andrzej Hajda <andrzej.hajda@intel.com>, Robert Foss <rfoss@kernel.org>, asahi@lists.linux.dev, 
+	linux-aspeed@lists.ozlabs.org, linux-arm-kernel@lists.infradead.org, imx@lists.linux.dev, 
+	linux-riscv@lists.infradead.org, etnaviv@lists.freedesktop.org, linux-samsung-soc@vger.kernel.org, 
+	intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org, 
+	imagination@lists.freedesktop.org, linux-mips@vger.kernel.org, lima@lists.freedesktop.org, 
+	linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org, linux-amlogic@lists.infradead.org, 
+	linux-arm-msm@vger.kernel.org, freedreno@lists.freedesktop.org, virtualization@lists.linux.dev, 
+	spice-devel@lists.freedesktop.org, linux-renesas-soc@vger.kernel.org, 
+	linux-rockchip@lists.infradead.org, linux-stm32@st-md-mailman.stormreply.com, 
+	linux-sunxi@lists.linux.dev, linux-tegra@vger.kernel.org
+Subject: Re: [PATCH v1 0/9] drm: Improvements around device-id arrays
+Message-ID: <ayEMMoFKaPA4fFuW@monoceros>
+References: <cover.1795002467.git.ukleinek@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Disposition: inline
-In-Reply-To: <179728879220.421093.3878366255626818055.b4-ty@kernel.org>
+In-Reply-To: <cover.1795002467.git.ukleinek@kernel.org>
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261215_015622_557616_3AA3BF4B 
+X-CRM114-Status: GOOD (  23.79  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-amlogic@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -91,59 +128,122 @@ List-Post: <mailto:linux-amlogic@lists.infradead.org>
 List-Help: <mailto:linux-amlogic-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-amlogic>,
  <mailto:linux-amlogic-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Content-Type: multipart/mixed; boundary="===============5921815072925625064=="
 Sender: "linux-amlogic" <linux-amlogic-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-5.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-10.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Mon, 14 Dec 2026, Srinivas Kandagatla wrote:
 
-> 
-> On Thu, 10 Dec 2026 13:46:20 +0000, Lee Jones wrote:
-> > These issues were reported by Sashiko.
-> > 
-> > This series addresses nine Critical and High severity reports across
-> > nvmem core and provider drivers, rebased onto linux-next (which carries
-> > the clean char-misc-next nvmem tree).  The fixes cover Amlogic Meson
-> > SMC size and short-transfer validation, nvmem sysfs attr read
-> > underflow, Spreadtrum partial-write OOB reads, multi-byte bit offset
-> > and word-aligned cell writes in nvmem core, 93xx46 alignment, locking,
-> > and DMA-safe command buffers, and STM32 OP-TEE session teardown.
-> > 
-> > [...]
-> 
-> Applied, thanks!
-> 
-> [1/9] nvmem: meson-efuse: Reject negative or zero SMC size in meson_efuse_probe()
->       commit: 2acc090dad0e350b6c4af0f432f812939d05ad26
-> [2/9] nvmem: core: Prevent integer underflow in nvmem_cell_attr_read()
->       commit: 2bdbc3500fe96789eb9360b9738a71cde00dc5ab
-> [3/9] nvmem: sprd: Avoid out-of-bounds read on partial writes in sprd_efuse_raw_prog()
->       commit: 708608d43ebb06311e7f72e5e52e1986b3d263c5
-> [4/9] nvmem: core: Handle multi-byte bit offsets in nvmem_cell_prepare_write_buffer()
->       commit: 135bc3e339c9d82acd5ec657c60bf94eba6bdc06
-> [5/9] nvmem: eeprom_93xx46: Reject unaligned writes on 16-bit devices
->       commit: faecf6833113be7e513b42c0283b1914bbd4c7aa
-> [6/9] nvmem: eeprom_93xx46: Hold device lock across erase/write enable sequences
->       commit: 03b12f9cc2b5f952dba0a9cabe80674858da6e27
-> [7/9] nvmem: eeprom_93xx46: Use DMA-safe command buffer for SPI transfers
->       commit: 2a5fc36b55ee02795534fbbd9451abbc1cb1d4bc
-> [8/9] nvmem: meson-efuse: Detect short reads and writes from Secure Monitor
->       commit: 95b8bfa5001288da1eb52ddf689a00ea4fa05677
-> [9/9] nvmem: stm32: Avoid OP-TEE session leak on unaligned writes
->       commit: 63b268a54b726430b613a61fd1582d8b20edfe3d
+--===============5921815072925625064==
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="6wmesjc76ke5t6xp"
+Content-Disposition: inline
 
-Superstar.  Thanks bud.
 
--- 
-Lee Jones
+--6wmesjc76ke5t6xp
+Content-Type: text/plain; protected-headers=v1; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH v1 0/9] drm: Improvements around device-id arrays
+MIME-Version: 1.0
+
+Hello,
+
+On Wed, Nov 18, 2026 at 01:08:07PM +0100, Uwe Kleine-K=F6nig wrote:
+> the motivation for this series is the wish to replace .driver_data in
+> various *_device_id structs by an anonymous union. See
+> https://lore.kernel.org/all/cover.1780048925.git.u.kleine-koenig@baylibre=
+=2Ecom/
+> for the idea behind that and the added benefit.
+>=20
+> This bases on top of yesterday's next. (Note:
+> https://lore.kernel.org/all/cover.1794469153.git.u.kleine-koenig@baylibre=
+=2Ecom/
+> is also needed for my quest, but this is orthogonal to this series.)
+>=20
+> I didn't split the patches per driver or maintainer team, and I hope I
+> don't need to because that is quite some effort for very little gain.
+> I'm happy to provide a stable branch for the unsplit series if desired.
+> For that I'd rebase on top of v7.4-rc1 in the hope that there aren't too
+> many changes that were introduced after that point that need adaption
+> here.
+>=20
+> All but the last patch is necessary to progress with the quest pointed
+> out above. If you consider the last patch churn, that's fine for me,
+> just drop it then.
+>=20
+> I didn't add everyone to Cc: who was emitted by get_maintainer.pl to not
+> trigger mail server limits. Even only keeping maintainers and lists was t=
+oo
+> much.
+
+I got mostly positive feedback for this series, only some concerns about
+patch #9 that I don't care about much (the patch, not the concerns) and
+which also isn't needed for my quest described above. What is the
+maintainer opinion here? Should these go in all together? Or should I
+prod the respective submaintainer given that the patches #1 - #8 have no
+interdependencies? Would you prefer a pull-request?
+
+The series isn't applicable to next-20261214, due to commit
+86808ff9b455 ("drm/panel: ilitek-ili9881c: add Mingjun MJ070BI30IA2").
+The conflict is simple to resolve:
+
+diff --cc drivers/gpu/drm/panel/panel-ilitek-ili9881c.c
+index 0854c4cf7ebd,bdbe1fe9c879..000000000000
+--- a/drivers/gpu/drm/panel/panel-ilitek-ili9881c.c
++++ b/drivers/gpu/drm/panel/panel-ilitek-ili9881c.c
+@@@ -3145,9 -2924,8 +3145,9 @@@ static const struct of_device_id ili988
+  	{ .compatible =3D "wanchanglong,w552946aba", .data =3D &w552946aba_desc =
+},
+  	{ .compatible =3D "waveshare,7.0-dsi-touch-a", .data =3D &waveshare_7inc=
+h_a_desc },
+  	{ .compatible =3D "ampire,am8001280g", .data =3D &am8001280g_desc },
+ +	{ .compatible =3D "mingjun,mj070bi30ia2", .data =3D &mj070bi30ia2_desc },
+- 	{ .compatible =3D "raspberrypi,dsi-5inch", &rpi_5inch_desc },
+- 	{ .compatible =3D "raspberrypi,dsi-7inch", &rpi_7inch_desc },
++ 	{ .compatible =3D "raspberrypi,dsi-5inch", .data =3D &rpi_5inch_desc },
++ 	{ .compatible =3D "raspberrypi,dsi-7inch", .data =3D &rpi_7inch_desc },
+  	{ }
+  };
+  MODULE_DEVICE_TABLE(of, ili9881c_of_match);
+
+Should I resend?
+
+Best regards
+Uwe
+
+--6wmesjc76ke5t6xp
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmshDr8ACgkQj4D7WH0S
+/k6dIQf/dqWzmDeji8JGZBvyjBa4oTxO1dVRYHJLIBq2+K71lQ11B3wfKHoSHWLU
+89Eop+UNFSjGDW1yJPWMBtPDFDvyrJEZCdGkEbc6ho5rs+LFQz/ouBzgUrhSoBzt
+n1fq9qNS6KoGD0M3Q4+9rWm7/io9jmhQM62qEZuBIOugDdoOPPN/GdYDX04VAYMp
+NqlV8tBh00aUGjn4++UFXPboedKuk/Lc21fYDBr96+URWiFQn0g4KoUeUU9Qhyfp
+m0Es/A21O36hxMxPjL4ihctWe2oiBP1szPl7BEuUhWmFlS441V0nvI/8poJs1auj
+Ct9cPMsWIsbZpnCWKv3TSrkkMQhM8g==
+=0HY4
+-----END PGP SIGNATURE-----
+
+--6wmesjc76ke5t6xp--
+
+
+--===============5921815072925625064==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
 
 _______________________________________________
 linux-amlogic mailing list
 linux-amlogic@lists.infradead.org
 http://lists.infradead.org/mailman/listinfo/linux-amlogic
+
+--===============5921815072925625064==--
+
