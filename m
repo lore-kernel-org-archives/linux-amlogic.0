@@ -2,65 +2,65 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CFB1606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 377C8606A324
 	for <linux-amlogic@archiver.kernel.org>; Tue, 15 Dec 2026 10:36:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=HvD0sUc8
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Rjf7pf2i
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=HE98+9Px1ZIBl7ikKmTVfKWYi8m7E+RH6tmIGXcvDP8=; b=HvD0sUc8snYYvqbhZF2E1R03Yl
-	fR88yjGOM3KI67YE09N7wp61Sg3Bhf3rCXm0IBDfDD8mXUTIZ2zNHHOOEOtl9ICZ9Un5rJJuCfFlr
-	YdNfsX7JdhM3VpBK0bSCgtkIjd41sjvXRzsOBLfVb7JvfhDknPu5J5fA0djiA/OZvzUsYJ2EOrVhI
-	DRY5HT3H8RK3MKxhVWRn5Mf/6wbLa7JsDpAruqQaGletgLvK724OSdi3zjy6EkhWHEERbEFyQc39a
-	lewmgE9bJO9mtWJ/RhpltCl/kLTPSgp381x0KDl5y0zUlnGaTBnJjUTuUUOUVV6gy+mRbXq6rpydB
-	nIhe2z9g==;
+	bh=B43lO3gF5XYhybVJPVlwnuzqI8aLrHONP/94f8OewG8=; b=Rjf7pf2iiSZT5nnYc3MWuo3mCM
+	G+ymmci26jQ3uWYSeTuHuP1Q7bWrTJ8XqOpl2eyBL75fkX0D0XstnpvJX3bVhrXOXZxi77i9H133N
+	yEV8zJGv6Ze0frIJw1ZMbGPQ3ZREriXaSVoDC9kYXE4zz3SdT00aRNwOK1LtcS/2Ja7l0udmRu6qq
+	fOqvqrc7Csvo9ghvqhiLFcYAqBICYsZH/ufXuySSclkcxdrpKDCvECrau78aMXLd0k5dTsGJjx0k3
+	ZFAlyBFSS9GP7bTf5rAKsjJ1lJFx5ZAWIQSV7R4FRz7ABh2OUC9t4ZlAeISuylMvQfNP2liCQx71S
+	aKuzH4Uw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdPtM-0000000AAyl-3CZs;
+	id 1xdPtM-0000000AAyw-3s1j;
 	Tue, 15 Dec 2026 10:36:20 +0000
-Received: from mail-wm1-f52.google.com ([209.85.128.52])
+Received: from mail-wr1-f46.google.com ([209.85.221.46])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdPtJ-0000000AAvx-2yOl
+	id 1xdPtJ-0000000AAvh-0UTw
 	for linux-amlogic@lists.infradead.org;
 	Tue, 15 Dec 2026 10:36:19 +0000
-Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bd8494ac86so5693645e9.1
-        for <linux-amlogic@lists.infradead.org>; Tue, 15 Dec 2026 02:36:17 -0800 (PST)
+Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-490d59c3edaso398333f8f.1
+        for <linux-amlogic@lists.infradead.org>; Tue, 15 Dec 2026 02:36:16 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797330976; x=1797935776;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=CZQUhN9TkjkUit1aIVub8JdXJn7w1FAWqYuRj9r/ZU8=;
-        b=gZrJH7Nx3RxhIOr3Y2lBkyWMX+0vEw73rMHTfEqHCxrgpZZcuSb3S9x5NpkozxQmQl
-         SFLO5Q0PtAMS1pwLRfWaTAX5WIA1BlHVN+oBXSZD5kHc++y4XTRfIX1aMJtnHPbhrRmA
-         gesR7bOgDn9URdlk8M8wn35f4fhclU13s2tP9eVFEZSzesR0FVduljYzQoan2SjOLJTJ
-         QjwDiAQZdymCBLQLKsD+sPuM9+0ODHCVaXrnG7gh8su+bKpOxyvlVkQvzKgK/sOL+6pd
-         On/DlfZLc5oIqtRxOwH+1MZQNE7YRyzUfT1jFk/hzPD7N3+sH5BQ9EihgaqqrkxVZqF+
-         9ZWQ==
-X-Forwarded-Encrypted: i=1; AL+hErH/ydbWjjI48YumxWSK7oTnG5ZIHbbHvq8br1Z1rWSXFkd3RjjceqV3cLWIfkCwdJV20y8czCRaH4MyST9r@lists.infradead.org
-X-Gm-Message-State: APuU4Z+IAOX1qh8fuvyqIKjKlTz31CpXZFpi51zJAs7qIXblP2zxoRr4
-	56G0xi0noPmamFsvJFeORZpezVYzm8nADn5cYLKZGFHvw76jvsEUutel
-X-Gm-Gg: AZFdTZfmUKU7pIOIKoTFyerlWkZdydV92L1nKRBwsORwfhSBI45EiL09bJRUpVxGD/O
-	otjNkOd/nqUkl8daAK63pWpR7lLdf5PFpNRANmbzbMMibZE0nxpLDIkUBjrj6AenK10nAkAARdB
-	BQfQztKZFVLs/lvBpSipbOom4eY6B/eR89AJ14/ri76WpJQOS/gNL7DofAqEztWX86uwbjB3+3k
-	7gxkcqQozslCmKi7zTgSkzG6YSMy2Hy7ba5t1bb0TgiTkGg7vM+05CYnGx199qJvDd7XfUCBBsW
-	Q7ulZbEgT7sQJyXIXneIKodTKQS8sGmHBl3ja1dcCOj7UJu1Ce6zZmZvBSr3ayV8yAVEJVs00mu
-	sxff/7j9D2+CgaMbqPz7kB2xKItVTYThJg2STiTmqqrD642K663ByPJSISuUVncejY9X3YimsRv
-	pyeSSkCmNL0QbD8xkX4wAtC95s1MN48u/ZI2yP/KNlImJbnda3M745JhnkzAM+wTScQmtY4yUv2
-	vvsnvfbKSqHZjFIZNzWB77nr5+UMHEq510D6W/qDPltfLtucTJhUQCib/foi16L1MKLO2Z24NEp
-	V2SQd/RZPbp7DCnfHdoQ4a4aYisuAqNnR38Qvm1br/JRmhmNAwvZ/cZEYh+9+4ssvb7+kfevTmt
-	Hh07dMyqrUwyT78TZF6R2KaXO
-X-Received: by 2002:a05:600c:8b34:b0:4bd:7f88:421f with SMTP id 5b1f17b1804b1-4bd8b933cebmr36516855e9.1.1797330975555;
-        Tue, 15 Dec 2026 02:36:15 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797330975; x=1797935775;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=gO1UMmwalhe0d5H8BFHnZnSCrJBS3E4B8UACK1iFO+I=;
+        b=JMdUolPwBnXnXUuU0MrWlHHCgNrzcre+RQS3oGaDuIMxtaWZpFOGvUvIJ34UZC/8HD
+         KJBPbhce1n6SPgQDE+a+jPSIn1EZZunDMNOmKsc3aKG/zhl1urel2bo+vvc7qiBJhV5i
+         OPP3JU6qhJB28czqF+eyL5xKNBCXELiDTfTzIFiEtY9rpLP0jKmZMEbBj62We5xMLmsW
+         4jbOQwYHdCtaj+BkwRER1tavmEBcxfIFxx9p8Hyl04bezHwmm88UdGFivDgmdqbj11zj
+         b27ZhKaB4sDibpu+zuM/bWXzduvunPpYGwAIzJej38k38sY/gVyMYVR1/hDzPZyvI4n5
+         O8pg==
+X-Forwarded-Encrypted: i=1; AL+hErHdBxS4I86dH7e8rpogLWc7mEuuZPtJ/RDcxe5XxONrV1F+J/eV/GIFMSFgvdzWkyhZ58KACYBziXu1bosv@lists.infradead.org
+X-Gm-Message-State: AB4q+uF6gfV+URsUXc6ZSFfqrcxzJdqI23Sw9Qriln+kuevd5+PNEpQ3
+	q5j9eWlbJaMB1gdwRpEZa/rXMS1k1QfunU/oGMTV/EooE23O4VxgMJMk
+X-Gm-Gg: AZFdTZeF3DOY334PAydqGOqlvhC64OOKe7TUlnbx2eHM7gq1OfVN8xefeuBe4MpOg0f
+	oFTPnVaq4gJm5ECizZ5whiYMku+6KLQjz28N5j2rB0oqwLfFdBBN1BDbOeM0czNvX2lH9TtZt3p
+	XLEteyx4YIHyd2qTpaTmMkg5h8TIqgCQrYju1popVQHHW+YeNQMAdSW7Ox6gbF4LwF+htsdcLP5
+	jrIRzbSfCsrIny4biwhKzH+GBH7aPQP3asoFnPyS0oKGDwgbTLpUpYhsyoQHH0HyVayngjDRFxG
+	q416eOJPQ1UXXNQ70mVweNIsU8KuOPzFrR0ow8QK10+c8ZCDoqPZJyofmDpF5BbwmdP4e1ZBxYg
+	5Yvi394j0WnILgz9YQ5wyy+h/gHD7fFs/nGzcXnFLqjRO6TLBZVo2e163B/xm5bU8u64ECvK8h3
+	KPvwExUARj65p0ZtWCiuqraVr6G7PwaGUq/g/2YyNl1rbEOPqcNcn9qe0QvjFjKdkIFSlOZ7jNn
+	oJjdCDqqm2I/ev/YVmdSJ5AWbepEkxtwj56FQKDPAKKDrxt+o/eRHixnulp2c5TVLK3aiEUokbd
+	gCAprfEsh3iSPoWi0urRSqtBIszcBD/cUKoe2iF26g+6AX2yMHi8ITZc9oxH79LFpTgy2WujcEG
+	e2Un1WSGCZJUfYW8hsGqUnO5s
+X-Received: by 2002:a5d:6f11:0:b0:4e4:634a:d33e with SMTP id ffacd0b85a97d-4e90bad0f1fmr3476226f8f.19.1797330974612;
+        Tue, 15 Dec 2026 02:36:14 -0800 (PST)
 Received: from threads.localdomain ([84.68.176.78])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e977cf782asm2611452f8f.6.2026.12.15.02.36.14
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e977cf782asm2611452f8f.6.2026.12.15.02.36.13
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 02:36:15 -0800 (PST)
+        Tue, 15 Dec 2026 02:36:14 -0800 (PST)
 From: Lucas Tanure <tanure@linux.com>
 To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
 	Maxime Ripard <mripard@kernel.org>,
@@ -81,17 +81,15 @@ Cc: Jerome Brunet <jbrunet@baylibre.com>,
 	devicetree@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-amlogic@lists.infradead.org
-Subject: [PATCH 1/3] dt-bindings: gpu: mali-bifrost: add the Amlogic T7 compatible
-Date: Tue, 15 Dec 2026 10:36:09 +0000
-Message-ID: <20261215103611.49320-2-tanure@linux.com>
+Subject: [PATCH 0/3] arm64: dts: amlogic: t7: add the Mali GPU
+Date: Tue, 15 Dec 2026 10:36:08 +0000
+Message-ID: <20261215103611.49320-1-tanure@linux.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261215103611.49320-1-tanure@linux.com>
-References: <20261215103611.49320-1-tanure@linux.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261215_023617_767804_5688D38D 
-X-CRM114-Status: UNSURE (   9.72  )
+X-CRM114-CacheID: sfid-20261215_023617_166849_B6B68900 
+X-CRM114-Status: UNSURE (   7.92  )
 X-CRM114-Notice: Please train this message.
 X-Spam-Score: -1.0 (-)
 X-BeenThere: linux-amlogic@lists.infradead.org
@@ -106,38 +104,41 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-amlogic>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-amlogic" <linux-amlogic-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-13.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
+	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The T7 has a Mali-G52 GPU, like the G12A, and needs the same Amlogic
-power-up sequence in the driver, so it falls back to the G12A
-compatible. A T7 compatible first in the list lets the driver handle
-a T7 difference later without a device tree change.
+The Amlogic T7 has a Mali-G52 GPU, like the G12A. Panfrost runs it
+with the G12A power-up sequence, so the T7 compatible falls back to
+the G12A one, and no driver change is needed.
 
-Signed-off-by: Lucas Tanure <tanure@linux.com>
----
- Documentation/devicetree/bindings/gpu/arm,mali-bifrost.yaml | 4 ++++
- 1 file changed, 4 insertions(+)
+These patches were also part of the T7 display RFC [1]. They do not
+depend on the display patches, so they are sent alone. Since the RFC,
+the &mali node of the VIM4 is in alphabetical order.
 
-diff --git a/Documentation/devicetree/bindings/gpu/arm,mali-bifrost.yaml b/Documentation/devicetree/bindings/gpu/arm,mali-bifrost.yaml
-index ece2b637cd41..dc26e2a9871f 100644
---- a/Documentation/devicetree/bindings/gpu/arm,mali-bifrost.yaml
-+++ b/Documentation/devicetree/bindings/gpu/arm,mali-bifrost.yaml
-@@ -36,6 +36,10 @@ properties:
-               - rockchip,rk3576-mali
-               - samsung,exynos850-mali
-           - const: arm,mali-bifrost # Mali Bifrost GPU model/revision is fully discoverable
-+      - items:
-+          - const: amlogic,t7-mali
-+          - const: amlogic,meson-g12a-mali
-+          - const: arm,mali-bifrost # Mali Bifrost GPU model/revision is fully discoverable
-       - items:
-           - enum:
-               - mediatek,mt8195-mali
+Tested on a Khadas VIM4 on next-20261211, with the display RFC on top
+and the PWM clock fix [2], as the GPU supply is a PWM regulator. A
+Plasma desktop runs on Panfrost: no GPU fault over six display
+manager restarts, and devfreq switches between 250 and 800 MHz.
+
+[1] https://lore.kernel.org/all/20261213100421.907799-1-tanure@linux.com/
+[2] https://lore.kernel.org/all/20261202115324.269132-1-tanure@linux.com/
+
+Lucas Tanure (3):
+  dt-bindings: gpu: mali-bifrost: add the Amlogic T7 compatible
+  arm64: dts: amlogic: t7: add the Mali GPU
+  arm64: dts: amlogic: t7: khadas-vim4: enable the GPU
+
+ .../bindings/gpu/arm,mali-bifrost.yaml        |  4 ++
+ .../amlogic/amlogic-t7-a311d2-khadas-vim4.dts |  5 ++
+ arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi   | 64 +++++++++++++++++++
+ 3 files changed, 73 insertions(+)
+
+
+base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
 -- 
 2.56.1
 
