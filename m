@@ -2,107 +2,60 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 510B6606A322
-	for <linux-amlogic@archiver.kernel.org>; Tue, 15 Dec 2026 14:46:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34B57606A31D
+	for <linux-amlogic@archiver.kernel.org>; Tue, 15 Dec 2026 14:53:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Rh3Oet2T;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qg70+6Nw
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=dSXQEL2Y;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QfWlqobm
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
-	List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References:
-	Message-Id:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
+	List-Post:List-Archive:List-Unsubscribe:List-Id:Date:MIME-Version:References:
+	In-Reply-To:Cc:To:Subject:From:Message-ID:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=s21JtRNq4lrIaVHIzajSo3q0s/3Y7zUb4FiIR6NenYE=; b=Rh3Oet2T0qZvJDaDiIL2K9z1eE
-	G8ExksWAanIEca8jR28GM9WpDMxBtAKKikXSFd8PFXkxim9AmYIVjAfJoO3r6Zjfq1S7afszIKdVI
-	enq81ZKIvldpRRJYqL4U87QMetJDLGAiu0iIWByDHEpLPURywGe7q85nw4q8+fFf4Vtw4f3XivUpP
-	zEkMzum/n0q4dL03u3bJrZJviD27xp+BQNviJEYdsEKrT/FSrueRqjZj8RYZEpgw/HeZQ747b+610
-	rCQSb/UMNsdQn49ulMuvUhwp9SgJ7xyMafLKYSkno4gmj0hpT0H4wualIdXlcBEIAt9/BI1yH/d6U
-	UuR74B0Q==;
+	bh=1vROutnuALcDA3apPRpb2kMpIgb4dgaJ8D4FqIrAGiQ=; b=dSXQEL2YRKMPSrmZaJIxPeF8aO
+	EP2Fk2TqmfKa+upV57FWqExvYJT3306CUQeH024sGC/b6dhgOHD5X2LtrKQIDRLUgWTNmYNIfu/uE
+	hmExa72tHdeiyicFNNWi26wLzU1o7NpJv3Zy2Y2QTm/K+rB/7WOHdA+LRQdVA+q9nJkaCXB/YgTnP
+	Qut0ymm40O5G4FspyvaA6UBlIRkOZG1g5+abMVldpeTswQwcdRg6O3AfYkP+uVfs1pm/bRsf8Jp4k
+	OmgcbucGY2r1TtYeuJOJ7eAI5UgsAvPgPVLOXYWUZd1sKKLXD2XisvfozQQkgKv+Bng1oTtzYsdOQ
+	lLS69KYQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdTnQ-0000000Asjq-3WoR;
-	Tue, 15 Dec 2026 14:46:28 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xdTto-0000000Atv5-3t7u;
+	Tue, 15 Dec 2026 14:53:04 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdTn7-0000000AsYw-2XG1;
-	Tue, 15 Dec 2026 14:46:09 +0000
+	id 1xdTtn-0000000Atuo-283w
+	for linux-amlogic@lists.infradead.org;
+	Tue, 15 Dec 2026 14:53:04 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 01F5C62507;
-	Tue, 15 Dec 2026 14:46:09 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797345968;
-	b=ZaNj4Nh07nLunDe3OTx9fUC8o4rseX7QBns8aDDZgqbGGtRFGt4XW8/xH0m+LHzAtQ2Y
-	 aLwcmIC717nPuhbpOmeevtPlnPwtmhfAo3cC1YY/LPfyIOn5NxtQPMMF/GznQ9x8m6Q0a
-	 r/Zqi2FNjQI7QmRn9t7UcELY9eSrGJtLaWeElOBH+wBs6010pWhXDcnaiSIZwpbxxfRz9
-	 kB3EqA4URfvzS7YoOCEelDkhgFZBXCyx1rrlWMbi6YA+mMpue5PqsHeKK4lR1ODUB80sC
-	 twomADxgiZuajgm/Uqiiz01qn70W25IMQAGEcqevlFXdysbBEoCXUTUb+trsytiakNw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797345968;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=2FwiydDxJlTXgFH06bQqEuypnFW3DATndRYay3tXZ9I=;
-	b=zcmw5PveWH6j/uJuF+xsnqzqguViBWwW2KY65+H3ccgP3cJxW/PcSM76VTfg09x/lmoW
-	 9bGYBhrLRQAGyBoFee/un6AqQghk8PffxvN9Yuw95esSglPMrG3K+wxv6SodG3m959jmh
-	 kZFMwytvunfSxPpAFMKSDKJ0gjlDHxQzlXRCzGZrEmfQsC3KuRX3ALPmVqCJOLRK8GC0g
-	 f191+XWzKNEwvyfkVhf7Pd+fTyfUH9FGosBJn+y4Wr5vu94VhimvYk/BS9FlATbp95haZ
-	 TOcm72cYPn6WqIHeAMCdOFfdkhTh5fbrlJpySylvduHZYVmQ60PehCTelqklonP2cFA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 2E11C1F01569;
-	Tue, 15 Dec 2026 14:46:07 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 31A6F406D5;
+	Tue, 15 Dec 2026 14:53:03 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C6CAD1F00936;
+	Tue, 15 Dec 2026 14:53:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797345968;
-	bh=2FwiydDxJlTXgFH06bQqEuypnFW3DATndRYay3tXZ9I=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=Qg70+6Nw75pmaERna8exoOv7MMLQm3I8+QVOaPNPyia/mo0br5IozCsWelaXrU3x2
-	 rr5CUrN+xeVODEaIiiZ49RbcYEYd2Kx2n3+2k5d1vxONvRpF5AlFjHZK+9K5ghMtbp
-	 JotGZ1NB8t+A2JJD26J7nP7n9L3S/d0s2P8ErEeOC8oPKBlU+tmbKRTcsuWWYT0Ddg
-	 HdM24v+gjK8K/YdHYTTMwYTpqWWISdRu3upi5Oa8sRTM5YIvOs8yru+3Q3sJ0molSR
-	 2IaClcZ1eOYhelAA7iV1NHZXpeARPZZtqOKQRGlExCY9j3kN+VOn+5uKyOok+hP4sA
-	 viypmXBrjHm3g==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id ADC36541DE;
-	Tue, 15 Dec 2026 14:46:06 +0000 (UTC)
-From: Ronald Claveau via B4 Relay <devnull+linux-kernel-dev.aliel.fr@kernel.org>
-Date: Tue, 15 Dec 2026 15:45:47 +0100
-Subject: [PATCH v6 3/3] arm64: dts: amlogic: a1-c3-s4-t7: Add bus clock to
- PWM controller nodes
+	s=k20260515; t=1797346383;
+	bh=sXaBLpDZavyJPj9gQd1WVkvtscwqGG43s5m093wCvVA=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=QfWlqobmv3BBzJtaHPBRYgv4wNAN1Tg8tGSWAOCyy1Gqvt36+9LbUWl13kLLc+zYj
+	 ipZ4t8o5SmLUw6QmMEDRg8Jt8QLv93nn9XMAF6Kb7+4a/EI3w0hW4Qq9n2otWByx0Q
+	 OfqzpANH9aAWX+A6xpOj6PdKWoO2lLtPuYyhbieZVKvZTizO5AATvznLpLiMtrZqwO
+	 EYpB8CiOuyeZdkRQJP/orUHUxvmoo4+Y4C4dWziwriXSywtQipFPLkiRIigOnxqE8w
+	 IM+kqj4FhP4ENAzboTAQAxtFHCvzjG0UOgQNV9QL1O5ZdAguIOS5pMDRzmow87+ebl
+	 2r8DQnPDWD/xQ==
+Message-ID: <sashiko-outbox-270884@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v6 3/3] arm64: dts: amlogic: a1-c3-s4-t7: Add bus clock
+ to PWM controller nodes
+To: "Ronald Claveau" <linux-kernel-dev@aliel.fr>
+Cc: linux-pwm@vger.kernel.org, devicetree@vger.kernel.org, linux-amlogic@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org, neil.armstrong@linaro.org
+In-Reply-To: <20261215-add-t7-sys-pwm-clk-v6-3-1424cd414ba5@aliel.fr>
+References: <20261215-add-t7-sys-pwm-clk-v6-0-1424cd414ba5@aliel.fr>
+ <20261215-add-t7-sys-pwm-clk-v6-3-1424cd414ba5@aliel.fr>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261215-add-t7-sys-pwm-clk-v6-3-1424cd414ba5@aliel.fr>
-References: <20261215-add-t7-sys-pwm-clk-v6-0-1424cd414ba5@aliel.fr>
-In-Reply-To: <20261215-add-t7-sys-pwm-clk-v6-0-1424cd414ba5@aliel.fr>
-To: =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Heiner Kallweit <hkallweit1@gmail.com>, 
- Neil Armstrong <neil.armstrong@linaro.org>, 
- Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>
-Cc: linux-pwm@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-amlogic@lists.infradead.org, 
- Ronald Claveau <linux-kernel-dev@aliel.fr>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=10370;
- i=linux-kernel-dev@aliel.fr; h=from:subject:message-id;
- bh=AewiOYHIHeo05Jtjk5jniLD38sSEJQwTTIXTwxEOPoo=;
- b=owGbwMvMwCWm1SvKXP3cUInxtFoSQ7Zi0JqIpI2fDJcfYmyW9l1VtWzxrw/qT3ljDttq/l+fK
- f3i96LzHaUsDGJcDLJiiiz9cy1PvLt89MzXPeopMHNYmUCGMHBxCsBECi8xMvxptBc/cet+85dp
- ZeEicQzz/u49dSOkrVbU3LGd467451BGhlOvmBzfq/1t7Zxz3Pjt6i+P2SfvXtS8wO6/7Ny81ck
- Sv3kA
-X-Developer-Key: i=linux-kernel-dev@aliel.fr; a=openpgp;
- fpr=DFD863F61375BF917F0012173953305EF1D0EC3E
-X-Endpoint-Received: by B4 Relay for linux-kernel-dev@aliel.fr/default with
- auth_id=744
-X-Original-From: Ronald Claveau <linux-kernel-dev@aliel.fr>
+Date: Tue, 15 Dec 2026 14:53:02 +0000
 X-BeenThere: linux-amlogic@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -112,298 +65,59 @@ List-Post: <mailto:linux-amlogic@lists.infradead.org>
 List-Help: <mailto:linux-amlogic-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-amlogic>,
  <mailto:linux-amlogic-request@lists.infradead.org?subject=subscribe>
-Reply-To: linux-kernel-dev@aliel.fr
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Reply-To: sashiko-reviews@lists.linux.dev
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Sender: "linux-amlogic" <linux-amlogic-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-10.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,UNWANTED_LANGUAGE_BODY,USER_AGENT_GIT autolearn=ham
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Ronald Claveau <linux-kernel-dev@aliel.fr>
-
-Describe the system clock of each PWM controller as a third clock,
-and add the clock-names property expected by the updated binding:
-"channel-a", "channel-b" and "bus".
-
-Reviewed-by: Martin Blumenstingl <martin.blumenstingl@googlemail.com>
-Signed-off-by: Ronald Claveau <linux-kernel-dev@aliel.fr>
----
- arch/arm64/boot/dts/amlogic/amlogic-c3.dtsi | 28 +++++++++++++++++++++-------
- arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi | 28 +++++++++++++++++++++-------
- arch/arm64/boot/dts/amlogic/meson-a1.dtsi   | 12 +++++++++---
- arch/arm64/boot/dts/amlogic/meson-s4.dtsi   | 20 +++++++++++++++-----
- 4 files changed, 66 insertions(+), 22 deletions(-)
-
-diff --git a/arch/arm64/boot/dts/amlogic/amlogic-c3.dtsi b/arch/arm64/boot/dts/amlogic/amlogic-c3.dtsi
-index 4e6757a57fb9..2de68d2a2fb5 100644
---- a/arch/arm64/boot/dts/amlogic/amlogic-c3.dtsi
-+++ b/arch/arm64/boot/dts/amlogic/amlogic-c3.dtsi
-@@ -824,7 +824,9 @@ pwm_mn: pwm@54000 {
- 					     "amlogic,meson-s4-pwm";
- 				reg = <0x0 0x54000 0x0 0x24>;
- 				clocks = <&clkc_periphs CLKID_PWM_M>,
--					 <&clkc_periphs CLKID_PWM_N>;
-+					 <&clkc_periphs CLKID_PWM_N>,
-+					 <&clkc_periphs CLKID_SYS_PWM_MN>;
-+				clock-names = "channel-a", "channel-b", "bus";
- 				#pwm-cells = <3>;
- 				status = "disabled";
- 			};
-@@ -843,7 +845,9 @@ pwm_ab: pwm@58000 {
- 					     "amlogic,meson-s4-pwm";
- 				reg = <0x0 0x58000 0x0 0x24>;
- 				clocks = <&clkc_periphs CLKID_PWM_A>,
--					 <&clkc_periphs CLKID_PWM_B>;
-+					 <&clkc_periphs CLKID_PWM_B>,
-+					 <&clkc_periphs CLKID_SYS_PWM_AB>;
-+				clock-names = "channel-a", "channel-b", "bus";
- 				#pwm-cells = <3>;
- 				status = "disabled";
- 			};
-@@ -853,7 +857,9 @@ pwm_cd: pwm@5a000 {
- 					     "amlogic,meson-s4-pwm";
- 				reg = <0x0 0x5a000 0x0 0x24>;
- 				clocks = <&clkc_periphs CLKID_PWM_C>,
--					 <&clkc_periphs CLKID_PWM_D>;
-+					 <&clkc_periphs CLKID_PWM_D>,
-+					 <&clkc_periphs CLKID_SYS_PWM_CD>;
-+				clock-names = "channel-a", "channel-b", "bus";
- 				#pwm-cells = <3>;
- 				status = "disabled";
- 			};
-@@ -863,7 +869,9 @@ pwm_ef: pwm@5c000 {
- 					     "amlogic,meson-s4-pwm";
- 				reg = <0x0 0x5c000 0x0 0x24>;
- 				clocks = <&clkc_periphs CLKID_PWM_E>,
--					 <&clkc_periphs CLKID_PWM_F>;
-+					 <&clkc_periphs CLKID_PWM_F>,
-+					 <&clkc_periphs CLKID_SYS_PWM_EF>;
-+				clock-names = "channel-a", "channel-b", "bus";
- 				#pwm-cells = <3>;
- 				status = "disabled";
- 			};
-@@ -873,7 +881,9 @@ pwm_gh: pwm@5e000 {
- 					     "amlogic,meson-s4-pwm";
- 				reg = <0x0 0x5e000 0x0 0x24>;
- 				clocks = <&clkc_periphs CLKID_PWM_G>,
--					 <&clkc_periphs CLKID_PWM_H>;
-+					 <&clkc_periphs CLKID_PWM_H>,
-+					 <&clkc_periphs CLKID_SYS_PWM_GH>;
-+				clock-names = "channel-a", "channel-b", "bus";
- 				#pwm-cells = <3>;
- 				status = "disabled";
- 			};
-@@ -883,7 +893,9 @@ pwm_ij: pwm@60000 {
- 					     "amlogic,meson-s4-pwm";
- 				reg = <0x0 0x60000 0x0 0x24>;
- 				clocks = <&clkc_periphs CLKID_PWM_I>,
--					 <&clkc_periphs CLKID_PWM_J>;
-+					 <&clkc_periphs CLKID_PWM_J>,
-+					 <&clkc_periphs CLKID_SYS_PWM_IJ>;
-+				clock-names = "channel-a", "channel-b", "bus";
- 				#pwm-cells = <3>;
- 				status = "disabled";
- 			};
-@@ -893,7 +905,9 @@ pwm_kl: pwm@62000 {
- 					     "amlogic,meson-s4-pwm";
- 				reg = <0x0 0x62000 0x0 0x24>;
- 				clocks = <&clkc_periphs CLKID_PWM_K>,
--					 <&clkc_periphs CLKID_PWM_L>;
-+					 <&clkc_periphs CLKID_PWM_L>,
-+					 <&clkc_periphs CLKID_SYS_PWM_KL>;
-+				clock-names = "channel-a", "channel-b", "bus";
- 				#pwm-cells = <3>;
- 				status = "disabled";
- 			};
-diff --git a/arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi b/arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi
-index aacdd0db1ca2..36add9392996 100644
---- a/arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi
-+++ b/arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi
-@@ -721,7 +721,9 @@ pwm_ao_ef: pwm@30000 {
- 				compatible = "amlogic,t7-pwm", "amlogic,meson-s4-pwm";
- 				reg = <0x0 0x30000 0x0 0x24>;
- 				clocks = <&clkc_periphs CLKID_PWM_AO_E>,
--					 <&clkc_periphs CLKID_PWM_AO_F>;
-+					 <&clkc_periphs CLKID_PWM_AO_F>,
-+					 <&clkc_periphs CLKID_SYS_PWM_AO_EF>;
-+				clock-names = "channel-a", "channel-b", "bus";
- 				#pwm-cells = <3>;
- 				status = "disabled";
- 			};
-@@ -730,7 +732,9 @@ pwm_ao_gh: pwm@32000 {
- 				compatible = "amlogic,t7-pwm", "amlogic,meson-s4-pwm";
- 				reg = <0x0 0x32000 0x0 0x24>;
- 				clocks = <&clkc_periphs CLKID_PWM_AO_G>,
--					 <&clkc_periphs CLKID_PWM_AO_H>;
-+					 <&clkc_periphs CLKID_PWM_AO_H>,
-+					 <&clkc_periphs CLKID_SYS_PWM_AO_GH>;
-+				clock-names = "channel-a", "channel-b", "bus";
- 				#pwm-cells = <3>;
- 				status = "disabled";
- 			};
-@@ -744,7 +748,9 @@ pwm_ab: pwm@58000 {
- 				compatible = "amlogic,t7-pwm", "amlogic,meson-s4-pwm";
- 				reg = <0x0 0x58000 0x0 0x24>;
- 				clocks = <&clkc_periphs CLKID_PWM_A>,
--					 <&clkc_periphs CLKID_PWM_B>;
-+					 <&clkc_periphs CLKID_PWM_B>,
-+					 <&clkc_periphs CLKID_SYS_PWM_AB>;
-+				clock-names = "channel-a", "channel-b", "bus";
- 				#pwm-cells = <3>;
- 				status = "disabled";
- 			};
-@@ -753,7 +759,9 @@ pwm_cd: pwm@5a000 {
- 				compatible = "amlogic,t7-pwm", "amlogic,meson-s4-pwm";
- 				reg = <0x0 0x5a000 0x0 0x24>;
- 				clocks = <&clkc_periphs CLKID_PWM_C>,
--					 <&clkc_periphs CLKID_PWM_D>;
-+					 <&clkc_periphs CLKID_PWM_D>,
-+					 <&clkc_periphs CLKID_SYS_PWM_CD>;
-+				clock-names = "channel-a", "channel-b", "bus";
- 				#pwm-cells = <3>;
- 				status = "disabled";
- 			};
-@@ -762,7 +770,9 @@ pwm_ef: pwm@5c000 {
- 				compatible = "amlogic,t7-pwm", "amlogic,meson-s4-pwm";
- 				reg = <0x0 0x5c000 0x0 0x24>;
- 				clocks = <&clkc_periphs CLKID_PWM_E>,
--					 <&clkc_periphs CLKID_PWM_F>;
-+					 <&clkc_periphs CLKID_PWM_F>,
-+					 <&clkc_periphs CLKID_SYS_PWM_EF>;
-+				clock-names = "channel-a", "channel-b", "bus";
- 				#pwm-cells = <3>;
- 				status = "disabled";
- 			};
-@@ -771,7 +781,9 @@ pwm_ao_ab: pwm@5e000 {
- 				compatible = "amlogic,t7-pwm", "amlogic,meson-s4-pwm";
- 				reg = <0x0 0x5e000 0x0 0x24>;
- 				clocks = <&clkc_periphs CLKID_PWM_AO_A>,
--					 <&clkc_periphs CLKID_PWM_AO_B>;
-+					 <&clkc_periphs CLKID_PWM_AO_B>,
-+					 <&clkc_periphs CLKID_SYS_PWM_AO_AB>;
-+				clock-names = "channel-a", "channel-b", "bus";
- 				#pwm-cells = <3>;
- 				status = "disabled";
- 			};
-@@ -780,7 +792,9 @@ pwm_ao_cd: pwm@60000 {
- 				compatible = "amlogic,t7-pwm", "amlogic,meson-s4-pwm";
- 				reg = <0x0 0x60000 0x0 0x24>;
- 				clocks = <&clkc_periphs CLKID_PWM_AO_C>,
--					 <&clkc_periphs CLKID_PWM_AO_D>;
-+					 <&clkc_periphs CLKID_PWM_AO_D>,
-+					 <&clkc_periphs CLKID_SYS_PWM_AO_CD>;
-+				clock-names = "channel-a", "channel-b", "bus";
- 				#pwm-cells = <3>;
- 				status = "disabled";
- 			};
-diff --git a/arch/arm64/boot/dts/amlogic/meson-a1.dtsi b/arch/arm64/boot/dts/amlogic/meson-a1.dtsi
-index f59495c1885a..d52a86ae60a8 100644
---- a/arch/arm64/boot/dts/amlogic/meson-a1.dtsi
-+++ b/arch/arm64/boot/dts/amlogic/meson-a1.dtsi
-@@ -544,7 +544,9 @@ pwm_ab: pwm@2400 {
- 				reg = <0x0 0x2400 0x0 0x24>;
- 				#pwm-cells = <3>;
- 				clocks = <&clkc_periphs CLKID_PWM_A>,
--					 <&clkc_periphs CLKID_PWM_B>;
-+					 <&clkc_periphs CLKID_PWM_B>,
-+					 <&clkc_periphs CLKID_PWM_AB>;
-+				clock-names = "channel-a", "channel-b", "bus";
- 				power-domains = <&pwrc PWRC_I2C_ID>;
- 				status = "disabled";
- 			};
-@@ -555,7 +557,9 @@ pwm_cd: pwm@2800 {
- 				reg = <0x0 0x2800 0x0 0x24>;
- 				#pwm-cells = <3>;
- 				clocks = <&clkc_periphs CLKID_PWM_C>,
--					 <&clkc_periphs CLKID_PWM_D>;
-+					 <&clkc_periphs CLKID_PWM_D>,
-+					 <&clkc_periphs CLKID_PWM_CD>;
-+				clock-names = "channel-a", "channel-b", "bus";
- 				power-domains = <&pwrc PWRC_I2C_ID>;
- 				status = "disabled";
- 			};
-@@ -655,7 +659,9 @@ pwm_ef: pwm@5400 {
- 				reg = <0x0 0x5400 0x0 0x24>;
- 				#pwm-cells = <3>;
- 				clocks = <&clkc_periphs CLKID_PWM_E>,
--					 <&clkc_periphs CLKID_PWM_F>;
-+					 <&clkc_periphs CLKID_PWM_F>,
-+					 <&clkc_periphs CLKID_PWM_EF>;
-+				clock-names = "channel-a", "channel-b", "bus";
- 				power-domains = <&pwrc PWRC_I2C_ID>;
- 				status = "disabled";
- 			};
-diff --git a/arch/arm64/boot/dts/amlogic/meson-s4.dtsi b/arch/arm64/boot/dts/amlogic/meson-s4.dtsi
-index a0b47c505ab5..8f6bc50ad25c 100644
---- a/arch/arm64/boot/dts/amlogic/meson-s4.dtsi
-+++ b/arch/arm64/boot/dts/amlogic/meson-s4.dtsi
-@@ -685,7 +685,9 @@ pwm_ab: pwm@58000 {
- 				compatible = "amlogic,meson-s4-pwm";
- 				reg = <0x0 0x58000 0x0 0x24>;
- 				clocks = <&clkc_periphs CLKID_PWM_A>,
--					 <&clkc_periphs CLKID_PWM_B>;
-+					 <&clkc_periphs CLKID_PWM_B>,
-+					 <&clkc_periphs CLKID_PWM_AB>;
-+				clock-names = "channel-a", "channel-b", "bus";
- 				#pwm-cells = <3>;
- 				status = "disabled";
- 			};
-@@ -694,7 +696,9 @@ pwm_cd: pwm@5a000 {
- 				compatible = "amlogic,meson-s4-pwm";
- 				reg = <0x0 0x5a000 0x0 0x24>;
- 				clocks = <&clkc_periphs CLKID_PWM_C>,
--					 <&clkc_periphs CLKID_PWM_D>;
-+					 <&clkc_periphs CLKID_PWM_D>,
-+					 <&clkc_periphs CLKID_PWM_CD>;
-+				clock-names = "channel-a", "channel-b", "bus";
- 				#pwm-cells = <3>;
- 				status = "disabled";
- 			};
-@@ -703,7 +707,9 @@ pwm_ef: pwm@5c000 {
- 				compatible = "amlogic,meson-s4-pwm";
- 				reg = <0x0 0x5c000 0x0 0x24>;
- 				clocks = <&clkc_periphs CLKID_PWM_E>,
--					 <&clkc_periphs CLKID_PWM_F>;
-+					 <&clkc_periphs CLKID_PWM_F>,
-+					 <&clkc_periphs CLKID_PWM_EF>;
-+				clock-names = "channel-a", "channel-b", "bus";
- 				#pwm-cells = <3>;
- 				status = "disabled";
- 			};
-@@ -712,7 +718,9 @@ pwm_gh: pwm@5e000 {
- 				compatible = "amlogic,meson-s4-pwm";
- 				reg = <0x0 0x5e000 0x0 0x24>;
- 				clocks = <&clkc_periphs CLKID_PWM_G>,
--					 <&clkc_periphs CLKID_PWM_H>;
-+					 <&clkc_periphs CLKID_PWM_H>,
-+					 <&clkc_periphs CLKID_PWM_GH>;
-+				clock-names = "channel-a", "channel-b", "bus";
- 				#pwm-cells = <3>;
- 				status = "disabled";
- 			};
-@@ -721,7 +729,9 @@ pwm_ij: pwm@60000 {
- 				compatible = "amlogic,meson-s4-pwm";
- 				reg = <0x0 0x60000 0x0 0x24>;
- 				clocks = <&clkc_periphs CLKID_PWM_I>,
--					 <&clkc_periphs CLKID_PWM_J>;
-+					 <&clkc_periphs CLKID_PWM_J>,
-+					 <&clkc_periphs CLKID_PWM_IJ>;
-+				clock-names = "channel-a", "channel-b", "bus";
- 				#pwm-cells = <3>;
- 				status = "disabled";
- 			};
-
--- 
-2.56.1
-
-
-
-_______________________________________________
-linux-amlogic mailing list
-linux-amlogic@lists.infradead.org
-http://lists.infradead.org/mailman/listinfo/linux-amlogic
+VGhhbmsgeW91IGZvciB5b3VyIGNvbnRyaWJ1dGlvbiEgU2FzaGlrbyBBSSByZXZpZXcgZm91bmQg
+MSBwb3RlbnRpYWwKaXNzdWUgdG8gY29uc2lkZXI6Ci0gW01lZGl1bV0gYXJtNjQ6IGR0czogYW1s
+b2dpYzogdGhpcmQgUFdNIGNsb2NrIGJyZWFrcyBwd20tbWVzb24gd2l0aG91dAogIGRyaXZlciB1
+cGRhdGUKLS0KCmNvbW1pdCA4NzIyYzU3OGQzNWE2Nzk4ZGMzYmRhZWU1YWZlODE5ZWNkNzVkZThl
+CkF1dGhvcjogUm9uYWxkIENsYXZlYXUgPGxpbnV4LWtlcm5lbC1kZXZAYWxpZWwuZnI+Cgphcm02
+NDogZHRzOiBhbWxvZ2ljOiBhMS1jMy1zNC10NzogQWRkIGJ1cyBjbG9jayB0byBQV00gY29udHJv
+bGxlciBub2RlcwoKVGhpcyBjb21taXQgYWRkcyB0aGUgcGVyaXBoZXJhbCBidXMgY2xvY2sgYXMg
+YSB0aGlyZCBlbnRyeSBpbiBjbG9ja3MgYW5kCmFkZHMgY2xvY2stbmFtZXMgKCJjaGFubmVsLWEi
+LCAiY2hhbm5lbC1iIiwgImJ1cyIpIHRvIHRoZSBQV00gY29udHJvbGxlcgpub2RlcyBpbiB0aGUg
+QW1sb2dpYyBBMSwgQzMsIFM0LCBhbmQgVDcgZGV2aWNlIHRyZWVzLgoKWyAuLi4gXQoKPiBkaWZm
+IC0tZ2l0IGEvYXJjaC9hcm02NC9ib290L2R0cy9hbWxvZ2ljL21lc29uLXM0LmR0c2kgYi9hcmNo
+L2FybTY0L2Jvb3QvZHRzL2FtbG9naWMvbWVzb24tczQuZHRzaQo+IGluZGV4IGEwYjQ3YzUwNWFi
+NTMuLjhmNmJjNTBhZDI1Y2IgMTAwNjQ0Cj4gLS0tIGEvYXJjaC9hcm02NC9ib290L2R0cy9hbWxv
+Z2ljL21lc29uLXM0LmR0c2kKPiArKysgYi9hcmNoL2FybTY0L2Jvb3QvZHRzL2FtbG9naWMvbWVz
+b24tczQuZHRzaQoKWyAuLi4gXQoKPiBAQCAtNzIxLDcgKzcyOSw5IEBAIHB3bV9pajogcHdtQDYw
+MDAwIHsKPiAgCQkJCWNvbXBhdGlibGUgPSAiYW1sb2dpYyxtZXNvbi1zNC1wd20iOwo+ICAJCQkJ
+cmVnID0gPDB4MCAweDYwMDAwIDB4MCAweDI0PjsKPiAgCQkJCWNsb2NrcyA9IDwmY2xrY19wZXJp
+cGhzIENMS0lEX1BXTV9JPiwKPiAtCQkJCQkgPCZjbGtjX3BlcmlwaHMgQ0xLSURfUFdNX0o+Owo+
+ICsJCQkJCSA8JmNsa2NfcGVyaXBocyBDTEtJRF9QV01fSj4sCj4gKwkJCQkJIDwmY2xrY19wZXJp
+cGhzIENMS0lEX1BXTV9JSj47Cj4gKwkJCQljbG9jay1uYW1lcyA9ICJjaGFubmVsLWEiLCAiY2hh
+bm5lbC1iIiwgImJ1cyI7Cj4gIAkJCQkjcHdtLWNlbGxzID0gPDM+Owo+ICAJCQkJc3RhdHVzID0g
+ImRpc2FibGVkIjsKPiAgCQkJfTsKCltTZXZlcml0eTogTWVkaXVtXQpEb2VzIGFkZGluZyBhIHRo
+aXJkIGNsb2NrIHRvIHRoZSBBMSwgQzMsIFM0LCBhbmQgVDcgUFdNIG5vZGVzIGJyZWFrCm1lc29u
+X3B3bV9wcm9iZSgpIG9uIGtlcm5lbHMgd2l0aG91dCB0aGUgY29tcGFuaW9uIGRyaXZlciBjaGFu
+Z2U/CgpTaW5jZSA2ZGE2ZDhiZWIyN2UgKCJwd206IG1lc29uOiBVc2UgYnVsayBBUEkgZm9yIHBl
+ci1jaGFubmVsIGNsb2NrcyIpLAptZXNvbl9wd21faW5pdF9jaGFubmVsc19wZXJfY2hhbm5lbF9j
+bGsoKSBjYWxscyBkZXZtX2Nsa19idWxrX2dldF9hbGwoKSBhbmQKZmFpbHMgcHJvYmUgd2l0aCAt
+RUlOVkFMIHdoZW4gdGhlIGNsb2NrIGNvdW50IGRpZmZlcnMgZnJvbSBjaGlwLT5ucHdtICgyKToK
+CmRyaXZlcnMvcHdtL3B3bS1tZXNvbi5jOm1lc29uX3B3bV9pbml0X2NoYW5uZWxzX3Blcl9jaGFu
+bmVsX2NsaygpIHsKICAgIC4uLgoJaWYgKG51bSAhPSBjaGlwLT5ucHdtKQoJCXJldHVybiBkZXZf
+ZXJyX3Byb2JlKGRldiwgLUVJTlZBTCwKCQkJCSAgICAgImV4cGVjdGVkICV1IGNsb2NrcywgZ290
+ICVkXG4iLAoJCQkJICAgICBjaGlwLT5ucHdtLCBudW0pOwogICAgLi4uCn0KCkJlY2F1c2UgYXJj
+aC9hcm02NC9ib290L2R0cy9hbWxvZ2ljLyBjaGFuZ2VzIG5vcm1hbGx5IG1lcmdlIHNlcGFyYXRl
+bHkgZnJvbQpkcml2ZXJzL3B3bS8sIGFwcGx5aW5nIHRoaXMgcGF0Y2ggd2l0aG91dCBjb21taXQg
+InB3bTogbWVzb246IEFkZCBvcHRpb25hbApidXMgY2xvY2sgZm9yIFM0IFBXTSIgYWxyZWFkeSBw
+cmVzZW50IGNhdXNlcyBhbGwgMjIgbW9kaWZpZWQgUFdNIG5vZGVzIHRvCmZhaWwgcHJvYmUsIGJy
+ZWFraW5nIGNvbnN1bWVycyBsaWtlIHRoZSBhbHdheXMtb24gdmRkY3B1IHB3bS1yZWd1bGF0b3Iu
+CgpTaG91bGQgdGhpcyBEVFMgdXBkYXRlIGJlIGRlZmVycmVkIHVudGlsIHRoZSBkcml2ZXIgY2hh
+bmdlIGlzIGluIGEgcmVsZWFzZWQKa2VybmVsLCBvciBoYXZlIHRoZSBjcm9zcy10cmVlIGRlcGVu
+ZGVuY3kgZG9jdW1lbnRlZCBpbiB0aGUgY29tbWl0IG1lc3NhZ2U/CgotLSAKU2FzaGlrbyBBSSBy
+ZXZpZXcgwrcgaHR0cHM6Ly9zYXNoaWtvLmRldi8jL3BhdGNoc2V0LzIwMjYxMjE1LWFkZC10Ny1z
+eXMtcHdtLWNsay12Ni0wLTE0MjRjZDQxNGJhNUBhbGllbC5mcj9wYXJ0PTMKCl9fX19fX19fX19f
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fCmxpbnV4LWFtbG9naWMgbWFpbGlu
+ZyBsaXN0CmxpbnV4LWFtbG9naWNAbGlzdHMuaW5mcmFkZWFkLm9yZwpodHRwOi8vbGlzdHMuaW5m
+cmFkZWFkLm9yZy9tYWlsbWFuL2xpc3RpbmZvL2xpbnV4LWFtbG9naWMK
