@@ -2,61 +2,75 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88F24606A31F
-	for <linux-amlogic@archiver.kernel.org>; Tue, 15 Dec 2026 17:32:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9369D606A31F
+	for <linux-amlogic@archiver.kernel.org>; Tue, 15 Dec 2026 19:30:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=RusIfBb5;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=iav.lv header.i=@iav.lv header.a=rsa-sha256 header.s=zoho header.b=NsSC5NYP
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Ksw5v6+g;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y6cxlCiv
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
+	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	In-Reply-To:MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:
+	Reply-To:Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date
+	:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=RRTOS+CRKZbjDYcj26bzO/5pWApkSY18eFLu+1I1ICk=; b=RusIfBb5dlNM6eOtS1ssQHyNVy
-	V0BLNYCOAgtdaUlyqOcz/UPDVkKbzkk87OnyWfzpePLypyBwBBC7oQPr2YY08dMnsxln9uh7Q90nP
-	3HrIArUXmpjBb7gvRlsSrgnv3w1D3XV8JfpbkNpVGKT2oKaK90v4nWMm4/eQVGOHuH22a+3dIxwP5
-	WltPAVW4M/T8qzOTKXbULYdJwtPagNVVGGBOzpsjfKM9IlHvzfmBzccMdpQJczFYtnvAoMr1zKdi0
-	Qfs21uwe2OHx6MPQ4Q2EdsXqo1IP6myHDH11xEz5RsAi4xYAp5lPD37Xoh93u4YvvmcQ7sGtMHeV9
-	xloU2oOQ==;
+	bh=h69m0lKEHqzYWQg/5E2jqA4yhFhAoterjl0Vb/pVB4w=; b=Ksw5v6+g6jL4Fv4m0ggBuoJW7Y
+	KcKKOR1sfw6WNQ7X5iJ5+vpoqnCoyKT7WMRLkVxVbpT1qxHvfOYBmJmBvIaH7Zj3FEnBSLVYV3mB6
+	TyUEinYitv1o0HrihvWzFUlI8MEk/sm2RZraIv3oE+K9VE/MKvHCyuqAQ3PVvqb1x1dXADzrzZSbe
+	HH0LXsWRta1LOEt4uM6mz4F6yyBOQ0U4vULHkao2s8nGb9CryYchSYrUVZbAD6bLxg+cqsYRis/42
+	uKhr4lVdpkNLNeGyuQrW6dEBNCzOPUz37amDQXf8SvuYaMm6JBs/XxwNnShlaOyCn1tjbTyD9MAuZ
+	roGgUJ9A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdWNo-0000000BHMx-0dPR;
-	Tue, 15 Dec 2026 17:32:12 +0000
-Received: from sender-op-o17.zoho.eu ([136.143.169.17])
+	id 1xdYEP-0000000BTHM-0y5h;
+	Tue, 15 Dec 2026 19:30:37 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdWNj-0000000BHLr-07X2;
-	Tue, 15 Dec 2026 17:32:08 +0000
-ARC-Seal: i=1; a=rsa-sha256; t=1797355921; cv=none; 
-	d=zohomail.eu; s=zohoarc; 
-	b=N541/C3wjC6hG3oy3Bk8fyPysXsyWUzO0YQlJD0mA2BEMZp3CHkCQr9AXH57S4l8GmcDGwoZa3UIMYAU/MLW7KoE+oPM0JB8GvbHLVt6+hEUHxr7ww54Ks4lwPoX4yA2vl79/RpZIr2QfjELeqwPevWzvLDIsL79DdmzmsyRnC8=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.eu; s=zohoarc; 
-	t=1797355921; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=HG6O9oo5a0vUc1BXxPKHQKJuMkFBNEKFZDrpP93Xf9E=; 
-	b=iLMGBYUxbpgu8yUdWKGIKbcgSrQXi07/j9DOvk1F41eJ/bN2deYkAegCewqZBgZ8VZoewP409p32cB42+xPyswzt9iyfWq/XnbCdTkNdGLT1wZ+kn/wlP0tDWJfiljOjRJGt/sr4+ZnK78K4IqK/8oEbwM7Q77afsd+gqae1Omo=
-ARC-Authentication-Results: i=1; mx.zohomail.eu;
-	dkim=pass  header.i=iav.lv;
-	spf=pass  smtp.mailfrom=iav@iav.lv;
-	dmarc=pass header.from=<iav@iav.lv>
-DKIM-Signature: a=rsa-sha256; b=NsSC5NYPJGyjK/zLBHPj+JxDu/vv7GxEEqqn+jpNM3d1q8/4eo/QI0fnBrfvkhxqkeQKZ+SE8nEGNkoXLIUg+EeYykJt+lXnEFl4O47ByOud4ZkMu+ddxpaSyq4/wfEgkUofYM5Mg2MWrTy2mVmB54nFfWLUdj/cMelzRqXF3Mk=; c=relaxed/relaxed; s=zoho; d=iav.lv; v=1; bh=HG6O9oo5a0vUc1BXxPKHQKJuMkFBNEKFZDrpP93Xf9E=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zoho.eu with SMTPS id 1797355918987347.60517450265036;
-	Tue, 15 Dec 2026 18:31:58 +0100 (CET)
-Date: Tue, 15 Dec 2026 19:31:57 +0200
-From: Igor Velkov <iav@iav.lv>
-To: =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
-Cc: iav@iav.lv, Neil Armstrong <neil.armstrong@linaro.org>, Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, Martin Blumenstingl <martin.blumenstingl@googlemail.com>, linux-pwm@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-amlogic@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] pwm: meson: Restore the registers after hibernation
-Message-ID: <20261215-192809-re-730f2d8b@iav.lv>
-In-Reply-To: <ayEqawwE_zKpjMEK@monoceros>
-References: <20261120-pwm-meson-hib-v1-1-606e947b2c1f@iav.lv> <ayEqawwE_zKpjMEK@monoceros>
+	id 1xdYEL-0000000BTG1-3YY2;
+	Tue, 15 Dec 2026 19:30:35 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 3A00A625DB;
+	Tue, 15 Dec 2026 19:30:33 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5100A1F00936;
+	Tue, 15 Dec 2026 19:30:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797363032;
+	bh=iYJ+SsiNRNP1bjicsfx0Hlo7SZj+NQtKWfYufAvO6AU=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Y6cxlCivZbELKCPD7gLGVxwDFtlKNAAJNSz9UR5aQDV9ZwKnsMumJtjsPq5dA6R69
+	 2Sms3QSPeeLsAaFWTvfOgS6h/UyHERhQaHvVr3fBslOJJpBMFKzvdZAM1zH5lTqn4l
+	 Yul4EvY7GZpbJVpkrWTdgF4uggrmhaT5W8DYs+iK57alIfUxFlOQ/hFHmH0VxYp5oc
+	 ZLfH7CCT2S5SJLD5Djsm0Vl+DcSb+IJLkoIl0veKVd3oQu0ELKYmSiPHzGjGqzLsnC
+	 BpUrYYY4Uw8y+LDeKGdajTjs6iUmTlmXLiftO7H0P4se+RcO9rXtPKOs9Ml32nnB10
+	 UkkPfaRgTR7uw==
+Date: Tue, 15 Dec 2026 19:30:27 +0000
+From: Conor Dooley <conor@kernel.org>
+To: Lucas Tanure <tanure@linux.com>
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Kevin Hilman <khilman@baylibre.com>,
+	Jerome Brunet <jbrunet@baylibre.com>,
+	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+	Boris Brezillon <boris.brezillon@collabora.com>,
+	Steven Price <steven.price@arm.com>,
+	=?iso-8859-1?Q?Adri=E1n?= Larumbe <adrian.larumbe@collabora.com>,
+	dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-amlogic@lists.infradead.org
+Subject: Re: [PATCH 1/3] dt-bindings: gpu: mali-bifrost: add the Amlogic T7
+ compatible
+Message-ID: <20261215-posting-tray-d0c018ca0a4e@spud>
+References: <20261215103611.49320-1-tanure@linux.com>
+ <20261215103611.49320-2-tanure@linux.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261215_093207_393258_22308649 
-X-CRM114-Status: UNSURE (   7.15  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.1 (--)
+In-Reply-To: <20261215103611.49320-2-tanure@linux.com>
 X-BeenThere: linux-amlogic@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -66,33 +80,51 @@ List-Post: <mailto:linux-amlogic@lists.infradead.org>
 List-Help: <mailto:linux-amlogic-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-amlogic>,
  <mailto:linux-amlogic-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: multipart/mixed; boundary="===============5404398263410940904=="
 Sender: "linux-amlogic" <linux-amlogic-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-5.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-10.7 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-T24gVHVlLCBEZWMgMTUsIDIwMjYgYXQgMTM6MDEgKzAxMDAsIFV3ZSBLbGVpbmUtS8O2bmlnIHdy
-b3RlOgo+IE15IGV4cGVjdGF0aW9uIGlzIHRoYXQgdGhlIGNvbnN1bWVyIGRpc2FibGVzIHRoZSBQ
-V00gb24gc3VzcGVuZCBhbmQKPiByZWNvbmZpZ3VyZXMgaXQgYXQgcmVzdW1lLgoKcHdtLWZhbiBk
-b2VzIHRoYXQ6IHB3bV9mYW5fc3VzcGVuZCgpIGFwcGxpZXMgZW5hYmxlZCA9IGZhbHNlLApwd21f
-ZmFuX3Jlc3VtZSgpIGNhbGxzIHNldF9wd20oKSB3aXRoIHRoZSBzYXZlZCB2YWx1ZS4KCj4gVG8g
-Y29tZSBiYWNrIHRvIHlvdXIgaXNzdWU6IFdoYXQgaXMgdGhlIHB3bSBjb25zdW1lciBpbiB5b3Vy
-IGNhc2U/Cgpwd20tZmFuIG9uIHB3bV9jZCBjaGFubmVsIEIuIFRoZSBmYW4gc3RpbGwgc3RheXMg
-c3RvcHBlZCBhZnRlciB0aGUKcmVzdG9yZSwgYmVjYXVzZSB0aGUgbG9zdCBiaXRzIGFyZSB0aGUg
-Y2hhbm5lbCBjbG9jazogZ2F0ZSAoYml0IDIzKSBhbmQKbXV4IChiaXRzIDc6Nikgb2YgUkVHX01J
-U0NfQUIuIG1lc29uX3B3bV9yZXF1ZXN0KCkgZW5hYmxlcyB0aGF0IGNsb2NrCm9uY2UsIGFuZCBv
-bmx5IC5mcmVlKCkgZGlzYWJsZXMgaXQsIHNvIHRoZSBnYXRlIGlzIG5ldmVyIGVuYWJsZWQgYWdh
-aW47Ci53cml0ZV93YXZlZm9ybSgpIHNraXBzIGNsa19zZXRfcmF0ZSgpIGJlY2F1c2UgdGhlIGNh
-Y2hlZCByYXRlIGlzCnVuY2hhbmdlZCwgc28gdGhlIG11eCBpcyBub3Qgd3JpdHRlbiBlaXRoZXIu
-IEFmdGVyIHRoZSByZXN0b3JlIFJFR19NSVNDX0FCIHJlYWRzIDB4MDAwMDAwMDIKKFBXTV9CX0VO
-IG9ubHkpOyB3cml0aW5nIDB4MDA4MDAwYzIgYmFjayBzdGFydHMgdGhlIGZhbi4KClRoZSBvdGhl
-ciBjb25zdW1lciBvbiB0aGlzIGJvYXJkIGlzIHB3bS1yZWd1bGF0b3IgZm9yIFZERENQVSBvbgpw
-d21fQU9fY2Q7IGl0IGhhcyBubyBzdXNwZW5kL3Jlc3VtZSBjYWxsYmFja3MuCgpJZ29yCgpfX19f
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fXwpsaW51eC1hbWxvZ2lj
-IG1haWxpbmcgbGlzdApsaW51eC1hbWxvZ2ljQGxpc3RzLmluZnJhZGVhZC5vcmcKaHR0cDovL2xp
-c3RzLmluZnJhZGVhZC5vcmcvbWFpbG1hbi9saXN0aW5mby9saW51eC1hbWxvZ2ljCg==
+--===============5404398263410940904==
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="XOI8E3CL5PLKL9Vw"
+Content-Disposition: inline
+
+--XOI8E3CL5PLKL9Vw
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+
+Acked-by: Conor Dooley <conor.dooley@microchip.com>
+pw-bot: not-applicable
+
+--XOI8E3CL5PLKL9Vw
+Content-Type: application/pgp-signature; name=signature.asc
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayGVUwAKCRB4tDGHoIJi
+0maLAQDyRZspGqGv40aJTToYrHZsdx4/++pMyUBSNhZPwNgLkAD/cVLs3m4iS9We
+aE47Hss1S7s3zbfYNCwDh6NFT5mEPwA=
+=hvSu
+-----END PGP SIGNATURE-----
+
+--XOI8E3CL5PLKL9Vw--
+
+
+--===============5404398263410940904==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
+
+_______________________________________________
+linux-amlogic mailing list
+linux-amlogic@lists.infradead.org
+http://lists.infradead.org/mailman/listinfo/linux-amlogic
+
+--===============5404398263410940904==--
+
