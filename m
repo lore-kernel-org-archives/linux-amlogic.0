@@ -2,79 +2,108 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1BAB606A68F
-	for <linux-amlogic@archiver.kernel.org>; Wed, 16 Dec 2026 14:03:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EBA6606A31D
+	for <linux-amlogic@archiver.kernel.org>; Wed, 16 Dec 2026 14:12:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=1zrwaRQh;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=XSjQGC31;
-	dkim=fail reason="signature verification failed" header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=DbjO1LMz
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=cP4+a58h;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=SG0PPCag
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
-	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
+	Content-Transfer-Encoding:List-Subscribe:List-Help:List-Post:List-Archive:
+	List-Unsubscribe:List-Id:In-Reply-To:From:References:Cc:To:Subject:
+	MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=9PtNXn5/SjHF1i8QcR3ba9ds6LYcYsZQlSHOyUCGIHE=; b=1zrwaRQh2cHtqngQnfww37ASTz
-	WriGDUVlj+1xhGjA4KThu3H3Vh9kDK9+U4lJrHgJUUw/9knQnb8FxrlkYt2TzsVxicggLXQMy2plP
-	i//9tVbD65vq1msr8tpFpMefIfnQq9S/dJ10Xx/tIANjKh92a+V1Oc5pe/ZfEozshRG0Yd4FCWUnR
-	k8IiOvnB5EIMGjwAZfJTpMJb0uQWVuKEB+5aIKmdN7vBf+sBQ+tSck/tPPI3UFWnkrTfeiHqHwnXG
-	TPsWXYSzaAN6WBz9b0dpHzkJOOWTfMDmLQG0FaULs1d/GEhCOI9LHCdUP7CHbXBOv55Fb7gQEnKsP
-	7/Qlg97A==;
+	bh=XOZQhC26Ld6E07WPAgdw/WhwxMwH82hUWw8WJtLO6XI=; b=cP4+a58hn4eYjePQ5sT8SZDpq4
+	S6lu+oO/Un5k6e3Lhuh9Eix0V7fMuHy/I0ebkCnB0bYD9Ka5ZkvvFaCXka38JcYbSE+yNagYDh8un
+	TmKQYpnxj1MZTfW27cXhCJXDEkWCurgR1r2Ii3LPYeihu3civCXq+ZigulP2o+z73oBKmfP1x3k+P
+	OwgWvZ2rMZ3rSnau+Z+tvoGvI40zniGUw4ivES+hqSUdO8XQq47xUqheMNZ5hcO3MOTF91hkcyL48
+	pIwYajBxQhxiah/vexlL+FQmPrttoZMrKL58VKgbOs6zonZtw0/JzniyrCdscdBPN4q45YFqEdoqe
+	j1pJ8sJg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdpba-0000000DyYg-0fPC;
-	Wed, 16 Dec 2026 14:03:42 +0000
-Received: from galois.linutronix.de ([2a0a:51c0:0:12e:550::1])
+	id 1xdpjr-0000000E0Z5-12CP;
+	Wed, 16 Dec 2026 14:12:15 +0000
+Received: from mail-wr1-x435.google.com ([2a00:1450:4864:20::435])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdpbX-0000000DyXj-0Ebs;
-	Wed, 16 Dec 2026 14:03:40 +0000
-Date: Wed, 16 Dec 2026 15:03:34 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1797429816;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=c0LtgWqxf74lTO7Ba7Slx5woh1FI06yWbMZwFdrIBuo=;
-	b=XSjQGC31OO6q5DT0XEwI4gu/zdIO1ymLN6U3ctfwmInrq0290j+CLe+bQu3PlHzPQuN+wf
-	TD5CBJ7ZaltjU69TV3dknzWe0i2SVdQYRFt4NiRVE4NECzlV5G66k9kLP3NqPe4AiYSY6T
-	GzsSaoOTdkfySW5OSi2LlX3nvqxFOryD+A9VFmA7ledtR1yVi11V9g1O6wZQwPLMJiDbSy
-	CoEhxDHFPVS5ddyGAkkiU8zF3du0zNL1L7eRP7l+pUksE6cOS4ax/3Ai7shw1qahrbWsMh
-	O6X+/3YpiX3i7goMeVyxPrE3O7phSloQSckl3AtZmk/QXww+lBBY7zOjCa20+g==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1797429816;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=c0LtgWqxf74lTO7Ba7Slx5woh1FI06yWbMZwFdrIBuo=;
-	b=DbjO1LMzMaCsDcHtTfEUZN3QcnxqoDw0UrdUM2ZX9mh1k+YEgjojYuy7XOwuXKQRHtbRQg
-	IeO3n2+hlpcksPBg==
-From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-To: ShanShanZhang <shanshanzhang711@gmail.com>
-Cc: Ulf Hansson <ulfh@kernel.org>,
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
-	linux-mmc@vger.kernel.org, linux-kernel@vger.kernel.org,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Kevin Hilman <khilman@baylibre.com>,
-	Jerome Brunet <jbrunet@baylibre.com>,
-	Xin Yin <yinxin_1989@aliyun.com>,
-	Clark Williams <clrkwllms@kernel.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-amlogic@lists.infradead.org, linux-rt-devel@lists.linux.dev,
-	baijiaju1990@gmail.com
-Subject: Re: [PATCH v3] mmc: meson-mx-sdhc: Move IRQ handling to threaded
- handler
-Message-ID: <20261216140334.5Buc99Uy@linutronix.de>
-References: <20261216094840.149097-1-shanshanzhang711@gmail.com>
+	id 1xdpjm-0000000E0Y8-1TTH
+	for linux-amlogic@lists.infradead.org;
+	Wed, 16 Dec 2026 14:12:12 +0000
+Received: by mail-wr1-x435.google.com with SMTP id ffacd0b85a97d-49412eb1474so1252916f8f.3
+        for <linux-amlogic@lists.infradead.org>; Wed, 16 Dec 2026 06:12:09 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=baylibre.com; s=google; t=1797430328; x=1798035128; darn=lists.infradead.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from:references
+         :cc:to:content-language:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Rl8yCYypPdSSet1p8gxXHw+zUpIjm13sTe3wyxAR0ew=;
+        b=SG0PPCagfrvKW3EE8/rkbsQDDLIQaA+4KyxSsBUAjVoBZZjfqcVtlSdWN1MgI4XO6H
+         PhCdwHhQ0t2FQCMoj+bq83DGbKuvwHugk3R0X0I/GPLWiNrO4MbLh9HE+/NvbeaVFfxt
+         XSkCbgMe8Yfc96QG9+oCDt6B7SyMc/DXGEQnh/zG+btG5067g0pWg2/hohzz/Y8+bPJu
+         FtPMKI715TYcO+TfjJRkTS3JIQDf4m1m89/MfdGVwuutIccLvOSG7wO0v95O3JSHPEkn
+         NvDa1ccwUxxCGOyzwxPdncKuOs7pOnKK1HJasdDagP9102Ab4IKLv/8YjFKlETwVfi0H
+         NMNg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797430328; x=1798035128;
+        h=content-transfer-encoding:content-type:in-reply-to:from:references
+         :cc:to:content-language:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Rl8yCYypPdSSet1p8gxXHw+zUpIjm13sTe3wyxAR0ew=;
+        b=sqyGqWIHzwDlzczaH55ye2T39yA2entOi1L13B92dcpAytwzr4YDASUiAAxYBNoysS
+         STcHJTTT15YT4MEKgJfsIw8kOjbv2oXzQ1C5U0kp4lDhTRCf1QYq/IfzUZB1xH2R13vZ
+         K4VoxpfT+ivpGTR9ZyAzfN8dhBiQuGI++KME30L2LL6AasHhNz1IcnzdLgslFHYBvQOL
+         gjv4UbAW7UQW+osDbzECVI4Md85mKtpZJYpcwzF+7JULIy6W9WRAInCYfoM0JJNrg69b
+         dG0E12k3ZNSkr1ICXWrNwPkmS9c9r8nu3hfdYiecgtMZO8iWUco1ciIM1X8/5DS208C5
+         xbFg==
+X-Forwarded-Encrypted: i=1; AL+hErF0NxmHqaQS9PvulCaKQUQRtPLDj91UI2XMYhraA7LYCuby9qSWIa3Azfuan0ywjcSzheLbfYBnw/X65iXu@lists.infradead.org
+X-Gm-Message-State: AB4q+uHBL6A2mqcYl6bMlFqritD9r4rjl1CiTmELnIp8DQ64OoPIpXBQ
+	mowA/hNOk5rFZeHKAYzASK1PbLVR4AqOtbRW9/tCw4WFXFSqYcFTJxeyN2iexqGC6OI=
+X-Gm-Gg: AZFdTZfquX93qIiwhtp9TNqiGoq+coLdFsmFxMVKn07hq5FLr0j5UdixAVAZ4dcmsWi
+	4UQfGAVpq7Wax2bkshIQkNOpHazf0gxbALR/TIRndJJhAgYEYj4lizcql/tRSN6cLL9jkFXCf2M
+	MxI/IDft1oLnMafa1Hwnd0OClVYFJWB5XbKs/ouBFPP1y+MR8MS5giHr/2PQhAiyrPSzYKR1pfQ
+	TmDwlWaFaoCVq7+hjMZQ7t+oszSP9SOnAhslP6GkT3AdGn3QQ7JnzCHIMwHLHPU0WfVzSby+dvy
+	gt6aaBmPr+0oA8PLDKrmRItuU89ZUG8dMVFnlsuUSGpN36dH0arQUbcsSxA4Tobk4zdH005OIYF
+	Gdk1eHjoR2wsBfvqm4cYw7zimE16vQnUJgMnpInb+e/XZ6KASlHISYiasChWgzHi+AVocYKoxSJ
+	tCacCzM1U8JMIkRXurPntJEvngBuj1kWQTw5PhcwIPfzha38Zys3qkMZilehW3VXsxxDqc6iB2l
+	P7NrS37lOmC4fS61MdCr2/KWAPabPrxv9o9B5CQ5AOlj9wIobztIKtUpodt1E9oTto9dFPlutI1
+	yegp7C9c8hUqJ//DYJwsK8xXVapVFiBf5Rb3x+8GKwmchFZAB2w5ST4jVgS6MZk+dq1mtdK+PA=
+	=
+X-Received: by 2002:a05:6000:220a:b0:4eb:65e7:b4b6 with SMTP id ffacd0b85a97d-4eb65e7b678mr1048156f8f.44.1797430328585;
+        Wed, 16 Dec 2026 06:12:08 -0800 (PST)
+Received: from [192.168.3.100] ([151.42.79.162])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea58396485sm6143076f8f.8.2026.12.16.06.12.07
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 16 Dec 2026 06:12:08 -0800 (PST)
+Message-ID: <57d9c35a-bad8-4943-9aba-54d9a2eed65b@baylibre.com>
+Date: Wed, 16 Dec 2026 15:12:07 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Disposition: inline
-In-Reply-To: <20261216094840.149097-1-shanshanzhang711@gmail.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v6 0/7] ASoC: meson: gx: add base support for I2S audio
+ input
+Content-Language: en-US
+To: Mark Brown <broonie@kernel.org>
+Cc: Jerome Brunet <jbrunet@baylibre.com>, Liam Girdwood
+ <lgirdwood@gmail.com>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>,
+ Kevin Hilman <khilman@baylibre.com>,
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+ Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+ linux-sound@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-amlogic@lists.infradead.org,
+ linux-kernel@vger.kernel.org,
+ Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+References: <20261216-audin-v6-0-8589dad916ff@baylibre.com>
+ <c18f254a-cdcb-4a1f-867c-0130a2003e70@sirena.org.uk>
+From: Valerio Setti <vsetti@baylibre.com>
+In-Reply-To: <c18f254a-cdcb-4a1f-867c-0130a2003e70@sirena.org.uk>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261216_060339_350640_112B8093 
-X-CRM114-Status: GOOD (  22.65  )
-X-Spam-Score: -4.4 (----)
+X-CRM114-CacheID: sfid-20261216_061210_965642_E0A9A5DC 
+X-CRM114-Status: UNSURE (   9.76  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-amlogic@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -84,109 +113,32 @@ List-Post: <mailto:linux-amlogic@lists.infradead.org>
 List-Help: <mailto:linux-amlogic-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-amlogic>,
  <mailto:linux-amlogic-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="us-ascii"; Format="flowed"
 Sender: "linux-amlogic" <linux-amlogic-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-7.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 2026-12-16 17:48:40 [+0800], ShanShanZhang wrote:
-> meson_mx_sdhc_irq() is registered as the primary IRQ handler and reads
-> ICTL and ISTA through the regmap before waking the threaded handler.
-
-> On PREEMPT_RT a threaded IRQ handler runs in a kworker with sleeping
-> allowed, but the primary handler runs in hardirq context, where the
-
-Where on earth is this coming from?
-
-> regmap access takes the regmap spinlock_t, which is a sleeping lock on
-> PREEMPT_RT and causes an invalid wait context.
+On 12/16/26 1:03 PM, Mark Brown wrote:
+> On Wed, Dec 16, 2026 at 12:16:18PM +0100, Valerio Setti wrote:
+>> This series is the 2nd part of the initial RFC [1] proposed to add audio
+>> input support to the Meson GX SoCs. After the AIU reshaping series [2] that
+>> has recently been merged, this one adds the audio input path itself.
 > 
-> The handler only checks status bits and wakes the IRQ thread, so it can
-> run entirely in the threaded handler.  Register the IRQ with a NULL
-> primary handler so all IRQ handling, including the regmap accesses,
-> runs in the threaded handler where sleeping is allowed.
+> This doesn't apply against current code, please check and resend.
 
-No. Provide only a threaded handler.
+Oh, I'm really sorry, I didn't noticed that you already applied the 
+series to 'for-7.5' branch.
+I will update the series and just send the difference.
+Thanks for the notification.
 
-> Drop the raw-spinlock regmap configuration introduced earlier: with all
-> regmap accesses in the threaded handler the generic sleeping regmap
-> lock is safe, as requested by Martin Blumenstingl.
+-- 
+Valerio
 
-This makes me wonder if you wrote the commit description or your static
-analyser. Because I would have put this part a little shorter into the
-changelog.
-
-> This was found by static analysis; no runtime trace is available and no
-> Meson SDHC hardware was available for runtime testing.  The
-> meson-mx-sdhc-mmc object was built with COMPILE_TEST=y and
-> CONFIG_PREEMPT_RT=y under W=1 without warnings, and checkpatch.pl
-> --strict is clean.
-> 
-> Fixes: e4bf1b0970ef ("mmc: host: meson-mx-sdhc: new driver for the Amlogic Meson SDHC host")
-> Signed-off-by: ShanShanZhang <shanshanzhang711@gmail.com>
-> ---
-> Changes in v2:
-> - Merge the primary IRQ handler into the threaded handler and request
->   the IRQ with a NULL primary handler (Sebastian Andrzej Siewior).
-> 
-> Changes in v3:
-> - Drop .use_raw_spinlock from the regmap config: with a NULL primary
->   handler all regmap accesses run in the threaded handler, so the
->   generic sleeping regmap lock is safe (Martin Blumenstingl).
-> 
-> Link: https://lore.kernel.org/all/20261210070207.367475-1-shanshanzhang711@gmail.com/
-> Link: https://lore.kernel.org/all/CAFBinCAHzqdkbLHXB_8DzC_Wfeaypn68uz_=pcZkyZ2vNFwUNQ@mail.gmail.com/
-> 
->  drivers/mmc/host/meson-mx-sdhc-mmc.c | 31 ++++++++++------------------
->  1 file changed, 11 insertions(+), 20 deletions(-)
-> 
-> diff --git a/drivers/mmc/host/meson-mx-sdhc-mmc.c b/drivers/mmc/host/meson-mx-sdhc-mmc.c
-> index fb49ea71289e..aef00aec1d16 100644
-> --- a/drivers/mmc/host/meson-mx-sdhc-mmc.c
-> +++ b/drivers/mmc/host/meson-mx-sdhc-mmc.c
-> @@ -534,11 +534,11 @@ static u32 meson_mx_sdhc_read_response(struct meson_mx_sdhc_host *host, u8 idx)
->  	return val;
->  }
->  
-> -static irqreturn_t meson_mx_sdhc_irq(int irq, void *data)
-> +static irqreturn_t meson_mx_sdhc_irq_thread(int irq, void *irq_data)
->  {
-> -	struct meson_mx_sdhc_host *host = data;
-> -	struct mmc_command *cmd = host->cmd;
-> -	u32 ictl, ista;
-> +	struct meson_mx_sdhc_host *host = irq_data;
-> +	struct mmc_command *cmd;
-> +	u32 ictl, ista, val;
-
-why not keep the cmd init?
-
->  
->  	regmap_read(host->regmap, MESON_SDHC_ICTL, &ictl);
->  	regmap_read(host->regmap, MESON_SDHC_ISTA, &ista);
-> @@ -833,9 +824,9 @@ static int meson_mx_sdhc_probe(struct platform_device *pdev)
->  		goto err_disable_pclk;
->  	}
->  
-> -	ret = devm_request_threaded_irq(dev, irq, meson_mx_sdhc_irq,
-> -					meson_mx_sdhc_irq_thread, IRQF_ONESHOT,
-> -					NULL, host);
-> +	ret = devm_request_threaded_irq(dev, irq, NULL,
-> +					meson_mx_sdhc_irq_thread,
-> +					IRQF_ONESHOT, NULL, host);
-
-could the handler be moved one line up? From here it does not look like
-you would a 80char barrier
-
->  	if (ret)
->  		goto err_disable_pclk;
->  
-
-Sebastian
 
 _______________________________________________
 linux-amlogic mailing list
