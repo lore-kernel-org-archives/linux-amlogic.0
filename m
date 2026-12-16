@@ -2,66 +2,66 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61B7D606A68E
-	for <linux-amlogic@archiver.kernel.org>; Wed, 16 Dec 2026 19:10:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70C9E606A31D
+	for <linux-amlogic@archiver.kernel.org>; Wed, 16 Dec 2026 19:11:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=XKGOpCWa;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gSwGoeAN
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=U6EjwJXa;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OYDrqDqL
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
+	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	In-Reply-To:MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:
+	Reply-To:Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date
+	:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=Uk0EgB2MEgLX7ypeZSCmwEsEHoZZikznD73i/S4kchg=; b=XKGOpCWaL4psB6w10KPsugSZBB
-	Ri+isTObXmiRTouDbRNQF4WgV/XQcIS2tHHNelpSCZNemnvscceEZJpUmZa7Fw6V5hpD7pJydMbB5
-	7uYThs8YnY1COCRB0BbGKhmtfKUJ7aR8W8jmDDpQ6LQg8g7D5o4kP6xpHls0PpnVbYloPuHNGNDFp
-	x0oTxwB0cJmouVjbSRrXekQG0jPuH0WykXRnpG7BkQk6j+BrMp7+q8Z5WyGNKtTAl/QPJpCDvoV14
-	s0u2a2a++sz2nv6Bhd/ok4LpqAo0Ej0J1tAAmyQxTj1Hff/USuRtnbGwed2Z5Z9FkWnjgo+6E6Zms
-	Hi5VmYfA==;
+	bh=GgqhHur1adsxwvDTod8xvPRfmuKjfEP4w/FsZMbwQwA=; b=U6EjwJXaYB3i6gALWsqYcyEpCF
+	dyaceKcH/AP1LarCbCHaebhaVvKzsez5zIyjLICm5wuz5TCy13R94a4eQay8mbCVUxillcu+WXmPx
+	pgmGi0RhDnoK8XWNA8XNyN8XtP/CJ4gDfGlFqxRbN2/LPeG04aufOUv9I/hf13TowBEXoRsz1gKTf
+	oMcrCtQe+FEE88DKEjakOVUfSjJe15Avox1vcaJD+SmmfW1EWUd1mKGJJ774tQLejXlPmzzaCi1Rj
+	2LaFm5oMhXRoh0dJU25PlK0LntZZEQilY81FJnj5j4Zwk1f+Lzx1wUf5tCm2YkrKWAdab7rMV3evJ
+	FGJ+u2QA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xduOo-0000000ErZj-0V5g;
-	Wed, 16 Dec 2026 19:10:50 +0000
+	id 1xduPr-0000000Es26-2Xem;
+	Wed, 16 Dec 2026 19:11:56 +0000
 Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xduOm-0000000ErZ7-2LON
-	for linux-amlogic@lists.infradead.org;
-	Wed, 16 Dec 2026 19:10:48 +0000
+	id 1xduPq-0000000Es1b-1Aeh;
+	Wed, 16 Dec 2026 19:11:54 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 07A2A625A9;
-	Wed, 16 Dec 2026 19:10:48 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 346011F00936;
-	Wed, 16 Dec 2026 19:10:46 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id B5C0160612;
+	Wed, 16 Dec 2026 19:11:53 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 47CC51F00936;
+	Wed, 16 Dec 2026 19:11:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797448247;
-	bh=95hodPrHLOPeJkF6XUPWqeztrBBIYEGCjkTa+mkNRrI=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gSwGoeAN4eLPYf9OLrOTNKQouJ9dNwBdT4+8UilCWQ986L7ih6EenFxvcvSZBwwzd
-	 CFbKw2bHdgzqfnQKGR8bumUGWHS0Yvgq2GiTnQ4ffBQeaWEtopfaA6kbEadS6pEA7l
-	 jsaQ9Bm/vtJbUqq5dqa8932POBe9mb64jUqF8op2U6O+89+fcFlfnWh92WXGsXhEaS
-	 zT0NIlioYa8fwXSWxEoA2/Hcg2nE0WfTdY4EhbkT0dXWo/Nvy4Kdzz9IMfpalHIwyg
-	 YntudaDXT3VjEARQpQoSoiPZCRtvj2F20e5k//PGNRrciw0e+rBcwezFDfjbbLnPU6
-	 HJqIE7C5a0vTg==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	Xianwei Zhao <xianwei.zhao@amlogic.com>,
-	Vinod Koul <vkoul@kernel.org>,
-	Frank Li <Frank.Li@kernel.org>,
-	linux-amlogic@lists.infradead.org,
-	dmaengine@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Frank Li <Frank.Li@nxp.com>
-Subject: [PATCH v4 4/8] dmaengine: amlogic: Allocate free_wq with devm to fix probe leak and remove order
-Date: Wed, 16 Dec 2026 19:09:07 +0000
-Message-ID: <20261216191002.2963792-5-lee@kernel.org>
-X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-In-Reply-To: <20261216191002.2963792-1-lee@kernel.org>
-References: <20261216191002.2963792-1-lee@kernel.org>
+	s=k20260515; t=1797448313;
+	bh=pA3wvJY9pgntebjkZCJRlf0LNF0zIH/RK5N1g6gR2EQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=OYDrqDqLcd02iBcgBvHsL5Yr4cxyBCZr4Cb6FndLGFk4U3yYHiWi9Wd1tZuVm0T9K
+	 iPR0gowVv+Cp7zmiRQE9NLoZC95J35hV+HDYrLH8UDPl0Bd3Z3oEzebHmMEgfxqrwO
+	 qfWu/7rmqRo1joPgjbgKrDa3xVhLPgSD5+4OGy52A3d6CTn7bbQWN33czvnRpL918t
+	 ow2nAnslvyJqFJXteo8noZm8KJRvHYDilO7j3+0UjQUsGIlZYo/TxPOxJDzE/Vk6jW
+	 n+x21mqxX6JVMg24XrJx8COlci5kxihXwKNaU/tOg14iDqsxBLVa8mXoQ5kbMfS6Oo
+	 2jnx0ETeQIzvg==
+Date: Wed, 16 Dec 2026 19:11:49 +0000
+From: Conor Dooley <conor@kernel.org>
+To: Lucas Tanure <tanure@linux.com>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Kevin Hilman <khilman@baylibre.com>,
+	Jerome Brunet <jbrunet@baylibre.com>,
+	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-amlogic@lists.infradead.org
+Subject: Re: [PATCH 1/3] dt-bindings: soc: amlogic: clk-measure: add the T7
+ bus clock
+Message-ID: <20261216-ambitious-sculpture-a7cbc5c9d874@spud>
+References: <20261216161258.1715473-1-tanure@linux.com>
+ <20261216161258.1715473-2-tanure@linux.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+In-Reply-To: <20261216161258.1715473-2-tanure@linux.com>
 X-BeenThere: linux-amlogic@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -71,75 +71,109 @@ List-Post: <mailto:linux-amlogic@lists.infradead.org>
 List-Help: <mailto:linux-amlogic-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-amlogic>,
  <mailto:linux-amlogic-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Content-Type: multipart/mixed; boundary="===============8980506785022704757=="
 Sender: "linux-amlogic" <linux-amlogic-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-aml_dma_probe() allocates aml_dma->free_wq with
-alloc_ordered_workqueue() and frees it only in aml_dma_remove().  Every
-error return in aml_dma_probe() after allocating free_wq therefore leaks
-the workqueue, and on device removal aml_dma_remove() destroys free_wq
-before devres frees the IRQ requested via devm_request_irq() and
-unregisters the DMA device, allowing an in-flight IRQ or vchan tasklet
-to queue aml_dma_free_desc() onto a destroyed workqueue.
+--===============8980506785022704757==
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="P08YDmzPyrE8iCRN"
+Content-Disposition: inline
 
-Switch to devm_alloc_ordered_workqueue() and drop the explicit
-destroy_workqueue() call from aml_dma_remove() so devres LIFO teardown
-unregisters the DMA device and frees the IRQ before destroying free_wq,
-and cleans up free_wq on probe errors.
+--P08YDmzPyrE8iCRN
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-Fixes: b84b5197e344 ("dmaengine: amlogic: Add general DMA driver for A9")
-Closes: https://sashiko.dev/#/bug/linux-40905249-7176-4810-ad2a-09c510ff3201
-Cc: stable@vger.kernel.org
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
-Signed-off-by: Lee Jones <lee@kernel.org>
----
+On Wed, Dec 16, 2026 at 04:12:56PM +0000, Lucas Tanure wrote:
+> On the T7, the clock measurer registers sit behind a bus clock gate.
+> The binding has no clocks property, so the gate cannot be described,
+> and it is turned off at the end of boot as an unused clock. After
+> that, every measured clock reads 0 Hz.
+>=20
+> Only the T7 is known to have this gate, so allow the clock only there.
+>=20
+> Signed-off-by: Lucas Tanure <tanure@linux.com>
+> ---
+>  .../soc/amlogic/amlogic,meson-gx-clk-measure.yaml | 15 +++++++++++++++
+>  1 file changed, 15 insertions(+)
+>=20
+> diff --git a/Documentation/devicetree/bindings/soc/amlogic/amlogic,meson-=
+gx-clk-measure.yaml b/Documentation/devicetree/bindings/soc/amlogic/amlogic=
+,meson-gx-clk-measure.yaml
+> index 16893f427532..be5955e14559 100644
+> --- a/Documentation/devicetree/bindings/soc/amlogic/amlogic,meson-gx-clk-=
+measure.yaml
+> +++ b/Documentation/devicetree/bindings/soc/amlogic/amlogic,meson-gx-clk-=
+measure.yaml
+> @@ -36,10 +36,25 @@ properties:
+>    reg:
+>      maxItems: 1
+> =20
+> +  clocks:
+> +    items:
+> +      - description: bus clock of the measurer registers
+> +
+>  required:
+>    - compatible
+>    - reg
+> =20
+> +allOf:
+> +  - if:
+> +      properties:
+> +        compatible:
+> +          not:
+> +            contains:
+> +              const: amlogic,t7-clk-measure
+> +    then:
+> +      properties:
+> +        clocks: false
 
-v3 => v4:
- - Correct commit message description of devres teardown order (no code change)
- - Fold Reviewed-by from Frank Li
+Sounds from the commit message that this clock should be made required
+on t7, not just disallowed elsewhere. The device doesn't function
+without the clock.
+pw-bot: changes-requested
 
-v2 => v3:
- - Rebase onto latest linux-next (no functional change)
+Thanks,
+Conor.
 
-v1 => v2:
- - No changes
+> +
+>  unevaluatedProperties: false
+> =20
+>  examples:
+> --=20
+> 2.56.1
+>=20
 
- drivers/dma/amlogic-dma.c | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+--P08YDmzPyrE8iCRN
+Content-Type: application/pgp-signature; name=signature.asc
 
-diff --git a/drivers/dma/amlogic-dma.c b/drivers/dma/amlogic-dma.c
-index 684121d13fca..791bd82743d3 100644
---- a/drivers/dma/amlogic-dma.c
-+++ b/drivers/dma/amlogic-dma.c
-@@ -620,7 +620,7 @@ static int aml_dma_probe(struct platform_device *pdev)
- 	if (!aml_dma)
- 		return -ENOMEM;
- 
--	aml_dma->free_wq = alloc_ordered_workqueue("aml_dma_free", 0);
-+	aml_dma->free_wq = devm_alloc_ordered_workqueue(&pdev->dev, "aml_dma_free", 0);
- 	if (!aml_dma->free_wq)
- 		return -ENOMEM;
- 
-@@ -712,7 +712,6 @@ static void aml_dma_remove(struct platform_device *pdev)
- 		if (aml_chan)
- 			tasklet_kill(&aml_chan->vchan.task);
- 	}
--	destroy_workqueue(aml_dma->free_wq);
- }
- 
- static const struct of_device_id aml_dma_ids[] = {
--- 
-2.98.0.rc1.278.g4ba0cf19fe-goog
+-----BEGIN PGP SIGNATURE-----
 
+iHQEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayLidQAKCRB4tDGHoIJi
+0jmYAPjSGKZWnHEBRNDBhV76HLUPPPRBV6kcfQzxluyiSm9yAP9XjFleYP9e+jxT
+cEqUzL6ndSc7zDuvRgCR6QHRdL7oBQ==
+=Wypw
+-----END PGP SIGNATURE-----
+
+--P08YDmzPyrE8iCRN--
+
+
+--===============8980506785022704757==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
 
 _______________________________________________
 linux-amlogic mailing list
 linux-amlogic@lists.infradead.org
 http://lists.infradead.org/mailman/listinfo/linux-amlogic
+
+--===============8980506785022704757==--
+
