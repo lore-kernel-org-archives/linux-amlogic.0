@@ -2,10 +2,10 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B532606A321
-	for <linux-amlogic@archiver.kernel.org>; Wed, 16 Dec 2026 15:47:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7873F606A31D
+	for <linux-amlogic@archiver.kernel.org>; Wed, 16 Dec 2026 15:47:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=eCRkBkQ1
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=OZAM1q9M
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -13,98 +13,90 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=Th7h6wXoDtxsOc41WPmLdMW7Q/W6tJJrIN/fVc12ouA=; b=eCRkBkQ148aU8CNAmn1jTJmNfc
-	uV/JNvPaFblQu2WnxXwoRMtDhmTv0gUe/NBbp4832nl1Z92PIpJDDVavpq4tv5QwI5HL+eL1a4STa
-	cmuKFveXiwaDgz7s1HZUQoutfdhIqBOQ66C/6eeTi2MPeIv3aFmUq59394Ei0oQi0wlVBzamsymOI
-	YzHa3uo7/+65/2PRQD6FUEYya6S+zWvD6PWeKOF+5BKFIjY6VdCaqDmwNR1dqJo0rZ4mOuVhi6asR
-	O6ym9Ssmh4ti5wtQCr6TDphPcxuqt46v6GowgeUR+fERKISc29EFVxUcScP+2T9Hjeee9g9hEV3H7
-	eqcFTYzA==;
+	bh=UBa/uc/OGUIfupnFlHu08EjMBhvX2UL+67cUBSu3xgo=; b=OZAM1q9MgQd7cz0/aJdBBIh2vS
+	JWY6diFZwqtaw18Mn5wuQh9o3XdB845mEzGb9HFt5w5ohitXSi8BeyU823iVUW9XFdezwYNiP178U
+	dgga9MNbU4qPWkQXID1OgvYkJr9r+jd/Olm7kJZzf2g/HhsRybxpnMRGSi88dOTa30Sd95J3Bo/ds
+	w59krtT6WCUh8zXxwBx7j3F5yidNj4W/1mXXP2ow7Rf7SbaXeacTp9UMMCIDi1Sik3LhTiEass7iH
+	XSZOjUHh2gU9SbsGTie6T9mQWEx/NeYhFJLXD2A/SeYsqp0XCsCy41dqhCiMXDAFj0GoBLBksUGab
+	T+ehwRwA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdrDV-0000000EDks-2Qap;
-	Wed, 16 Dec 2026 15:47:02 +0000
-Received: from mail-wr1-f52.google.com ([209.85.221.52])
+	id 1xdrED-0000000EDsm-0wL2;
+	Wed, 16 Dec 2026 15:47:41 +0000
+Received: from mail-wr1-f45.google.com ([209.85.221.45])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdrDT-0000000EDjY-1lQ7
+	id 1xdrE3-0000000EDrE-1eLD
 	for linux-amlogic@lists.infradead.org;
-	Wed, 16 Dec 2026 15:46:56 +0000
-Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4e8cea62795so109297f8f.0
-        for <linux-amlogic@lists.infradead.org>; Wed, 16 Dec 2026 07:46:54 -0800 (PST)
+	Wed, 16 Dec 2026 15:47:36 +0000
+Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4a42b34e930so1719454f8f.2
+        for <linux-amlogic@lists.infradead.org>; Wed, 16 Dec 2026 07:47:30 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797436013; x=1798040813;
+        d=1e100.net; s=20260707; t=1797436049; x=1798040849;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=3kpmRdCyNWXoR2A6Pix84bi2KzhlhIIvxYTtnD1WOsw=;
-        b=B4XzyfABQDS7RJsxm/Ko7eqtngCmICsp8VDP2ATTb4mXVw637gvXuSijf5lJ8uZlC0
-         ZmLWLoFA6wnyAu8C/6ijytR+k1mWuBAJCVTdp//0I+HBLfvDFX4sye6Fnhdgaim0IHMc
-         4V4sfD9pB5gkahNbfxAmG1wZ2EDHzo/waqkBfdbtzdLGtNRXb/IT3ZWbLlyY9AuAalla
-         nGxKbzhdtcH6YGn1pGYMGmSEkRm4uljxW0+BDoLdcdYn2wjGV66nj1lkSBRrA2EHQAFe
-         rolsKejuAe4D3nP+SLumaN4Rz0m+pC93qaD7qRW0t131ixfluh8Iaqj1vUrW789tTyPO
-         nheA==
-X-Forwarded-Encrypted: i=1; AL+hErF4oYu+Ydzefn2xC1qXXcOmHH58NN1FREgfoLfphGDhlr5QRyIKqL0iXElYPF/fjnL5hj3f7TklEW+woQ3c@lists.infradead.org
-X-Gm-Message-State: AB4q+uFkqo2pkCr8WloVuiiSvCx7JFHlDVX5uF8+MjDe2Okv2UtbkBop
-	pklljEY/7kNBfKpYl5mBnadKUbw/Cqse0GKQRGUB3MYOU6Zus6CneC58
-X-Gm-Gg: AZFdTZf81LGmyOPUrQ/loRoTgH6NBDMTMdmnDyjMSm3e7fgd6ttPvpOt0lzIQGXgyZR
-	sHHM4vrJG68O78G+krhwCGp3AIRPqcM+DskMYQwC6OArR4IRvy+lnkkDseF4K73nRFvKPuGciLO
-	F2vYjScwZJaq6ITEkA4kKWu6w4yrU31CHl+M+wgXsuMpAFSzieqeOhGuXYOyZJZr7aM/3nKM4Jr
-	pkb1RrW9A880MwBfYLKRXXw9ofcRjdVPqMmjYTnpiNgjbzJ+fT1Xe5EWDrgejXCO3GHJDWHX1FO
-	ugBh8gcxqai9j6l6gxqSJnEkZJglds9pyGr5/XoyvMph3clXpzJp9MWh8SuRvfKAZkkcYD+miHg
-	CHEUazEx1g0+hF+1tNWXli57t4oximtdPJVSZMc1zKbwo37o4lAqWcmTFPVCsihqDh2ecWay+an
-	ykz+3Og2dJQQKRQ2bgrp1LhYoXGwEp25U7zX/5V+H/3u4XpPJIRB3nwnYvENrsGGwN49er5b3k6
-	ph+vF/lWHV9qlIOADOLBQ6jBUBO6ZdrWD/toxHwW6h98lg+uotT2n/jVGKeFDByqqPRKNF3W1An
-	710MegcEwZUsMKsfZKgRYENBUaRZwacKq4QxC3mwK2E71p77u5Mn33md874mgrgvQ70SdoLpkMA
-	9N0ZM08QTFgIrLW9UBaQCf9HlTUhDDbRsmJOhw8JiRtAEfA==
-X-Received: by 2002:a05:6000:2709:b0:4a7:a8f:5297 with SMTP id ffacd0b85a97d-4eb8483ec17mr766742f8f.19.1797436013376;
-        Wed, 16 Dec 2026 07:46:53 -0800 (PST)
+        bh=Yf7saH7Jf1lpgjm1dkk5CoEzuj/1nT3jN+v1cGKQTDA=;
+        b=SmDNpjWvbefBPx5Q4F28DP0Fk6lsERIsPxbyxXM0GETQ/9PPYHVOfmhflqtzzvwtmw
+         qa5Zc2HdMFPieynXtxh3QXgK/qOQtYQagjoQbOJftYusM4/WpU48pTpm241LxZAVqIJO
+         ASQZKZTXCEFJgzqNvOqwkqLMsGT+Abqn7FRPIX61jaiEQ/wLAAq3BeNFA+6tne4IleWg
+         H/lxmuKF/i9vXqKSj3lSEk3FOzCydBTkQ9AoqtJhKFZvt1rxMyLUyiH9/tQwtXY77m9a
+         tlYguxPS8ZNRh96ek/6AnFwGxjM0K8M5sOAlfX6khcgJa7FFi4TyiVFo7wVRzjpeNoRX
+         R3Qg==
+X-Forwarded-Encrypted: i=1; AL+hErGqObOxsuyo8QnPt1bQJVAF1SZ8AHh1oQiadkk7zS7i5W1JajPYo9nxt2izsHFHh2D21UcsMmmFi/DYoMOz@lists.infradead.org
+X-Gm-Message-State: AB4q+uEfx1KICRyi6IytLzvUtWNJUWd/0ythPtQEav+GeuhCM9Nil5gA
+	K3IeOqX2BXr1H8c5ewA8SxYAdZNdDzJo6R9afe1BOsAfSyNLb0DukrSe
+X-Gm-Gg: AZFdTZfqaV0yBNvx3ITLkkZqsah1K0Ya8TQK9k8jrV35oEdFQ7ceAbxd0+CM69oPRdo
+	YpwNHZBzH1CZXuyQ1ZyESlp1OllItLu2bUHGCv9eh2sDvhMGhyaXCSIEvk7U5HWsduopKnMrTnx
+	fKozgeCXHSSVCqOk9w4nTUDrQE3Bsr0eIah252rJ6b00iOetLLSrX4tWI1GN0ZYOxR/wT+2AmLl
+	Vs+jLD1y+NEUWZKEBJtdWcZLPB6vQEBR/LAjHuosZPIsYhiBJssTDIdPgjVm0h7v5ham5ijEp0V
+	TzRDOLnFtffSKure0LS8Vgoy6xvffeQv3vW6WUwashZxR8zAnJrJB4pRimhEb+0cpXExgRmKh5n
+	X7A+rUg5hD9VWOllU+Cgg888CapPYIZ6AIcGcUdjgNghsyZR742xriEPjw8fqnpXT70oICgPFph
+	zUVe2LFrigec3/YTQQqSag85z/SKfJ6N/BJPcKdN/yZiEowJUdSaGTkBigiGBjcuyiz2WDDdzG5
+	F3zyi0SGidAYYE1BC0Kfv26hgp9BLNLVy1QDVtSGmJBxK9LQLnTqDI0zUbKoOnkYEDXmYk/eKKn
+	XUfswu6hbl5cOnE7TUI4QS3NeiHgDn9igQOSYDLQr+19vjyqHLp1XVdaJ3E4DcrEJW20HBydbbi
+	vFG/AdH8THhGMXaLzkCw0t9nLdgyV9NHlwQyexicrsPYWkIn2oLZ6eM5qONySllSSd0A=
+X-Received: by 2002:a05:6000:18a5:b0:4c3:5e14:c4 with SMTP id ffacd0b85a97d-4ea5bc73449mr6258038f8f.11.1797436049390;
+        Wed, 16 Dec 2026 07:47:29 -0800 (PST)
 Received: from threads.localdomain ([84.68.176.78])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5be5c76csm6251570f8f.28.2026.12.16.07.46.52
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c327ac1sm6830402f8f.36.2026.12.16.07.47.28
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 07:46:52 -0800 (PST)
+        Wed, 16 Dec 2026 07:47:28 -0800 (PST)
 From: Lucas Tanure <tanure@linux.com>
-To: Neil Armstrong <neil.armstrong@linaro.org>
-Cc: Jerome Brunet <jbrunet@baylibre.com>,
+To: Ronald Claveau <linux-kernel-dev@aliel.fr>
+Cc: Neil Armstrong <neil.armstrong@linaro.org>,
+	Jerome Brunet <jbrunet@baylibre.com>,
 	Stephen Boyd <sboyd@kernel.org>,
 	Brian Masney <bmasney+clk@redhat.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
+	Kevin Hilman <khilman@baylibre.com>,
+	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+	Jian Hu <jian.hu@amlogic.com>,
+	Chuan Liu <chuan.liu@amlogic.com>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
 	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
 	Maxime Ripard <mripard@kernel.org>,
 	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	Lee Jones <lee@kernel.org>,
-	Kevin Hilman <khilman@baylibre.com>,
-	Vinod Koul <vkoul@kernel.org>,
-	Ulf Hansson <ulfh@kernel.org>,
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Xianwei Zhao <xianwei.zhao@amlogic.com>,
-	Jian Hu <jian.hu@amlogic.com>,
-	Jianxin Pan <jianxin.pan@amlogic.com>,
-	Ronald Claveau <linux-kernel-dev@aliel.fr>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
 	linux-amlogic@lists.infradead.org,
 	linux-clk@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	mfd@lists.linux.dev,
 	linux-arm-kernel@lists.infradead.org,
-	linux-phy@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
-	linux-pm@vger.kernel.org
-Subject: Re: [RFC PATCH 00/22] Amlogic T7: display (VPU and HDMI TX) and Mali GPU
-Date: Wed, 16 Dec 2026 15:46:50 +0000
-Message-ID: <20261216154650.1406363-1-tanure@linux.com>
+	dri-devel@lists.freedesktop.org,
+	devicetree@vger.kernel.org
+Subject: Re: [PATCH RFC/RFT v2 03/18] clk: meson: vid-pll-div: add set_rate and determine_rate support
+Date: Wed, 16 Dec 2026 15:47:27 +0000
+Message-ID: <20261216154727.1485022-1-tanure@linux.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <3ed07d9e-b424-4cd8-ab21-1bfcce408b88@linaro.org>
-References: <20261213100421.907799-1-tanure@linux.com> <3ed07d9e-b424-4cd8-ab21-1bfcce408b88@linaro.org>
+In-Reply-To: <20261212-aml_pll_clock-v2-3-e23b60e8a3d8@aliel.fr>
+References: <20261212-aml_pll_clock-v2-0-e23b60e8a3d8@aliel.fr> <20261212-aml_pll_clock-v2-3-e23b60e8a3d8@aliel.fr>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261216_074655_473897_E6FB9994 
-X-CRM114-Status: GOOD (  16.23  )
+X-CRM114-CacheID: sfid-20261216_074735_215559_9EAE7CF8 
+X-CRM114-Status: GOOD (  11.64  )
 X-Spam-Score: -1.0 (-)
 X-BeenThere: linux-amlogic@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -125,49 +117,33 @@ X-Spam-Status: No, score=-8.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Neil,
+Hi Ronald,
 
-On 12/14/26 09:51, Neil Armstrong wrote:
-> It would be better to reuse the current drm/meson by making it more
-> modular, try to move the current GX/G12 code into callbacks and implement
-> the T7 with this.
+On 12/12/26 21:45, Ronald Claveau wrote:
+> Add a `preset` parameter to `struct meson_vid_pll_div_data` and implement
+> `determine_rate()` and `set_rate()` callbacks to allow changing the
+> divider ratio at runtime. Export the new `meson_vid_pll_div_ops`
+> under the `CLK_MESON` namespace.
 
-OK, I will do that. I compared the registers: of the 81 VPU registers in
-the T7 driver that meson_registers.h also defines, 79 have the same
-address as on G12A. Only the two OSD scaler control registers moved. So
-most of the T7 VPU code is already in drm/meson, and the T7 part becomes
-small: the encoder routing through the secure monitor, the per-OSD
-colour matrix, the OSD blend and scaler setup, and the video clocks
-through CCF.
+The T7 needs the same ops for its HDMI video PLL divider, which has the
+same val, preset and sel fields as on GXBB. I wrote a similar patch for
+my T7 display RFC [1]. I will drop mine and use yours.
 
-My plan:
-1. A refactor with no functional change: a per-SoC ops structure in the
-   match data replaces the meson_vpu_is_compatible() checks in the
-   plane, CRTC, VIU, VPP and HDMI encoder code. I can test G12 on a VIM3
-   (G12B). I have no GX board, so I would need help to test GXBB, GXL
-   and GXM.
-2. T7 VPU support as one more set of callbacks.
+Two comments from my version:
+- recalc_rate() rounds up (DIV_ROUND_UP_ULL), but determine_rate() and
+  meson_vid_pll_div_get_div() round to the closest. As sashiko noted,
+  the two can differ by 1 Hz, and then set_rate() finds no exact match
+  and returns -EINVAL. Using the same rounding as recalc_rate() in all
+  three callbacks avoids it. Mine did that.
+- In this version g12a_vid_pll_div still uses meson_vid_pll_div_ro_ops
+  (sashiko pointed at it on 13/18). I have a VIM3 (G12B) and can test
+  the next version there, and on the T7.
 
-I would base this on Ronald's CCF series, because it also changes
-meson_drv.c, meson_vclk.c and the VPU binding. Is that fine with you, or
-should I wait until it is merged?
+Could you send the clock patches (01-10) as their own non-RFC series?
+The T7 clock series would depend on them, and it would not need to wait
+for the DRM part.
 
-> Separate nodes, as today for GX/G12.
-
-OK. The T7 HDMI transmitter becomes its own node and a drm_bridge driver
-(DRM_BRIDGE_OP_HDMI), linked to VPU port 1 and to an hdmi-connector
-node. The HDMI PLL and video clock setup stays on the VPU side, as
-meson_encoder_hdmi does today.
-
-Other changes for the next version:
-- The T7 HDMI TX PHY has its own register block in the analog control
-  area, accessed by MMIO, so I would keep it as a separate PHY driver.
-  If you and Martin prefer it inside phy-meson-hdmi-tx.c once Ronald's
-  series lands, I can move it there.
-- The clock patches (HDMI PLL fix, video, VPU and HDMI TX clocks) go to
-  their own series. My vid-pll-div patch does the same as Ronald's
-  03/18, so I drop it and use his.
-- The cursor plane comes later, as a separate patch.
+[1] https://lore.kernel.org/all/20261213100421.907799-1-tanure@linux.com/
 
 Thanks,
 Lucas
