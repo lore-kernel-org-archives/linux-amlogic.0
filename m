@@ -2,66 +2,60 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70C9E606A31D
-	for <linux-amlogic@archiver.kernel.org>; Wed, 16 Dec 2026 19:11:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90C1A606A320
+	for <linux-amlogic@archiver.kernel.org>; Wed, 16 Dec 2026 19:20:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=U6EjwJXa;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OYDrqDqL
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=OEL0yrMk;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ls2e3e4S
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
-	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	In-Reply-To:MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:
-	Reply-To:Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date
-	:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
+	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
+	List-Post:List-Archive:List-Unsubscribe:List-Id:Date:MIME-Version:References:
+	In-Reply-To:Cc:To:Subject:From:Message-ID:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=GgqhHur1adsxwvDTod8xvPRfmuKjfEP4w/FsZMbwQwA=; b=U6EjwJXaYB3i6gALWsqYcyEpCF
-	dyaceKcH/AP1LarCbCHaebhaVvKzsez5zIyjLICm5wuz5TCy13R94a4eQay8mbCVUxillcu+WXmPx
-	pgmGi0RhDnoK8XWNA8XNyN8XtP/CJ4gDfGlFqxRbN2/LPeG04aufOUv9I/hf13TowBEXoRsz1gKTf
-	oMcrCtQe+FEE88DKEjakOVUfSjJe15Avox1vcaJD+SmmfW1EWUd1mKGJJ774tQLejXlPmzzaCi1Rj
-	2LaFm5oMhXRoh0dJU25PlK0LntZZEQilY81FJnj5j4Zwk1f+Lzx1wUf5tCm2YkrKWAdab7rMV3evJ
-	FGJ+u2QA==;
+	bh=kMvLclWYoUTgkQwrSORzfNpLZYKZYa+T6JM7DDWEqLw=; b=OEL0yrMktADmWX+RJYf/cqABxX
+	wKSBs3vgwS2Vtzm3ia6PjgWt4Up+JE2xJ754q6UW6VWlvkoNdrIvlRdFlc6k3C9EQWO1Z2roqeWdt
+	rRV8wdPp7pVbPiCB6K+yt/NRAslD8qNccBXa34l/Zhw9aD8nmszfY1mm2kjfCSbVoMbwmiyil6vHu
+	ksA/golpI976oaXF0kJSq4DNcSdXH+Td/cQpyqZw5Y1wc3yrdiCr7RHHkvbB6pF/TC8a2jFzar918
+	Te2tcRApl8CGKBFDXBNQRIdOtMlKoVdMF2oFdOUmZnRU6AZTx6WILO6ZBhBw2D/G+OOJnDO4oHaFl
+	z6QaBRMA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xduPr-0000000Es26-2Xem;
-	Wed, 16 Dec 2026 19:11:56 +0000
+	id 1xduY1-0000000EsrQ-14iz;
+	Wed, 16 Dec 2026 19:20:21 +0000
 Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xduPq-0000000Es1b-1Aeh;
-	Wed, 16 Dec 2026 19:11:54 +0000
+	id 1xduY0-0000000EsrB-0T9Z
+	for linux-amlogic@lists.infradead.org;
+	Wed, 16 Dec 2026 19:20:20 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id B5C0160612;
-	Wed, 16 Dec 2026 19:11:53 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 47CC51F00936;
-	Wed, 16 Dec 2026 19:11:51 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 6514D60F73;
+	Wed, 16 Dec 2026 19:20:19 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D2EE61F01562;
+	Wed, 16 Dec 2026 19:20:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797448313;
-	bh=pA3wvJY9pgntebjkZCJRlf0LNF0zIH/RK5N1g6gR2EQ=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=OYDrqDqLcd02iBcgBvHsL5Yr4cxyBCZr4Cb6FndLGFk4U3yYHiWi9Wd1tZuVm0T9K
-	 iPR0gowVv+Cp7zmiRQE9NLoZC95J35hV+HDYrLH8UDPl0Bd3Z3oEzebHmMEgfxqrwO
-	 qfWu/7rmqRo1joPgjbgKrDa3xVhLPgSD5+4OGy52A3d6CTn7bbQWN33czvnRpL918t
-	 ow2nAnslvyJqFJXteo8noZm8KJRvHYDilO7j3+0UjQUsGIlZYo/TxPOxJDzE/Vk6jW
-	 n+x21mqxX6JVMg24XrJx8COlci5kxihXwKNaU/tOg14iDqsxBLVa8mXoQ5kbMfS6Oo
-	 2jnx0ETeQIzvg==
-Date: Wed, 16 Dec 2026 19:11:49 +0000
-From: Conor Dooley <conor@kernel.org>
-To: Lucas Tanure <tanure@linux.com>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Kevin Hilman <khilman@baylibre.com>,
-	Jerome Brunet <jbrunet@baylibre.com>,
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
-	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-amlogic@lists.infradead.org
-Subject: Re: [PATCH 1/3] dt-bindings: soc: amlogic: clk-measure: add the T7
- bus clock
-Message-ID: <20261216-ambitious-sculpture-a7cbc5c9d874@spud>
-References: <20261216161258.1715473-1-tanure@linux.com>
- <20261216161258.1715473-2-tanure@linux.com>
+	s=k20260515; t=1797448819;
+	bh=anV5tQhYC0rdUIpiHwDkOKZiwfDSaxppqSS7DWOeA0A=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Ls2e3e4SCwW13S+3n43z7VVe9B1EazQQ4IrC/otR807bLxaB2sdl755vI5sykFmUb
+	 GTjy1PFHvDQ/W/mMQo1weDGAkR19k8spk52s7FpS9vqEky+8mAdJXk4qPLJpa/YL4P
+	 YnhSyQaw9O5pE9/GYMa8bZLDfvVSySbVb4e3yyEqhPj1UyRGNaRDxVf2wIsG71AX7p
+	 LgPDkMCHYwOS7VVLv+aPED3HN3xNhatmFrRA22vnmJ0Og6gNheS9BVNbPmrXtUwHDU
+	 /rYUelsiybfUAzDfBLyqZPRSN68v784+4ZXhCDLIkHB4Csw6hWrjC2j0+GOtMZeQwF
+	 WBXb6vgDqJirg==
+Message-ID: <sashiko-outbox-273737@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v4 4/8] dmaengine: amlogic: Allocate free_wq with devm
+ to fix probe leak and remove order
+To: "Lee Jones" <lee@kernel.org>, linux-amlogic@lists.infradead.org, dmaengine@vger.kernel.org
+Cc: vkoul@kernel.org, Frank.Li@kernel.org, neil.armstrong@linaro.org
+In-Reply-To: <20261216191002.2963792-5-lee@kernel.org>
+References: <20261216191002.2963792-1-lee@kernel.org>
+ <20261216191002.2963792-5-lee@kernel.org>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-In-Reply-To: <20261216161258.1715473-2-tanure@linux.com>
+Date: Wed, 16 Dec 2026 19:20:18 +0000
 X-BeenThere: linux-amlogic@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -71,109 +65,64 @@ List-Post: <mailto:linux-amlogic@lists.infradead.org>
 List-Help: <mailto:linux-amlogic-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-amlogic>,
  <mailto:linux-amlogic-request@lists.infradead.org?subject=subscribe>
-Content-Type: multipart/mixed; boundary="===============8980506785022704757=="
+Reply-To: sashiko-reviews@lists.linux.dev
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Sender: "linux-amlogic" <linux-amlogic-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-10.6 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============8980506785022704757==
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="P08YDmzPyrE8iCRN"
-Content-Disposition: inline
-
---P08YDmzPyrE8iCRN
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-
-On Wed, Dec 16, 2026 at 04:12:56PM +0000, Lucas Tanure wrote:
-> On the T7, the clock measurer registers sit behind a bus clock gate.
-> The binding has no clocks property, so the gate cannot be described,
-> and it is turned off at the end of boot as an unused clock. After
-> that, every measured clock reads 0 Hz.
->=20
-> Only the T7 is known to have this gate, so allow the clock only there.
->=20
-> Signed-off-by: Lucas Tanure <tanure@linux.com>
-> ---
->  .../soc/amlogic/amlogic,meson-gx-clk-measure.yaml | 15 +++++++++++++++
->  1 file changed, 15 insertions(+)
->=20
-> diff --git a/Documentation/devicetree/bindings/soc/amlogic/amlogic,meson-=
-gx-clk-measure.yaml b/Documentation/devicetree/bindings/soc/amlogic/amlogic=
-,meson-gx-clk-measure.yaml
-> index 16893f427532..be5955e14559 100644
-> --- a/Documentation/devicetree/bindings/soc/amlogic/amlogic,meson-gx-clk-=
-measure.yaml
-> +++ b/Documentation/devicetree/bindings/soc/amlogic/amlogic,meson-gx-clk-=
-measure.yaml
-> @@ -36,10 +36,25 @@ properties:
->    reg:
->      maxItems: 1
-> =20
-> +  clocks:
-> +    items:
-> +      - description: bus clock of the measurer registers
-> +
->  required:
->    - compatible
->    - reg
-> =20
-> +allOf:
-> +  - if:
-> +      properties:
-> +        compatible:
-> +          not:
-> +            contains:
-> +              const: amlogic,t7-clk-measure
-> +    then:
-> +      properties:
-> +        clocks: false
-
-Sounds from the commit message that this clock should be made required
-on t7, not just disallowed elsewhere. The device doesn't function
-without the clock.
-pw-bot: changes-requested
-
-Thanks,
-Conor.
-
-> +
->  unevaluatedProperties: false
-> =20
->  examples:
-> --=20
-> 2.56.1
->=20
-
---P08YDmzPyrE8iCRN
-Content-Type: application/pgp-signature; name=signature.asc
-
------BEGIN PGP SIGNATURE-----
-
-iHQEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayLidQAKCRB4tDGHoIJi
-0jmYAPjSGKZWnHEBRNDBhV76HLUPPPRBV6kcfQzxluyiSm9yAP9XjFleYP9e+jxT
-cEqUzL6ndSc7zDuvRgCR6QHRdL7oBQ==
-=Wypw
------END PGP SIGNATURE-----
-
---P08YDmzPyrE8iCRN--
-
-
---===============8980506785022704757==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
-
-_______________________________________________
-linux-amlogic mailing list
-linux-amlogic@lists.infradead.org
-http://lists.infradead.org/mailman/listinfo/linux-amlogic
-
---===============8980506785022704757==--
-
+VGhhbmsgeW91IGZvciB5b3VyIGNvbnRyaWJ1dGlvbiEgU2FzaGlrbyBBSSByZXZpZXcgZm91bmQg
+MSBwb3RlbnRpYWwKaXNzdWUgdG8gY29uc2lkZXI6Ci0gW01lZGl1bV0gZG1hZW5naW5lOiBhbWxv
+Z2ljOiByZW1vdmUoKSBraWxscyB0YXNrbGV0cyBiZWZvcmUgZGV2bSBJUlEKICB0ZWFyZG93bgot
+LQoKY29tbWl0IDM5YmQ5ODYzOWZhZTVlMmRhZDYzNGNiOGYyMWU1NDkwNDIxMTk3MmQKQXV0aG9y
+OiBMZWUgSm9uZXMgPGxlZUBrZXJuZWwub3JnPgoKZG1hZW5naW5lOiBhbWxvZ2ljOiBBbGxvY2F0
+ZSBmcmVlX3dxIHdpdGggZGV2bSB0byBmaXggcHJvYmUgbGVhayBhbmQgcmVtb3ZlIG9yZGVyCgpU
+aGlzIGNvbW1pdCBzd2l0Y2hlcyBhbWxfZG1hLT5mcmVlX3dxIGZyb20gYWxsb2Nfb3JkZXJlZF93
+b3JrcXVldWUoKSB0bwpkZXZtX2FsbG9jX29yZGVyZWRfd29ya3F1ZXVlKCkgYW5kIGRyb3BzIHRo
+ZSBleHBsaWNpdCBkZXN0cm95X3dvcmtxdWV1ZSgpCmNhbGwgZnJvbSBhbWxfZG1hX3JlbW92ZSgp
+LgoKPiBkaWZmIC0tZ2l0IGEvZHJpdmVycy9kbWEvYW1sb2dpYy1kbWEuYyBiL2RyaXZlcnMvZG1h
+L2FtbG9naWMtZG1hLmMKPiBpbmRleCA2ODQxMjFkMTNmY2FiLi43OTFiZDgyNzQzZDMxIDEwMDY0
+NAo+IC0tLSBhL2RyaXZlcnMvZG1hL2FtbG9naWMtZG1hLmMKPiArKysgYi9kcml2ZXJzL2RtYS9h
+bWxvZ2ljLWRtYS5jCj4gQEAgLTYyMCw3ICs2MjAsNyBAQCBzdGF0aWMgaW50IGFtbF9kbWFfcHJv
+YmUoc3RydWN0IHBsYXRmb3JtX2RldmljZSAqcGRldikKPiAgCWlmICghYW1sX2RtYSkKPiAgCQly
+ZXR1cm4gLUVOT01FTTsKPiAgCj4gLQlhbWxfZG1hLT5mcmVlX3dxID0gYWxsb2Nfb3JkZXJlZF93
+b3JrcXVldWUoImFtbF9kbWFfZnJlZSIsIDApOwo+ICsJYW1sX2RtYS0+ZnJlZV93cSA9IGRldm1f
+YWxsb2Nfb3JkZXJlZF93b3JrcXVldWUoJnBkZXYtPmRldiwgImFtbF9kbWFfZnJlZSIsIDApOwo+
+ICAJaWYgKCFhbWxfZG1hLT5mcmVlX3dxKQo+ICAJCXJldHVybiAtRU5PTUVNOwo+ICAKPiBAQCAt
+NzEyLDcgKzcxMiw2IEBAIHN0YXRpYyB2b2lkIGFtbF9kbWFfcmVtb3ZlKHN0cnVjdCBwbGF0Zm9y
+bV9kZXZpY2UgKnBkZXYpCj4gIAkJaWYgKGFtbF9jaGFuKQo+ICAJCQl0YXNrbGV0X2tpbGwoJmFt
+bF9jaGFuLT52Y2hhbi50YXNrKTsKPiAgCX0KPiAtCWRlc3Ryb3lfd29ya3F1ZXVlKGFtbF9kbWEt
+PmZyZWVfd3EpOwo+ICB9CgpbU2V2ZXJpdHk6IE1lZGl1bV0KQ2FuIGFuIGluLWZsaWdodCBpbnRl
+cnJ1cHQgc3RpbGwgcmVzY2hlZHVsZSBhIHZjaGFuIHRhc2tsZXQgYWZ0ZXIKdGFza2xldF9raWxs
+KCkgcmV0dXJucyBoZXJlPwoKQ1BVMCAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIENQVTEK
+YW1sX2RtYV9yZW1vdmUoKQogIHRhc2tsZXRfa2lsbCgmdmNoYW4udGFzaykKICAgICAgICAgICAg
+ICAgICAgICAgICAgICAgICAgICAgIGFtbF9kbWFfaW50ZXJydXB0X2hhbmRsZXIoKQogICAgICAg
+ICAgICAgICAgICAgICAgICAgICAgICAgICAgICB2Y2hhbl9jb29raWVfY29tcGxldGUoKQogICAg
+ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIHRhc2tsZXRfc2NoZWR1bGUoJnZjaGFu
+LnRhc2spCiAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIGFtbF9kbWFfc3RhcnQo
+KQpkZXZyZXNfcmVsZWFzZV9hbGwoKQogIGRtYV9hc3luY19kZXZpY2VfdW5yZWdpc3RlcigpCiAg
+ZnJlZV9pcnEoKQogIGNsa19kaXNhYmxlX3VucHJlcGFyZSgpCiAgZGVzdHJveV93b3JrcXVldWUo
+ZnJlZV93cSkKICBkZXZtX2tmcmVlKGFtbF9kbWEpCiAgICAgICAgICAgICAgICAgICAgICAgICAg
+ICAgICAgICB2Y2hhbl9jb21wbGV0ZSgpICA8LS0gdXNlLWFmdGVyLWZyZWUKICAgICAgICAgICAg
+ICAgICAgICAgICAgICAgICAgICAgICAgYW1sX2RtYV9mcmVlX2Rlc2MoKQogICAgICAgICAgICAg
+ICAgICAgICAgICAgICAgICAgICAgICAgIHF1ZXVlX3dvcmsoZnJlZV93cSwgLi4uKQoKVGhlIElS
+USBzdGF5cyBhY3RpdmUgdW50aWwgZGV2cmVzX3JlbGVhc2VfYWxsKCkgcnVucyBhZnRlcgphbWxf
+ZG1hX3JlbW92ZSgpLiAgTmVpdGhlciBkbWFfYXN5bmNfZGV2aWNlX3VucmVnaXN0ZXIoKSBub3Ig
+ZnJlZV9pcnEoKQpraWxscyB2Y2hhbiB0YXNrbGV0cywgc28gYSByZXNjaGVkdWxlZCB0YXNrbGV0
+IGNhbiB0b3VjaCBmcmVlZCBhbWxfZG1hCmFuZCBxdWV1ZSBvbnRvIHRoZSBkZXN0cm95ZWQgZnJl
+ZV93cS4KCkluIGFkZGl0aW9uLCBhbWxfZG1hX3JlbW92ZSgpIGRvZXMgbm90IGhhbHQgYWN0aXZl
+IGNoYW5uZWxzLCBzbyBhbgppbi1mbGlnaHQgSVJRIGNhbGxpbmcgYW1sX2RtYV9zdGFydCgpIGNh
+biBjbGVhciB0aGUgaW50ZXJydXB0IG1hc2sgYW5kCnN0YXJ0IGEgbmV3IHRyYW5zZmVyIHRoYXQg
+cnVucyBhY3Jvc3MgY2xrX2Rpc2FibGVfdW5wcmVwYXJlKCkuCgpGcmVlaW5nIHRoZSBJUlEgYW5k
+IGhhbHRpbmcgYWN0aXZlIGNoYW5uZWxzIGJlZm9yZSBjYWxsaW5nCnRhc2tsZXRfa2lsbCgpIHdv
+dWxkIGVuc3VyZSB0YXNrbGV0cyBmaW5pc2ggYmVmb3JlIGZyZWVfd3EgaXMgZGVzdHJveWVkLgoK
+LS0gClNhc2hpa28gQUkgcmV2aWV3IMK3IGh0dHBzOi8vc2FzaGlrby5kZXYvIy9wYXRjaHNldC8y
+MDI2MTIxNjE5MTAwMi4yOTYzNzkyLTEtbGVlQGtlcm5lbC5vcmc/cGFydD00CgpfX19fX19fX19f
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fXwpsaW51eC1hbWxvZ2ljIG1haWxp
+bmcgbGlzdApsaW51eC1hbWxvZ2ljQGxpc3RzLmluZnJhZGVhZC5vcmcKaHR0cDovL2xpc3RzLmlu
+ZnJhZGVhZC5vcmcvbWFpbG1hbi9saXN0aW5mby9saW51eC1hbWxvZ2ljCg==
