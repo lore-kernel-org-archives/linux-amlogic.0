@@ -2,73 +2,59 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B61C606A334
-	for <linux-amlogic@archiver.kernel.org>; Thu, 17 Dec 2026 12:34:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76ADE606A33C
+	for <linux-amlogic@archiver.kernel.org>; Thu, 17 Dec 2026 12:43:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=NEqm9jbb;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=daika.dev header.i=@daika.dev header.a=rsa-sha256 header.s=key1 header.b=PJOBWdLV
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=DKWLoKdk;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y+E5PLBl
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
+	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
+	List-Post:List-Archive:List-Unsubscribe:List-Id:Date:MIME-Version:References:
+	In-Reply-To:Cc:To:Subject:From:Message-ID:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=UOXaL6rW4ExC4J1B2HO2j64vrPsHsEIx3c5tMwTBvmg=; b=NEqm9jbbLprUBXunVcUjsmutjd
-	ZotiDkxsdSKuR/SWvoPr+oYCwAdRaPBJmOsofry0gihz529ToSlFEl6h0Wy0ovomW2fHrXflzOOZy
-	1vAeJpoHfWHtnSSKpwY2znvUkq48JuNbZytYbK8aah/KsQRh7ssOmlC19o4Owp2Mia2qEjarlkm5b
-	eShfLxuOf67odxnxB7cNuoi35CTsZM4DugvecFWgyROlOr3YLCZdpZbGkpS/DNpYve6lscvinIGFW
-	UV9FHpBbGcr5fHFXttcHZsuUTQUoqxeMTd1cwLm1+WfZWPOdpG9G4eSeueHgqc+UjNhyAIGs8mp6b
-	vXpTSOTA==;
+	bh=P4TpmX06mWZW6EctnCeYWcTFJiti6fUDdEAUosfxZm4=; b=DKWLoKdkow7qRqJOh/9JLrHQVd
+	VI/qJfb2S6hJEtJU33zgwUoMudZ648GOFbj3zbLSzDxycmwqyFkC7AWvmISFZLNCHXonq8AHb+nli
+	hhuG5i3H7DAfetNjWXgqbYiQfy/2vVrOO3BgakbcA3J4TQKRgx10mebU4GAYCPIbMIr8kEr5i31+G
+	6dymKHASMWcwFitzL+iRvTO5aaK/6Q8/H/UeKjJA3f0dqYm/0PWb4VTCYzc4SYUBo7g3ZcEevO6+C
+	jzRAAe0xXtHLSSkcuRO01qjl+thqAK2Ugln4UkwVfJPqjv352G39JA8Q+qmbvRicqT0eOpM+tuo2q
+	kTI96kTg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeAgQ-0000000GjQR-41Rd;
-	Thu, 17 Dec 2026 12:34:06 +0000
-Received: from out-169.mta0.migadu.com ([2001:41d0:1004:224b::a9] helo=mta0.migadu.com)
+	id 1xeApb-0000000GkSu-1MkP;
+	Thu, 17 Dec 2026 12:43:35 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeAgO-0000000GjO1-0h9J
+	id 1xeApZ-0000000GkSV-36BO
 	for linux-amlogic@lists.infradead.org;
-	Thu, 17 Dec 2026 12:34:05 +0000
-X-Envelope-To: linux-amlogic@lists.infradead.org
-DKIM-Signature: a=rsa-sha256; bh=UN3vLbEAHCjLcvH64onFklAFkyZN7n8CQHgY8j+UFe8=;
- c=simple/simple; d=daika.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797510842; v=1; x=1798115642;
- b=PJOBWdLVKSnLN/xyDWKFPg8J8Obc3GX4O0ugKBwtwSR3Sy4Y4/5vToEohHfm3IQSKgGEINmM
- o8X6GsPPHXsgYyks1V2p/Mgj2y6JtC3ifoUjIfpeUF3IUjn7EhxORCG/lL/JXqbwdbmRwu2wQpO
- ikePm6Ghz8m7ptBmOPomqtvyFOtJtsdMRSjKJJQAKr3TG9LRahupccQBepr8LbHSTFGcAkzLu9Y
- EqY3KGl2Dq5d1Y6bbHWB9tru196M8j8VblrcOUqlA8wLbEFhI+35eNMdcRPoo82WuYfbCcw67aS
- rqe0o17r34AtG/CDmxAuQ6bkOrdnwyR3TpEP3kB6cVEeQ==
-X-Envelope-To: linux-amlogic@lists.infradead.org
-Received: by mta11.migadu.com with ESMTPS id be2325949e15eeaf;
-	Thu, 17 Dec 2026 12:34:02 +0000
-X-Mizu-Trace-ID: be2325949e15eeaf
-X-Migadu-Flow: FLOW_OUT
-From: David Lishchyshen <david@daika.dev>
-To: Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Kevin Hilman <khilman@baylibre.com>,
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
-	Jerome Brunet <jbrunet@baylibre.com>
-Cc: David Lishchyshen <david@daika.dev>,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-amlogic@lists.infradead.org
-Subject: [PATCH 2/2] arm64: dts: amlogic: add Xiaomi TV Stick 4K
-Date: Thu, 17 Dec 2026 14:33:14 +0200
-Message-ID: <20261217123324.454337-3-david@daika.dev>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261217123324.454337-1-david@daika.dev>
+	Thu, 17 Dec 2026 12:43:33 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id C6A7C42B13;
+	Thu, 17 Dec 2026 12:43:32 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6DD461F01569;
+	Thu, 17 Dec 2026 12:43:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797511412;
+	bh=D8gLheEPNwmGHvzVaicvMB37p0np0xj/YA77QsJBP4g=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=Y+E5PLBlMnwI6hwafdtghUYPC9V17zmghFC9lXuY8CoMWD+YatBTJ8uYhEZH8uvQ2
+	 VCmaYTMjbFMIjEDWyk5pFaLY18Rg0jUQWZa8aeBCDyoJVutzH3u/dmNYppJPtB9FeP
+	 7F9nxQwDWi7yMqijUFZuCWo/wkcrB1z3xhEN02dCmgO00PW/9ChBhWwbUgBea+O2ob
+	 OW3o8CwYbwY3kWqqWnUFEgiJlhqlvKbXgqmYB4NJ5LU9WL3h3mwgACG63sVz/EuGX5
+	 mmXDM9hoB2R6VRlTsSpR/YhZeZJ7XnnU7hWAjjXA+0f2ESqen+b3KU484I9NifCvIc
+	 WmoOxfMkB8gxg==
+Message-ID: <sashiko-outbox-275242@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH 2/2] arm64: dts: amlogic: add Xiaomi TV Stick 4K
+To: "David Lishchyshen" <david@daika.dev>
+Cc: devicetree@vger.kernel.org, linux-amlogic@lists.infradead.org, robh@kernel.org, conor+dt@kernel.org, neil.armstrong@linaro.org
+In-Reply-To: <20261217123324.454337-3-david@daika.dev>
 References: <20261217123324.454337-1-david@daika.dev>
+ <20261217123324.454337-3-david@daika.dev>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261217_043404_356801_6504FD34 
-X-CRM114-Status: GOOD (  13.56  )
-X-Spam-Score: -2.1 (--)
+Date: Thu, 17 Dec 2026 12:43:32 +0000
 X-BeenThere: linux-amlogic@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -78,253 +64,84 @@ List-Post: <mailto:linux-amlogic@lists.infradead.org>
 List-Help: <mailto:linux-amlogic-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-amlogic>,
  <mailto:linux-amlogic-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Reply-To: sashiko-reviews@lists.linux.dev
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Sender: "linux-amlogic" <linux-amlogic-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-10.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add initial Device Tree for the Xiaomi TV Stick 4K (codename soul,
-model MDZ-27-AA), an Amlogic Meson S4 S905Y4 based streaming stick.
-
-Hardware features described:
- - 2 GiB LPDDR4 RAM
- - 8 GiB eMMC storage (HS200)
- - White PWM status LED (PWM_G)
- - PWM CPU voltage regulator (PWM_J)
- - UART_B serial console and SARADC
- - GPIO hogs for onboard MediaTek MT7663U USB Wi-Fi/BT power and BT reset
-
-Note: USB controller nodes are not yet present in upstream meson-s4.dtsi;
-when USB support is added, the Corigine xHCI node will also require
-usb2-lpm-disable for reliable MT7663U operation.
-
-Signed-off-by: David Lishchyshen <david@daika.dev>
----
- arch/arm64/boot/dts/amlogic/Makefile          |   1 +
- .../amlogic/meson-s4-s905y4-xiaomi-soul.dts   | 192 ++++++++++++++++++
- 2 files changed, 193 insertions(+)
- create mode 100644 arch/arm64/boot/dts/amlogic/meson-s4-s905y4-xiaomi-soul.dts
-
-diff --git a/arch/arm64/boot/dts/amlogic/Makefile b/arch/arm64/boot/dts/amlogic/Makefile
-index 369c435f03d81..4c60ef19e4f2d 100644
---- a/arch/arm64/boot/dts/amlogic/Makefile
-+++ b/arch/arm64/boot/dts/amlogic/Makefile
-@@ -89,6 +89,7 @@ dtb-$(CONFIG_ARCH_MESON) += meson-gxm-vega-s96.dtb
- dtb-$(CONFIG_ARCH_MESON) += meson-gxm-wetek-core2.dtb
- dtb-$(CONFIG_ARCH_MESON) += meson-s4-s805x2-aq222.dtb
- dtb-$(CONFIG_ARCH_MESON) += meson-s4-s905y4-khadas-vim1s.dtb
-+dtb-$(CONFIG_ARCH_MESON) += meson-s4-s905y4-xiaomi-soul.dtb
- dtb-$(CONFIG_ARCH_MESON) += meson-sm1-a95xf3-air-gbit.dtb
- dtb-$(CONFIG_ARCH_MESON) += meson-sm1-a95xf3-air.dtb
- dtb-$(CONFIG_ARCH_MESON) += meson-sm1-bananapi-m2-pro.dtb
-diff --git a/arch/arm64/boot/dts/amlogic/meson-s4-s905y4-xiaomi-soul.dts b/arch/arm64/boot/dts/amlogic/meson-s4-s905y4-xiaomi-soul.dts
-new file mode 100644
-index 0000000000000..16b25681f3bee
---- /dev/null
-+++ b/arch/arm64/boot/dts/amlogic/meson-s4-s905y4-xiaomi-soul.dts
-@@ -0,0 +1,192 @@
-+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
-+/*
-+ * Copyright (c) 2026 David Lishchyshen <david@daika.dev>
-+ */
-+
-+/dts-v1/;
-+
-+#include "meson-s4.dtsi"
-+#include <dt-bindings/leds/common.h>
-+
-+/ {
-+	model = "Xiaomi TV Stick 4K (soul)";
-+	compatible = "xiaomi,soul", "amlogic,s905y4", "amlogic,s4";
-+	interrupt-parent = <&gic>;
-+	#address-cells = <2>;
-+	#size-cells = <2>;
-+
-+	aliases {
-+		mmc0 = &emmc;
-+		serial0 = &uart_b;
-+	};
-+
-+	chosen {
-+		stdout-path = "serial0:115200n8";
-+	};
-+
-+	memory@0 {
-+		device_type = "memory";
-+		reg = <0x0 0x0 0x0 0x80000000>;
-+	};
-+
-+	reserved-memory {
-+		#address-cells = <2>;
-+		#size-cells = <2>;
-+		ranges;
-+
-+		/* 52 MiB reserved for ARM Trusted Firmware */
-+		secmon_reserved: secmon@5000000 {
-+			reg = <0x0 0x05000000 0x0 0x3400000>;
-+			no-map;
-+		};
-+	};
-+
-+	pwm-leds {
-+		compatible = "pwm-leds";
-+
-+		led-0 {
-+			color = <LED_COLOR_ID_WHITE>;
-+			function = LED_FUNCTION_STATUS;
-+			default-state = "on";
-+			max-brightness = <255>;
-+			pwms = <&pwm_gh 0 5000000 0>;
-+		};
-+	};
-+
-+	main_5v: regulator-main-5v {
-+		compatible = "regulator-fixed";
-+		regulator-name = "5V";
-+		regulator-min-microvolt = <5000000>;
-+		regulator-max-microvolt = <5000000>;
-+		regulator-always-on;
-+	};
-+
-+	vddao_3v3: regulator-vddao-3v3 {
-+		compatible = "regulator-fixed";
-+		regulator-name = "VDDAO_3V3";
-+		regulator-min-microvolt = <3300000>;
-+		regulator-max-microvolt = <3300000>;
-+		vin-supply = <&main_5v>;
-+		regulator-always-on;
-+	};
-+
-+	vddcpu: regulator-vddcpu {
-+		compatible = "pwm-regulator";
-+		regulator-name = "VDDCPU";
-+		regulator-min-microvolt = <689000>;
-+		regulator-max-microvolt = <1049000>;
-+		vin-supply = <&main_5v>;
-+
-+		pwms = <&pwm_ij 1 1500 0>;
-+		pwm-dutycycle-range = <100 0>;
-+
-+		regulator-boot-on;
-+		regulator-always-on;
-+
-+		/* Voltage Duty-Cycle */
-+		voltage-table = <1049000 0>,
-+				<1039000 3>,
-+				<1029000 6>,
-+				<1019000 9>,
-+				<1009000 12>,
-+				<999000 14>,
-+				<989000 17>,
-+				<979000 20>,
-+				<969000 23>,
-+				<959000 26>,
-+				<949000 29>,
-+				<939000 31>,
-+				<929000 34>,
-+				<919000 37>,
-+				<909000 40>,
-+				<899000 43>,
-+				<889000 45>,
-+				<879000 48>,
-+				<869000 51>,
-+				<859000 54>,
-+				<849000 56>,
-+				<839000 59>,
-+				<829000 62>,
-+				<819000 65>,
-+				<809000 68>,
-+				<799000 70>,
-+				<789000 73>,
-+				<779000 76>,
-+				<769000 79>,
-+				<759000 81>,
-+				<749000 84>,
-+				<739000 87>,
-+				<729000 89>,
-+				<719000 92>,
-+				<709000 95>,
-+				<699000 98>,
-+				<689000 100>;
-+	};
-+
-+	vddio_ao1v8: regulator-vddio-ao1v8 {
-+		compatible = "regulator-fixed";
-+		regulator-name = "VDDIO_AO1V8";
-+		regulator-min-microvolt = <1800000>;
-+		regulator-max-microvolt = <1800000>;
-+		vin-supply = <&vddao_3v3>;
-+		regulator-always-on;
-+	};
-+};
-+
-+&emmc {
-+	status = "okay";
-+	pinctrl-0 = <&emmc_pins>, <&emmc_ds_pins>;
-+	pinctrl-1 = <&emmc_clk_gate_pins>;
-+	pinctrl-names = "default", "clk-gate";
-+
-+	bus-width = <8>;
-+	cap-mmc-highspeed;
-+	mmc-ddr-1_8v;
-+	mmc-hs200-1_8v;
-+	max-frequency = <200000000>;
-+	non-removable;
-+	disable-wp;
-+
-+	vmmc-supply = <&vddao_3v3>;
-+	vqmmc-supply = <&vddio_ao1v8>;
-+};
-+
-+&gpio {
-+	/*
-+	 * The onboard MediaTek MT7663U USB Wi-Fi/BT combo chip requires
-+	 * power-enable and BT reset lines to be asserted high to enumerate
-+	 * on the internal USB2 bus.
-+	 */
-+	bt-reset-hog {
-+		gpio-hog;
-+		gpios = <GPIOD_10 GPIO_ACTIVE_HIGH>;
-+		output-high;
-+		line-name = "bt-reset";
-+	};
-+
-+	wifi-power-hog {
-+		gpio-hog;
-+		gpios = <GPIOD_6 GPIO_ACTIVE_HIGH>;
-+		output-high;
-+		line-name = "wifi-power-en";
-+	};
-+};
-+
-+&pwm_gh {
-+	status = "okay";
-+	pinctrl-0 = <&pwm_g_pins1>;
-+	pinctrl-names = "default";
-+};
-+
-+&pwm_ij {
-+	status = "okay";
-+};
-+
-+&saradc {
-+	status = "okay";
-+	vref-supply = <&vddio_ao1v8>;
-+};
-+
-+&uart_b {
-+	status = "okay";
-+};
--- 
-2.56.1
-
-
-_______________________________________________
-linux-amlogic mailing list
-linux-amlogic@lists.infradead.org
-http://lists.infradead.org/mailman/listinfo/linux-amlogic
+VGhhbmsgeW91IGZvciB5b3VyIGNvbnRyaWJ1dGlvbiEgU2FzaGlrbyBBSSByZXZpZXcgZm91bmQg
+NSBwb3RlbnRpYWwKaXNzdWVzIHRvIGNvbnNpZGVyOgotIFtNZWRpdW1dIGFybTY0OiBkdHM6IGFt
+bG9naWM6IHBlcm1hbmVudCBncGlvLWhvZ3MgZm9yIE1UNzY2M1UgcG93ZXIKICBhbmQgQlQgcmVz
+ZXQKLSBbTWVkaXVtXSBhcm02NDogZHRzOiBhbWxvZ2ljOiB2ZGRjcHUgdXNlcyB2aW4tc3VwcGx5
+IGluc3RlYWQgb2YKICBwd20tc3VwcGx5Ci0gW01lZGl1bV0gYXJtNjQ6IGR0czogYW1sb2dpYzog
+cHdtX2lqIG1pc3NpbmcgcGluY3RybC0wIGJpbmRpbmcgZm9yCiAgcHdtX2pfcGlucwotIFtMb3dd
+IGFybTY0OiBkdHM6IGFtbG9naWM6IHZkZGNwdSBtaXhlcyBwd20tZHV0eWN5Y2xlLXJhbmdlIHdp
+dGgKICB2b2x0YWdlLXRhYmxlCi0gW0xvd10gYXJtNjQ6IGR0czogYW1sb2dpYzogbm9uLWdlbmVy
+aWMgcHdtLWxlZHMgbm9kZSBuYW1lIGluc3RlYWQgb2YKICBsZWQtY29udHJvbGxlcgotLQoKY29t
+bWl0IDZkMjQ2YjU4NGIzYzU2NDU0ZTBlYmQ3YzE4NDBlMjBlODNmNmVjNDUKQXV0aG9yOiBEYXZp
+ZCBMaXNoY2h5c2hlbiA8ZGF2aWRAZGFpa2EuZGV2PgoKYXJtNjQ6IGR0czogYW1sb2dpYzogYWRk
+IFhpYW9taSBUViBTdGljayA0SwoKVGhpcyBjb21taXQgYWRkcyB0aGUgaW5pdGlhbCBEZXZpY2Ug
+VHJlZSBmb3IgdGhlIFhpYW9taSBUViBTdGljayA0SyAoc291bCksCmFuIEFtbG9naWMgTWVzb24g
+UzQgUzkwNVk0IGJhc2VkIHN0cmVhbWluZyBzdGljaywgYW5kIGFkZHMgaXQgdG8gdGhlCmFtbG9n
+aWMgZHRiIE1ha2VmaWxlLgoKPiBkaWZmIC0tZ2l0IGEvYXJjaC9hcm02NC9ib290L2R0cy9hbWxv
+Z2ljL21lc29uLXM0LXM5MDV5NC14aWFvbWktc291bC5kdHMgYi9hcmNoL2FybTY0L2Jvb3QvZHRz
+L2FtbG9naWMvbWVzb24tczQtczkwNXk0LXhpYW9taS1zb3VsLmR0cwo+IG5ldyBmaWxlIG1vZGUg
+MTAwNjQ0Cj4gaW5kZXggMDAwMDAwMDAwMDAwMC4uMTZiMjU2ODFmM2JlZQo+IC0tLSAvZGV2L251
+bGwKPiArKysgYi9hcmNoL2FybTY0L2Jvb3QvZHRzL2FtbG9naWMvbWVzb24tczQtczkwNXk0LXhp
+YW9taS1zb3VsLmR0cwo+IEBAIC0wLDAgKzEsMTkyIEBACgpbIC4uLiBdCgo+ICsJcHdtLWxlZHMg
+ewo+ICsJCWNvbXBhdGlibGUgPSAicHdtLWxlZHMiOwoKW1NldmVyaXR5OiBMb3ddClNob3VsZCB0
+aGlzIG5vZGUgYmUgbmFtZWQgbGVkLWNvbnRyb2xsZXIgaW5zdGVhZCBvZiBwd20tbGVkcz8gIERl
+dmljZXRyZWUKZ3VpZGVsaW5lcyBwcmVmZXIgZ2VuZXJpYyBub2RlIG5hbWVzLCBhbmQgbGVkcy1w
+d20ueWFtbCB1c2VzIGxlZC1jb250cm9sbGVyCmZvciBjb21wYXRpYmxlID0gInB3bS1sZWRzIi4K
+ClsgLi4uIF0KCj4gKwl2ZGRjcHU6IHJlZ3VsYXRvci12ZGRjcHUgewo+ICsJCWNvbXBhdGlibGUg
+PSAicHdtLXJlZ3VsYXRvciI7Cj4gKwkJcmVndWxhdG9yLW5hbWUgPSAiVkREQ1BVIjsKPiArCQly
+ZWd1bGF0b3ItbWluLW1pY3Jvdm9sdCA9IDw2ODkwMDA+Owo+ICsJCXJlZ3VsYXRvci1tYXgtbWlj
+cm92b2x0ID0gPDEwNDkwMDA+Owo+ICsJCXZpbi1zdXBwbHkgPSA8Jm1haW5fNXY+OwoKW1NldmVy
+aXR5OiBNZWRpdW1dClNob3VsZCB0aGlzIGJlIHB3bS1zdXBwbHkgaW5zdGVhZCBvZiB2aW4tc3Vw
+cGx5PyAgcHdtX3JlZ3VsYXRvcl9kZXNjIHNldHMKLnN1cHBseV9uYW1lID0gInB3bSIsIHNvIHJl
+Z3VsYXRvcl9yZXNvbHZlX3N1cHBseSgpIGxvb2tzIHVwIHB3bS1zdXBwbHkgYW5kCmlnbm9yZXMg
+dmluLXN1cHBseSwgbGVhdmluZyB2ZGRjcHUgdW5saW5rZWQgZnJvbSBtYWluXzV2IGFuZCBmYWxs
+aW5nIGJhY2sKdG8gdGhlIGR1bW15IHJlZ3VsYXRvciAob3IgZGVmZXJyaW5nIHByb2JlIHdpdGhv
+dXQgZnVsbCBjb25zdHJhaW50cykuCgo+ICsKPiArCQlwd21zID0gPCZwd21faWogMSAxNTAwIDA+
+Owo+ICsJCXB3bS1kdXR5Y3ljbGUtcmFuZ2UgPSA8MTAwIDA+Owo+ICsKPiArCQlyZWd1bGF0b3It
+Ym9vdC1vbjsKPiArCQlyZWd1bGF0b3ItYWx3YXlzLW9uOwo+ICsKPiArCQkvKiBWb2x0YWdlIER1
+dHktQ3ljbGUgKi8KPiArCQl2b2x0YWdlLXRhYmxlID0gPDEwNDkwMDAgMD4sCgpbU2V2ZXJpdHk6
+IExvd10KQ2FuIHB3bS1kdXR5Y3ljbGUtcmFuZ2UgYmUgZHJvcHBlZCBoZXJlPyAgV2hlbiB2b2x0
+YWdlLXRhYmxlIGlzIHByZXNlbnQsCnB3bV9yZWd1bGF0b3JfcHJvYmUoKSB0YWtlcyB0aGUgdGFi
+bGUgcGF0aCBhbmQgbmV2ZXIgcmVhZHMKcHdtLWR1dHljeWNsZS1yYW5nZSwgd2hpY2ggaXMgb25s
+eSB1c2VkIGluIGNvbnRpbnVvdXMgdm9sdGFnZSBtb2RlLgoKWyAuLi4gXQoKPiArJmdwaW8gewo+
+ICsJLyoKPiArCSAqIFRoZSBvbmJvYXJkIE1lZGlhVGVrIE1UNzY2M1UgVVNCIFdpLUZpL0JUIGNv
+bWJvIGNoaXAgcmVxdWlyZXMKPiArCSAqIHBvd2VyLWVuYWJsZSBhbmQgQlQgcmVzZXQgbGluZXMg
+dG8gYmUgYXNzZXJ0ZWQgaGlnaCB0byBlbnVtZXJhdGUKPiArCSAqIG9uIHRoZSBpbnRlcm5hbCBV
+U0IyIGJ1cy4KPiArCSAqLwo+ICsJYnQtcmVzZXQtaG9nIHsKPiArCQlncGlvLWhvZzsKPiArCQln
+cGlvcyA9IDxHUElPRF8xMCBHUElPX0FDVElWRV9ISUdIPjsKPiArCQlvdXRwdXQtaGlnaDsKPiAr
+CQlsaW5lLW5hbWUgPSAiYnQtcmVzZXQiOwo+ICsJfTsKPiArCj4gKwl3aWZpLXBvd2VyLWhvZyB7
+Cj4gKwkJZ3Bpby1ob2c7Cj4gKwkJZ3Bpb3MgPSA8R1BJT0RfNiBHUElPX0FDVElWRV9ISUdIPjsK
+PiArCQlvdXRwdXQtaGlnaDsKPiArCQlsaW5lLW5hbWUgPSAid2lmaS1wb3dlci1lbiI7Cj4gKwl9
+Owo+ICt9OwoKW1NldmVyaXR5OiBNZWRpdW1dClNob3VsZCB0aGVzZSB0d28gZ3Bpby1ob2dzIGJl
+IG9taXR0ZWQgdW50aWwgVVNCIHN1cHBvcnQgaXMgYWRkZWQ/CgpCZWNhdXNlIG1lc29uLXM0LmR0
+c2kgZG9lcyBub3QgeWV0IGhhdmUgVVNCIGNvbnRyb2xsZXIgbm9kZXMsIGhvZ2dpbmcKR1BJT0Rf
+NiBhbmQgR1BJT0RfMTAga2VlcHMgdGhlIE1UNzY2M1UgcG93ZXJlZCBvbiBhbmQgb3V0IG9mIHJl
+c2V0IHdpdGggbm8KZHJpdmVyIHRvIG1hbmFnZSBvciBzdXNwZW5kIGl0LgoKZ3Bpb2RfaG9nKCkg
+YWxzbyBwZXJtYW5lbnRseSBjbGFpbXMgYm90aCBsaW5lcyBmb3IgdGhlIEdQSU8gY2hpcCwgYmFr
+aW5nIGEKd29ya2Fyb3VuZCBpbnRvIHRoZSBEZXZpY2V0cmVlIEFCSSB0aGF0IHByZXZlbnRzIGZ1
+dHVyZSByZWd1bGF0b3IsCnBvd2VyLXNlcXVlbmNpbmcsIG9yIGJ0dXNiIHJlc2V0LWdwaW9zIGNv
+bnN1bWVycyBmcm9tIHJlcXVlc3RpbmcgdGhlbS4KClsgLi4uIF0KCj4gKyZwd21faWogewo+ICsJ
+c3RhdHVzID0gIm9rYXkiOwo+ICt9OwoKW1NldmVyaXR5OiBNZWRpdW1dCklzIHB3bV9paiBtaXNz
+aW5nIHBpbmN0cmwtMCA9IDwmcHdtX2pfcGlucz4gYW5kIHBpbmN0cmwtbmFtZXMgPSAiZGVmYXVs
+dCI/Cgp2ZGRjcHUgdXNlcyBwd21faWogY2hhbm5lbCAxIChQV01fSiBvbiBHUElPRV8xKSwgYW5k
+IG1lc29uLXM0LmR0c2kgYWxyZWFkeQpkZWZpbmVzIHB3bV9qX3BpbnMuICBXaXRob3V0IGJpbmRp
+bmcgaXQgaGVyZSwgTGludXggcmVsaWVzIG9uIGJvb3Rsb2FkZXIKcGlubXV4IHN0YXRlIGFuZCBs
+ZWF2ZXMgR1BJT0VfMSB1bmNsYWltZWQgYnkgcGluY3RybCwgYWxsb3dpbmcgYW5vdGhlcgpjb25z
+dW1lciB0byBjbGFpbSBhbmQgcmVtdXggdGhlIENQVSB2b2x0YWdlIGNvbnRyb2wgcGluIHdpdGhv
+dXQgY29uZmxpY3QuCgotLSAKU2FzaGlrbyBBSSByZXZpZXcgwrcgaHR0cHM6Ly9zYXNoaWtvLmRl
+di8jL3BhdGNoc2V0LzIwMjYxMjE3MTIzMzI0LjQ1NDMzNy0xLWRhdmlkQGRhaWthLmRldj9wYXJ0
+PTIKCl9fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fCmxpbnV4
+LWFtbG9naWMgbWFpbGluZyBsaXN0CmxpbnV4LWFtbG9naWNAbGlzdHMuaW5mcmFkZWFkLm9yZwpo
+dHRwOi8vbGlzdHMuaW5mcmFkZWFkLm9yZy9tYWlsbWFuL2xpc3RpbmZvL2xpbnV4LWFtbG9naWMK
