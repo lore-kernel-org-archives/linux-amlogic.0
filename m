@@ -2,158 +2,106 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D5B5606A31D
-	for <linux-amlogic@archiver.kernel.org>; Thu, 17 Dec 2026 04:42:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD477606A329
+	for <linux-amlogic@archiver.kernel.org>; Thu, 17 Dec 2026 06:13:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=UkIyfaqJ;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=o2LNbTVO;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=KhL7QiQO
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qyRKtvrW;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jiym3w6/
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:From:References:Cc:To:
-	Subject:MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
+	List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:Message-Id:MIME-Version
+	:Subject:Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=oWLorBMCXZZVzri2Zzqkcatrp/u3lq8sN4meGS6kyqo=; b=UkIyfaqJ+Y6PjEeyf4/h3E1zKo
-	3ByOWqo+HV319UCWLEzt8PeZwqaGJqFzuYwQC/Lpb1hKRhTegETvjOudOfMsSF3cSQbgwQ0EBqj1R
-	8/lSmfj0PK+yX4LtyAu5BvdDpPGvTfo7ZiQFFXvLYAQkD4dDmeZbsCCU3u+Ma5jxeciixVmBY8qQN
-	BOerQqli/cweEwB7IjwXDK+vKYdEhTdD4rRPFzuQV/Hbboe0voMkw+QAK0AtPFwXRwMtpO1WVvOvK
-	CB1pCKO+fkkiPm6z1K7YAKeepe3iLv8llUFweu3n+fz2sYTcNaNAEuQrrUI+3ecSKiQWn1KOvCP98
-	9BRst0PQ==;
+	bh=f9m1loJ1KRLiCrbWBo2RA2Em7SVLujzG0o73JNU2LWU=; b=qyRKtvrW3bdU0DZPIGkmqW//m/
+	Ij8BC0Fx4qqE3ledVw7kjonfjB1bA6pHo4RVjTlGUNGlqkFltH7gYldb3CUL4X8hitVW2cqWjnPlz
+	kHrkT5QxHUZOgLN6ARI3DHKXWhLl3ysqlTeUmXh8rhrTnyUQm8uDMdYRT3uPdYfv1u4ZopwM3ev4A
+	cOebK3SvJRAJsJfzAwG8heHegCNr9B+1L9/3AwVpY1tdRsb7NPLcmFNyZrgzk5sefJMojMFCSumYQ
+	WkA0V3zqZio2SNkyYsILfn7Rfdq2wTVREudcsYFt+hPUe9k7jp11HiDYknR9m06/8DuSncxUTFxta
+	8v25TzMg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe3Je-0000000FggF-3WGu;
-	Thu, 17 Dec 2026 04:42:06 +0000
-Received: from mx0a-0031df01.pphosted.com ([205.220.168.131])
+	id 1xe4jl-0000000FqGG-0c2R;
+	Thu, 17 Dec 2026 06:13:09 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe3Jb-0000000Fgf2-1VGH
-	for linux-amlogic@lists.infradead.org;
-	Thu, 17 Dec 2026 04:42:05 +0000
-Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BH3b9813529004
-	for <linux-amlogic@lists.infradead.org>; Thu, 17 Dec 2026 04:42:02 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	NRfeikey8x92KDxR7zL/lKH9uXiAMWvzvBghYnLChWU=; b=o2LNbTVOHrRXZcgw
-	lD2YCfpMS02u5uKcx5yeufCh03d0sCK03rR3buvxNCq7xKkmfZZCPCVM52Ukuqf8
-	hn2cznsQpjC+Onx13Okl4jgvS/53s7yRtvZ0I9m9oQ7uHnAZPFxkvr/NturGEUiM
-	7E2KmF/UNfxbnTwa9ULbMmeaz71MH+SoXAhZjsgq96BIFHhYp8JogNykkV+uoAhu
-	4c5Mab94CSxzh4BjzD4iPxIK6RXY7p311BlqB6rDLYXwC8va0NMhNW0Z42rom7lI
-	RGo1y3XVu2z9WQZ8BBEBsWpFE3e5fP3sYFbvnFoXt8VaaM/6fgvBD7wGecBwllHF
-	KgPCNg==
-Received: from mail-pj1-f72.google.com (mail-pj1-f72.google.com [209.85.216.72])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkv9h377t-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-amlogic@lists.infradead.org>; Thu, 17 Dec 2026 04:42:02 +0000 (GMT)
-Received: by mail-pj1-f72.google.com with SMTP id 98e67ed59e1d1-3b40b011aa4so468566a91.0
-        for <linux-amlogic@lists.infradead.org>; Wed, 16 Dec 2026 20:42:02 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797482522; x=1798087322; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=NRfeikey8x92KDxR7zL/lKH9uXiAMWvzvBghYnLChWU=;
-        b=KhL7QiQO6EN1wM+RzcBX/TBwwUEoQvjePfUGfaQPP7ghhWsD7KMxDKBwXxmG8cAXX8
-         sLXfpLwAoX5r8go/20rB+J6/2jzirukfGkz1PPYZEHVy6/0Uwttfdc/2wOnwOqdKMW/d
-         D1WjxFhOY+XmRP5/+J8qBLkBqWHFcro7chpwNLtjxL9XPyI8auHVczz6Olf1YWeJoXux
-         n9CgOKElMkGTojvCeCaja/CqCJCoB2aJ6IQ1AYYjO6DUg9ejDKyAXZsvORhLaq9XhjQk
-         jEJ+UEP0EQ387eKp4ANsSM3zRd+B8jmEBOQbOkJd5jGkOekX1ASHiS4DpTcKYlgpOPJC
-         hn7w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797482522; x=1798087322;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=NRfeikey8x92KDxR7zL/lKH9uXiAMWvzvBghYnLChWU=;
-        b=R4HfMNUlSO58p5sLyat/FKpbLJB1A9BRWrGJva8DzvpxmWi++reAyQTF6xnbfN8Z1X
-         DfE5LCNd8g0G4+1KWCoik0Xi/pV6pOtvFMK18deekYZSzuH6QTAvA5SueVwqBL0bZJyu
-         ih6W9q6HZMqBeJZeLPp0RFZIX7imoHwhaVYBEN5O/ysUR5GUx6HKFvKrvAsWB8rvjpQr
-         bWmAYBpX1/CDRO2S/7FOVv2PFVAK3TUBFNu2e6tIxlyApz5sHOI5vSVIdXlrdC1dG0/G
-         oD8xQKHJCbMeJiOwU6ELCYXSpB0Qk20yQDXCBs71CTDRxy2C0ILcoOYqp07larUNswQy
-         mLUw==
-X-Forwarded-Encrypted: i=1; AL+hErHjjZPevSid3p35WVr5fFpNwyItrjsOtBHfYjs5qALS8/oPo0WbztK9/RlpdoIIohABrqMFuqo+BcWlOmXO@lists.infradead.org
-X-Gm-Message-State: AB4q+uGunWvSMHFTiQtQ+XgEoDT0y+3p6kSppU/8EshdlNs97GoMEHo+
-	4fz4W7F+yAi0+VPxAGgkXNDr2357iB4wwzWvApGy7nYEKPzdu6p/YpKI7R3j5wx/7rHSKLifytF
-	VM686OhQbQn1mn1W0INZyNy9G2WReqBkgqCjLVPzCUYPLg6fjywrm0CO50khFoiikzUgtjtbmlQ
-	==
-X-Gm-Gg: AZFdTZfS0cfr6hWEGNKL/8f0Q1b5rqFOiEstyQIt9etpceQSqMz91eRiHwwaDTEOFs2
-	SWC4TU2cJ52AbbMLb2Y2EQvGq2EFHqGfC26xfjy5fZY7KAZzweDk7G8ZiOenqOSslEosGw6OCga
-	0r9rKgGcshlVEgXsXWdqTKeJ6NN1SJJSHIobjQ9aCUUkEpHLF/j5kePITomPyswyfCMJkMD9v4R
-	PhTuFxoOudiWmUI1Kz5+rZG26AfCO1DD5vz3W17qN0hCD4whwzuENV+3QnChpO7XH9/HG0SLGjb
-	7lJXgxN335w0aPNmdXs3/Xy5HNUQL+yd9xIG7TyyDrw2upvQfYtlk7c3PLrxojQdACrbi/RdE7k
-	rpdEbXgT1nXCdcW3bxHrT4i18vvUYfFnBUqb1p+06ZCUrUuImcJzuaoiM/hlALEJvOLY7kcudBC
-	4kHRzTmCmVJ+0UZvV3
-X-Received: by 2002:a17:90b:530b:b0:3ac:97bc:4c7b with SMTP id 98e67ed59e1d1-3b9701cd59fmr497296a91.14.1797482521843;
-        Wed, 16 Dec 2026 20:42:01 -0800 (PST)
-X-Received: by 2002:a17:90b:530b:b0:3ac:97bc:4c7b with SMTP id 98e67ed59e1d1-3b9701cd59fmr497266a91.14.1797482521424;
-        Wed, 16 Dec 2026 20:42:01 -0800 (PST)
-Received: from [10.218.42.145] ([202.46.22.19])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9351edd6csm13890008a91.10.2026.12.16.20.41.56
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 16 Dec 2026 20:42:01 -0800 (PST)
-Message-ID: <b6a8297d-dc60-4ff3-ac00-785ba67eeb75@oss.qualcomm.com>
-Date: Thu, 17 Dec 2026 10:11:55 +0530
+	id 1xe4jj-0000000FqG5-3VQc;
+	Thu, 17 Dec 2026 06:13:07 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id E6EC660D94;
+	Thu, 17 Dec 2026 06:13:06 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797487986;
+	b=J/9dDa8buI9mbr7k4RxmZ6+vF2YyIAwLI3acbdGuoF03w8Hjkjy5cxo3sn/p/Fdbl+in
+	 iOLG6Yp1Xnf4aWLBV3f2Z6emvHgWao+u9enq0E9fefyy1EVnGOkdu8lM5GyQJmRK660EC
+	 lHBDwdSUq6Q8FLAvFOmEA5Bfhn+lEZt7IZBWload2jZUgjbEDiTT688254eQYE0EmGI6m
+	 OV9TFSk98zxr6R0thGTlog6YKjn/4AMCmw2e8bBlnALV7/38wVZijB4pcR8U+gihO4R19
+	 23m6n+tMt7aG903BxIH0j6iKAXTy/U9DRrhn8zt4g3sL9Td8CmFyMVfdiKDAkRkNGpQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797487986;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=yqkaMxNEbcxP7+VKcM1Nz5RD9d676SsFdqaoCnaSzhE=;
+	b=h72+bp2Xr6ZFYOCNlpqfZrj/LynNzsdVK3Dd2Z4/j4JkkrKjx6Z7coofQPWQe3GuxPZo
+	 aGAMX5LUbS7qFXulWN7B4g11a/lh8NJoKAPI7aJFBt4wF2bTJbIVdJ4iyaTjw8Bt0tnv+
+	 tXwUyFVVfYkngT0bZL9Uao4Pkro/DElY5zzdJykDX4c5xm7kwtP3rwnFM8jDuU2Tq+XMx
+	 aC+PyT10NBaiHh9U+rkGEceuP5HI7o3depVh9bDIzI6Iz42efXKA0tTNrqFphV+94h42F
+	 PWw9cVuChfqQG0U+YrpyfausIlojzC5sE8YrJ5W2r491eLq9OqDMpCAYqs7GbedaPSA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id B7D861F00936;
+	Thu, 17 Dec 2026 06:13:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797487986;
+	bh=yqkaMxNEbcxP7+VKcM1Nz5RD9d676SsFdqaoCnaSzhE=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=Jiym3w6/CZj9WCC2XZqk8h36+jxFSxSNuzr3zAV7rAWcQf6Bdx9sZ2KhQ+MNH8E8/
+	 FIvBCPntpEm/2jRNaOONpvz1jwwtMYyOarJ+MVlsBnM110bRW51DLGEd2JZkYf64B0
+	 N5c+5DD6DFEEwEeCHyZXdCona0LTY9liZ0RfgfrTJej86smkzMWSaKkRc6+EksMCeW
+	 TX7zTekUg4tike2UY1K0m2w+1gQxRldpJe6adVrIhWf2hnzIEWyUjDcfP6i1SSBZHg
+	 OONVx2Y+JPtYgBjdo4e1NL91+3IXsw9fkZHS6db5w8Xc9gE6XrId0EY7hOrqbo0a9J
+	 cj3r8AlMYTg6Q==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 1CFA454ABE;
+	Thu, 17 Dec 2026 06:13:05 +0000 (UTC)
+From: Igor Velkov via B4 Relay <devnull+iav.iav.lv@kernel.org>
+Date: Thu, 17 Dec 2026 06:13:01 +0000
+Subject: [PATCH] clk: meson: g12a: restore the CPU clocks after a firmware
+ suspend
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 2/2] PCI: meson: Add system suspend/resume support
-To: Igor Velkov <iav@iav.lv>
-Cc: Yue Wang <yue.wang@Amlogic.com>,
-        Lorenzo Pieralisi
- <lpieralisi@kernel.org>,
-        =?UTF-8?Q?Krzysztof_Wilczy=C5=84ski?=
- <kwilczynski@kernel.org>,
-        Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>,
-        Bjorn Helgaas <bhelgaas@google.com>,
-        Neil Armstrong <neil.armstrong@linaro.org>,
-        Kevin Hilman <khilman@baylibre.com>,
-        Jerome Brunet <jbrunet@baylibre.com>,
-        Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
-        Andrew Murray <amurray@thegoodpenguin.co.uk>,
-        linux-pci@vger.kernel.org, linux-amlogic@lists.infradead.org,
-        linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-References: <20261211-b4-pci-meson-suspend-v2-0-cd4fa0495430@iav.lv>
- <20261211-b4-pci-meson-suspend-v2-2-cd4fa0495430@iav.lv>
- <32a9f47d-137e-4054-a849-daef1397014e@oss.qualcomm.com>
- <20261216-205045-re-4fed118c@iav.lv>
-Content-Language: en-US
-From: Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>
-In-Reply-To: <20261216-205045-re-4fed118c@iav.lv>
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE3MDAxOCBTYWx0ZWRfX8C4HWMS3MAoC
- XGS2CRjkCbupRi45DrJEoOpoKjYdvV4POs0KxGjxs4BI1ZDn2drZcFBH901n0gwGULohbEu1RAy
- PqhgrRodmq8vsl0SbGRCErnP2qUU+PbqcLCXb2o3PAOAkWSwW431wQbaH1wBNGWk4XMQBRkxEGf
- NlQu7ZYlESVkCd21t36ycSkZSVi2Fd0EeDuJV+GtT0Ac/utuwkFUdX28FJigaLWU+enM1fei1fX
- aa4Q0ju5Zk7asgdHgINEqdi+BHdXKxu30b8k3Lj60Uu1oB7W/Oz3rfBJZm9+AemTCfPowm+iGtG
- OahzjWxd6I513hzO1zT+wJC+/0A+MrQ59wcIB/cT43m/313dyUu4oHLltKOv8qa2iWApNJv+xnA
- 2aEFz1ZxGHsYsJWnANMPvLn91NHmveL2vaqvrfG+jtTuuPqNg9KWjmn/zjrg025fiYGrSw6aAT5
- UBRw7V5QKxpmwHAv+HQ==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE3MDAxOCBTYWx0ZWRfX22lgwnmO8Vrl
- 5OI3ahyAGPPo3CquSp+2BHlozOM+JNfcO/VPR33VfZcUqM1QClzi/KQ1x7dppp9N5vjMztWxYcN
- ZK/Ieq9EzALrOclZEVdSGSCD6NM7ma4=
-X-Authority-Analysis: v=2.4 cv=Xv5vqlF9 c=1 sm=1 tr=0 ts=6b23681a cx=c_pps
- a=RP+M6JBNLl+fLTcSJhASfg==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=YULWjUI1_4xt_-b-a0UA:9 a=3ZKOabzyN94A:10
- a=QEXdDO2ut3YA:10 a=iS9zxrgQBfv6-_F4QbHw:22
-X-Proofpoint-ORIG-GUID: MpEnvxLe3-MW9ZLXc4GPrWsfT3NhBcnA
-X-Proofpoint-GUID: MpEnvxLe3-MW9ZLXc4GPrWsfT3NhBcnA
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-17_01,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 priorityscore=1501 clxscore=1015 impostorscore=0 malwarescore=0
- adultscore=0 suspectscore=0 bulkscore=0 lowpriorityscore=0 spamscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612170018
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261216_204203_406199_E712AD23 
-X-CRM114-Status: GOOD (  17.64  )
-X-Spam-Score: -2.8 (--)
+Message-Id: <20261217-b4-g12a-cpu-clk-resume-v1-1-6a48319e3514@iav.lv>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x3MTQqDMBBA4avIrDvgDCaCVyldpOM0HfypJEQK4
+ t0NLr/FewdkTaYZhuaApLtl+60V9GhAvmGNijZWA7fsicnhu8NIHFC2gjJPmDSXRVHGTpzzFJh
+ 7qPGW9GP/e/x8necFuF7EbGgAAAA=
+X-Change-ID: 20261215-b4-g12a-cpu-clk-resume-cd4c5561a227
+To: Neil Armstrong <neil.armstrong@linaro.org>, 
+ Jerome Brunet <jbrunet@baylibre.com>, Stephen Boyd <sboyd@kernel.org>, 
+ Brian Masney <bmasney+clk@redhat.com>, Kevin Hilman <khilman@baylibre.com>, 
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>
+Cc: linux-amlogic@lists.infradead.org, linux-clk@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org, Igor Velkov <iav@iav.lv>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=openpgp-sha256; l=11792; i=iav@iav.lv;
+ h=from:subject:message-id;
+ bh=nEBJMxVOvU4gymRCz7kEtGcO2gOqy5FsOAEB0yfZ0jM=;
+ b=owGbwMvMwCVmNH1q96v4SmbG02pJDNnKtQXv/6e1d5k+zRW5IaqSrLJ7QqrQ5E2L857r8/lof
+ cw648LcUcrCIMbFICumyDLhkMatjCVX//p7mD+AmcPKBDKEgYtTACai9Y7hn8mCqRdZo4TuZYql
+ FB/fbvLbuiTeYtEy5mNeIWoZh09X7GT4K7K3cFHd7sNWfRvyd9XofKthXGhw+6/67VM3D8S7pcd
+ lMwIA
+X-Developer-Key: i=iav@iav.lv; a=openpgp;
+ fpr=90C228DA68A4D5FD4F4837E03297958BEA5F7903
+X-Endpoint-Received: by B4 Relay for iav@iav.lv/default with auth_id=1060
+X-Original-From: Igor Velkov <iav@iav.lv>
 X-BeenThere: linux-amlogic@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -163,43 +111,348 @@ List-Post: <mailto:linux-amlogic@lists.infradead.org>
 List-Help: <mailto:linux-amlogic-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-amlogic>,
  <mailto:linux-amlogic-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Reply-To: iav@iav.lv
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "linux-amlogic" <linux-amlogic-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-CgpPbiAxMi8xNy8yMDI2IDEyOjMzIEFNLCBJZ29yIFZlbGtvdiB3cm90ZToKPiBPbiBXZWQsIERl
-YyAxNiwgMjAyNiBhdCAxNDoyOCArMDUzMCwgS3Jpc2huYSBDaGFpdGFueWEgQ2h1bmRydSB3cm90
-ZToKPj4gT24gMTIvMTIvMjAyNiAxOjA3IEFNLCBJZ29yIFZlbGtvdiB2aWEgQjQgUmVsYXkgd3Jv
-dGU6Cj4+PiBPbiBTTTEgdGhlIGNvbnRyb2xsZXIgc2l0cyBpbiB0aGUgUENJRSBwb3dlciBkb21h
-aW4sIHdoaWNoIGdlbnBkCj4+PiBzd2l0Y2hlcyBvZmYgaW4gdGhlIG5vaXJxIHN1c3BlbmQgcGhh
-c2UuICBUaGUgZHJpdmVyIGhhcyBubyBQTQo+Pj4gY2FsbGJhY2tzLCBzbyB0aGUgY29udHJvbGxl
-ciBjb21lcyBiYWNrIHVucHJvZ3JhbW1lZCBhbmQgdGhlIGZpcnN0Cj4+PiBjb25maWcgYWNjZXNz
-IHRvIHRoZSBSb290IFBvcnQgYWZ0ZXIgcmVzdW1lIGhhbmdzIHRoZSBDUFUuCj4+IElmIGdlbnBk
-IGlzIHBvd2VyaW5nIG9mZiB0aGVuIHlvdSBjYW4gdXNlIEdFTlBEX0ZMQUdfQUxXQVlTX09OIG9u
-IHRoYXQgcG93ZXIKPj4gZG9tYWluLgo+IFRoZSBmbGFnIGlzIHBlciBkb21haW4uIGdlbnBkIHJl
-cXVpcmVzIGFuIGFsd2F5cy1vbiBkb21haW4gdG8gYmUgb24gYXQKPiBpbml0LCBzbyBtZXNvbi1l
-ZS1wd3JjIHdvdWxkIGhhdmUgdG8gcG93ZXIgdGhlIFBDSUUgZG9tYWluIGF0IHByb2JlIG9uCj4g
-ZXZlcnkgU00xIGJvYXJkLCBhbHNvIHdoZXJlIFBDSWUgaXMgZGlzYWJsZWQsIGFuZCBnZW5wZCB3
-b3VsZCBuZXZlcgo+IHN3aXRjaCBpdCBvZmYuIFNldHRpbmcgdGhlIGZsYWcgb25seSB3aGVuIHRo
-ZSBib290bG9hZGVyIGxlZnQgdGhlCj4gZG9tYWluIG9uLCBhcyB0aGUgZHJpdmVyIGRvZXMgZm9y
-IFZQVSwgbWFrZXMgdGhlIGZpeCBkZXBlbmQgb24gdGhlCj4gYm9vdGxvYWRlci4KSSB3b3VsZCBz
-dWdnZXN0IHRvIHNlZSB0aGlzIHNlcmllcyBbMV0gYW5kIGluY29ycG9yYXRlIGdlbnBkIHBhdGNo
-ZXMsIHdoaWNoCmFsbG93cyB0aGUgY29udHJvbGxlciBkcml2ZXIgdG8gZGVjaWRlIHRvIHR1cm4g
-b2ZmIG9yIHR1cm4gb24gdGhlIEdEU0MgdG8geW91cgpzZXJpZXMuCgpbMV3CoFtQQVRDSCB2MiAw
-LzldIGNsazogcWNvbTogZ2RzYzogQWxsb3cgVVNCIGFuZCBQQ0llIEdEU0NzIHRvIHN0YXkgZW5h
-YmxlZAphY3Jvc3Mgc3VzcGVuZCAtIEphZ2FkZWVzaCBLb25hCjxodHRwczovL2xvcmUua2VybmVs
-Lm9yZy9hbGwvMjAyNjEyMDgtdXNiLXBjaWUtZ2RzYy1zdXNwZW5kLXYyLTAtOWQ5ZWYyZTQ4NDM0
-QG9zcy5xdWFsY29tbS5jb20vPgoKLSBLcmlzaG5hIENoYWl0YW55YS4KPiBIaWJlcm5hdGlvbiB3
-b3VsZCB0aGVuIHJlbHkgb24gdGhlIGJvb3Qga2VybmVsOiB0aGUgYm9hcmQgaXMgcG93ZXJlZAo+
-IG9mZiBvciByZXNldCBhZnRlciB0aGUgaW1hZ2UgaXMgd3JpdHRlbiwgYW5kIG9uIHJlc3RvcmUg
-dGhlIGNvbnRyb2xsZXIKPiBpcyBhcyB0aGUgYm9vdCBrZXJuZWwgbGVmdCBpdC4gT24gU00xIHRo
-ZXNlIGNhbGxiYWNrcyBoYW5kbGUgYm90aC4KPgo+IElnb3IKCgpfX19fX19fX19fX19fX19fX19f
-X19fX19fX19fX19fX19fX19fX19fX19fX19fXwpsaW51eC1hbWxvZ2ljIG1haWxpbmcgbGlzdAps
-aW51eC1hbWxvZ2ljQGxpc3RzLmluZnJhZGVhZC5vcmcKaHR0cDovL2xpc3RzLmluZnJhZGVhZC5v
-cmcvbWFpbG1hbi9saXN0aW5mby9saW51eC1hbWxvZ2ljCg==
+From: Igor Velkov <iav@iav.lv>
+
+After PSCI SYSTEM_SUSPEND the firmware leaves the CPU clocks in a state
+CCF does not know about. On SM1 (ODROID-HC4) cpu_clk_dyn0_sel ends up
+on the xtal (HHI_SYS_CPU_CLK_CNTL0 0x80000801 -> 0x80000800 across a
+suspend entered at 2.1 GHz), and after a suspend entered at 1 GHz
+sys_pll is disabled and in reset (HHI_SYS_PLL_CNTL0 0xd80104af ->
+0x280104af). The 1 GHz OPP then runs from the 24 MHz xtal (a 3.46 s
+busy loop takes 163.9 s), and the first switch above 1 GHz moves the
+CPU to the stopped PLL and hangs: sys_pll_dco is CLK_IS_CRITICAL, so
+CCF never calls its enable op again, and meson_clk_pll_set_rate() does
+not start a disabled PLL.
+
+Save the CPU clock and PLL control registers on suspend and restore
+them after a firmware resume: both dyn channels and the dyn mux when
+any of them differs, each channel while it is not selected; then, if
+needed, the PLL with the CPU on the dyn path; then the final mux,
+unless the PLL failed to lock. Before the first write and after each
+mux write, the hook polls the read-only state bits (31, 30, 28 per the
+S905X3 and S922X datasheets) for up to 1 ms; on timeout it warns and
+waits 100 us more.
+
+The cluster with the boot CPU is handled in syscore hooks, before the
+secondary CPUs come up. The G12B A73 cluster is handled in the noirq
+callbacks of the clock controller: its HHI_SYS_CPUB_CLK_CNTL reads 0
+once its CPUs are offline, and after a firmware suspend the CPU_ON that
+brings them back during resume sets 50 MHz and disables sys_pll, both
+outside the syscore window. If the A73 cluster is offline at suspend,
+0 is saved and still read at resume, so only its sys_pll is restored.
+
+The hooks do nothing after a hibernation restore, which is not a
+firmware resume. struct syscore is not available in 6.18 and older.
+
+Fixes: ffae8475b90c ("clk: meson: g12a: add notifiers to handle cpu clock change")
+Cc: stable@vger.kernel.org # 6.19.x
+Signed-off-by: Igor Velkov <iav@iav.lv>
+---
+Tested on Armbian's 7.4-rc6 meson64 kernel; its patches do not touch
+drivers/clk/meson, but add the 2016 and 2100 MHz OPPs on SM1.
+ - HC4 (SM1): 20 suspend-to-RAM cycles, two entered at each OPP from
+   1 to 2.1 GHz, each followed by an OPP switch.
+ - N2 (G12B): 25 at 1 GHz followed by a switch to the top OPP; 16, two
+   entered at each OPP, each followed by an OPP switch; 4 with the A73
+   cluster offline, 3 of them followed by bringing it back and raising
+   it to the top OPP.
+After every resume the PLLs were locked and a busy loop ran at the
+speed of the selected OPP. G12A is not tested.
+---
+ drivers/clk/meson/g12a.c | 199 ++++++++++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 197 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/clk/meson/g12a.c b/drivers/clk/meson/g12a.c
+index beed610e4a82..0e3c01e96cec 100644
+--- a/drivers/clk/meson/g12a.c
++++ b/drivers/clk/meson/g12a.c
+@@ -12,10 +12,13 @@
+ 
+ #include <linux/clk-provider.h>
+ #include <linux/init.h>
++#include <linux/iopoll.h>
+ #include <linux/of.h>
+ #include <linux/platform_device.h>
+ #include <linux/clk.h>
+ #include <linux/module.h>
++#include <linux/suspend.h>
++#include <linux/syscore_ops.h>
+ 
+ #include "clk-mpll.h"
+ #include "clk-pll.h"
+@@ -1755,9 +1758,13 @@ static struct g12a_cpu_clk_dyn_nb_data g12b_cpub_clk_dyn0_nb_data = {
+ 
+ struct g12a_sys_pll_nb_data {
+ 	struct notifier_block nb;
++	struct syscore syscore;
+ 	struct clk_hw *sys_pll;
++	struct clk_hw *sys_pll_dco;
+ 	struct clk_hw *cpu_clk;
+ 	struct clk_hw *cpu_clk_dyn;
++	u32 saved_cpu_cntl;
++	u32 saved_pll_cntl;
+ };
+ 
+ static int g12a_sys_pll_notifier_cb(struct notifier_block *nb,
+@@ -1820,8 +1827,187 @@ static int g12a_sys_pll_notifier_cb(struct notifier_block *nb,
+ 	}
+ }
+ 
++/* Fields of the CPU clock control register, the same for both clusters */
++#define G12A_CPU_CLK_DYN0_EN	BIT(26)
++#define G12A_CPU_CLK_DYN0	(BIT(26) | GENMASK(9, 4) | GENMASK(2, 0))
++#define G12A_CPU_CLK_DYN1	(GENMASK(25, 20) | GENMASK(18, 16))
++#define G12A_CPU_CLK_DYN_SEL	BIT(10)
++#define G12A_CPU_CLK_SEL	BIT(11)
++#define G12A_CPU_CLK_MUXES	(G12A_CPU_CLK_SEL | G12A_CPU_CLK_DYN_SEL)
++/* Read-only: bits 31:30 report the inputs in use, bit 28 a switch in progress */
++#define G12A_CPU_CLK_STATE_SHIFT	20
++#define G12A_CPU_CLK_SWITCHING	BIT(28)
++
++static bool g12a_cpu_clk_switched(u32 val)
++{
++	return !(val & G12A_CPU_CLK_SWITCHING) &&
++	       (val >> G12A_CPU_CLK_STATE_SHIFT & G12A_CPU_CLK_MUXES) ==
++	       (val & G12A_CPU_CLK_MUXES);
++}
++
++/* Count the timeout in delays: syscore order does not guarantee timekeeping */
++static void g12a_cpu_clk_wait(struct regmap *map, unsigned int reg)
++{
++	unsigned int val = 0;
++	int ret, err;
++
++	ret = read_poll_timeout_atomic(regmap_read, err,
++				       err || g12a_cpu_clk_switched(val),
++				       1, 1000, false, map, reg, &val);
++	if (ret || err) {
++		pr_warn("cpu clock muxes report no switch: reg %#x = %#x\n", reg, val);
++		udelay(100);
++	}
++}
++
++static int g12a_cpu_clk_suspend(void *data)
++{
++	struct g12a_sys_pll_nb_data *nb_data = data;
++	struct clk_regmap *cpu = to_clk_regmap(nb_data->cpu_clk);
++	struct clk_regmap *pll = to_clk_regmap(nb_data->sys_pll);
++	int ret;
++
++	ret = regmap_read(cpu->map, clk_get_regmap_mux_data(cpu)->offset,
++			  &nb_data->saved_cpu_cntl);
++	if (ret)
++		return ret;
++
++	return regmap_read(pll->map, clk_get_regmap_div_data(pll)->offset,
++			   &nb_data->saved_pll_cntl);
++}
++
++static void g12a_cpu_clk_dyn_restore(struct regmap *map, unsigned int reg,
++				     u32 mask, u32 val)
++{
++	/* Set the dyn enable bit first, as meson_clk_cpu_dyndiv_ops does */
++	regmap_set_bits(map, reg, mask & G12A_CPU_CLK_DYN0_EN);
++	regmap_update_bits(map, reg, mask, val);
++}
++
++static void g12a_cpu_clk_resume(void *data)
++{
++	struct g12a_sys_pll_nb_data *nb_data = data;
++	struct clk_regmap *cpu = to_clk_regmap(nb_data->cpu_clk);
++	struct clk_regmap *dco = to_clk_regmap(nb_data->sys_pll_dco);
++	struct clk_regmap_div_data *od =
++		clk_get_regmap_div_data(to_clk_regmap(nb_data->sys_pll));
++	struct meson_clk_pll_data *pll = dco->data;
++	unsigned int reg = clk_get_regmap_mux_data(cpu)->offset;
++	u32 pll_mask = SETPMASK(pll->m.width, pll->m.shift) |
++		       SETPMASK(pll->n.width, pll->n.shift) |
++		       clk_div_mask(od->width) << od->shift;
++	u32 saved = nb_data->saved_cpu_cntl;
++	u32 idle = G12A_CPU_CLK_DYN1, busy = G12A_CPU_CLK_DYN0;
++	unsigned int val;
++
++	/* Only the suspend firmware reprograms the CPU clocks */
++	if (!pm_resume_via_firmware())
++		return;
++
++	g12a_cpu_clk_wait(cpu->map, reg);
++	regmap_read(cpu->map, reg, &val);
++	if (val & G12A_CPU_CLK_DYN_SEL)
++		swap(idle, busy);
++
++	/* Reprogram a dyn channel only while cpu_clk_dyn does not select it */
++	if ((val ^ saved) & (idle | busy | G12A_CPU_CLK_DYN_SEL)) {
++		g12a_cpu_clk_dyn_restore(cpu->map, reg, idle, saved);
++		regmap_update_bits(cpu->map, reg, G12A_CPU_CLK_DYN_SEL, ~val);
++		g12a_cpu_clk_wait(cpu->map, reg);
++
++		g12a_cpu_clk_dyn_restore(cpu->map, reg, busy, saved);
++		regmap_update_bits(cpu->map, reg, G12A_CPU_CLK_DYN_SEL, saved);
++		g12a_cpu_clk_wait(cpu->map, reg);
++	}
++
++	regmap_read(dco->map, od->offset, &val);
++	if ((val ^ nb_data->saved_pll_cntl) & pll_mask ||
++	    !clk_hw_is_enabled(&dco->hw)) {
++		/* The CPU runs from the dyn path until the PLL locks */
++		regmap_clear_bits(cpu->map, reg, G12A_CPU_CLK_SEL);
++		g12a_cpu_clk_wait(cpu->map, reg);
++
++		meson_clk_pll_ops.disable(&dco->hw);
++		regmap_update_bits(dco->map, od->offset, pll_mask,
++				   nb_data->saved_pll_cntl);
++		if (meson_clk_pll_ops.enable(&dco->hw)) {
++			pr_err("%s: no lock after resume, CPU left on %s\n",
++			       clk_hw_get_name(&dco->hw),
++			       clk_hw_get_name(nb_data->cpu_clk_dyn));
++			return;
++		}
++	}
++
++	regmap_update_bits(cpu->map, reg, G12A_CPU_CLK_SEL, saved);
++	g12a_cpu_clk_wait(cpu->map, reg);
++}
++
++static const struct syscore_ops g12a_cpu_clk_syscore_ops = {
++	.suspend = g12a_cpu_clk_suspend,
++	.resume = g12a_cpu_clk_resume,
++};
++
++static void g12a_cpu_clk_unregister_syscore(void *data)
++{
++	unregister_syscore(data);
++}
++
++static int g12a_cpu_clk_register_syscore(struct device *dev,
++					 struct g12a_sys_pll_nb_data *nb_data)
++{
++	nb_data->syscore.ops = &g12a_cpu_clk_syscore_ops;
++	nb_data->syscore.data = nb_data;
++	register_syscore(&nb_data->syscore);
++
++	return devm_add_action_or_reset(dev, g12a_cpu_clk_unregister_syscore,
++					&nb_data->syscore);
++}
++
++/*
++ * The firmware stops the clock of a cluster without the boot CPU when its
++ * CPUs go offline, before the syscore hooks run, and programs its own one
++ * when they come back, after them. Handle that cluster while its CPUs run.
++ */
++static struct g12a_sys_pll_nb_data *g12a_cpu_clk_noirq_nb_data;
++
++static int g12a_clkc_suspend_noirq(struct device *dev)
++{
++	if (!g12a_cpu_clk_noirq_nb_data)
++		return 0;
++
++	return g12a_cpu_clk_suspend(g12a_cpu_clk_noirq_nb_data);
++}
++
++static int g12a_clkc_resume_noirq(struct device *dev)
++{
++	if (g12a_cpu_clk_noirq_nb_data)
++		g12a_cpu_clk_resume(g12a_cpu_clk_noirq_nb_data);
++
++	return 0;
++}
++
++static const struct dev_pm_ops g12a_clkc_pm_ops = {
++	.suspend_noirq = g12a_clkc_suspend_noirq,
++	.resume_noirq = g12a_clkc_resume_noirq,
++};
++
++static void g12a_cpu_clk_unregister_noirq(void *data)
++{
++	g12a_cpu_clk_noirq_nb_data = NULL;
++}
++
++static int g12a_cpu_clk_register_noirq(struct device *dev,
++				       struct g12a_sys_pll_nb_data *nb_data)
++{
++	g12a_cpu_clk_noirq_nb_data = nb_data;
++
++	return devm_add_action_or_reset(dev, g12a_cpu_clk_unregister_noirq,
++					NULL);
++}
++
+ static struct g12a_sys_pll_nb_data g12a_sys_pll_nb_data = {
+ 	.sys_pll = &g12a_sys_pll.hw,
++	.sys_pll_dco = &g12a_sys_pll_dco.hw,
+ 	.cpu_clk = &g12a_cpu_clk.hw,
+ 	.cpu_clk_dyn = &g12a_cpu_clk_dyn.hw,
+ 	.nb.notifier_call = g12a_sys_pll_notifier_cb,
+@@ -1830,6 +2016,7 @@ static struct g12a_sys_pll_nb_data g12a_sys_pll_nb_data = {
+ /* G12B first CPU cluster uses sys1_pll */
+ static struct g12a_sys_pll_nb_data g12b_cpu_clk_sys1_pll_nb_data = {
+ 	.sys_pll = &g12b_sys1_pll.hw,
++	.sys_pll_dco = &g12b_sys1_pll_dco.hw,
+ 	.cpu_clk = &g12b_cpu_clk.hw,
+ 	.cpu_clk_dyn = &g12a_cpu_clk_dyn.hw,
+ 	.nb.notifier_call = g12a_sys_pll_notifier_cb,
+@@ -1838,6 +2025,7 @@ static struct g12a_sys_pll_nb_data g12b_cpu_clk_sys1_pll_nb_data = {
+ /* G12B second CPU cluster uses sys_pll */
+ static struct g12a_sys_pll_nb_data g12b_cpub_clk_sys_pll_nb_data = {
+ 	.sys_pll = &g12a_sys_pll.hw,
++	.sys_pll_dco = &g12a_sys_pll_dco.hw,
+ 	.cpu_clk = &g12b_cpub_clk.hw,
+ 	.cpu_clk_dyn = &g12b_cpub_clk_dyn.hw,
+ 	.nb.notifier_call = g12a_sys_pll_notifier_cb,
+@@ -5348,7 +5536,13 @@ static int g12b_dvfs_setup(struct platform_device *pdev)
+ 		return ret;
+ 	}
+ 
+-	return 0;
++	ret = g12a_cpu_clk_register_syscore(dev,
++					    &g12b_cpu_clk_sys1_pll_nb_data);
++	if (ret)
++		return ret;
++
++	return g12a_cpu_clk_register_noirq(dev,
++					   &g12b_cpub_clk_sys_pll_nb_data);
+ }
+ 
+ static int g12a_dvfs_setup(struct platform_device *pdev)
+@@ -5380,7 +5574,7 @@ static int g12a_dvfs_setup(struct platform_device *pdev)
+ 		return ret;
+ 	}
+ 
+-	return 0;
++	return g12a_cpu_clk_register_syscore(dev, &g12a_sys_pll_nb_data);
+ }
+ 
+ struct g12a_clkc_data {
+@@ -5465,6 +5659,7 @@ static struct platform_driver g12a_clkc_driver = {
+ 	.driver		= {
+ 		.name	= "g12a-clkc",
+ 		.of_match_table = g12a_clkc_match_table,
++		.pm	= pm_sleep_ptr(&g12a_clkc_pm_ops),
+ 	},
+ };
+ module_platform_driver(g12a_clkc_driver);
+
+---
+base-commit: a4b9f7723cd96be08908ebf3928efe5c3a835884
+change-id: 20261215-b4-g12a-cpu-clk-resume-cd4c5561a227
+
+Best regards,
+-- 
+Igor Velkov <iav@iav.lv>
+
+
+
+_______________________________________________
+linux-amlogic mailing list
+linux-amlogic@lists.infradead.org
+http://lists.infradead.org/mailman/listinfo/linux-amlogic
