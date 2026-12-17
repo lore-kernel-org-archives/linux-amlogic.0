@@ -2,61 +2,99 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B4E1606A32E
-	for <linux-amlogic@archiver.kernel.org>; Thu, 17 Dec 2026 17:41:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65D1A606A31D
+	for <linux-amlogic@archiver.kernel.org>; Thu, 17 Dec 2026 18:23:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=syRaDe+1;
-	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=iav.lv header.i=@iav.lv header.a=rsa-sha256 header.s=zoho header.b=dSXfWZF8
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=EzIshEen;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MU21k3Ir
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
+	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	In-Reply-To:MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:
+	Reply-To:Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date
+	:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=fovxSRQ1sMAImKsbKknfwVlYY29VYRtIIjEx0e8gAf4=; b=syRaDe+1PwnQvc/m992fYpc/Z6
-	jQjk+8XRCZZxwDABmYStcIMYWI8OSLv1dps85Ob1xlgjW4o2ceKcSYnnMNkkMZxA2Cmbs1qWOO0Hq
-	r9AxBSencpFyjXH5mkw7wqPNQrpM/nQPA4atl03IkXdL3/Jbu/xy5k8eWXAGDl6l8tEa3nV81HuP+
-	iGYq3RC5NtUjJDWbK5mBnfVQeOvmCBTWy3NRG5rmAUGhqLS05G91sZjsYmP9N3QfIYpbaYg73xW01
-	tYH3X53NDYfxeVLoZFaCjQh41vyoqledlo19e99BEBoxxIsgeC6TL226yU7eNWwO0JzkiYyEBeJea
-	7G3Cz49Q==;
+	bh=7x5HwY8RwSPkico2zkCWB/JlfVIcKEKdbG8c4Rz1ltE=; b=EzIshEendeEFTCuoWnmOGf/wv7
+	1mkdxNgCapc0YwOhT/Fs0lYhm/dZ8MNpDX8cpvD1mAewDm2LgdBNaF7f4PDBHHJiuUaQAmxv2o+MO
+	FPLv3+nLGSppRxZ9j4RdMZmZBvSc0GMpLpsJzyLZ6NZaloEoL/vIA2Ri1APwafTDtHS9lrrQYMwW4
+	drNub2/YfF+e6uSjAXDOeHImGVli9OscJ4XrH4YoJwXklVGPdZg2QZH6IUJwSv/zXjk6m73FZAnZ4
+	dW8cDYmrGSIcpVFPYdfnIgSUW/ourOg7UF3J5/KJRRwPS0H/trQf8NWHRosJfF8SpCr4L8d3eM1hG
+	jOPe/+LQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeFTN-0000000HZAj-278q;
-	Thu, 17 Dec 2026 17:40:57 +0000
-Received: from sender-op-o15.zoho.eu ([136.143.169.15])
+	id 1xeG80-000000004ub-1NmA;
+	Thu, 17 Dec 2026 18:22:56 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeFTK-0000000HZ9X-3WXV;
-	Thu, 17 Dec 2026 17:40:56 +0000
-ARC-Seal: i=1; a=rsa-sha256; t=1797529247; cv=none; 
-	d=zohomail.eu; s=zohoarc; 
-	b=djtqfbjf33ARtdznFHxWv4lYxmfT9YT6DSf4N8Pslcv1kZ0eRFe2UrBcw0Q1Nn7x/dJKZ575wt1JIdC+nMLLZMPW4C3Lo+w2hYILHKWlZvJnF8kaXnloI9x+jNf6Cirur1sFMj3uOWhKpyOYuxc/iX85ctrRwhQM8CCHoMozhLg=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.eu; s=zohoarc; 
-	t=1797529247; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=BE3B92hria7rA9fEIEW4iZT74dmzwYUOBXdOCVjpdWw=; 
-	b=g/X2DepJFFiRE4yCqKinrfE19hsior7p6VWAKFA2SlzIT6u/muYaT9EpFlqxx/079cYkuyRd/R4k5DqRwZcnQrS2aqvoMI7AWiJjZ+JqgdvPlcHk4WreGvhcH+jNcswKexCZBDQkre/MJNj1w0uJW4mwNRBn5zjCzeQtM0H1H6k=
-ARC-Authentication-Results: i=1; mx.zohomail.eu;
-	dkim=pass  header.i=iav.lv;
-	spf=pass  smtp.mailfrom=iav@iav.lv;
-	dmarc=pass header.from=<iav@iav.lv>
-DKIM-Signature: a=rsa-sha256; b=dSXfWZF81jlIBcoZUSH6NvLMKorirD3SF9z2UE/SuLajtdB6t2BxZm5aD8Z4xFPTanwxioMbIrTriBukikCK+9TTPUzUJb1XzgsI4SbmFH10Wo/DuXNC8KnY7XOpE/4NZlRUrLZVwAHBMGzY+adJTQMlPQd9VocNbEFACXrU1rU=; c=relaxed/relaxed; s=zoho; d=iav.lv; v=1; bh=BE3B92hria7rA9fEIEW4iZT74dmzwYUOBXdOCVjpdWw=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zoho.eu with SMTPS id 1797529244276109.49271329679175;
-	Thu, 17 Dec 2026 18:40:44 +0100 (CET)
-Date: Thu, 17 Dec 2026 19:40:41 +0200
-From: Igor Velkov <iav@iav.lv>
-To: Jerome Brunet <jbrunet@baylibre.com>
-Cc: Igor Velkov via B4 Relay <devnull+iav.iav.lv@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>, Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, Kevin Hilman <khilman@baylibre.com>, Martin Blumenstingl <martin.blumenstingl@googlemail.com>, linux-amlogic@lists.infradead.org, linux-clk@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, stable@vger.kernel.org, Igor Velkov <iav@iav.lv>
-Subject: Re: [PATCH] clk: meson: g12a: restore the CPU clocks after a firmware suspend
-Message-ID: <20261217-193907-re-3507d3bf@iav.lv>
-In-Reply-To: <1jtskc2ssf.fsf@starbuckisacylon.baylibre.com>
-References: <20261217-b4-g12a-cpu-clk-resume-v1-1-6a48319e3514@iav.lv> <1jtskc2ssf.fsf@starbuckisacylon.baylibre.com>
+	id 1xeG7y-000000004tW-1Xyv;
+	Thu, 17 Dec 2026 18:22:54 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id B8976405D3;
+	Thu, 17 Dec 2026 18:22:53 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 759F51F000D9;
+	Thu, 17 Dec 2026 18:22:53 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797531773;
+	bh=mBn7Ym5D+QvhR6lrJHdO0NNrZSp39OyIlv9cj151lDs=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=MU21k3Ir1aP7TnIphRPgXndtKSFhllVIhdMg31wZf+GLKatJFSEvVRB5IUYRuWM3O
+	 eHyJmA/rRsp3pdevyHpr6tWEnkTDrAC42RdpWeUS7m79XbtnYJN0vuaj6dz6EqmgI1
+	 nuNfRU5mxPxeSZ8YwUS6IUqPNOgb76Filu5qnIfwCaZr9Yv/6R58NeAO5cBw70fCbK
+	 gl6TXyF7iwLhRdaiNvDjd73G9ue5PyGOdjqfsEBqGQWQ8SQHePSABVERKad8DwQ+rm
+	 EwP+Ih5z50Y8ZAQqDUoamsbWsXRY0qdb99o/O4rvX3YYXpxVVA+nVMY7Il9V5Ibeiv
+	 o1q813b6lMF4A==
+Received: by traversing.sirena.org.uk (Postfix, from userid 1000)
+	id 8283A38FC7EE; Thu, 17 Dec 2026 18:22:50 +0000 (GMT)
+Date: Thu, 17 Dec 2026 18:22:50 +0000
+From: Mark Brown <broonie@kernel.org>
+To: Miquel Raynal <miquel.raynal@bootlin.com>
+Cc: Liang Yang <liang.yang@amlogic.com>, Feng Chen <feng.chen@amlogic.com>,
+	Xianwei Zhao <xianwei.zhao@amlogic.com>, Han Xu <han.xu@nxp.com>,
+	Conor Dooley <conor.dooley@microchip.com>,
+	Valentina Fernandez <valentina.fernandezalanis@microchip.com>,
+	Daire McNamara <daire.mcnamara@microchip.com>,
+	Haibo Chen <haibo.chen@nxp.com>, Jyan Chou <jyanchou@realtek.com>,
+	Yu-Chun Lin <eleanor.lin@realtek.com>,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	Pratyush Yadav <pratyush@kernel.org>,
+	Michael Walle <mwalle@kernel.org>,
+	Takahiro Kuwano <takahiro.kuwano@infineon.com>,
+	Richard Weinberger <richard@nod.at>,
+	Vignesh Raghavendra <vigneshr@ti.com>,
+	Tudor Ambarus <tudor.ambarus@linaro.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	Nicolas Ferre <nicolas.ferre@microchip.com>,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	Claudiu Beznea <claudiu.beznea@tuxon.dev>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Yogesh Gaur <yogeshgaur.83@gmail.com>,
+	Chris Packham <chris.packham@alliedtelesis.co.nz>,
+	Jonathan =?iso-8859-1?Q?Neusch=E4fer?= <j.neuschaefer@gmx.net>,
+	Michal Simek <michal.simek@amd.com>,
+	Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
+	Alvin Zhou <alvinzhou@mxic.com.tw>,
+	Cheng Ming Lin <chengminglin@mxic.com.tw>,
+	linux-spi@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-amlogic@lists.infradead.org, imx@lists.linux.dev,
+	linux-riscv@lists.infradead.org,
+	linux-stm32@st-md-mailman.stormreply.com,
+	linux-arm-kernel@lists.infradead.org, linux-mtd@lists.infradead.org,
+	linux-trace-kernel@vger.kernel.org,
+	linux-mediatek@lists.infradead.org, openbmc@lists.ozlabs.org
+Subject: Re: [PATCH RFC v2 00/35] spi: spi-mem: Express the dummy phase using
+ cycles when relevant
+Message-ID: <2a1bbc4a-63f9-40cd-89dc-91ea4f07b25e@sirena.org.uk>
+References: <20261127-macronix-upstreaming-spi-mem-cycles-v2-0-5c93f5e5d630@bootlin.com>
+ <d95e931f-0521-42db-85ac-a4d1fc4018fd@sirena.org.uk>
+ <878q1nddxf.fsf@bootlin.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261217_094055_016362_FFC3D0FC 
-X-CRM114-Status: UNSURE (   5.48  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -2.1 (--)
+In-Reply-To: <878q1nddxf.fsf@bootlin.com>
+X-Cookie: Phasers locked on target, Captain.
 X-BeenThere: linux-amlogic@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -66,8 +104,7 @@ List-Post: <mailto:linux-amlogic@lists.infradead.org>
 List-Help: <mailto:linux-amlogic-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-amlogic>,
  <mailto:linux-amlogic-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Content-Type: multipart/mixed; boundary="===============7449079899432588820=="
 Sender: "linux-amlogic" <linux-amlogic-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-5.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
@@ -76,17 +113,56 @@ X-Spam-Status: No, score=-5.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Thu, Dec 17, 2026 at 09:52 +0100, Jerome Brunet wrote:
-> I'll eventually get around to do it unless someone else beats me to it.
-> Let me know if you'd like work on this.
 
-Hi Jerome,
+--===============7449079899432588820==
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="khxZv6B6daAeNJ1a"
+Content-Disposition: inline
 
-That is too big a task for me, so I'll wait for your rework.
 
-Igor
+--khxZv6B6daAeNJ1a
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+
+On Thu, Dec 17, 2026 at 06:17:48PM +0100, Miquel Raynal wrote:
+
+> > Please do not stack serieses on top of of each other like this,
+> > especially not enormous ones like this.  It makes it far too difficult
+> > to track what is going on.
+
+> These were marked RFC, I didn't thought you would try to apply them, I
+> instead wanted to show off what was going on since it is a pretty
+> impacting series.
+
+I track everything with b4 review which works with things in git, and
+frankly so many people are sending things in various states which can't
+be applied that I'm just getting incredibly frustrated with the whole
+idea anyway independently of any given series.
+
+--khxZv6B6daAeNJ1a
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQReagvpf3TrrA7BoYYv73Ows9A4iQUCayQodgAKCRAv73Ows9A4
+iV1oAQDCroVCUwJ3KuGUNvco7OCrciWhZlmZ8nilmAa4+7pc8AEAuhlYoxwSrh4O
+TrZenGiKrHQ1pDxJf8BJNzNyOJ6UwA0=
+=PksW
+-----END PGP SIGNATURE-----
+
+--khxZv6B6daAeNJ1a--
+
+
+--===============7449079899432588820==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
 
 _______________________________________________
 linux-amlogic mailing list
 linux-amlogic@lists.infradead.org
 http://lists.infradead.org/mailman/listinfo/linux-amlogic
+
+--===============7449079899432588820==--
+
