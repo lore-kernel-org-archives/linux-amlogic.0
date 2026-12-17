@@ -2,47 +2,47 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8457A606A332
-	for <linux-amlogic@archiver.kernel.org>; Thu, 17 Dec 2026 12:33:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19490606A31D
+	for <linux-amlogic@archiver.kernel.org>; Thu, 17 Dec 2026 12:34:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=y9HHWMCO;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=daika.dev header.i=@daika.dev header.a=rsa-sha256 header.s=key1 header.b=mHew6QEi
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=XmbUjiku;
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=daika.dev header.i=@daika.dev header.a=rsa-sha256 header.s=key1 header.b=kWCnaEvD
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
-	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
+	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=oAbJFBkhRR/yWMcwy5/11Ugdwbaj4hUcFkrwPDGzoDA=; b=y9HHWMCOKdXQi+UyHILkIwgS67
-	2VNTcxmOKX30pl5m4T1DKeQ/X35XFRPQdUr9U//guezB5dDL/b/epts3bZl5MIe6yusIijUxARCdk
-	DpZRP/1gy7+YO2+bRb/gnSG9E6mKp5cXAj8eVcxK94xZ2ZVkshJqL2PToK2/Qcs57lxdJ3LmI+U1E
-	0N0iXZqka2YlOsf+8mAo1xPuuFbTnSZy2eh9b/w4aHNJeLwQvPocVgfChyolAWImJ5cpohf7K8Wmt
-	Qrr9T5Q2Vh06yuhmTmP68YMYATNnfDo6/m+6UzwVT1UUgRZGFpg082jRLEPgWgFdfRTFDK5+jnZ8a
-	DpQwzOHw==;
+	bh=BTOJads/ijtc62JMKxhtI2HS3nilbk53Wu/Z2TdXiZk=; b=XmbUjiku1QGrNBybfyFVVQ6PGt
+	nlo6DT3qhhCJV44njdsPyeVTtPjWCPS1qbDGOoOa7vSmTcgx6c6gGyDhiBh4IjLaSmHnlYZjT+oJu
+	FRAumv6u0chEWRZBROX+IP7NvshEpP9ZdCmZVMZmRTHKG6jwO6JesjXnWBES7+ttMug51gcl4FsIA
+	mH4SNIKT598MsXAdAokDO3Xq9AEf5uErTOIIJTHsneuW0Eg0Zqct1EyMdJ8xrcXhBQgJnji19UW9I
+	YZm0p+WbvRgyZ1TJ+u9iUgmUdAkj8h/SOkAUPdOfAiXViXUVwv9Rs4GRPaxtZfVabTrMST9UXRZ+V
+	nmlVcItA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeAgA-0000000GjHB-1wuP;
-	Thu, 17 Dec 2026 12:33:51 +0000
-Received: from out-161.mta1.migadu.com ([2001:41d0:203:375::a1] helo=mta1.migadu.com)
+	id 1xeAgJ-0000000GjL9-3EV9;
+	Thu, 17 Dec 2026 12:33:59 +0000
+Received: from out-161.mta0.migadu.com ([2001:41d0:1004:224b::a1] helo=mta0.migadu.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeAg7-0000000GjFT-3t11
+	id 1xeAgE-0000000GjHz-46vd
 	for linux-amlogic@lists.infradead.org;
-	Thu, 17 Dec 2026 12:33:49 +0000
+	Thu, 17 Dec 2026 12:33:57 +0000
 X-Envelope-To: linux-amlogic@lists.infradead.org
-DKIM-Signature: a=rsa-sha256; bh=vCN2W35p4wmO+ul7P6QXsq8u0PXsnX4YsOzc1PSAWug=;
+DKIM-Signature: a=rsa-sha256; bh=A3UZCRlNQtj4c/6phQ0YNM/ZiicDS5jzTdjCZb9MnP4=;
  c=simple/simple; d=daika.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797510824; v=1; x=1798115624;
- b=mHew6QEidLMTFm/LpCHkYFt3cLAwoGvliFdtBtmgnkbmyzxFXfaYpeFH/yVMd+9bp3E6iXrn
- uyTnlbxRcoIMrFyf3+vQP4Z9RpVH73FOAhzLj9TntSAIG7UMYFw2aJGLB29fWEg35UyblwkFKM4
- STjyhzGXCvvkbS3Vt+W/W06UlKRv8CmaMg8MsQLMgU6nnYovpn4Z24eifFLJqgCCb7y2E9ujRWG
- z3rwumV4scxWQcV6zWv50gE6ngEMP/E4pkkcgWvZ2/2SEUxDlvyY7KFTFjSZfefyyJOAsamkp34
- ICCpQr5LIEdotTMBpfMBwKlx/80lw0TIKUUxAwpMKK1lw==
+ t=1797510832; v=1; x=1798115632;
+ b=kWCnaEvD1Y/uJybMyQZJRfNFyakvpRhgzCObk0kX35/IvsxhtQT6MA2qJVkUbO0At3uHrM0E
+ 059E3jIYhu7dTk6ZnYg82xqof3QQ4UAq0ku0fWiwPuMvTwpGEIi5jztQcnEPhDyE99WW1/fr97C
+ PgGiQEehQo9lRvtX0XGJZOMjxy5O4GuxDRV5Ho8Fg1R2pC+kqxc/Zr5/GclaV3QIMjJrstn9Ur5
+ +CiM9gW4maJGVvCziovAhLUKhHDJX8PCdCmfX0mM0MIc6xJ4nFE5lpS51jyvTv48ddCfdq4vxA3
+ baaSsZiwosS2nrftcqWkxGKjZOuZ6XEvfbOgfolYqGMgg==
 X-Envelope-To: linux-amlogic@lists.infradead.org
-Received: by mta11.migadu.com with ESMTPS id c1ba010690d5fad4;
-	Thu, 17 Dec 2026 12:33:43 +0000
-X-Mizu-Trace-ID: c1ba010690d5fad4
+Received: by mta11.migadu.com with ESMTPS id d56dfca32b7d9850;
+	Thu, 17 Dec 2026 12:33:52 +0000
+X-Mizu-Trace-ID: d56dfca32b7d9850
 X-Migadu-Flow: FLOW_OUT
 From: David Lishchyshen <david@daika.dev>
 To: Rob Herring <robh@kernel.org>,
@@ -57,15 +57,17 @@ Cc: David Lishchyshen <david@daika.dev>,
 	linux-kernel@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-amlogic@lists.infradead.org
-Subject: [PATCH 0/2] arm64: dts: amlogic: add Xiaomi TV Stick 4K (soul)
-Date: Thu, 17 Dec 2026 14:33:12 +0200
-Message-ID: <20261217123324.454337-1-david@daika.dev>
+Subject: [PATCH 1/2] dt-bindings: arm: amlogic: add Xiaomi TV Stick 4K
+Date: Thu, 17 Dec 2026 14:33:13 +0200
+Message-ID: <20261217123324.454337-2-david@daika.dev>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261217123324.454337-1-david@daika.dev>
+References: <20261217123324.454337-1-david@daika.dev>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261217_043348_206385_04139A3E 
-X-CRM114-Status: UNSURE (   8.24  )
+X-CRM114-CacheID: sfid-20261217_043355_168642_D270A394 
+X-CRM114-Status: UNSURE (   6.37  )
 X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-amlogic@lists.infradead.org
@@ -80,56 +82,33 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-amlogic>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-amlogic" <linux-amlogic-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This series adds initial Device Tree binding and board support for the
-Xiaomi TV Stick 4K (codename "soul", model MDZ-27-AA), based on the
-Amlogic Meson S4 S905Y4 SoC.
+Add compatible string for the Xiaomi TV Stick 4K (codename soul, model
+MDZ-27-AA), based on the Amlogic Meson S4 S905Y4 SoC.
 
-Device specifications:
-- Amlogic S905Y4 (Meson S4) quad-core Cortex-A35 SoC
-- 2 GiB LPDDR4 RAM
-- 8 GiB eMMC storage
-- Onboard MediaTek MT7663U USB2 Wi-Fi 5 / Bluetooth 5.0 combo chip
-- White PWM status LED (PWM_G)
-- Micro-USB power/OTG port and HDMI output
+Signed-off-by: David Lishchyshen <david@daika.dev>
+---
+ Documentation/devicetree/bindings/arm/amlogic.yaml | 1 +
+ 1 file changed, 1 insertion(+)
 
-Notes on testing and limitations:
-- Bindings and the compiled DTB were validated cleanly with
-  dt_binding_check, dt-validate (full kernel schema), and checkpatch.pl
-  --strict.
-- Hardware configuration (eMMC, memory layout, PWM regulators/LED, and
-  GPIOD_6 / GPIOD_10 Wi-Fi/BT power and reset lines) was derived from the
-  vendor DTB and verified on real Xiaomi TV Stick 4K hardware running a
-  downstream 6.18 Amlogic kernel that carries out-of-tree S4 USB nodes.
-- Because S4 USB/xHCI nodes are not yet present in upstream
-  meson-s4.dtsi, this mainline DTB has not been boot-tested end-to-end on
-  mainline yet (the stick boots external Linux installations over USB
-  OTG). For reference, once upstream S4 USB support lands, the Corigine
-  xHCI controller node will also need "usb2-lpm-disable" to prevent
-  MT7663U bulk endpoint timeouts during firmware download.
-
-Tooling disclosure (per Documentation/process/generated-content.rst):
-An AI coding assistant was used during vendor DTB analysis, hardware
-bring-up debugging (including USB LPM diagnosis via usbmon), and drafting
-the initial DTS and commit text. All changes were reviewed and verified
-by the submitter.
-
-David Lishchyshen (2):
-  dt-bindings: arm: amlogic: add Xiaomi TV Stick 4K
-  arm64: dts: amlogic: add Xiaomi TV Stick 4K
-
- .../devicetree/bindings/arm/amlogic.yaml      |   1 +
- arch/arm64/boot/dts/amlogic/Makefile          |   1 +
- .../amlogic/meson-s4-s905y4-xiaomi-soul.dts   | 192 ++++++++++++++++++
- 3 files changed, 194 insertions(+)
- create mode 100644 arch/arm64/boot/dts/amlogic/meson-s4-s905y4-xiaomi-soul.dts
-
+diff --git a/Documentation/devicetree/bindings/arm/amlogic.yaml b/Documentation/devicetree/bindings/arm/amlogic.yaml
+index 3c732230bfa13..3a7c488e38441 100644
+--- a/Documentation/devicetree/bindings/arm/amlogic.yaml
++++ b/Documentation/devicetree/bindings/arm/amlogic.yaml
+@@ -260,6 +260,7 @@ properties:
+         items:
+           - enum:
+               - khadas,vim1s
++              - xiaomi,soul
+           - const: amlogic,s905y4
+           - const: amlogic,s4
+ 
 -- 
 2.56.1
 
