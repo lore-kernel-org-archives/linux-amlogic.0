@@ -2,68 +2,61 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A14F7606A31D
-	for <linux-amlogic@archiver.kernel.org>; Thu, 17 Dec 2026 06:42:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 642EC606A32C
+	for <linux-amlogic@archiver.kernel.org>; Thu, 17 Dec 2026 07:22:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=I2lRWz0B;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=F8MHUKsP
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=V7eWi/uM;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=iav.lv header.i=@iav.lv header.a=rsa-sha256 header.s=zoho header.b=bOg1qTj8
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
 	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=Cj8edrQCF9O56UUPb1XjKQtObzMsgUqg/NpXmzoR/Vg=; b=I2lRWz0BgB/I0nAH/GxYZv/Min
-	j61clE5zEJNm3fxs2041p1C7ygO3se4IrebKSh5+DsmBFVAUvRZJ2g6aRTl8aBDDhULMQ4Wy+sr39
-	dXsfFzKzlJnHAzlyS9NEQ4JlQbIwwlt+L8v8rhT+twoXk1YS9ZsgqSIz50YFPfv/jr/SOFkkoaF+y
-	zOXBLbVjjJppiKVS1zLt0C1FI/p2uIo6fOiMjprd9HxZtwGV39/YI2jpK/eGzd5C+MgST9zfSZTbh
-	dW/CR6ChypUsHYA6raeukggf9a5g/P0r3dG0paFyg5xKWRU1CDmQdvC1OS1Pwq5yuaiG1lYm/317B
-	CwSykxiA==;
+	bh=VoM+g1h5WfAkK4hpxzyzrULFb6CikYCl4kxLGXHiTiA=; b=V7eWi/uMm0vxAetHVcqXDzlUKa
+	6nfykIkR05aXfTrYEBc0TOBzoGVOVsF1iUHKF2nxyQzH4krO1c8ORGi5mqPpIa2yp4CxDSivWjwBy
+	lB9NFVu2B4BaeASQQhmTGzCzSE/7yoAKhm1q6osO47TJRm8ecd1S2p+ZEPtN8W7b5MQ47FhbsBQev
+	pUQ2aXOx8hx8z3pv0JABimyIY6+afU+cbJzB9qD1JxvoEa1j/AqKzH+P/zOiJxJ8ngE42R1vURjSb
+	HRYAqgMfOXOzgkRdwEs6dukKvNcGcS4rl883IrS+0r6UGW21qdM7n6tgxQE8i76jcy2wivy6Rw+M8
+	lFK0G3qg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe5Bc-0000000Fs8v-2C8Q;
-	Thu, 17 Dec 2026 06:41:56 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xe5ox-0000000FwgX-3kzT;
+	Thu, 17 Dec 2026 07:22:36 +0000
+Received: from sender-op-o15.zoho.eu ([136.143.169.15])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xe5Ba-0000000Fs8a-20Vh;
-	Thu, 17 Dec 2026 06:41:54 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 85A3D60E12;
-	Thu, 17 Dec 2026 06:41:53 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BA0571F00936;
-	Thu, 17 Dec 2026 06:41:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797489713;
-	bh=8b/asTrpp2KghF+aHRe268M44q47IucChGsk7XPiqTc=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=F8MHUKsPvE+JTRXjeFVB+zTjDvn1SqL6G5R7zXZnsKTU/Cw+0jAyit8zUmuNaz6n6
-	 ZW8/QkyGsAZcganp+E0KmaVAsx4kAxF05vVxMae6kaBoMaEc8V21s/LqRkl9DVKwuC
-	 bLQgiDDiqAdFy46vlAX9qCFuIKciOIhvCqn9UPhBsNukvj22EJ2iH6clbhcVpQBo3t
-	 LaIU3K03ap59z1cXcEc+JNx4VlO6QOKGnwM/GWSCyYsvtcZT4neA++nddjabmNvAxr
-	 0lcaUsKhZiZ4s6QLR6llOzqd/Dp00aZMPWhhIP+d+cJ1P5LIotboMLnKwoUU9uYvqC
-	 eYgwCXwZIM6rQ==
-Date: Thu, 17 Dec 2026 12:11:43 +0530
-From: Manivannan Sadhasivam <mani@kernel.org>
-To: Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>
-Cc: Igor Velkov <iav@iav.lv>, Yue Wang <yue.wang@amlogic.com>, 
-	Lorenzo Pieralisi <lpieralisi@kernel.org>, Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
-	Rob Herring <robh@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>, 
-	Neil Armstrong <neil.armstrong@linaro.org>, Kevin Hilman <khilman@baylibre.com>, 
-	Jerome Brunet <jbrunet@baylibre.com>, Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
-	Andrew Murray <amurray@thegoodpenguin.co.uk>, linux-pci@vger.kernel.org, linux-amlogic@lists.infradead.org, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+	id 1xe5ov-0000000FweL-0Dj2;
+	Thu, 17 Dec 2026 07:22:34 +0000
+ARC-Seal: i=1; a=rsa-sha256; t=1797492147; cv=none; 
+	d=zohomail.eu; s=zohoarc; 
+	b=M+n/urD0cnb+EV6o0ahoDfc4W4gYuZqq4sYarKKakczUnLLIJZHQcKikZOvt4NuUlYS7uEc889geEtVXDQ6O7+IQFh2i8eglg1xNAO7ndSz+GQxPpgp8ghczK/fNL5W+42vp6kimbcvgWavSkSMd8c1dWSQTw8wbBi6r2BZb2k8=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.eu; s=zohoarc; 
+	t=1797492147; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=80NZI5WvEYbAjxiBISTewTln3GamUZUkRKM5b8ePckg=; 
+	b=Lsjhsjl5jSDDfI8jgcS/w/m77kCYswGhKP2kDGnAVwfgmUyy+vCBro8xWstXsDxI9Zx2KUDOR/ePLwXO9HpEGH5d487L+LR/DjhzicOKUb1BBzMEsjSESyWNxZhS2fj/7r/uhsKST2BMsiSfBVa1XBooUE+tRs3UGG0qsYOq8n4=
+ARC-Authentication-Results: i=1; mx.zohomail.eu;
+	dkim=pass  header.i=iav.lv;
+	spf=pass  smtp.mailfrom=iav@iav.lv;
+	dmarc=pass header.from=<iav@iav.lv>
+DKIM-Signature: a=rsa-sha256; b=bOg1qTj8PsUJf/56VzSLprJuegijqoHR9IPZGmj1LhXnGbUzz5jPrpk99uLr4QIEr0+NOzxNWzWHyaQbRvzrl4ndLWfKmTtGWpwnlRWBolm2q7xuYYDKcbQGpeHlfxs8DZCFPyqq5kevXJaniSWB1AS3SRRUq3tSFlhfP6OBiBw=; c=relaxed/relaxed; s=zoho; d=iav.lv; v=1; bh=80NZI5WvEYbAjxiBISTewTln3GamUZUkRKM5b8ePckg=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zoho.eu with SMTPS id 1797492143864845.619122922789;
+	Thu, 17 Dec 2026 08:22:23 +0100 (CET)
+Date: Thu, 17 Dec 2026 09:22:22 +0200
+From: Igor Velkov <iav@iav.lv>
+To: Lucas Tanure <tanure@linux.com>
+Cc: Igor Velkov <iav@iav.lv>, Yue Wang <yue.wang@Amlogic.com>, Lorenzo Pieralisi <lpieralisi@kernel.org>, =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>, Neil Armstrong <neil.armstrong@linaro.org>, Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, Martin Blumenstingl <martin.blumenstingl@googlemail.com>, Andrew Murray <amurray@thegoodpenguin.co.uk>, linux-pci@vger.kernel.org, linux-amlogic@lists.infradead.org, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
 Subject: Re: [PATCH v2 2/2] PCI: meson: Add system suspend/resume support
-Message-ID: <ayODANTynIlnSsRh@debian>
-References: <20261211-b4-pci-meson-suspend-v2-0-cd4fa0495430@iav.lv>
- <20261211-b4-pci-meson-suspend-v2-2-cd4fa0495430@iav.lv>
- <32a9f47d-137e-4054-a849-daef1397014e@oss.qualcomm.com>
- <20261216-205045-re-4fed118c@iav.lv>
- <b6a8297d-dc60-4ff3-ac00-785ba67eeb75@oss.qualcomm.com>
+Message-ID: <20261217-090733-re-e9718c38@iav.lv>
+In-Reply-To: <20261215225803.459886-1-tanure@linux.com>
+References: <20261211-b4-pci-meson-suspend-v2-0-cd4fa0495430@iav.lv> <20261211-b4-pci-meson-suspend-v2-2-cd4fa0495430@iav.lv> <20261215225803.459886-1-tanure@linux.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Disposition: inline
-In-Reply-To: <b6a8297d-dc60-4ff3-ac00-785ba67eeb75@oss.qualcomm.com>
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261216_232233_359940_767F7EDD 
+X-CRM114-Status: UNSURE (   8.08  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-amlogic@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -73,8 +66,8 @@ List-Post: <mailto:linux-amlogic@lists.infradead.org>
 List-Help: <mailto:linux-amlogic-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-amlogic>,
  <mailto:linux-amlogic-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "linux-amlogic" <linux-amlogic-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-5.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
@@ -83,37 +76,23 @@ X-Spam-Status: No, score=-5.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-T24gVGh1LCBEZWMgMTcsIDIwMjYgYXQgMTA6MTE6NTVBTSArMDUzMCwgS3Jpc2huYSBDaGFpdGFu
-eWEgQ2h1bmRydSB3cm90ZToKPiAKPiAKPiBPbiAxMi8xNy8yMDI2IDEyOjMzIEFNLCBJZ29yIFZl
-bGtvdiB3cm90ZToKPiA+IE9uIFdlZCwgRGVjIDE2LCAyMDI2IGF0IDE0OjI4ICswNTMwLCBLcmlz
-aG5hIENoYWl0YW55YSBDaHVuZHJ1IHdyb3RlOgo+ID4+IE9uIDEyLzEyLzIwMjYgMTowNyBBTSwg
-SWdvciBWZWxrb3YgdmlhIEI0IFJlbGF5IHdyb3RlOgo+ID4+PiBPbiBTTTEgdGhlIGNvbnRyb2xs
-ZXIgc2l0cyBpbiB0aGUgUENJRSBwb3dlciBkb21haW4sIHdoaWNoIGdlbnBkCj4gPj4+IHN3aXRj
-aGVzIG9mZiBpbiB0aGUgbm9pcnEgc3VzcGVuZCBwaGFzZS4gIFRoZSBkcml2ZXIgaGFzIG5vIFBN
-Cj4gPj4+IGNhbGxiYWNrcywgc28gdGhlIGNvbnRyb2xsZXIgY29tZXMgYmFjayB1bnByb2dyYW1t
-ZWQgYW5kIHRoZSBmaXJzdAo+ID4+PiBjb25maWcgYWNjZXNzIHRvIHRoZSBSb290IFBvcnQgYWZ0
-ZXIgcmVzdW1lIGhhbmdzIHRoZSBDUFUuCj4gPj4gSWYgZ2VucGQgaXMgcG93ZXJpbmcgb2ZmIHRo
-ZW4geW91IGNhbiB1c2UgR0VOUERfRkxBR19BTFdBWVNfT04gb24gdGhhdCBwb3dlcgo+ID4+IGRv
-bWFpbi4KPiA+IFRoZSBmbGFnIGlzIHBlciBkb21haW4uIGdlbnBkIHJlcXVpcmVzIGFuIGFsd2F5
-cy1vbiBkb21haW4gdG8gYmUgb24gYXQKPiA+IGluaXQsIHNvIG1lc29uLWVlLXB3cmMgd291bGQg
-aGF2ZSB0byBwb3dlciB0aGUgUENJRSBkb21haW4gYXQgcHJvYmUgb24KPiA+IGV2ZXJ5IFNNMSBi
-b2FyZCwgYWxzbyB3aGVyZSBQQ0llIGlzIGRpc2FibGVkLCBhbmQgZ2VucGQgd291bGQgbmV2ZXIK
-PiA+IHN3aXRjaCBpdCBvZmYuIFNldHRpbmcgdGhlIGZsYWcgb25seSB3aGVuIHRoZSBib290bG9h
-ZGVyIGxlZnQgdGhlCj4gPiBkb21haW4gb24sIGFzIHRoZSBkcml2ZXIgZG9lcyBmb3IgVlBVLCBt
-YWtlcyB0aGUgZml4IGRlcGVuZCBvbiB0aGUKPiA+IGJvb3Rsb2FkZXIuCj4gSSB3b3VsZCBzdWdn
-ZXN0IHRvIHNlZSB0aGlzIHNlcmllcyBbMV0gYW5kIGluY29ycG9yYXRlIGdlbnBkIHBhdGNoZXMs
-IHdoaWNoCj4gYWxsb3dzIHRoZSBjb250cm9sbGVyIGRyaXZlciB0byBkZWNpZGUgdG8gdHVybiBv
-ZmYgb3IgdHVybiBvbiB0aGUgR0RTQyB0byB5b3VyCj4gc2VyaWVzLgo+IAoKSSBoYXRlIHVzaW5n
-IEdFTlBEX0ZMQUdfQUxXQVlTX09OIGluIEdEU0MgcHJvdmlkZXJzIGFzIGl0IGFsd2F5cyBrZWVw
-cyB0aGUgcG93ZXIKZG9tYWluIE9OLCBjYXVzaW5nIHBvd2VyIGRyYWluIGV2ZW4gZHVyaW5nIHN1
-c3BlbmQuIEJ1dCBJIGRvIGxvdmUgdG8gc2VlCmNvbnRyb2xsZXIgZHJpdmVycyBtYWtpbmcgdXNl
-IG9mIGdlbnBkIEFQSXMgbGlrZSBkZXZfcG1fZ2VucGRfc2V0X2h3bW9kZSgpIHRvCmR5bmFtaWNh
-bGx5IGNvbnRyb2wgdGhlIGdlbnBkIHN0YXRlLgoKVGhhdCBiZWluZyBzYWlkLCBtYWtpbmcgdXNl
-IG9mIGRldl9wbV9nZW5wZF9zZXRfaHdtb2RlKCkgQVBJIGlzIG5vdApzdHJhaWdodGZvcndhcmQg
-YXMgaXQgaW52b2x2ZXMgbW9kaWZ5aW5nIGNsaywgcGh5IGFuZCBvdGhlciBwbGF0Zm9ybSBkcml2
-ZXJzLgpTbyBmb3IgdGhlIHRpbWUgYmVpbmcsIEknbSBPSyB3aXRoIHRoZSBpbXBsZW1lbnRhdGlv
-biBvZiB0aGlzIHNlcmllcy4KCi0gTWFuaQoKLS0gCuCuruCuo+Cuv+CuteCuo+CvjeCuo+CuqeCv
-jSDgrprgrqTgrr7grprgrr/grrXgrq7gr40KCl9fX19fX19fX19fX19fX19fX19fX19fX19fX19f
-X19fX19fX19fX19fX19fX19fCmxpbnV4LWFtbG9naWMgbWFpbGluZyBsaXN0CmxpbnV4LWFtbG9n
-aWNAbGlzdHMuaW5mcmFkZWFkLm9yZwpodHRwOi8vbGlzdHMuaW5mcmFkZWFkLm9yZy9tYWlsbWFu
-L2xpc3RpbmZvL2xpbnV4LWFtbG9naWMK
+On Tue, Dec 15, 2026 at 22:58 +0000, Lucas Tanure wrote:
+> 0x14 is L1 idle; ASPM L1 is enabled on this link. So the pulse on bit 12
+> of PCIE_CFG0 does not take the link to L2 here
+
+On ODROID-HC4 (S905X3), v2 backported to v7.4-rc6 (plus N_FTS 255 on the
+Root Port), the same pulse takes the link from L1 to L2: with the
+ASM1061 unbound from its driver, LTSSM is 0x14 on entry to
+meson_pcie_pme_turn_off() and 0x15 (L2_IDLE) on entry to
+meson_pcie_stop_link(), 4 of 4 suspends, no timeout. So L1 itself is not
+the obstacle on SM1. That leaves what differs on your side: the T7 glue
+(bit 12) or the NVMe; I can test neither here.
+
+Thanks for testing.
+
+Igor
+
+_______________________________________________
+linux-amlogic mailing list
+linux-amlogic@lists.infradead.org
+http://lists.infradead.org/mailman/listinfo/linux-amlogic
