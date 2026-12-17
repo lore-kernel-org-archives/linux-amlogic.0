@@ -2,98 +2,105 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FACE606A31D
-	for <linux-amlogic@archiver.kernel.org>; Thu, 17 Dec 2026 13:37:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B315606A31D
+	for <linux-amlogic@archiver.kernel.org>; Thu, 17 Dec 2026 15:52:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=jtMouAbx;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=EsRxeHqE
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=pVadAMP3;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=fMHMM5Lm
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
-	Content-Transfer-Encoding:List-Subscribe:List-Help:List-Post:List-Archive:
-	List-Unsubscribe:List-Id:In-Reply-To:From:References:Cc:To:Subject:
-	MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:Cc:To:Message-Id:MIME-Version:Subject:
+	Date:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=wlVxx6Nx05/T25tiDdLminVwd1ygowedcMOviNbHTNM=; b=jtMouAbxJHA6qXhUlRcJS5z/u9
-	I9SR/QyUcAYAesdfXL+359KnILGmcMKczknLJg7DSE1Y6JlChfnuUgyN4yFgNspdJdf1biX3ALQTG
-	sGRbFSLFsHXv58PVOJLHY/0eKX3g5S4BOQMY388zbyUWDladNMBsJSGrBIK8RUXaXCRCq+4CXpu1e
-	/i8g66AKwgzDAlmQ7bz2gH6iM7YvXulc5C8t4daaZF5KpTCDNR21zq9W4u5w/Oam07kQNEEo/2ldn
-	TIs8W79dmnvVez+l52+EIvYFmC71fGZx3sWZ2UcWKE/pTG9PMnI76T5bB6oeuLspB8EaI8ziNkwEC
-	mhh4zqlg==;
+	bh=HPMrZhipk7NUS1GZgdhUMhcC02Pu8KFTeFKfwC6Q7qk=; b=pVadAMP330ShVmjGCk+0Y1GbRT
+	/U6LNpyvMyV72Pw8zgTPhlUClw5f5JYsYSb7IfcNVfEMDjpE6VLn/hu9QzNdzTZf9nbcYmXvQnjcW
+	wvnWb1aghnX0R0+ShxAtfsHDMAi3kQpAZloKqSwY2K6id+bwQqOv6u5WEfmz0RWxrlNHj6aYcWFb7
+	YdpsZF0qMibLUPMhtn7T6bd2mAdeAjhkBgIbWMdsGHz0zlG4L/ShZfkIeKZLEtG3Yv0EfPKV+kAWM
+	PN1+DPKXfBZZGqFCh+sPoClHA5Kb3m07EqHkmEH7brhzUtIruDpYjlxOhkXudHIu06KloGUbS/q3h
+	0S11pZ7g==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeBff-0000000Gu56-17Lb;
-	Thu, 17 Dec 2026 13:37:23 +0000
-Received: from mail-wr1-x433.google.com ([2a00:1450:4864:20::433])
+	id 1xeDmH-0000000HFdj-1jsy;
+	Thu, 17 Dec 2026 15:52:21 +0000
+Received: from mail-wr1-x42e.google.com ([2a00:1450:4864:20::42e])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeBfc-0000000Gu3d-1D5z
+	id 1xeDmD-0000000HFcj-3rPB
 	for linux-amlogic@lists.infradead.org;
-	Thu, 17 Dec 2026 13:37:22 +0000
-Received: by mail-wr1-x433.google.com with SMTP id ffacd0b85a97d-4ebe34a780dso468052f8f.0
-        for <linux-amlogic@lists.infradead.org>; Thu, 17 Dec 2026 05:37:18 -0800 (PST)
+	Thu, 17 Dec 2026 15:52:20 +0000
+Received: by mail-wr1-x42e.google.com with SMTP id ffacd0b85a97d-4ec2361c706so535355f8f.3
+        for <linux-amlogic@lists.infradead.org>; Thu, 17 Dec 2026 07:52:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1797514637; x=1798119437; darn=lists.infradead.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=puLofQCM2v/b+FCw337rimhkUID24lD+LWZm7H0YGew=;
-        b=EsRxeHqExJyt6PxdRkBGbejgf2C+7P5eQzXxDbcawQvuG3LKQPB16jX5Tfmoz5T2qI
-         ENH7sin5EssD6dq19qfEM6kilaMV8AGVx5hguUzOMe4H6yFm2ldt6dHu1TzNZN6M+V28
-         kolMHsBxI1fLFOetoVty4rWdyPTsGMvlQLH+5s26kwKZmGJbZabc9EfpqQoHbBzfqV81
-         DLuSRwY7Uiley1RUupQiojNTX37gCw1jBtFpKaCy5VuRUrCBzkaB9FVzNs1FVdwPH53e
-         KzILNQ5TZpRmTfZEldcc9lAu7yxnSJ8u6HOQPZwPjDdiv0CvEwzj52innMIIuj6E5tX5
-         4bCA==
+        d=baylibre.com; s=google; t=1797522736; x=1798127536; darn=lists.infradead.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=aRyIen0GKNfbm3wuAMwoWYBOeLI+90HVKwiqjoP+lBE=;
+        b=fMHMM5Lmbi23Y0eOeIzt89YJK2j4FJlUqBWjCD0eiy+HEtDHiyvFUG/ijE4WUB35C8
+         EJuUJgMHuSmbAvNhWt4h4dLpcNjFXmi5nTNuh3wykx1AFFZv3Lv0BeLXalX7mJImek4O
+         68HB9ZTexHay+pJBJkkvaa4hzhd8043uZEcgmFlEfFWzuT1gvjQWrzSccInn28Zm5icg
+         oPR7IeNhuhq32QIaAtwAhrIsl8mLgT8foGENpXXmJX+D8Kf0T+Q9rI4++RIKRj8VaHrb
+         dYZt3NuxfKo/bYZfs+GgK8+DKi4i7CPk6a8pzNXDPElI9XAsEa15n1KkhxYmvc8PPGL7
+         BhkA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797514637; x=1798119437;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=puLofQCM2v/b+FCw337rimhkUID24lD+LWZm7H0YGew=;
-        b=InMVJByj9TsJR+WtUn5IBk7pOXC6ibDGYvo/rtn3uAvDM3+ZzHiAOJU2e97AqVtrmz
-         KL5oqqKv+wdqAgxJTLiI64nqzaY3pxzjERLlfc/qppB8jnz6kipmaU27aIko5kSNG3+N
-         YqxYBxLKr8zl03itBUjv2rwtuYb0flGTJ8muLrFsm2Gc0cWU61d8PiVEi9gDzW44tkKM
-         dXqTF/g11+GiWE3qO0QTAJA02tP6i9wg+2u5PYW7+MZKBDAqWkZLRxCxTSlFbTV7/uzB
-         H0vR/kQvX4xW79/rjzB0BX3iUkIV7IPJ4XHGs2y/SbDj+i7h65jLSJLyOECp+qCRA/1O
-         OTfg==
-X-Forwarded-Encrypted: i=1; AL+hErEF6Iy9KPQM4X90Z2PDBFCOAVUF1VR9XChLfxNJjk1fEqcejCrrf4+HYgAdR/9soz6ms1tmCsmc2m2dDHNp@lists.infradead.org
-X-Gm-Message-State: AB4q+uHgUPKWVMLfoxaAaqtHKMF5EMt8YArbDsX5imOoXkakazF1ffj2
-	UnlQRKFKtgwPp1Ba656nSSMTJpHVIWZIcNXLBWKMpYc6jjpKeLO8otDDHY6rcATe+uBVq/vVBmi
-	3KmvID4U=
-X-Gm-Gg: AZFdTZc6z90nkvMkXgwRmljJ/ci8s2ScXSkmVXetV9MzMxdoUZdjkvjgRa/+VATLj+L
-	IAEzv2ffNSlAs78/wswGq/3miU+WW57GDG5ddcK4nGBhHvWCPU7/C9ugxwtO6Bg03zCwvz2FHkv
-	F3aLWiIlBnOCv8N7eLD65o72dTsZ7M7r19HPcWMRX3Dmvn8ZvaNeujz6zBV2PYemy56JtznhcZ4
-	Zwj3tzbnxMtGS1HrRadhDjv0A6tLLZijN4trOdVQhW12jnIm8zZWdorqVyTXuDdoCp6Q1z2Obh9
-	L2022peuclmH8zRCsIu6d+joh2FjcVKGjpjaxuOh8EcWXJjVN2k1p3TLSPDDhbWXzUoewRvYprc
-	ahw1H2bZo7IWJkeejLZ8yIoAumRsKFKvpFhUp/wdGht69jnM4jOP6koYwAMDm93zR++Sz07JgV1
-	WyJkZWCHFI7tqYLEYDCZY4MEDVp3DViw7cpyRrSmUO3ULeoE2+YGQHMnybhXlCzdGZed+AgBHZV
-	YXCMx8vbIpx8Iv5SGhdA2o93F0kLvD4+CmAIW0c8gXsc/QvLYobewci2/P5IUA+6KexBoItVYqW
-	CVVT8x4CpyI1M8Jl6aX34bUwSJue82SUW2gNnvvfK/HnrCCKTN1N
-X-Received: by 2002:a5d:6f0d:0:b0:4ec:4dad:e43a with SMTP id ffacd0b85a97d-4ec4dade5ebmr2820883f8f.49.1797514636523;
-        Thu, 17 Dec 2026 05:37:16 -0800 (PST)
-Received: from [192.168.3.100] ([151.42.79.162])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5848ab0csm13584455f8f.7.2026.12.17.05.37.15
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 17 Dec 2026 05:37:16 -0800 (PST)
-Message-ID: <29601a3a-487c-4239-bc2b-9cc707a7c9ab@baylibre.com>
-Date: Thu, 17 Dec 2026 14:37:15 +0100
+        d=1e100.net; s=20260707; t=1797522736; x=1798127536;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=aRyIen0GKNfbm3wuAMwoWYBOeLI+90HVKwiqjoP+lBE=;
+        b=w2HqA2hRoCF3S5OHstSrhobABlmGiQrOrfR8ReVNWFi4vLVor3tDr2/DSy2zWdrM1X
+         pXX58TJKp4uujSS23ftBDOyyFnsfsIJ3cior/esKJWROujjx/Wh6hh/N7n3siJxk9ZGY
+         3462EHX19gDunAH879FMRPWrIMjsx5hoCoh2flqPl+dzCs4aAagvHOZh8t/jnivU0aN2
+         WyR63aZFS2CWdxdb0UgpND2JRpP3fCkQ1dHg39lOs5EPrXC0rnjtgQqAzjC6Rp5FPvt+
+         HyOhspNqU8LXFcl+jybd8NacpmTjyT/+j3lpQYI+BB43GYmuH9fELNO3rO5uKF1rkmZ3
+         MKHg==
+X-Forwarded-Encrypted: i=1; AL+hErGMjSMJURJizRjSTr6N5aNNFhM7PfUNT4k29/5c8evAHjl3A8VmxMnmUlZ8rTDNOFGW+B1cWHkbEcBxffQu@lists.infradead.org
+X-Gm-Message-State: AB4q+uGTd9Eq9PIcYJYNd2DLnna7Ul7KyhKM7ZE+n0xhXqDojWDDv58e
+	ok1Cj0MaqX2Y8E2vKFt3gqk1rG4qSs+BmbRBEdcRSLiqWcHxWOSHFk+a5Bj4rg6pQOk=
+X-Gm-Gg: AZFdTZdqi3dMSQgA4AlrTwF481K9wdpbN+ZXKMmlfFqUSm8bsBV4CkQ0UnfAqJXuWDN
+	w59pVd+pcq4Sgcb/gcTv+R6uXCVUZPwMXGSEdK5MpiBrHDSlWHNvscS9oZciikg+mpypGwSqygC
+	Mdih6hGoUigLaftOrdx9XuvHFy15H5RuM8VZlg0sawLgGwm0UBPOfPbCeHKRJ7+id0Jn3jVF96A
+	zwPk35sDCGwwIy0EHYNYkaBwI5ZYAeymH19ndwuvEimvVTThNgvVl7q21EYjkjxOsI2OsvYraHf
+	X68qrueCFZ7vFwQJepPePY7Zl6XGv8Vy63IWwdkL0JrAbz/iMy9Gvk/pjrpbYspqx93Tg0cihWM
+	jEI8V3fQzYebRHp/aY/a4cj1LxTFZmrE5E9myWR17qxoi8fEUe2T8QyE+pEAOQoYVdZtQzZrb/h
+	NvsgcwNzXjFoL0ShhtvAEErvgv+MHnK7p6LR2KOuCwxdU4x/CcCFaEsF6EHvzxZJCm50DmBilPl
+	acnmMqMz3WMOqq3Z2p8HVlcD5rEoRvQG9d3jIOLCk655QVFdeSR5Icmyu8YOZfmbkUguydsSwgg
+	1+OMrqaj8fDLDpAjcKSCsP1+APOMGbKv+1DEy+evfngFfKVciQFuD5IioXX+2wTtqNvgAA==
+X-Received: by 2002:a05:6000:4a17:b0:4e5:b38:b72e with SMTP id ffacd0b85a97d-4ec1dc6aa40mr4240174f8f.52.1797522735493;
+        Thu, 17 Dec 2026 07:52:15 -0800 (PST)
+Received: from localhost (82-67-6-57.subs.proxad.net. [82.67.6.57])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ec1eaea34bsm5300629f8f.21.2026.12.17.07.52.14
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 17 Dec 2026 07:52:15 -0800 (PST)
+From: Jerome Brunet <jbrunet@baylibre.com>
+Date: Thu, 17 Dec 2026 16:52:07 +0100
+Subject: [PATCH] rtc: meson-vrtc: arm the wake-up alarm at power-off
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] ASoC: meson: audin-fifo: use regmap on trigger to prevent
- sleeping
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-sound@vger.kernel.org, linux-amlogic@lists.infradead.org,
- neil.armstrong@linaro.org
-References: <20261217-audin-use-regmap-v1-1-42ea7493f57a@baylibre.com>
- <sashiko-outbox-274941@kernel.org>
-Content-Language: en-US
-From: Valerio Setti <vsetti@baylibre.com>
-In-Reply-To: <sashiko-outbox-274941@kernel.org>
+Message-Id: <20261217-amlogic-shutdown-rtc-v1-1-da21eb89012b@baylibre.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMwQrCMAyA4VcZORuwZWzgq4iHLM22iLbSdFMYe
+ /dVPX6H/9/AJKsYXJoNsqxqmmKFOzXAM8VJUEM1+LPvnHc90vORJmW0eSkhvSPmwuhpCC1T2/W
+ BoKavLKN+ftvr7W9bhrtw+b5g3w/TQIrReAAAAA==
+X-Change-ID: 20261217-amlogic-shutdown-rtc-2abd4ca467da
+To: Alexandre Belloni <alexandre.belloni@bootlin.com>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, 
+ Kevin Hilman <khilman@baylibre.com>, 
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>
+Cc: linux-rtc@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-amlogic@lists.infradead.org, Jerome Brunet <jbrunet@baylibre.com>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2351; i=jbrunet@baylibre.com;
+ h=from:subject:message-id; bh=4omSWi1CUBTkuHK0Jm4PvkCZsoNIqJ1DkMu03HwIToU=;
+ b=owGbwMvMwCW2VtK+WnvWU3HG02pJDNkqrHq3k4Nq7bwqWJn+nrvwhMWp52bp7LeJ6qdf3tCpd
+ fEs9treUcrCIMbFICumyFLDXS3+TlLry6zpOrdh5rAygQxh4OIUgIlIr2JkaI1ZluyS1hF7tN2j
+ 7HD36o13vvpOyA22e7PK7mDVmWX3ZzAyvJ/LvzXBqNSM01nLaaWk1qk2vobip2Fua7Yt2nVE43s
+ IDwA=
+X-Developer-Key: i=jbrunet@baylibre.com; a=openpgp;
+ fpr=F29F26CF27BAE1A9719AE6BDC3C92AAF3E60AED9
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261217_053720_346544_9A51DED2 
-X-CRM114-Status: GOOD (  13.95  )
+X-CRM114-CacheID: sfid-20261217_075218_142855_2557F309 
+X-CRM114-Status: GOOD (  14.24  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-amlogic@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -104,69 +111,85 @@ List-Post: <mailto:linux-amlogic@lists.infradead.org>
 List-Help: <mailto:linux-amlogic-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-amlogic>,
  <mailto:linux-amlogic-request@lists.infradead.org?subject=subscribe>
+Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
-Content-Type: text/plain; charset="us-ascii"; Format="flowed"
 Sender: "linux-amlogic" <linux-amlogic-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-6.9 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-23.4 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
-	autolearn=no autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On 12/17/26 10:55 AM, sashiko-bot@kernel.org wrote:
-> [Severity: Low]
-> Does snd_soc_component_update_bits() actually acquire component->io_mutex
-> here?
-> 
-> In sound/soc/soc-component.c, snd_soc_component_update_bits() only takes
-> io_mutex in the non-regmap fallback snd_soc_component_update_bits_legacy():
-> 
-> sound/soc/soc-component.c:snd_soc_component_update_bits() {
->      ...
-> 	if (component->regmap)
-> 		ret = regmap_update_bits_check(component->regmap, reg, mask,
-> 					       val, &change);
-> 	else
-> 		ret = snd_soc_component_update_bits_legacy(component, reg,
-> 							   mask, val, &change);
->      ...
-> }
-> 
-> Since audin_probe() always initializes an MMIO regmap via
-> devm_regmap_init_mmio() and audin_component has no .read or .write
-> callbacks, snd_soc_component_register() always populates component->regmap
-> (which uses a spinlock via fast_io).
+The firmware of Amlogic's system control processor wakes the system the
+number of seconds in AO_DEBUG_REG2 after it goes down. The driver writes
+it at suspend only, so an alarm set before a power-off, such as with
+"rtcwake -m off", never powers the system back on.
 
-That's a valid point indeed. However, as far as I can tell, there is 
-currently an asymmetry in how 'snd_soc_component_' functions manage the 
-'io_mutex': 'read()'/'write()' take the 'io_mutex' also when calling 
-regmap APIs, whereas 'update_bits()' only take the mutex on the legacy 
-path.
-There are likely good reasons for this that I ignore, but since we don't 
-know if in the future 'update_bits()' will be aligned to 
-'read()'/'write()' or viceversa, isn't it safer to keep the proposed fix 
-anyway?
+Arm the alarm in the shutdown callback as well, at power-off only: on
+reboot, the register would keep an alarm for the next power-off.
 
-> 
-> Commit c8874647313b ("ASoC: meson: add AUDIN driver") therefore does not
-> sleep in atomic context in audin_fifo_dai_trigger(), so both the new inline
-> comment and the Fixes: tag are inaccurate and could trigger an unnecessary
-> stable backport.
-As far as I can tell this shouldn't cause unnecessary backports because 
-the AUDIN driver has never reached an official release. So far it's only 
-in the 'for-7.5' branch.
+Signed-off-by: Jerome Brunet <jbrunet@baylibre.com>
+---
+Tested with "rtcwake -m off -s 30" on an AML-S905X-CC with Amlogic's
+SCP and on an AML-S905D3-CC with a custom SCP.
+---
+ drivers/rtc/rtc-meson-vrtc.c | 16 +++++++++++++++-
+ 1 file changed, 15 insertions(+), 1 deletion(-)
 
-> 
-> The only behavioral change here is propagating regmap_update_bits() errors
-> via snd_soc_ret(), which is not mentioned in the commit message.  If
-> switching to regmap_update_bits() is still wanted for explicitness or error
-> checking, the commit message and comment should reflect that and the Fixes:
-> tag should be dropped.
-> 
+diff --git a/drivers/rtc/rtc-meson-vrtc.c b/drivers/rtc/rtc-meson-vrtc.c
+index e5f9f05ffee0..bf85f13dd63c 100644
+--- a/drivers/rtc/rtc-meson-vrtc.c
++++ b/drivers/rtc/rtc-meson-vrtc.c
+@@ -86,7 +86,8 @@ static int meson_vrtc_probe(struct platform_device *pdev)
+ 	return devm_rtc_register_device(rtc);
+ }
+ 
+-static int __maybe_unused meson_vrtc_suspend(struct device *dev)
++/* Hand the pending alarm to the firmware, which wakes the system that many seconds later. */
++static void meson_vrtc_arm_wakeup(struct device *dev)
+ {
+ 	struct meson_vrtc_data *vrtc = dev_get_drvdata(dev);
+ 
+@@ -111,6 +112,11 @@ static int __maybe_unused meson_vrtc_suspend(struct device *dev)
+ 				alarm_secs);
+ 		}
+ 	}
++}
++
++static int __maybe_unused meson_vrtc_suspend(struct device *dev)
++{
++	meson_vrtc_arm_wakeup(dev);
+ 
+ 	return 0;
+ }
+@@ -135,8 +141,16 @@ static const struct of_device_id meson_vrtc_dt_match[] = {
+ };
+ MODULE_DEVICE_TABLE(of, meson_vrtc_dt_match);
+ 
++/* The firmware keeps the alarm through power-off and powers the system back on. */
++static void meson_vrtc_shutdown(struct platform_device *pdev)
++{
++	if (system_state == SYSTEM_POWER_OFF)
++		meson_vrtc_arm_wakeup(&pdev->dev);
++}
++
+ static struct platform_driver meson_vrtc_driver = {
+ 	.probe = meson_vrtc_probe,
++	.shutdown = meson_vrtc_shutdown,
+ 	.driver = {
+ 		.name = "meson-vrtc",
+ 		.of_match_table = meson_vrtc_dt_match,
 
--- 
-Valerio
+---
+base-commit: 7689e5ba871e9f586cf016f475187f3a31f645bd
+base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git master
+change-id: 20261217-amlogic-shutdown-rtc-2abd4ca467da
+
+Best regards,
+--  
+Jerome
 
 
 _______________________________________________
