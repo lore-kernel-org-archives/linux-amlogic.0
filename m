@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F340606A332
-	for <linux-amlogic@archiver.kernel.org>; Fri, 18 Dec 2026 13:48:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28F14606A32D
+	for <linux-amlogic@archiver.kernel.org>; Fri, 18 Dec 2026 13:48:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=GSE4P/VJ;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=US36hgT5
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=dCO3psTc;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U9HdJwu8
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
@@ -14,70 +14,70 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-Id:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=JrKfJoujY2CJbpUNCKGr3RqEDDONgG/8OImnGZ2ACp8=; b=GSE4P/VJ6rYQDkrxBjU+/dHYhq
-	cBcWleBiExcZHWdU2zapbTX80+YtUKfXu34bDeTAxutuEJogSQ/fWjNHeoZ5hWQKHmxkugITJO4ZJ
-	qFsG7BSERGrKcbDy5LNjqZ3L/j2SDJt/a3Pcp0qkR80WocIRjIcLjPiX9ZT4k6CBgUfcTHjuoag/S
-	6pJbblSZqxY/8jCeJ2hfvKzEtIcxjhjenKSTwYMIL5mFS6wUZRxZL2uzi5yxbQOLZRPEloxvl4hfc
-	aHTgMKEABzXXygbOz5Zfm2rj5ohTa9chUIwrFS2YtcM0PhBO3N8GYm85mMoLrAbFZ5j9cEjzqgKD3
-	yQkLwCUQ==;
+	bh=+sUdQGzYo1JMjtoK+hiIRy+RV+hwj6YtLjdjEafvih0=; b=dCO3psTcelPZct2Ch/R5mzJuPS
+	JbGnzDy4E+b4UIwnEM7fzuwNbE/P5Yf6LMt0MzKZrx2LBIeUdW6ao+KmVtJKmwt4SACxy+qA0j7so
+	vBjbnSi7VIBbDkDsIpNa452xIpqEvsR6LZs5kWSZiLLij7RfdGuG4LKidTAR9oxYFK/bTYbucsGaq
+	KkyrxUrN6dZmh42nqG4UjBvNgmwol42ZdaEeUEupjbEtYCkG/9+PqHvmae1m6L1gq+WND1AzNrLMa
+	B4Yt34YSG6MTOF72gOGkVr2hZ+zYCEPZ75gL5VtQGQxety/7QsFZwAqbkoy5j9I5cDPsDVscaVzoR
+	FYGsKmag==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeYJq-00000002dje-1IbS;
-	Fri, 18 Dec 2026 13:48:22 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xeYK2-00000002dry-3X4f;
+	Fri, 18 Dec 2026 13:48:34 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeYJU-00000002dRM-38W4;
-	Fri, 18 Dec 2026 13:48:00 +0000
+	id 1xeYJV-00000002dRZ-0ula;
+	Fri, 18 Dec 2026 13:48:01 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 340F461829;
+	by tor.source.kernel.org (Postfix) with ESMTP id A09DE60A7F;
 	Fri, 18 Dec 2026 13:48:00 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797601679;
-	b=zXy7KtyKiGFfj7D9x/8SLhKk8v7DvNtaZa9ZkV3iRt5/AcdgQZCZRyZv2kY20tuU1Non
-	 +IobkorIL4Tx2R0T0p3CkfUGFUMBjvlsc3xG3B/LRfk9MuJWhHeACBHall+zFF48GtOJ+
-	 7T9kOUKCXiSK3trnmXBSMao1/clqYZO7G8WCD2DbnXPkCX08psvbCFQEqNdNufEJ4OwZt
-	 enBGB/5GROExKURkInPvT12vFEanGglo1HGksPfvaACuGRReUhI/xEqcWyUyVKXQLmRYA
-	 GLGm1dWDE7k0vZ8poboDhVX/+z4GWo4jyd6X3MT9NTSOTTCPSZ0jLmtATU+HcNmKx4Q==
+	t=1797601680;
+	b=JjBfbJalLBnRyqc5yX6+Sc/JfWJtiF4YNLxHr9KafBSw37X4WGs7UxKTAom6FgmNRAL2
+	 xUGOYC/j/mNeIFLa6/ndO4Wqhzn4NV9hixrwHO2C7NjkOZuEWfQDAyTe9JeIJKZnH+x27
+	 8rOsem48lncgH5rp0i3lsoJyJ+Lkb8Y8YGaD0py3TqH4+TanZJT0Joyyxid8dZLx04WZT
+	 4VRCqdjEgINYFZDap6/jLtQMfTO70PHzckiWe598g44HloGhG380awi1Dkr/DFNYX6zsz
+	 EcH9tJ+X0TWZYPjS1FxklxDHPTlPOYqYHzJfFbrmRsH/4Ejf51M49eJeBRlE4WfETrA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797601679;
+	c=relaxed/relaxed; t=1797601680;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=RpjZSx/SUyIXeH3eCBW04DTWLKgDZQSt8+R544tQlGs=;
-	b=bpb/OJYF5OJ5gAuvl9UH535yCJNurXJxXH52B8KS5qhyKL3sN2AZw+gN8wmsu7V2dDpW
-	 9pTM7O4oHS4VS/pSC8V0YuGyg12I+/6vk0lbhPxGudK7VUrnLRQkSTDGNO3BJLa6YrUvi
-	 cKJickXEdQmu+Kte4EdvOQSAU2kAUrV0gYkAkmTgK2ubdH5SFbqECBZdLMkXIamiyAy3J
-	 GGnl3b977FCUIAryHxrX9+TBWvtxwRfEYueWrUk/1erHhtUijfiRO12s6SQWdkwLCSSGR
-	 Xav3fLIpMvpG7tionGOYTuPn/vzZFh3pV2La9XUq/kYFtd6r4U+HJGAm4t/nBa2AeLg==
+	bh=FKUvQx6wSp4OsfZccXjxWWXM4M/zh5diqIO14CrTVQQ=;
+	b=cHstI31xoUN3vXBqcSgjNWrS0wn95Z1h6RhSjPcr7FjKokS+SSQxHNIZKtpTFaBhZMUN
+	 gYwE7FV4EMqtnFX4QMkeQnX4Sd789/Uyp2mglZjNIyJGYemd+Rxl4E5+SjLuq849gzMi0
+	 eRYe88tentJrNFpkjWWCEX+F0FuTLqdFpgiNBdHROdXkHFO0UiiKnXjv3sbaRrME8vxr+
+	 8DBtua0F/QeTV7PjaPxBw2FZajMdS3uMgomwCK7rnp4WZjI0NFbCN9WzaE9vrBujMTRDb
+	 0RmKfSJHmiItFSmMMFmK7NU6x9Rf1x/0jgqcU6wTRnLkIbykLqHQVFjya9qcAfm6M9w==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 0DD871F008B4;
-	Fri, 18 Dec 2026 13:47:59 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id DBC341F000E8;
+	Fri, 18 Dec 2026 13:47:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797601679;
-	bh=RpjZSx/SUyIXeH3eCBW04DTWLKgDZQSt8+R544tQlGs=;
+	s=k20260515; t=1797601680;
+	bh=FKUvQx6wSp4OsfZccXjxWWXM4M/zh5diqIO14CrTVQQ=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=US36hgT5mIaYJqqBOzeLqy2M2sLoTm0kWxzPNL11PLKXQycCMp10nLu5RDj3/MfC0
-	 H444c5s1e0mS9h+rpnLfXOXD9EpX1j5ToO2tJ6V8JlwMNfSw6j1bbXlSy+NgmltLES
-	 ywxGvgTUoaa9M18KTOF9Lrakf7JTErYiMo4AxC8qdKMePmD2yUXSpOCCWLur2FDWdT
-	 ce5CF7s5pDm2BfSKAJjmUcnVbI8KnuWACijf6Li72AAyreN5Ef4xHEiIYzf7CfSSmn
-	 qFP5xoi36967avHf2Z7Ui7Kowy/ahvXcSKMgcXN3NZ4+8HEotjnoktDAFQsUy+G25U
-	 djyRa8iWtgFTw==
+	b=U9HdJwu8MtKD4+LbJuMGRK66mr9YsBUiH7LI4on2itsIzYJYadZQhX7lG8KdIBH3s
+	 KGTIT2qgSxPZc4QTBWKMk1SZapPaK9nQt+FbzuzGsSgoNC6zi9VI/mNKWqvWNkIN1U
+	 +hVu7xTTUrnw2zlOcy3UHF1A/CnZva5+UpEduqiRjlrvNMQCFilDcxDmUxjNsN6IKx
+	 gfxF/wdcdieUzVHOt2YvP9I7EvvxXHOCXNhFKjD3Mr8n2lgbbppdEp9QFpBzG+MuuY
+	 yt+DglZGc9XZ14M5qmxnU3i6CobAIpAX//kaeRFLBYZO9hKgJ6KWSBtUFo2sxmd1SO
+	 7PgY0v7dNQMUg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 8A2FC5531B;
+	by lkml.kernel.org (Postfix) with ESMTP id 4B4CD55317;
 	Fri, 18 Dec 2026 13:47:58 +0000 (UTC)
 From: Ao Xu via B4 Relay <devnull+ao.xu.amlogic.com@kernel.org>
-Date: Fri, 18 Dec 2026 13:47:57 +0000
-Subject: [PATCH 06/20] drm/meson: introduce VPU block definitions
+Date: Fri, 18 Dec 2026 13:47:56 +0000
+Subject: [PATCH 05/20] arm64: dts: amlogic: add RDMA interrupt to VPU nodes
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261218-meson-vpu-pipeline-v1-6-f693ed1dc1d9@amlogic.com>
+Message-Id: <20261218-meson-vpu-pipeline-v1-5-f693ed1dc1d9@amlogic.com>
 References: <20261218-meson-vpu-pipeline-v1-0-f693ed1dc1d9@amlogic.com>
 In-Reply-To: <20261218-meson-vpu-pipeline-v1-0-f693ed1dc1d9@amlogic.com>
 To: Neil Armstrong <neil.armstrong@linaro.org>, 
@@ -92,11 +92,11 @@ Cc: dri-devel@lists.freedesktop.org, linux-amlogic@lists.infradead.org,
  devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
  linux-kernel@vger.kernel.org, Ao Xu <ao.xu@amlogic.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797601674; l=4456;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797601674; l=2005;
  i=ao.xu@amlogic.com; s=20261218; h=from:subject:message-id;
- bh=+NzI2FrQRHiso5fsprbCYE6cKvgdA/PUAQ68EcwiDFs=;
- b=soYD6NiJ0I8RRDesSJC0a6lLa4KRlloQ4TYa5TmHnjWvt29pfr9otUXQI0s1f8NIkeOHmXspZ
- ngkpN/ekA2vCOcadkoV6EliD66xA8DjJpgnUIY49VibhdXFM4/lHsRI
+ bh=hIOBSOnOHs8ehMI1+3cqoU0ObDAPosobUKHOUHr+KTE=;
+ b=3yZX5WkoQ0hvo2HsKj5YilkiBO+8NqJyVrzzrbISAmsyFV8UORL+azn3h4KiDsPAZa+mo3IR2
+ ENO5OcKxl3YDLELW0xlvagHATLCgVNPCkGG2ajNm5s5PJ+xS71F+d65
 X-Developer-Key: i=ao.xu@amlogic.com; a=ed25519;
  pk=duGfCOpxaKU6Z7ie8DKxuMHm87VSiFTXpNSxnh6xZbQ=
 X-Endpoint-Received: by B4 Relay for ao.xu@amlogic.com/20261218 with
@@ -124,161 +124,50 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Ao Xu <ao.xu@amlogic.com>
 
-Introduce the VPU block abstraction to describe individual hardware blocks
-in the Meson display pipeline.
+The Amlogic VPU has a Register DMA (RDMA) that can automatically replay
+register writes on VSYNC events. The RDMA completion interrupt is routed
+to GIC SPI 89, separate from the VENC VSYNC interrupt on SPI 3.
 
-Define block IDs, types, capabilities, operation callbacks and descriptors
-to provide a common interface for different hardware blocks.
-
-This provides the foundation for managing SoC-specific VPU hardware
-through a unified block interface.
+Add the RDMA interrupt to the VPU nodes for G12 and GX SoC families and
+name both interrupts, so the DRM driver can request the RDMA interrupt
+by name when RDMA support is enabled.
 
 Signed-off-by: Ao Xu <ao.xu@amlogic.com>
 ---
- drivers/gpu/drm/meson/meson_block.h | 135 ++++++++++++++++++++++++++++++++++++
- 1 file changed, 135 insertions(+)
+ arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi | 4 +++-
+ arch/arm64/boot/dts/amlogic/meson-gx.dtsi         | 4 +++-
+ 2 files changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/gpu/drm/meson/meson_block.h b/drivers/gpu/drm/meson/meson_block.h
-new file mode 100644
-index 000000000000..c8756956c1fd
---- /dev/null
-+++ b/drivers/gpu/drm/meson/meson_block.h
-@@ -0,0 +1,135 @@
-+/* SPDX-License-Identifier: GPL-2.0-or-later */
-+/*
-+ * Copyright (c) 2026 Amlogic, Inc. All rights reserved.
-+ * Author: Ao Xu <ao.xu@amlogic.com>
-+ *
-+ * Written by:
-+ *     Ao Xu <ao.xu@amlogic.com>
-+ */
-+
-+#ifndef __MESON_BLOCK_H
-+#define __MESON_BLOCK_H
-+
-+#include <linux/types.h>
-+
-+enum meson_vpu_block_id {
-+	MESON_OSD1_MIF,
-+	MESON_OSD_AFBC,
-+	MESON_OSD1_SCALER,
-+	MESON_OSDBLEND,
-+	MESON_VD1_MIF,
-+	MESON_VD_AFBC,
-+	MESON_VD1_SCALER,
-+	MESON_POSTBLEND,
-+	MESON_MAX_BLOCK,
-+};
-+
-+enum meson_vpu_block_type {
-+	MESON_BLOCK_OSD_MIF,
-+	MESON_BLOCK_OSD_AFBC,
-+	MESON_BLOCK_OSD_SCALER,
-+	MESON_BLOCK_OSDBLEND,
-+	MESON_BLOCK_VIDEO_MIF,
-+	MESON_BLOCK_VIDEO_AFBC,
-+	MESON_BLOCK_VIDEO_SCALER,
-+	MESON_BLOCK_POSTBLEND,
-+};
-+
-+enum meson_vpu_block_cap {
-+	CAP_OSD_AFBCD,
-+	CAP_OSD_AFBCD_GXM,
-+	CAP_OSD_AFBCD_G12A,
-+	CAP_VPP_BLEND,
-+	CAP_VPP_BLEND_GXBB,
-+	CAP_VPP_BLEND_G12A,
-+	CAP_MAX = 64,
-+};
-+
-+struct meson_vpu_block;
-+struct meson_vpu_block_ops;
-+struct meson_vpu_pipeline_state;
-+struct meson_vpu_pipeline;
-+
-+/*
-+ * Per-block operations (SoC-specific)
-+ */
-+struct meson_vpu_block_ops {
-+	int (*atomic_check)(struct meson_vpu_block *block,
-+			    struct meson_vpu_pipeline_state *pipe_st);
-+	int (*init_block)(struct meson_vpu_block *block,
-+			   struct meson_vpu_pipeline *pipe);
-+	void (*enable_block)(struct meson_vpu_block *block,
-+			     struct meson_vpu_pipeline_state *pipe_st);
-+	void (*disable_block)(struct meson_vpu_block *block,
-+			      struct meson_vpu_pipeline_state *pipe_st);
-+	void (*setup_block)(struct meson_vpu_block *block,
-+			    struct meson_vpu_pipeline_state *pipe_st);
-+	void (*fini_block)(struct meson_vpu_block *block);
-+	bool (*format_mod_supported)(struct meson_vpu_block *block,
-+				     u32 format, u64 modifier);
-+};
-+
-+struct meson_vpu_block_variant {
-+	u32 reg_offset;
-+	u64 caps;
-+	u64 quirks;
-+};
-+
-+struct meson_vpu_block_desc {
-+	enum meson_vpu_block_id id;
-+	enum meson_vpu_block_type type;
-+	u8 index;
-+	const char *name;
-+	const struct meson_vpu_block_ops *ops;
-+};
-+
-+struct meson_vpu_plane_desc {
-+	u8 plane_index;
-+	const enum meson_vpu_block_id *blocks;
-+	u32 num_blocks;
-+};
-+
-+struct meson_vpu_pipeline_desc {
-+	const char *name;
-+
-+	const enum meson_vpu_block_id *blocks;
-+	u32 num_blocks;
-+	const struct meson_vpu_plane_desc *planes;
-+	u32 num_planes;
-+	const enum meson_vpu_block_id *common_blocks;
-+	u32 num_common_blocks;
-+};
-+
-+/*
-+ * Hardware block description (static, SoC-specific)
-+ */
-+struct meson_vpu_block {
-+	const struct meson_vpu_block_desc *desc;
-+	const struct meson_vpu_block_variant *variant;
-+	const struct meson_vpu_block_ops *ops;
-+	struct meson_vpu_pipeline *pipeline;
-+	bool initialized;
-+};
-+
-+struct meson_vpu_data {
-+	const struct meson_vpu_pipeline_desc *pipelines;
-+	u32 num_pipelines;
-+
-+	const struct meson_vpu_block_variant *variants;
-+};
-+
-+extern const struct meson_vpu_data gxbb_vpu_data;
-+extern const struct meson_vpu_data gxm_vpu_data;
-+extern const struct meson_vpu_data g12_vpu_data;
-+extern const struct meson_vpu_block_desc meson_blocks[MESON_MAX_BLOCK];
-+
-+extern const struct meson_vpu_block_ops meson_osd_mif_ops;
-+extern const struct meson_vpu_block_ops meson_osd_afbc_ops;
-+extern const struct meson_vpu_block_ops meson_osd_scaler_ops;
-+extern const struct meson_vpu_block_ops meson_osd_blend_ops;
-+extern const struct meson_vpu_block_ops meson_vpp_blend_ops;
-+extern const struct meson_vpu_block_ops meson_vd_mif_ops;
-+extern const struct meson_vpu_block_ops meson_vd_afbc_ops;
-+extern const struct meson_vpu_block_ops meson_vd_scaler_ops;
-+
-+#endif
+diff --git a/arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi b/arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi
+index 434df25f6247..7c852a0df90f 100644
+--- a/arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi
++++ b/arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi
+@@ -2172,7 +2172,9 @@ vpu: vpu@ff900000 {
+ 			reg = <0x0 0xff900000 0x0 0x100000>,
+ 			      <0x0 0xff63c000 0x0 0x1000>;
+ 			reg-names = "vpu", "hhi";
+-			interrupts = <GIC_SPI 3 IRQ_TYPE_EDGE_RISING>;
++			interrupts = <GIC_SPI 3 IRQ_TYPE_EDGE_RISING>,
++				     <GIC_SPI 89 IRQ_TYPE_EDGE_RISING>;
++			interrupt-names = "vsync", "rdma";
+ 			#address-cells = <1>;
+ 			#size-cells = <0>;
+ 			amlogic,canvas = <&canvas>;
+diff --git a/arch/arm64/boot/dts/amlogic/meson-gx.dtsi b/arch/arm64/boot/dts/amlogic/meson-gx.dtsi
+index c1d8e81d95cb..b8f87b3a19c7 100644
+--- a/arch/arm64/boot/dts/amlogic/meson-gx.dtsi
++++ b/arch/arm64/boot/dts/amlogic/meson-gx.dtsi
+@@ -655,7 +655,9 @@ vpu: vpu@d0100000 {
+ 			reg = <0x0 0xd0100000 0x0 0x100000>,
+ 			      <0x0 0xc883c000 0x0 0x1000>;
+ 			reg-names = "vpu", "hhi";
+-			interrupts = <GIC_SPI 3 IRQ_TYPE_EDGE_RISING>;
++			interrupts = <GIC_SPI 3 IRQ_TYPE_EDGE_RISING>,
++				     <GIC_SPI 89 IRQ_TYPE_EDGE_RISING>;
++			interrupt-names = "vsync", "rdma";
+ 			#address-cells = <1>;
+ 			#size-cells = <0>;
+ 			amlogic,canvas = <&canvas>;
 
 -- 
 2.53.0
