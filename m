@@ -2,60 +2,106 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12700606A31D
-	for <linux-amlogic@archiver.kernel.org>; Fri, 18 Dec 2026 02:35:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 592B7606A31D
+	for <linux-amlogic@archiver.kernel.org>; Fri, 18 Dec 2026 06:33:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=zhkU6eOy;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gO4xiOdZ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=WTypDwXR;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A0Kc3cox
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
-	List-Post:List-Archive:List-Unsubscribe:List-Id:Date:MIME-Version:References:
-	In-Reply-To:Cc:To:Subject:From:Message-ID:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:Message-Id:MIME-Version
+	:Subject:Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=bWNX0Pj7npC9rk2b05BU4MkJx6K55kmpzsTvrYK+qHw=; b=zhkU6eOyTct6GLbZDLk4/Raw+S
-	eSsv5VFOuLmghkzJRcWuliSzAhWkjIMXM01IQjCCKzIQkmyyEW7couR1bCCpffVqHhxSMJD0tX8Kj
-	8igMtv85W2cj81MKDo2AdikbRiT+cq8UnDWoM7WVYx++Kz4MQ+QiKbtDZg4MG8MY9wsVjlmyj3I6y
-	IKkpbFxHqMD7hgeEmV3EzBUsD6UsnTiP4FiBbjMedvCXHJH2CefV2koGU4ghHOOgv/izsggjDlVKk
-	nkqh4LcT4eLzNuYNEejspOYEa9GMzSmyslGyiFfvEM8KhiZMjLGAitFkrg6a50mn/pQdt7giGuktX
-	lz+iex4Q==;
+	bh=vPzP85Ka+5rWsogm4xGbZpBzckUJLMIeyYUvZyVi9lY=; b=WTypDwXR+aIdwFl1IWeZk0q67I
+	A/15YHtGRbiGBVyQStNYx/TEm54We4Y+i25SzA4hIUX7knHdb2z8AW/8S0SA4Wn8FjKkuf+otfVbB
+	g7LB38NY4+PHbU4BXJu66MaCl5WEKaOlMAttMRyYSdScTnXZSJBopJVgYG113dkXuu4XiKAKjOBH8
+	AzFtmmg2vzCCBVWlu7UaSZbYoxN5vs9koJ6f2inTxrcYSKzTe3v9bgwWxdw3CaNkU4MGtGuxbFLyW
+	JMf0Hd8b+0c5SvTTDPl8P23UJibr4akRDF/kZXIGzPcwFDKO9KX5tkZJL+YeQ2Kg6si6jTfguBAPI
+	+GylynBQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeNog-000000012Mm-3IS6;
-	Fri, 18 Dec 2026 02:35:30 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xeRWq-00000001LNh-1jH7;
+	Fri, 18 Dec 2026 06:33:20 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeNoe-000000012MG-36HM
-	for linux-amlogic@lists.infradead.org;
-	Fri, 18 Dec 2026 02:35:28 +0000
+	id 1xeRWp-00000001LNP-0dG7;
+	Fri, 18 Dec 2026 06:33:19 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id D09D061951;
-	Fri, 18 Dec 2026 02:35:27 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 500421F000D9;
-	Fri, 18 Dec 2026 02:35:27 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 82E8F43902;
+	Fri, 18 Dec 2026 06:33:18 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797575598;
+	b=nwrxxs7pl+xtLbLgFL7GhieTBMq59sZuMQAxg071IxImfAwciE96334LLWzsRWGEiqA+
+	 HcQs4De8BQT28UozSIL4man+GnVAP2TzuMILX/dHeyDylBFbRkz1KQCbO/t4imMh/KmR3
+	 PSPIWTzxTPVEYa+xbQfFp8PJNYqeOsgpqN1e2b4vTkIr5MTtCAC+1uf4npUEH6CdgDEvb
+	 JGoAcCkL32Z1RbJQuiOqgmQ/LSNKmy18QaymkNs5S8JdTmlRQaMDtYqyB9dhTiQyHtiqe
+	 wFgSggshkWbPEonA1tUtTF9cjeErca4lXhtOtLIkJ2ffMz94HEtKOTUYjQfjxhvjZrw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797575598;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=QWTGjnUe72lbWKRZbE/PWZRW8Zo8gxxpIiIqs7p0VhA=;
+	b=kXzebFdbWbWde+0bNSjf+wPpXn65fm+D6uPQbzE+dPw26nGPEDOgj4Ft7LOrNBFE8D3F
+	 tyWnWSBzSeFnFdfokL7yRLmp3KGSMckIPyLhH45cQj2TsdrKc45i0y2mqt56oDWzrviH0
+	 dD3CbhPX8dte9EZDKsYBPk5It+t9AmInciVdqKtrvord9nkvcPdS7AHpSLqQ4OhtfqrZ4
+	 9ukzIE4Ig2qcmfz8uBFOHMIvz/HwT/0wKsw4niADCDmm5Ezj1J1E986ZWTAEGYzl/EMVz
+	 CQApaRrMkgDtCadVrVgg82SKcXgS9YDtHQ9t7kjWBd8DCmSHmJR3nI3V1mqPY8w3pNg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id DFAE91F000DE;
+	Fri, 18 Dec 2026 06:33:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797561327;
-	bh=fqFa04TmlDfpGTyoV7RfcT4ua78E0XxLDjU6e38Nq00=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=gO4xiOdZS+2aGces4gEuZ0/vGRXYk5YKUWO71+4d9w2fKY5Ht/bCWVtAz9gsmo43W
-	 71jcY/40H3U1jB6SGrlo+dg0QZobQhOr3mAYkiCfYVrAfuc7rwU1TMThdBWguCwKCA
-	 kz4/GVtH1zl6wWu1D6Z/162xu3Urt9/OinE7XHSd743HI6MCkRtafMoBkNN0QChhDy
-	 6W1cH4jwIvIpL3WBubB1rYfueYo70/L8s1RYpNUQqkFa//70LeJmhW3k2r+QhLTayo
-	 5qTcqiXvFYJRyyYIK8tR40tYpt7HJIslnHN/pkliPf6bwtN6Nlt1pTX6Ytb+sYR9SC
-	 lvscQy9dIPgQQ==
-Message-ID: <sashiko-outbox-276580@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v6 2/2] thermal: amlogic: Add support for A9 thermal
- controller
-To: "Xianwei Zhao" <xianwei.zhao@amlogic.com>
-Cc: linux-amlogic@lists.infradead.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, neil.armstrong@linaro.org
-In-Reply-To: <20261218-a9-thermal-v6-2-7e7896eff6c7@amlogic.com>
-References: <20261218-a9-thermal-v6-0-7e7896eff6c7@amlogic.com>
- <20261218-a9-thermal-v6-2-7e7896eff6c7@amlogic.com>
+	s=k20260515; t=1797575598;
+	bh=QWTGjnUe72lbWKRZbE/PWZRW8Zo8gxxpIiIqs7p0VhA=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=A0Kc3coxguTnxFNdicjlMsHIFmvaPhM+q58gbou0D8KOU04piewtIQUVViv7Pkj0K
+	 9jW+gWE7FQdm4qHvfYBm3wHOsLSlusx9GAJTdLhGn1PndX3tjTHGFp+llehjRx1QTB
+	 I5dtl+/xB+TojhmN8wM42sjNRlOo1tjebVf06Mx0WdFRi41betRbkZfhX5/v0q59s8
+	 Q+7s7eGftXNw1GtnVB+AXDWz3TGEEpIbiDkn/cicN5fFj09K58NQ1bQAgmnM2nxfAx
+	 pkVpTV/DvjP+SA3cKeUu3lXhfm5h5GDUqXEX2Fo9BR7QxlId9emQZZORfGdQ/ORQqs
+	 VgidAgZd6nUug==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 6D3EC4962D;
+	Fri, 18 Dec 2026 06:33:17 +0000 (UTC)
+From: Igor Velkov via B4 Relay <devnull+iav.iav.lv@kernel.org>
+Date: Fri, 18 Dec 2026 06:33:13 +0000
+Subject: [PATCH v2] serial: meson: Restore the port after hibernation
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 18 Dec 2026 02:35:26 +0000
+Message-Id: <20261218-b4-meson-uart-pm-v2-1-9ce0b456dc23@iav.lv>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/32NQQ6DIBBFr2Jm3WkKCgVXvUfjAgTrJBUNWNLGe
+ PdSD9Dle8l/f4PkI/kEbbVB9JkSzaEAP1XQjyY8PJIrDPzCJeOsRtvg5NMc8GXiisuEVgmua9d
+ YdpVQZkv0A72P5L0rPFJa5/g5HjL72T+xzJChGZTSQrheSn0jk8/PDN2+719+W2uirQAAAA==
+X-Change-ID: 20261213-b4-meson-uart-pm-b85293d4b176
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Jiri Slaby <jirislaby@kernel.org>
+Cc: Neil Armstrong <neil.armstrong@linaro.org>, 
+ Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
+ linux-serial@vger.kernel.org, linux-amlogic@lists.infradead.org, 
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ Igor Velkov <iav@iav.lv>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4422; i=iav@iav.lv;
+ h=from:subject:message-id;
+ bh=mizbMs62i/CIXQd/5kfGRUCbuo6ql884/vS6BBH61OA=;
+ b=owGbwMvMwCVmNH1q96v4SmbG02pJDNkql9eo8QllnPjh3XflzNzcA/pXz9zYn9uWba3mZbViT
+ fs047s3OkpZGMS4GGTFFFkmHNK4lbHk6l9/D/MHMHNYmUCGMHBxCsBEPM4w/A9d4748se25y2af
+ wDVtr446SvafY8o8/s0or+ZQ1IlWv/UM/4xURT1TPF9cCH7y18F79TXZM1a/2myu3724+64Wq1s
+ gIwsA
+X-Developer-Key: i=iav@iav.lv; a=openpgp;
+ fpr=90C228DA68A4D5FD4F4837E03297958BEA5F7903
+X-Endpoint-Received: by B4 Relay for iav@iav.lv/default with auth_id=1060
+X-Original-From: Igor Velkov <iav@iav.lv>
 X-BeenThere: linux-amlogic@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -65,116 +111,141 @@ List-Post: <mailto:linux-amlogic@lists.infradead.org>
 List-Help: <mailto:linux-amlogic-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-amlogic>,
  <mailto:linux-amlogic-request@lists.infradead.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Reply-To: iav@iav.lv
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "linux-amlogic" <linux-amlogic-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-10.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-VGhhbmsgeW91IGZvciB5b3VyIGNvbnRyaWJ1dGlvbiEgU2FzaGlrbyBBSSByZXZpZXcgZm91bmQg
-NCBwb3RlbnRpYWwKaXNzdWVzIHRvIGNvbnNpZGVyOgotIFtNZWRpdW1dIHRoZXJtYWw6IGFtbG9n
-aWM6IHVuY2xhbXBlZCByZXNldF90ZW1wX2NvZGUgb3ZlcmZsb3dzIDEyLWJpdAogIHJlZ2lzdGVy
-Ci0gW01lZGl1bV0gdGhlcm1hbDogYW1sb2dpYzogYW1sb2dpY190aGVybWFsX2Rpc2FibGUoKSBs
-ZWF2ZXMgaHcgcmVzZXQKICBlbmFibGVkCi0gW0xvd10gdGhlcm1hbDogYW1sb2dpYzogc2VwYXJh
-dGUgUk1XIHdyaXRlcyBpbgogIGFtbG9naWNfdHNlbnNvcl9zZXR1cF9od19yZXNldCgpCi0gW0xv
-d10gdGhlcm1hbDogYW1sb2dpYzogZHVwbGljYXRlIGNhbGlicmF0aW9uIGNvbnN0YW50cyBhbmQg
-dHJpbV9pbmZvCiAgZGVjb2RpbmcKLS0KCmNvbW1pdCAxZDg5YzcxN2Q3NDU0ZmI3NTBhOTcyMDAz
-MmJiNTg4YTYwYzY5MWI5CkF1dGhvcjogWGlhbndlaSBaaGFvIDx4aWFud2VpLnpoYW9AYW1sb2dp
-Yy5jb20+Cgp0aGVybWFsOiBhbWxvZ2ljOiBBZGQgc3VwcG9ydCBmb3IgQTkgdGhlcm1hbCBjb250
-cm9sbGVyCgpUaGlzIGNvbW1pdCBhZGRzIHN1cHBvcnQgZm9yIHRoZSBBbWxvZ2ljIEE5IHRoZXJt
-YWwgY29udHJvbGxlciwgaW5jbHVkaW5nIGl0cwpjYWxpYnJhdGlvbiBwYXJhbWV0ZXJzIGFuZCBo
-YXJkd2FyZSBvdmVyLXRlbXBlcmF0dXJlIHJlc2V0IGNvbmZpZ3VyYXRpb24uCgo+IGRpZmYgLS1n
-aXQgYS9kcml2ZXJzL3RoZXJtYWwvYW1sb2dpY190aGVybWFsLmMgYi9kcml2ZXJzL3RoZXJtYWwv
-YW1sb2dpY190aGVybWFsLmMKPiBpbmRleCA4OTcxYzUzMDRlNWRkLi5hZWI0YTVjN2ZkMzk5IDEw
-MDY0NAo+IC0tLSBhL2RyaXZlcnMvdGhlcm1hbC9hbWxvZ2ljX3RoZXJtYWwuYwo+ICsrKyBiL2Ry
-aXZlcnMvdGhlcm1hbC9hbWxvZ2ljX3RoZXJtYWwuYwo+IEBAIC00NSw2ICs0NSwxOSBAQAo+ICAJ
-CSBUU0VOU09SX0NGR19SRUcxX0RFTV9FTiB8CVwKPiAgCQkgVFNFTlNPUl9DRkdfUkVHMV9DSF9T
-RUwpCj4gIAo+ICsjZGVmaW5lIFRTRU5TT1JfQ0ZHX1JFRzIJCQkweDgKPiArCSNkZWZpbmUgVFNF
-TlNPUl9DRkdfUkVHMl9ISVRFTVBfRU4JQklUKDMxKQo+ICsJI2RlZmluZSBUU0VOU09SX0NGR19S
-RUcyX1JFQk9PVF9FTglCSVQoMzApCj4gKwkjZGVmaW5lIFRTRU5TT1JfQ0ZHX1JFRzJfUkVCT09U
-X0NPREUJR0VOTUFTSygxNSwgNCkKPiArCSNkZWZpbmUgVFNFTlNPUl9DRkdfUkVHMl9SRUJPT1Rf
-VElNRQlHRU5NQVNLKDIzLCAxNikKPiArCSNkZWZpbmUgVFNFTlNPUl9DRkdfUkVHMl9FTkFCTEUJ
-CVwKPiArCQkoVFNFTlNPUl9DRkdfUkVHMl9ISVRFTVBfRU4gfAlcCj4gKwkJIFRTRU5TT1JfQ0ZH
-X1JFRzJfUkVCT09UX0VOKQo+ICsKPiArI2RlZmluZSBUU0VOU09SX1JFQk9PVF9USU1FX01BWAkJ
-KDB4ZmYgPDwgMTYpCj4gKwo+ICsjZGVmaW5lIFRTRU5TT1JfVEVNUF9DQUwJCTEKCltTZXZlcml0
-eTogTG93XQpDb3VsZCB0aGlzIHJldXNlIHRoZSBleGlzdGluZyBkZWZpbml0aW9ucyBpbiB0aGlz
-IGZpbGU/ICBUU0VOU09SX1RFTVBfQ0FMCmR1cGxpY2F0ZXMgVFNFTlNPUl9DQUxJQl9PRkZTRVQs
-IHRoZSBsaXRlcmFsIDB4NCBzaGlmdHMgZHVwbGljYXRlClRTRU5TT1JfQ0FMSUJfU0hJRlQsIGFu
-ZCBUU0VOU09SX1JFQk9PVF9USU1FX01BWCBjb3VsZCB1c2UKRklFTERfUFJFUChUU0VOU09SX0NG
-R19SRUcyX1JFQk9PVF9USU1FLCAweGZmKSBzaW5jZSBsaW51eC9iaXRmaWVsZC5oIGlzCmFscmVh
-ZHkgaW5jbHVkZWQuCgpTaW1pbGFybHksIHRoZSB1ZWZ1c2Ugc2lnbi1tYWduaXR1ZGUgZGVjb2Rp
-bmcgaW4KYW1sb2dpY190aGVybWFsX21pbGxpY2Vsc2l1c190b19jb2RlKCkgaXMgZHVwbGljYXRl
-ZCB2ZXJiYXRpbSBmcm9tCmFtbG9naWNfdGhlcm1hbF9jb2RlX3RvX21pbGxpY2Vsc2l1cygpIGFu
-ZCBjb3VsZCBiZSBzaGFyZWQgaW4gYSBzbWFsbCBoZWxwZXIuCgpbIC4uLiBdCgo+IEBAIC0xMzks
-NiArMTU1LDUzIEBAIHN0YXRpYyBpbnQgYW1sb2dpY190aGVybWFsX2NvZGVfdG9fbWlsbGljZWxz
-aXVzKHN0cnVjdCBhbWxvZ2ljX3RoZXJtYWwgKnBkYXRhLAo+ICAJcmV0dXJuIHRlbXA7Cj4gIH0K
-PiAgCj4gKy8qCj4gKyAqIENhbGN1bGF0ZSBhIHRlbXBlcmF0dXJlIGNvZGUgZnJvbSBhIHRlbXBl
-cmF0dXJlIHZhbHVlIC4KPiArICogVGhlIHVuaXQgb2YgdGhlIHRlbXBlcmF0dXJlIGlzIGRlZ3Jl
-ZSBtaWxsaUNlbHNpdXMuCj4gKyAqLwo+ICtzdGF0aWMgdTMyIGFtbG9naWNfdGhlcm1hbF9taWxs
-aWNlbHNpdXNfdG9fY29kZShzdHJ1Y3QgYW1sb2dpY190aGVybWFsICpwZGF0YSkKPiArewo+ICsJ
-Y29uc3Qgc3RydWN0IGFtbG9naWNfdGhlcm1hbF9zb2NfY2FsaWJfZGF0YSAqcGFyYW0gPQo+ICsJ
-CQkJCXBkYXRhLT5kYXRhLT5jYWxpYnJhdGlvbl9wYXJhbWV0ZXJzOwo+ICsJaW50IG1pbGxpY2Vs
-c2l1cyA9IHBkYXRhLT5kYXRhLT5yZXNldF90ZW1wOwo+ICsKPiArCXM2NCBmYWN0b3IsIHVwdGF0
-LCB1ZWZ1c2U7Cj4gKwl1MzIgdGVtcF9jb2RlOwo+ICsKPiArCXVlZnVzZSA9IHBkYXRhLT50cmlt
-X2luZm8gJiBUU0VOU09SX1RSSU1fU0lHTl9NQVNLID8KPiArCQkJICAgICB+KHBkYXRhLT50cmlt
-X2luZm8gJiBUU0VOU09SX1RSSU1fVEVNUF9NQVNLKSArIDEgOgo+ICsJCQkgICAgIChwZGF0YS0+
-dHJpbV9pbmZvICYgVFNFTlNPUl9UUklNX1RFTVBfTUFTSyk7Cj4gKwo+ICsJZmFjdG9yID0gcGFy
-YW0tPkIgKyBkaXZfczY0KG1pbGxpY2Vsc2l1cywgMTAwKTsKPiArCWZhY3RvciA9IEJJVCgxNikg
-KiBmYWN0b3I7Cj4gKwlmYWN0b3IgPSBkaXZfczY0KGZhY3RvciwgcGFyYW0tPkEpOwo+ICsJZmFj
-dG9yID0gZmFjdG9yIC0gdWVmdXNlOwo+ICsKPiArCXVwdGF0ID0gcGFyYW0tPm4gKiBmYWN0b3I7
-Cj4gKwl1cHRhdCA9IGRpdl9zNjQodXB0YXQsIEJJVCgxNikpOwo+ICsJdXB0YXQgPSBwYXJhbS0+
-bSAtIHVwdGF0Owo+ICsKPiArCWZhY3RvciA9IGZhY3RvciAqIDEwMDsKPiArCWlmICghdXB0YXQp
-Cj4gKwkJZmFjdG9yID0gKFRTRU5TT1JfVEVNUF9NQVNLIC0gVFNFTlNPUl9URU1QX0NBTCkgPDwg
-MHg0Owo+ICsJZWxzZQo+ICsJCWZhY3RvciA9IGRpdl9zNjQoZmFjdG9yLCB1cHRhdCk7Cj4gKwo+
-ICsJdGVtcF9jb2RlID0gKChmYWN0b3IgPj4gMHg0KSAmIFRTRU5TT1JfVEVNUF9NQVNLKSArIFRT
-RU5TT1JfVEVNUF9DQUw7Cj4gKwo+ICsJcmV0dXJuIHRlbXBfY29kZTsKPiArfQoKW1NldmVyaXR5
-OiBNZWRpdW1dCkNhbiB0ZW1wX2NvZGUgb3ZlcmZsb3cgdGhlIDEyLWJpdCBUU0VOU09SX0NGR19S
-RUcyX1JFQk9PVF9DT0RFIGZpZWxkPwoKYW1sb2dpY190aGVybWFsX3Byb2JlX3NtKCkgc3RvcmVz
-IHRoZSByYXcgc2VjdXJlIG1vbml0b3IgdmFsdWUgaW4KcGRhdGEtPnRyaW1faW5mbywgc28gdWVm
-dXNlIGNhbiBleGNlZWQgZmFjdG9yICgyNzUxMSBvbiBBOSkgYW5kIG1ha2UgaXQKbmVnYXRpdmUu
-ICBXaGVuIHRoZSBkaXZpZGVkIGZhY3RvciBpcyBpbiBbLTE2LCAtMV0sIGFkZGluZyBUU0VOU09S
-X1RFTVBfQ0FMCm91dHNpZGUgVFNFTlNPUl9URU1QX01BU0sgeWllbGRzIDB4MTAwMC4KCmFtbG9n
-aWNfdHNlbnNvcl9zZXR1cF9od19yZXNldCgpIHNoaWZ0cyAweDEwMDAgbGVmdCBieSA0IGFuZCBt
-YXNrcyBpdCB3aXRoClRTRU5TT1JfQ0ZHX1JFRzJfUkVCT09UX0NPREUgdG8gMHgwMDAwLCBwcm9n
-cmFtbWluZyBhIHplcm8gcmVib290IHRocmVzaG9sZApyaWdodCBiZWZvcmUgZW5hYmxpbmcgaGFy
-ZHdhcmUgcmVzZXQuCgpBbHNvLCB1cHRhdCBpcyBvbmx5IGNoZWNrZWQgZm9yIHplcm8gcmF0aGVy
-IHRoYW4gdXB0YXQgPD0gMCwgYW5kIGxhcmdlcgpvdXQtb2YtcmFuZ2UgZmFjdG9yIHZhbHVlcyB3
-cmFwIG1vZHVsbyA0MDk2IGluc3RlYWQgb2YgY2xhbXBpbmcgdGVtcF9jb2RlIHRvClswLCBUU0VO
-U09SX1RFTVBfTUFTS10uCgo+ICtzdGF0aWMgdm9pZCBhbWxvZ2ljX3RzZW5zb3Jfc2V0dXBfaHdf
-cmVzZXQoc3RydWN0IGFtbG9naWNfdGhlcm1hbCAqZGF0YSkKPiArewo+ICsJcmVnbWFwX3VwZGF0
-ZV9iaXRzKGRhdGEtPnJlZ21hcCwgVFNFTlNPUl9DRkdfUkVHMiwgVFNFTlNPUl9DRkdfUkVHMl9S
-RUJPT1RfQ09ERSwKPiArCQkJICAgZGF0YS0+cmVzZXRfdGVtcF9jb2RlIDw8IDB4NCk7Cj4gKwly
-ZWdtYXBfdXBkYXRlX2JpdHMoZGF0YS0+cmVnbWFwLCBUU0VOU09SX0NGR19SRUcyLCBUU0VOU09S
-X0NGR19SRUcyX1JFQk9PVF9USU1FLAo+ICsJCQkgICBUU0VOU09SX1JFQk9PVF9USU1FX01BWCk7
-Cj4gKwlyZWdtYXBfdXBkYXRlX2JpdHMoZGF0YS0+cmVnbWFwLCBUU0VOU09SX0NGR19SRUcyLAo+
-ICsJCQkgICBUU0VOU09SX0NGR19SRUcyX0VOQUJMRSwgVFNFTlNPUl9DRkdfUkVHMl9FTkFCTEUp
-Owo+ICt9CgpbU2V2ZXJpdHk6IExvd10KU2hvdWxkIGFtbG9naWNfdHNlbnNvcl9zZXR1cF9od19y
-ZXNldCgpIGNsZWFyIFRTRU5TT1JfQ0ZHX1JFRzJfRU5BQkxFIGJlZm9yZQpyZXByb2dyYW1taW5n
-IHRoZSByZWJvb3QgZmllbGRzPwoKSWYgaGFyZHdhcmUgcmVzZXQgaXMgYWxyZWFkeSBlbmFibGVk
-IGZyb20gdGhlIGJvb3Rsb2FkZXIgb3IgYSBwcmlvciBzdXNwZW5kLAp1cGRhdGluZyBSRUJPT1Rf
-Q09ERSBiZWZvcmUgUkVCT09UX1RJTUUgaW4gc2VwYXJhdGUgd3JpdGVzIGxlYXZlcyBhIHdpbmRv
-dwp3aXRoIHRoZSBuZXcgdGhyZXNob2xkIGFuZCBhIHN0YWxlIGRlYm91bmNlIHRpbWUuICBDbGVh
-cmluZwpUU0VOU09SX0NGR19SRUcyX0VOQUJMRSBmaXJzdCBhbmQgdXBkYXRpbmcgYm90aCBmaWVs
-ZHMgdG9nZXRoZXIgYXZvaWRzIHRoaXMuCgo+IEBAIC0xNDcsNiArMjEwLDkgQEAgc3RhdGljIGlu
-dCBhbWxvZ2ljX3RoZXJtYWxfZW5hYmxlKHN0cnVjdCBhbWxvZ2ljX3RoZXJtYWwgKmRhdGEpCj4g
-IAlpZiAocmV0KQo+ICAJCXJldHVybiByZXQ7Cj4gIAo+ICsJaWYgKGRhdGEtPnJlc2V0X3RlbXBf
-Y29kZSkKPiArCQlhbWxvZ2ljX3RzZW5zb3Jfc2V0dXBfaHdfcmVzZXQoZGF0YSk7Cj4gKwo+ICAJ
-cmVnbWFwX3VwZGF0ZV9iaXRzKGRhdGEtPnJlZ21hcCwgVFNFTlNPUl9DRkdfUkVHMSwKPiAgCQkJ
-ICAgVFNFTlNPUl9DRkdfUkVHMV9FTkFCTEUsIFRTRU5TT1JfQ0ZHX1JFRzFfRU5BQkxFKTsKCltT
-ZXZlcml0eTogTWVkaXVtXQpTaG91bGQgYW1sb2dpY190aGVybWFsX2Rpc2FibGUoKSBhbHNvIGNs
-ZWFyIFRTRU5TT1JfQ0ZHX1JFRzJfRU5BQkxFPwoKYW1sb2dpY190aGVybWFsX2VuYWJsZSgpIGFy
-bXMgVFNFTlNPUl9DRkdfUkVHMl9FTkFCTEUgd2hlbiByZXNldF90ZW1wX2NvZGUgaXMKbm9uLXpl
-cm8sIGJ1dCBhbWxvZ2ljX3RoZXJtYWxfZGlzYWJsZSgpIG9ubHkgY2xlYXJzIFRTRU5TT1JfQ0ZH
-X1JFRzFfRU5BQkxFCmFuZCBkaXNhYmxlcyB0aGUgY2xvY2tzLiAgT24gcHJvYmUgcm9sbGJhY2ss
-IHVuYmluZCwgb3IgczJpZGxlIHN1c3BlbmQsIHRoZQpyZXNldCBiaXRzIHN0YXkgYXJtZWQgd2hl
-biBjbG9ja3MgYXJlIHJlLWVuYWJsZWQgb24gcmVzdW1lIG9yIHJlYmluZC4KCi0tIApTYXNoaWtv
-IEFJIHJldmlldyDCtyBodHRwczovL3Nhc2hpa28uZGV2LyMvcGF0Y2hzZXQvMjAyNjEyMTgtYTkt
-dGhlcm1hbC12Ni0wLTdlNzg5NmVmZjZjN0BhbWxvZ2ljLmNvbT9wYXJ0PTIKCl9fX19fX19fX19f
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fCmxpbnV4LWFtbG9naWMgbWFpbGlu
-ZyBsaXN0CmxpbnV4LWFtbG9naWNAbGlzdHMuaW5mcmFkZWFkLm9yZwpodHRwOi8vbGlzdHMuaW5m
-cmFkZWFkLm9yZy9tYWlsbWFuL2xpc3RpbmZvL2xpbnV4LWFtbG9naWMK
+From: Igor Velkov <iav@iav.lv>
+
+meson_uart has no system sleep callbacks, so after resume from
+hibernation the UART registers stay as the kernel that loaded the
+image left them. On ODROID-HC4 that kernel does not open ttyAML0:
+AML_UART_CONTROL has RX_INT_EN and TX_INT_EN cleared, and
+AML_UART_MISC keeps an RX interrupt threshold of 15 bytes, which the
+driver never sets. The console prints, but input, SysRq included, is
+lost.
+
+Suspend and resume the ports with uart_suspend_port() and
+uart_resume_port(). With no_console_suspend the serial core resumes
+the console with set_termios() and start_rx() only, so add a
+start_rx(). For an open port it writes AML_UART_MISC with the values
+startup() uses, resets the RX FIFO and clears the error bits, as
+meson_uart_reset() does, to drop what was left from before the sleep,
+and enables the receiver and its interrupt. A closed port has no
+interrupt handler and is left alone. With no_console_suspend and
+start_rx() in place, the serial core also stops the console receiver
+on suspend.
+
+Tested on the ODROID-HC4 console: input works after 5 of 5
+hibernation cycles with no_console_suspend and 3 of 3 without it,
+0 of 4 before. s2idle and deep pass, 3 of 3 each. Other ports were
+not tested.
+
+Signed-off-by: Igor Velkov <iav@iav.lv>
+---
+Changes in v2:
+- start_rx(): leave a closed port alone, it has no interrupt handler [1]
+- start_rx(): reset the RX FIFO and clear the error bits before enabling
+  the RX interrupt, to drop what was left from before the sleep [1]
+- Retested on the HC4 with v2, same results
+- Link to v1: https://lore.kernel.org/r/20261213-b4-meson-uart-pm-v1-1-af88955dc669@iav.lv
+
+[1] https://lore.kernel.org/r/sashiko-outbox-267213@kernel.org
+---
+ drivers/tty/serial/meson_uart.c | 40 ++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 40 insertions(+)
+
+diff --git a/drivers/tty/serial/meson_uart.c b/drivers/tty/serial/meson_uart.c
+index 03faa39de51a..05f3087c050e 100644
+--- a/drivers/tty/serial/meson_uart.c
++++ b/drivers/tty/serial/meson_uart.c
+@@ -122,6 +122,27 @@ static void meson_uart_stop_rx(struct uart_port *port)
+ 	writel(val, port->membase + AML_UART_CONTROL);
+ }
+ 
++static void meson_uart_start_rx(struct uart_port *port)
++{
++	u32 val;
++
++	/* A closed port has no handler for the RX interrupt */
++	if (!tty_port_initialized(&port->state->port))
++		return;
++
++	/* A hibernation restore leaves the IRQ thresholds of the boot stages */
++	writel(AML_UART_RECV_IRQ(1) | AML_UART_XMIT_IRQ(port->fifosize / 2),
++	       port->membase + AML_UART_MISC);
++
++	/* Drop the bytes and errors left from before the sleep */
++	val = readl(port->membase + AML_UART_CONTROL);
++	val &= ~(AML_UART_RX_RST | AML_UART_CLEAR_ERR);
++	writel(val | AML_UART_RX_RST | AML_UART_CLEAR_ERR,
++	       port->membase + AML_UART_CONTROL);
++	val |= AML_UART_RX_EN | AML_UART_RX_INT_EN;
++	writel(val, port->membase + AML_UART_CONTROL);
++}
++
+ static void meson_uart_shutdown(struct uart_port *port)
+ {
+ 	unsigned long flags;
+@@ -516,6 +537,7 @@ static const struct uart_ops meson_uart_ops = {
+ 	.start_tx	= meson_uart_start_tx,
+ 	.stop_tx	= meson_uart_stop_tx,
+ 	.stop_rx	= meson_uart_stop_rx,
++	.start_rx	= meson_uart_start_rx,
+ 	.startup	= meson_uart_startup,
+ 	.shutdown	= meson_uart_shutdown,
+ 	.set_termios	= meson_uart_set_termios,
+@@ -805,6 +827,23 @@ static void meson_uart_remove(struct platform_device *pdev)
+ 	uart_unregister_driver(uart_driver);
+ }
+ 
++static int meson_uart_suspend(struct device *dev)
++{
++	struct uart_port *port = dev_get_drvdata(dev);
++
++	return uart_suspend_port(meson_uart_current(port->private_data), port);
++}
++
++static int meson_uart_resume(struct device *dev)
++{
++	struct uart_port *port = dev_get_drvdata(dev);
++
++	return uart_resume_port(meson_uart_current(port->private_data), port);
++}
++
++static DEFINE_SIMPLE_DEV_PM_OPS(meson_uart_pm_ops, meson_uart_suspend,
++				meson_uart_resume);
++
+ static struct meson_uart_data meson_g12a_uart_data = {
+ 	.has_xtal_div2 = true,
+ };
+@@ -846,6 +885,7 @@ static  struct platform_driver meson_uart_platform_driver = {
+ 	.driver		= {
+ 		.name		= "meson_uart",
+ 		.of_match_table	= meson_uart_dt_match,
++		.pm		= pm_sleep_ptr(&meson_uart_pm_ops),
+ 	},
+ };
+ 
+
+---
+base-commit: 9fad79584d4dfea535eb3c43a83d2ed639a6537f
+change-id: 20261213-b4-meson-uart-pm-b85293d4b176
+
+Best regards,
+-- 
+Igor Velkov <iav@iav.lv>
+
+
+
+_______________________________________________
+linux-amlogic mailing list
+linux-amlogic@lists.infradead.org
+http://lists.infradead.org/mailman/listinfo/linux-amlogic
