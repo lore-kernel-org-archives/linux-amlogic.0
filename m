@@ -2,103 +2,107 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E5EE60A2601
-	for <linux-amlogic@archiver.kernel.org>; Fri, 18 Dec 2026 01:58:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9AFF606A332
+	for <linux-amlogic@archiver.kernel.org>; Fri, 18 Dec 2026 02:24:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=b0fXW1Sy;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WbdFHOZc
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=qUnZ8WIo;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aEOas/vG
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
+	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
+	List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References:
+	Message-Id:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=FT/ZC1ddnEoFDQS4R7VhWtOUMHLYUm6g7Vg4/3YpITk=; b=b0fXW1Sy+cCSTou37FBU79zf6o
-	ZzbDlCX3zgg4aTsl1sR5wqQmvFsjLCq/GN2z8SydmZweCVOsFGOBM9wRhOPo3r/hFVDIqnqp+W0xh
-	4O8Owol256sHLjENq5mKgTwTSaRDNhnptooaai+A99KReLLdeO0bc3I4B42JAl1Sdc8X9OJEShkxU
-	9k5SBk14rqOOHa8NvjPIAN2XrOZv7/FvXi/U0tWVcRkBBJLEKijAOuB57+tkgFUjWEJ5Hhv0aSKxV
-	Qk1uIxPHFQ2EdiDeR7lP2utfX4ND3/sfucI63VyzwiwYcRX7+gSraDr29vj5SmNMiKTYWQdV59+DZ
-	8LY5EhCQ==;
+	bh=MI1oX5GNgQH1lvnW5q3YMwQdleM5syAmWyyymKYu48o=; b=qUnZ8WIonWVZ8rFIeTj68/yciM
+	8z22pYMTgetYLJvsb1bZg/iygQ+WDc8Oru3ensvkdQkPi3bQqznsJKIPMMpxElT+b45RMhxAFgldB
+	Ur9C3E4OIdlDNtidYZmBi6tQjToC6hhxXsHCgEU4d3M+Mx81MWu4XMQEAUs/ctobk4Z9o3IDcuBfX
+	M+r9JtZfwVa9CPtaug8p3fQSFiV6P8II5qszayviGKC9M+MEdGghEGNsI0/jcepOz4RYSxokUF3ak
+	FkCqC7vQF+Tys1WRZ1bTw5SaCt+UqKp9QJlQzSPTK7Mei4z/oqf8VaX/SzejJI99zYQaCZtC/LAiC
+	knU902XA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeNEr-00000000zJz-3o9b;
-	Fri, 18 Dec 2026 01:58:29 +0000
-Received: from mail-qk1-x72b.google.com ([2607:f8b0:4864:20::72b])
+	id 1xeNdk-000000010ok-0CzB;
+	Fri, 18 Dec 2026 02:24:12 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeNEp-00000000zIj-0gcN
+	id 1xeNdi-000000010oC-3E0e
 	for linux-amlogic@lists.infradead.org;
-	Fri, 18 Dec 2026 01:58:28 +0000
-Received: by mail-qk1-x72b.google.com with SMTP id af79cd13be357-94c95320a9fso166462485a.3
-        for <linux-amlogic@lists.infradead.org>; Thu, 17 Dec 2026 17:58:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797559106; x=1798163906; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=YZwENhe0YUh6yV4A0itN5CEvaXZ4Qcw6mCtbIDYAt6s=;
-        b=WbdFHOZcfWTMQOCe+oIl4zhs5Amj+inmVPOXZ+6M2UzQizGxTAeF2mrmQ6tjKIbToJ
-         v+AnDkLe4S7AZDred149/FJrWmibbs4nYY/nQ7OTY5oTxsBc6qZHkEZl2PNJj8HMnYDP
-         BqbEhZtt4Z+z7GvvWNnpN3vTlahAa3oaIVB+VCVT7nFn6QX8W1D2d0Gn680XTiKi6KO7
-         9Y3M14FpEbbbzCB5oI/Q3z3MMfQAOt+obQ4bK6823u7Mg8kUmQOfKTkL31AbDnsQ3vJ6
-         wASrl6t4mcB7be1CXelOUMc8FAeaQBJgcqXwdb9daIjDD9IQQVjlb5CLJRueN+jBRKge
-         JZ1g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797559106; x=1798163906;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=YZwENhe0YUh6yV4A0itN5CEvaXZ4Qcw6mCtbIDYAt6s=;
-        b=h/yQScI9uYzuaMDo/6t7PCJlKn5zd1mlEH63g0+D3Tcmm01Bk9luznC73KCgsXNK9z
-         F2kkI5wiBhg33KshxyLiBggVQnY5HjZwtKAs9ig61hjBpSgamPx3hSk2FOOltRdudGId
-         ga/8LfaobeS7vPU8o+j5mtVZwYEF1Yj3ek/4g1ylx5SMLnuZTM5WSMwyK8ij8eX10MQr
-         +NbYofRS9CxdH9zaix7MPmbhN/RrN9fqi8P+g+EdPDIt69feyQ5BQ5bkru0bYn2NpoyA
-         3v1GXavOHIVwrve3iR8q3M32pVgMbLCOCmfV4jXL7aO3rWYN7WEiLw2K9lrplnBufbXI
-         5MTA==
-X-Forwarded-Encrypted: i=1; AL+hErG/K2PIXplu6waP52tRTaaCcEaECD49zQnniwB4gkAtbyC8Aj9yoyKOvZhoa6pKlxetJAZTsMG9Dgk2+cE+@lists.infradead.org
-X-Gm-Message-State: AB4q+uG4tpPG9XDSsEhElRU54mqp1d0FdWHE3JjCH7R0TEonFPtATEnR
-	mataL0E1jnXDBpp116Gf3DGxXT0/0jBdCfqvh7HE5QzgLZsu78IMEHab
-X-Gm-Gg: AZFdTZdrtPhBlzgAmwD2xkoFK/bqY0bhUELugqbtdHLvZxYK99EF1pkoPDH8xhhLOrz
-	4vvPUx1OijGLwPmkQ1b4RPAQSPHMI3+RyMZtYflzG9ej/xy3/QS/WZFUi2I+PjJDF0wM0MXdlC0
-	wJuOwPTESTj0bgFIRzlZA4TPmT2Jy61I3S/uYnQkgLpPWl2xO0Q/p6REBlUIrtkfrN3plI8tp2D
-	RZP6v7rNmhx3bzblQsHYbnpFZDDrnwdC5iY6yQqGMsM63XOa+FOn0CP81UmcZvP2FtbOfzBwA0G
-	TpB77ubLtYfXRiJN4ZmBeYE66Tw+CT5H7s3sHAV153gwy0syGExw6hueexWOpi3zofC5ufg6RTU
-	4bKH64+eQDjdTtf7JlgfoWNshx4eVgrO0HP14j39ZQFlozKpbfT2M4ZSfo3SIlZrmAJdwKTCqXZ
-	b4LHwQEfXIhbKp8NjTeU2G0jLrYS4RkZWg971IKtqcsM85aHucFAjc4SL5WVjPPChvw020n3YrX
-	RUeoUgz6N4DORtRk+TypfMuqSCKAYZ0Z8zhUlefThz50Gp0QlJZacw0kVqHQb/ew16IT7VQsQ0T
-	BpmKIFHka3NesLUQRDY0PI5T7ZaOW7JYB2UJ4q7ZzRs3c4Ci2eGFoYez2tkj
-X-Received: by 2002:a05:620a:28ce:b0:93c:7040:bf7b with SMTP id af79cd13be357-94f0f3280f8mr729531985a.9.1797559105571;
-        Thu, 17 Dec 2026 17:58:25 -0800 (PST)
-Received: from shan-YTG-XXX.. ([191.40.27.22])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94d3e64f7bfsm555271985a.23.2026.12.17.17.58.20
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 17 Dec 2026 17:58:25 -0800 (PST)
-From: ShanShanZhang <shanshanzhang711@gmail.com>
-To: bigeasy@linutronix.de
-Cc: ulfh@kernel.org,
-	neil.armstrong@linaro.org,
-	khilman@baylibre.com,
-	martin.blumenstingl@googlemail.com,
-	linux-mmc@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-amlogic@lists.infradead.org,
-	jbrunet@baylibre.com,
-	clrkwllms@kernel.org,
-	rostedt@goodmis.org,
-	linux-rt-devel@lists.linux.dev,
-	baijiaju1990@gmail.com
-Subject: Re: [PATCH v2] mmc: meson-mx-sdio: Use raw locking for IRQ context
-Date: Fri, 18 Dec 2026 09:58:17 +0800
-Message-ID: <20261218015817.473074-1-shanshanzhang711@gmail.com>
-In-Reply-To: <20261216095906.F5Gj0r-y@linutronix.de>
-References: <20261212055706.33695-1-shanshanzhang711@gmail.com> <CAFBinCAO+3t2DkNV8qXNybfcG-uQarLW=y32e_+a2jmg0AKCFw@mail.gmail.com> <20261213123222.218791-1-shanshanzhang711@gmail.com> <20261216095906.F5Gj0r-y@linutronix.de>
+	Fri, 18 Dec 2026 02:24:10 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 3814A60D3D;
+	Fri, 18 Dec 2026 02:24:10 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797560649;
+	b=lFLQtftTbUv19DEGM7iSIKrYeiH/T1gNlVaDYowS9UgHSuUhZLbprspjTmbxQ1nKDEvV
+	 vqKE64nSmDQfN/ULG3G4l/Z5+CJLXNFQqcQ7GXlfeGR1GDNdopuor0685GP6++j+TaiEz
+	 H//r26k2UWjIoC2AC3FP1bXDVMhZ1T5OoQWnv4sg9MGWR45o+oD7B2Ai7q5m5n94z1A8T
+	 BGqZl7SjY+ANf7vQOFXUDaVvi6pAHx/bYPvMAxO6a1J5vuktel01ZTbQhUeAmhGtErSoQ
+	 eTZGQYX8jteERW9obCSFNF5dJ/xr4zHYdUclDLoCNOkOVglSpIkA86owP3qUl6zeFcw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797560649;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=JRKFOocVSfcJDKOks3ro+SNISiAjT4t6gAmVccGlit8=;
+	b=JqEDMNao7f4rQVHLw7BUL7Zb3Dc7eWRPocPJkMdCcnYu2qFlwdJ6UT3y4Q+10OFuX/6Z
+	 RCQb8mfWgaM96PZ1eP3pGns+xZmJZ/Z+KaoYlucoe33GuwD8wKN0D7yB1O58OKcS/2Z7c
+	 JeOLi0aF0eQwTV/7Z+gNVeIAOnvvdB5h0QUF9huVPHYNT0Yrm4bY2lUL0EZ2XkYgVIFwJ
+	 aQsw7/rKEAAmA36MF2uuYObwNm1ksR0u+CXudxwO01XNlPb2tahb9nz9OAPd9hCiUVIfc
+	 5NBpbDa6n3TZpb43c0u6WC6QRL95Ld5qcrPqlgNKy+saB797Ppk5qtR4wU1Lu8qEtNQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 159C81F000DB;
+	Fri, 18 Dec 2026 02:24:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797560649;
+	bh=JRKFOocVSfcJDKOks3ro+SNISiAjT4t6gAmVccGlit8=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=aEOas/vGyLtW32yQ21EeInIhZHr/buLYBZlzHHW1j/hVTmA4vLy/+eDBDPSO7Yzo9
+	 YBXSinlyfnm8f7nDDfPAT8nAmZPQN3+b3RcHpwru5P/XtCkhZei9hbdJ4VXAE4ilt2
+	 0LEE7W2kJPFPAgvl6PpqN6HCJo2uDJL3oO52/JuP2hyj77I1vabjTV6v3xXAf8XVnM
+	 9ZpPY7mbw+sVX3YMb4p4Vj8yJMrLXGhpm9v85hlJGJ2hn59U8hzHLzHzoonHsNRVUB
+	 nOz4PvOMWzX5Txfjj6QxuBnc/n9sSZHIhd6IeYxZiuqNh5F7aC3C/LvVm3RPLZaxu7
+	 ygveX+HEZG0eg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 933F44228E;
+	Fri, 18 Dec 2026 02:24:08 +0000 (UTC)
+From: Xianwei Zhao via B4 Relay <devnull+xianwei.zhao.amlogic.com@kernel.org>
+Date: Fri, 18 Dec 2026 02:24:04 +0000
+Subject: [PATCH v6 1/2] dt-bindings: thermal: amlogic: Add A9 thermal
+ bindings
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261217_175827_206264_0D9E3675 
-X-CRM114-Status: UNSURE (   7.88  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: 1.5 (+)
+Message-Id: <20261218-a9-thermal-v6-1-7e7896eff6c7@amlogic.com>
+References: <20261218-a9-thermal-v6-0-7e7896eff6c7@amlogic.com>
+In-Reply-To: <20261218-a9-thermal-v6-0-7e7896eff6c7@amlogic.com>
+To: Guillaume La Roque <glaroque@baylibre.com>, 
+ "Rafael J. Wysocki" <rafael@kernel.org>, 
+ Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
+ Lukasz Luba <lukasz.luba@arm.com>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: linux-pm@vger.kernel.org, linux-amlogic@lists.infradead.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Xianwei Zhao <xianwei.zhao@amlogic.com>, 
+ Conor Dooley <conor.dooley@microchip.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797560646; l=1127;
+ i=xianwei.zhao@amlogic.com; s=20251216; h=from:subject:message-id;
+ bh=Y8e9QwMEkNm+I8Ugx+tdktreJd/FPjVjHhzjpv82ZBc=;
+ b=XtIBWUGmkqufnqzEdQOajTv7gjSsIfHeYMMIPiwTBGxlNzzIwinEYZx/pgXi52vxV3k3u+V1R
+ PaSJewLwFbcA9gWKudAnHJ7JfWgFxHkRjGcIfJi83NjaCSAndD4df4z
+X-Developer-Key: i=xianwei.zhao@amlogic.com; a=ed25519;
+ pk=dWwxtWCxC6FHRurOmxEtr34SuBYU+WJowV/ZmRJ7H+k=
+X-Endpoint-Received: by B4 Relay for xianwei.zhao@amlogic.com/20251216 with
+ auth_id=578
+X-Original-From: Xianwei Zhao <xianwei.zhao@amlogic.com>
 X-BeenThere: linux-amlogic@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -108,38 +112,55 @@ List-Post: <mailto:linux-amlogic@lists.infradead.org>
 List-Help: <mailto:linux-amlogic-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-amlogic>,
  <mailto:linux-amlogic-request@lists.infradead.org?subject=subscribe>
+Reply-To: xianwei.zhao@amlogic.com
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-amlogic" <linux-amlogic-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-1.1 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_FORGED_FROMDOMAIN,
-	FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,
-	SPF_HELO_NONE,SPF_PASS autolearn=no autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-18.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Sebastian,
+From: Xianwei Zhao <xianwei.zhao@amlogic.com>
 
-> Would you mind merging the two irq handler as previously?
+Document the thermal controller compatibles for the Amlogic A9 SoC.
 
-Yes, I've merged them locally and dropped both raw lock changes.
+Acked-by: Conor Dooley <conor.dooley@microchip.com>
+Signed-off-by: Xianwei Zhao <xianwei.zhao@amlogic.com>
+---
+ Documentation/devicetree/bindings/thermal/amlogic,thermal.yaml | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-While doing that, I noticed a possible race in the existing driver.
-The IRQ thread saves host->cmd before calling timer_delete_sync().
-If the timeout callback is already running, it can complete the
-request while the IRQ thread waits. The thread then goes on to use
-the saved cmd pointer.
+diff --git a/Documentation/devicetree/bindings/thermal/amlogic,thermal.yaml b/Documentation/devicetree/bindings/thermal/amlogic,thermal.yaml
+index e72cb39ac635..11f00c4e34fa 100644
+--- a/Documentation/devicetree/bindings/thermal/amlogic,thermal.yaml
++++ b/Documentation/devicetree/bindings/thermal/amlogic,thermal.yaml
+@@ -23,6 +23,7 @@ properties:
+           - const: amlogic,g12a-thermal
+       - enum:
+           - amlogic,a1-cpu-thermal
++          - amlogic,a9-thermal
+           - amlogic,t7-thermal
+ 
+   reg:
+@@ -84,7 +85,9 @@ allOf:
+       properties:
+         compatible:
+           contains:
+-            const: amlogic,t7-thermal
++            enum:
++              - amlogic,a9-thermal
++              - amlogic,t7-thermal
+     then:
+       properties:
+         clocks:
 
-I changed both paths to take and clear host->cmd under irq_lock.
-Only the one that gets the command handles it. I also arm the timer
-before releasing irq_lock so a fast completion can't cancel the
-timer before it's armed.
+-- 
+2.52.0
 
-I'm planning to send the timeout fix first and the IRQ handler
-merge as a second patch. Does that split make sense to you?
 
-Thanks,
-ShanShanZhang
 
 _______________________________________________
 linux-amlogic mailing list
