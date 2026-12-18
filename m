@@ -2,70 +2,135 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60E9A606A32D
-	for <linux-amlogic@archiver.kernel.org>; Fri, 18 Dec 2026 18:44:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9618D606A32D
+	for <linux-amlogic@archiver.kernel.org>; Fri, 18 Dec 2026 19:05:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ft+7gFfz;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RLEoiojl
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Eu/pr0fb;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=Ry0KMi8C;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=UY9Vwo6Y
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
-	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	In-Reply-To:MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:
-	Reply-To:Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date
-	:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References:Message-Id
+	:MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=n8dj/wPIES86hrEOg0u/z/W2FlbRwTtY49LAei40QEE=; b=ft+7gFfzZYiS9f7Yd2OA3pVEdN
-	XvaTXw4PqJa/idHAc3OmDAC5jTfT+CRFRaT0up8si/4JfHgUIXzI4xKbtK/UtUVlljOjaSxM0vgfx
-	hfScDBcAJY5iWydyEvTeQbeL3Q4A1xNM/X2XLZ6qg/uC3oOnbfLSLg/slDMT8VWHS0M/9JSNsSM2e
-	edI9MEdeoIfzvuPwba4obOFrRTD4dbrQl4UxRyyMHNeVfz8l0BUyAhQgQg3D5KfFS2Rb4IH51EwXl
-	eGAXwiQxigsNjSJgBSXolHWIml9G0KKczgDIQ3/cK6gM4azPv8nh7zXAMo0heRcPcgnnWcMBzw6e1
-	yzBP+9IA==;
+	bh=C6ZucllVJ7CbzA6zqehSi2ZGAi8hK2XI9KrrSIoWLHc=; b=Eu/pr0fb98yp33SbjAzsC0TqQJ
+	fIGlbCxDsVOL2GbdCyXv1hXmaLHoB9J4pp9rhEzRbH0AfAMK4PN7eszg0LB+aqFyMOsPr0TCc6ql+
+	rkWWtgrBjxBS2Xsroh6bWIufWYOp0MyRycd8gLjmLssZJA0+7WQyHVqM2XBTVrDticXYNXKghYdKv
+	sm6iZ59Z1xshSkN1RSYhCrRiYQsF/85uWfEtHG8DzQQeU9FfWlFOKSBAj/duNLmSfIvkFTT51FcU2
+	fZ0B2+w8LdWpBUa4Q1Vk30pmqZA9wiK6SFRagjKYUuGYzDV2ah8+xtI7hPRPU7eXiaSGJj1wH9got
+	2NLrM8wA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xecwd-00000003QRb-1RyY;
-	Fri, 18 Dec 2026 18:44:43 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xedGr-00000003TJa-2Cfa;
+	Fri, 18 Dec 2026 19:05:37 +0000
+Received: from desiato.infradead.org ([2001:8b0:10b:1:d65d:64ff:fe57:4e05])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xecwc-00000003QQy-09xa;
-	Fri, 18 Dec 2026 18:44:42 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 7BBCC40AFF;
-	Fri, 18 Dec 2026 18:44:41 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 41A3E1F000D9;
-	Fri, 18 Dec 2026 18:44:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797619481;
-	bh=xMobrSjLYCopeEfva/4mHS0NddLBE5Vc0ls2uih/PEE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=RLEoiojl6QuKaf8w9/glsGUV14kmwdEg4Ujf+m1gcAfGWW8/EhF2LG50zUY4DTq2B
-	 g0fVl7N/IlAJAZC5FG7KutYLYZr9sTyh49t2cE6KLUEerFrC8XPKhT/uIDYAcDr3vF
-	 KPPV+zH/9amp5HujQCLxScUFrDjnhTG9hxycEeG27Vgqb1wi7eSiwQxO0aCWnEzscV
-	 brBSLDT413F4sdxxPN8m/HsVEofcEum+Q9KOCUrokn+a/unApd0wv9H0mkPeLc1rSH
-	 kCeiAYZcsDDy8B1sprPJfaggyEUiFi91YEIgm955aTVXJWXNFvbphbRviOufVpW4xz
-	 gKdGWiKPvt9bw==
-Date: Fri, 18 Dec 2026 18:44:36 +0000
-From: Conor Dooley <conor@kernel.org>
-To: ao.xu@amlogic.com
-Cc: Neil Armstrong <neil.armstrong@linaro.org>,
-	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Kevin Hilman <khilman@baylibre.com>,
-	Jerome Brunet <jbrunet@baylibre.com>,
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
-	dri-devel@lists.freedesktop.org, linux-amlogic@lists.infradead.org,
-	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH 1/5] dt-bindings: display: meson-vpu: allow RDMA interrupt
-Message-ID: <20261218-untimed-program-83de1e814a4e@spud>
-References: <20261218-meson-rdma-v1-0-274311e2dcf7@amlogic.com>
- <20261218-meson-rdma-v1-1-274311e2dcf7@amlogic.com>
+	id 1xedGj-00000003TBb-1cxH
+	for linux-amlogic@bombadil.infradead.org;
+	Fri, 18 Dec 2026 19:05:29 +0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=desiato.20200630; h=Cc:To:In-Reply-To:References:
+	Message-Id:Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:
+	From:Sender:Reply-To:Content-ID:Content-Description;
+	bh=uYxXPRfyoe9HTMaOeeTs8QqbxOcgpJa1ttFaFMM0L6E=; b=Ry0KMi8Coz/S1qdgafdwbFpzSP
+	voT9FfqoRORihqEkJ17pYqdTT4sENEdZX5IGGpw0408QZJSNcxS2PO7rY40xyA2hyniZctCbf+JcT
+	ZjtSYeLkCOj9AsOiwOLfBa6OCq59t13EllxfS/Qmyy5TxJIhCg/14lfCFfFnVVBmMACZ6d4IQI9sH
+	zOji4GDmQ1kaybNn6FLd41bUrUYcgvaOh/D4hzTc8V8OSNFG/BwjCM4fwQspfnGeL40p4zRMByfFv
+	9T7UijMHYH27/djzzAeDzVSLTA8/rGE8AZr91EO9vVJl8PhcR/4G9KpWjb36p/mpvsy4MN+QAkyP9
+	Rgdkbdxg==;
+Received: from mail-wm1-x32e.google.com ([2a00:1450:4864:20::32e])
+	by desiato.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xedGg-00000008wC4-35yU
+	for linux-amlogic@lists.infradead.org;
+	Fri, 18 Dec 2026 19:05:28 +0000
+Received: by mail-wm1-x32e.google.com with SMTP id 5b1f17b1804b1-4bd46dde6e3so13875935e9.3
+        for <linux-amlogic@lists.infradead.org>; Fri, 18 Dec 2026 11:05:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=baylibre.com; s=google; t=1797620725; x=1798225525; darn=lists.infradead.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=uYxXPRfyoe9HTMaOeeTs8QqbxOcgpJa1ttFaFMM0L6E=;
+        b=UY9Vwo6YEEXDenHpGitjDdVm0K2Q6DQ9oh69GDKc+1IYAntCEzWaAgGATZA/hU6QNV
+         jTBQmD1wYgz2eJNIp7hkUA1wFsgvCkM22zI+VI6jwUND5DUTgPAScf/UcgCS5TAVhMay
+         JWgCfFyOAH/ZpdK3es4EDNcO8Mty+iUkYTR4mHUFxU3SOaIqeIRYaU8et9YRH+EuAYrb
+         xAcD/tBD0Ggzp5nM5YmHXHv9dWgCQ3Z7MD13JdmS3Z0xdGPgQYN3BypQhqrhGfVeNbLu
+         1kMRlXmBiJ/WnE8mFx5K06cpvShDwYuuvajutcoAP/d8g6fHQWsTt5yQ1hfFUKMIekYn
+         xzfg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797620725; x=1798225525;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=uYxXPRfyoe9HTMaOeeTs8QqbxOcgpJa1ttFaFMM0L6E=;
+        b=xkz/ENZo+qd8rFXZ6s0WAv81JuFNNrlqe1x2Ew8TMlankdhkDTNzl4/LJYSB9uYSXX
+         LXUJoNy1zGh1wUrEhKienIY7GEs9XxlRZVr+9BCnX4q2ix/RmjBjsJkd+qshBYpnuE8r
+         +ugF2gpF75sUpo2vnZcyuvOSQUardpD7SnFwEX7XWTQrPmHzyEWAk5Y3156Jx/JqIDF7
+         uJxwM0V9OdbgRMGwTpqKfwbBksJaaGJe7NmYBrvZ/KIOtKOAxDAW+PEjZhQ6midjrCGF
+         8y3prciw0QzDg6YfZ/Sk+wUIrrVwcCIx+OPo8L9opuikgpgH/WJpx8sQRXwi792F9uzy
+         0i3g==
+X-Forwarded-Encrypted: i=1; AL+hErFiTOg3/pRXVZjOnJRcRPl3RJgSVTe2IBpmhWncdIQsgkFxygOTSc90hq0JFZgnYrFB1towk+nsdv4vuyvK@lists.infradead.org
+X-Gm-Message-State: AB4q+uEfP8snoZt99Pfn5/dg2cg8L5yw82nNoLTosqVUT1vwT3Pey6Ct
+	NiiI5LWrbvhqrnt21cDJ8YdgqN8pL47upUQfQowwJYggryjLnEBVLvUrqkOvqXPv17c=
+X-Gm-Gg: AZFdTZfjDqEh9ZJ+N5KXtYyD03CbXPC1kgHUiP8LDp6y4+mkjtrwiUNLTBP/SzmnrXg
+	FRE+VXDSKsDG0W5yh99GGLFBURa6Ss8oVEnHTUuDMQaNPprFaa4FBPZR/5p+ZN2N4PevZVE9WxZ
+	7/gmQSZXWc8uALJRxH1hIXgq49GHIJSTTwlQMTRdCIbF2oNOes+HkMeaXZAr5/UEvyx284XLADy
+	psGsp5paZLJVHnBcTti6sZoXZ7T2MPJ2a6+EyUIJ/+Ipu5J12Yp/j+SpaxyPYxsG6s2iDTbBCaq
+	xDHH/+TPwg+WngptODW8LFVNvk6mA168rCOZGssUWHF7aNVXxQYzQFSOWP1L6EJDrwK6nWl8Gx6
+	onAAJAXbxowa9+MuHRr0/w7LCIXfgR+5Hj6GuZXDryzbYhP9Yn1DdQ0zYTKYM0zr79OXvGirVNG
+	HNuO5Da0s3AAbHU7bnjLWDqBNepGipVBG4pLH5XdHZOvpbIRI/Bfgzp3B6p14bw68wSLn+zN5G0
+	Dh9zE/gJaWFagcF/+nd5BjLDH79m9M/Ol1XaV020uQcTPzIf2vQ4rfClqmDpibn5xxsFiAAEyJs
+	vECJmi6V/Fal2B5x+YXFAwaEKVVglj7I95MtFSpikABKW0un/v2gFP8JPUHQH7AfSs1ZbA==
+X-Received: by 2002:a05:600c:3f1a:b0:4bd:a1a5:451e with SMTP id 5b1f17b1804b1-4bda1a54939mr95661455e9.0.1797620724948;
+        Fri, 18 Dec 2026 11:05:24 -0800 (PST)
+Received: from localhost (82-67-6-57.subs.proxad.net. [82.67.6.57])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2e93f2sm15298925e9.5.2026.12.18.11.05.24
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 18 Dec 2026 11:05:24 -0800 (PST)
+From: Jerome Brunet <jbrunet@baylibre.com>
+Date: Fri, 18 Dec 2026 20:05:10 +0100
+Subject: [PATCH 4/9] clk: report a refused parent switch from
+ clk_set_rate()
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-In-Reply-To: <20261218-meson-rdma-v1-1-274311e2dcf7@amlogic.com>
+Message-Id: <20261218-clk-ccf-range-fixups-v1-4-3c515a04a7f4@baylibre.com>
+References: <20261218-clk-ccf-range-fixups-v1-0-3c515a04a7f4@baylibre.com>
+In-Reply-To: <20261218-clk-ccf-range-fixups-v1-0-3c515a04a7f4@baylibre.com>
+To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
+ Jerome Brunet <jbrunet+clk@baylibre.com>, James Hogan <jhogan@kernel.org>, 
+ Mike Turquette <mturquette@linaro.org>, 
+ Michael Turquette <mturquette@baylibre.com>, 
+ Krzysztof Kozlowski <krzk@kernel.org>, 
+ Marek Szyprowski <m.szyprowski@samsung.com>, Ulf Hansson <ulfh@kernel.org>, 
+ Sergio Paracuellos <sergio.paracuellos@gmail.com>, 
+ Heiko Stuebner <heiko@sntech.de>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, 
+ Kevin Hilman <khilman@baylibre.com>, 
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>
+Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, 
+ Miquel Raynal <miquel.raynal@bootlin.com>, linux-clk@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Stephen Boyd <sboyd@codeaurora.org>, 
+ linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, 
+ linux-amlogic@lists.infradead.org, linux-doc@vger.kernel.org, 
+ Jerome Brunet <jbrunet@baylibre.com>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=8808; i=jbrunet@baylibre.com;
+ h=from:subject:message-id; bh=BEpJhxYmRVvQWr7gSHVSTYYtLuYzsusUJRJmQYfCfDk=;
+ b=owGbwMvMwCW2VtK+WnvWU3HG02pJDNmqza/iZB9vebFMgt0kL+VYbqf6eznZCen/GLv+OIi7H
+ F+il87fUcrCIMbFICumyFLDXS3+TlLry6zpOrdh5rAygQxh4OIUgIl0ajH8zza4I9zC7PLiffgX
+ 29s3a19vNZt6/ud8/oAHSbvSFqatNmP4X8RRHDbzAP+14Dir8OdK4RdmHGq+MttzA3dIkNmFb2L
+ zOQE=
+X-Developer-Key: i=jbrunet@baylibre.com; a=openpgp;
+ fpr=F29F26CF27BAE1A9719AE6BDC3C92AAF3E60AED9
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261218_190526_612208_115ED1CC 
+X-CRM114-Status: GOOD (  29.06  )
+X-Spam-Score: -0.2 (/)
 X-BeenThere: linux-amlogic@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -75,51 +140,294 @@ List-Post: <mailto:linux-amlogic@lists.infradead.org>
 List-Help: <mailto:linux-amlogic-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-amlogic>,
  <mailto:linux-amlogic-request@lists.infradead.org?subject=subscribe>
-Content-Type: multipart/mixed; boundary="===============2102797380898103656=="
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "linux-amlogic" <linux-amlogic-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-10.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============2102797380898103656==
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="TobaypPxrBR3Lg7b"
-Content-Disposition: inline
+The hardware can refuse a parent switch during a rate change. In this
+case, clk_change_rate() continues as if the clock has the new parent,
+and clk_set_rate() returns 0. A failure of clk_pm_runtime_get() is also
+silent. In the two cases, the notifiers that got PRE_RATE_CHANGE get
+POST_RATE_CHANGE for a change that did not occur, or get no other event.
 
---TobaypPxrBR3Lg7b
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+Return the first error from clk_change_rate(). The clock that cannot
+change and the clocks below it get ABORT_RATE_CHANGE. The remaining part
+of the plan is still applied, and the rates are then recalculated.
 
-Acked-by: Conor Dooley <conor.dooley@microchip.com>
-pw-bot: not-applicable
+The parent that CLK_OPS_PARENT_ENABLE enables is now released before the
+clock is gated again. This has no effect on the hardware, because an
+enabled clock keeps its parent enabled.
 
---TobaypPxrBR3Lg7b
-Content-Type: application/pgp-signature; name=signature.asc
+Fixes: 71472c0c06cf ("clk: add support for clock reparent on set_rate")
+Fixes: 9a34b45397e5 ("clk: Add support for runtime PM")
+Signed-off-by: Jerome Brunet <jbrunet@baylibre.com>
+---
+ drivers/clk/clk.c      | 109 +++++++++++++++++++++++++++++++++++--------------
+ drivers/clk/clk_test.c |  36 ++++++++++++++++
+ 2 files changed, 115 insertions(+), 30 deletions(-)
 
------BEGIN PGP SIGNATURE-----
+diff --git a/drivers/clk/clk.c b/drivers/clk/clk.c
+index 16ca51eae750..816a1d4dac6f 100644
+--- a/drivers/clk/clk.c
++++ b/drivers/clk/clk.c
+@@ -2477,18 +2477,57 @@ static struct clk_core *clk_propagate_rate_change(struct clk_core *core,
+ 	return fail_clk;
+ }
+ 
++/* Program the new parent and the new rate of one clock */
++static int __clk_change_rate(struct clk_core *core, struct clk_core *parent,
++			     unsigned long best_parent_rate)
++{
++	bool skip_set_rate = false;
++	int ret;
++
++	if (core->new_parent && core->new_parent != core->parent) {
++		ret = __clk_set_parent(core, core->new_parent,
++				       core->new_parent_index, true);
++		if (ret)
++			return ret;
++
++		if (core->ops->set_rate_and_parent)
++			skip_set_rate = true;
++	}
++
++	if (core->flags & CLK_OPS_PARENT_ENABLE)
++		clk_core_prepare_enable(parent);
++
++	trace_clk_set_rate(core, core->new_rate);
++
++	if (!skip_set_rate && core->ops->set_rate)
++		core->ops->set_rate(core->hw, core->new_rate, best_parent_rate);
++
++	trace_clk_set_rate_complete(core, core->new_rate);
++
++	core->rate = clk_recalc(core, best_parent_rate);
++
++	if (core->flags & CLK_OPS_PARENT_ENABLE)
++		clk_core_disable_unprepare(parent);
++
++	return 0;
++}
++
+ /*
+- * walk down a subtree and set the new rates notifying the rate
+- * change on the way
++ * Walk down a subtree and set the new rates, notifying the rate change on the
++ * way.
++ *
++ * A clock that cannot be changed stays as it is, and it and the clocks below
++ * it are told the change is aborted. The rest of the subtree is still
++ * programmed. The first error met is returned.
+  */
+-static void clk_change_rate(struct clk_core *core)
++static int clk_change_rate(struct clk_core *core)
+ {
+ 	struct clk_core *child;
+ 	struct hlist_node *tmp;
+ 	unsigned long old_rate;
+ 	unsigned long best_parent_rate = 0;
+-	bool skip_set_rate = false;
+ 	struct clk_core *parent = NULL;
++	int ret, err;
+ 
+ 	old_rate = core->rate;
+ 
+@@ -2500,40 +2539,26 @@ static void clk_change_rate(struct clk_core *core)
+ 		best_parent_rate = core->parent->rate;
+ 	}
+ 
+-	if (clk_pm_runtime_get(core))
+-		return;
++	ret = clk_pm_runtime_get(core);
++	if (ret)
++		goto abort;
+ 
+ 	if (core->flags & CLK_SET_RATE_UNGATE) {
+ 		clk_core_prepare(core);
+ 		clk_core_enable_lock(core);
+ 	}
+ 
+-	if (core->new_parent && core->new_parent != core->parent) {
+-		__clk_set_parent(core, core->new_parent, core->new_parent_index,
+-				 true);
+-		if (core->ops->set_rate_and_parent)
+-			skip_set_rate = true;
+-	}
+-
+-	if (core->flags & CLK_OPS_PARENT_ENABLE)
+-		clk_core_prepare_enable(parent);
+-
+-	trace_clk_set_rate(core, core->new_rate);
+-
+-	if (!skip_set_rate && core->ops->set_rate)
+-		core->ops->set_rate(core->hw, core->new_rate, best_parent_rate);
+-
+-	trace_clk_set_rate_complete(core, core->new_rate);
+-
+-	core->rate = clk_recalc(core, best_parent_rate);
++	ret = __clk_change_rate(core, parent, best_parent_rate);
+ 
+ 	if (core->flags & CLK_SET_RATE_UNGATE) {
+ 		clk_core_disable_lock(core);
+ 		clk_core_unprepare(core);
+ 	}
+ 
+-	if (core->flags & CLK_OPS_PARENT_ENABLE)
+-		clk_core_disable_unprepare(parent);
++	if (ret) {
++		clk_pm_runtime_put(core);
++		goto abort;
++	}
+ 
+ 	if (core->notifier_count && old_rate != core->rate)
+ 		__clk_notify(core, POST_RATE_CHANGE, old_rate, core->rate);
+@@ -2549,14 +2574,27 @@ static void clk_change_rate(struct clk_core *core)
+ 		/* Skip children who will be reparented to another clock */
+ 		if (child->new_parent && child->new_parent != core)
+ 			continue;
+-		clk_change_rate(child);
++
++		err = clk_change_rate(child);
++		if (!ret)
++			ret = err;
+ 	}
+ 
+ 	/* handle the new child who might not be in core->children yet */
+-	if (core->new_child)
+-		clk_change_rate(core->new_child);
++	if (core->new_child) {
++		err = clk_change_rate(core->new_child);
++		if (!ret)
++			ret = err;
++	}
+ 
+ 	clk_pm_runtime_put(core);
++
++	return ret;
++
++abort:
++	clk_propagate_rate_change(core, ABORT_RATE_CHANGE);
++
++	return ret;
+ }
+ 
+ static unsigned long clk_core_req_round_rate_nolock(struct clk_core *core,
+@@ -2629,7 +2667,14 @@ static int clk_core_set_rate_nolock(struct clk_core *core,
+ 	}
+ 
+ 	/* change the rates */
+-	clk_change_rate(top);
++	ret = clk_change_rate(top);
++
++	/*
++	 * A clock that refused to move sits below a parent this change may
++	 * have reprogrammed, so its rate is not the one cached anymore.
++	 */
++	if (ret)
++		__clk_recalc_rates(top, false, 0);
+ 
+ err:
+ 	clk_pm_runtime_put(core);
+@@ -2670,6 +2715,10 @@ static int clk_core_request_rate_nolock(struct clk_core *core,
+  * Rate changes are accomplished via tree traversal that also recalculates the
+  * rates for the clocks and fires off POST_RATE_CHANGE notifiers.
+  *
++ * When the hardware refuses part of a rate change, the clocks it refused it
++ * for keep their parent and an error is returned, but the rest of the change
++ * is still applied: clk's parents and siblings may run at a new rate.
++ *
+  * Returns 0 on success, -EERROR otherwise.
+  */
+ int clk_set_rate(struct clk *clk, unsigned long rate)
+diff --git a/drivers/clk/clk_test.c b/drivers/clk/clk_test.c
+index 2f0a4b288264..26fe5ab4a876 100644
+--- a/drivers/clk/clk_test.c
++++ b/drivers/clk/clk_test.c
+@@ -156,6 +156,7 @@ struct clk_multiple_parent_ctx {
+ 	struct clk_dummy_context parents_ctx[2];
+ 	struct clk_hw hw;
+ 	u8 current_parent;
++	bool refuse_set_parent;
+ };
+ 
+ static int clk_multiple_parents_mux_set_parent(struct clk_hw *hw, u8 index)
+@@ -166,6 +167,9 @@ static int clk_multiple_parents_mux_set_parent(struct clk_hw *hw, u8 index)
+ 	if (index >= clk_hw_get_num_parents(hw))
+ 		return -EINVAL;
+ 
++	if (ctx->refuse_set_parent)
++		return -EIO;
++
+ 	ctx->current_parent = index;
+ 
+ 	return 0;
+@@ -2558,6 +2562,7 @@ struct clk_mux_notifier_ctx {
+ 	struct notifier_block clk_nb;
+ 	struct clk_mux_notifier_rate_change pre_rate_change;
+ 	struct clk_mux_notifier_rate_change post_rate_change;
++	bool rate_change_aborted;
+ };
+ 
+ #define NOTIFIER_TIMEOUT_MS 100
+@@ -2584,6 +2589,9 @@ static int clk_mux_notifier_callback(struct notifier_block *nb,
+ 		wake_up_interruptible(&ctx->post_rate_change.wq);
+ 	}
+ 
++	if (action & ABORT_RATE_CHANGE)
++		ctx->rate_change_aborted = true;
++
+ 	return 0;
+ }
+ 
+@@ -2682,8 +2690,36 @@ static void clk_mux_notifier_set_parent_test(struct kunit *test)
+ 	clk_put(clk);
+ }
+ 
++/*
++ * Test that clk_set_rate() reports a parent switch that the hardware refuses.
++ * The mux stays on its parent, and the notifier gets ABORT_RATE_CHANGE and no
++ * POST_RATE_CHANGE.
++ */
++static void clk_mux_notifier_set_rate_refused_test(struct kunit *test)
++{
++	struct clk_mux_notifier_ctx *ctx = test->priv;
++	struct clk_hw *hw = &ctx->mux_ctx.hw;
++	int ret;
++
++	/* The mux must move to get this rate, but the hardware refuses */
++	ctx->mux_ctx.refuse_set_parent = true;
++	ret = clk_set_rate(ctx->clk, DUMMY_CLOCK_RATE_2);
++	KUNIT_EXPECT_EQ(test, ret, -EIO);
++
++	/* The framework and the hardware still have the first parent */
++	KUNIT_EXPECT_PTR_EQ(test, clk_hw_get_parent(hw),
++			    &ctx->mux_ctx.parents_ctx[0].hw);
++	KUNIT_EXPECT_EQ(test, ctx->mux_ctx.current_parent, 0);
++
++	/* The notifier gets the abort and no POST_RATE_CHANGE */
++	KUNIT_EXPECT_TRUE(test, ctx->pre_rate_change.done);
++	KUNIT_EXPECT_TRUE(test, ctx->rate_change_aborted);
++	KUNIT_EXPECT_FALSE(test, ctx->post_rate_change.done);
++}
++
+ static struct kunit_case clk_mux_notifier_test_cases[] = {
+ 	KUNIT_CASE(clk_mux_notifier_set_parent_test),
++	KUNIT_CASE(clk_mux_notifier_set_rate_refused_test),
+ 	{}
+ };
+ 
 
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayV/FAAKCRB4tDGHoIJi
-0vaAAQCF4dJ/NSyDNzFg6DQa77Hef4Dybi3p0cok6m69j81aQwD/QGtDdv8pwBIQ
-X4LtmGYD5D3DAhvL2OazSv7rsB5jQg8=
-=oWMs
------END PGP SIGNATURE-----
+-- 
+2.53.0
 
---TobaypPxrBR3Lg7b--
-
-
---===============2102797380898103656==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
 
 _______________________________________________
 linux-amlogic mailing list
 linux-amlogic@lists.infradead.org
 http://lists.infradead.org/mailman/listinfo/linux-amlogic
-
---===============2102797380898103656==--
-
