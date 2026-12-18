@@ -2,84 +2,86 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7726760A261A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72F58606A69F
 	for <linux-amlogic@archiver.kernel.org>; Fri, 18 Dec 2026 13:48:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ZvPW+aNz;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YESc0QdZ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=eYQB6e86;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XTu/AxG5
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
-	List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References:
-	Message-Id:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:MIME-Version:Message-Id
+	:Date:Subject:From:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=8FXsovAEoSOEXTl8DVZ6RVJ6gydbV++x5UZAWu750hE=; b=ZvPW+aNzNhgPoruP26Y1cebp8B
-	v2yF/t8KsTgljhBTDwPuabROc4VJqP9JPzXpNoaSzFj4y/1fJInqQ61arBy6Sb0/8ZqIUER9Kg+fD
-	DLAp1xS3HvvLHj5C/0zLfn5VB9RYv/D9SzYNGNzk9fzTjLF57Z+gJErbaLqSz4AYiimCc5VHF0oNw
-	HaFGQcuw+Jaq1ikCyCJN9eccp2tLtVDMB3FgpGWQoAwhDeUK0tT4hfKPrxvQ0187DDmR/iR7JFYpV
-	TtbEdBNf00EIvF1u9TWPXpDwOS4EWF7b2JnEW4rc0G7pV3qlEvQKkiapCX3DZ2ibl6ipdlezSRmTK
-	fiZMXHkg==;
+	bh=YWmR52iF1ZuL3pctNdApMSPEIUkn2ZtRVd0aPH+qIro=; b=eYQB6e86dMzFdAFrKThOhpe9F1
+	FexV2DbeQrlXJaFd0DTRQxeyYDBxu8BG+kCJcIhqozcGsg9Y155/o0GXnjEtPcr9kvyRxgYeokgpC
+	af5GAr4yYuY8dKxyq6E+fsV+0bexWCaPMbZPHdB5R/twuGm/vL0Pe/Jmcw/vHwq4PqCf2eJczLsfV
+	K6+WipERyeIn80fv1XEnMf8B2/u1//Gc7G7WQxWbBr+aY8hDzezigV6/8T2gU5s8w8b4lJalUU+/N
+	9DeqJf3KI+XUqeV/ETR66ImZtlQ4T3l2OQOUL5OxRJMFAExPLmXxy6PKCgltCKoYRoa3kInKT10Rp
+	9hTWavuA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeYJW-00000002dTA-3jiT;
-	Fri, 18 Dec 2026 13:48:02 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xeYJV-00000002dRj-0Zjl;
+	Fri, 18 Dec 2026 13:48:01 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeYJU-00000002dRC-2ADw;
-	Fri, 18 Dec 2026 13:48:00 +0000
+	id 1xeYJS-00000002dR0-3bkH;
+	Fri, 18 Dec 2026 13:47:59 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id BE7EF605FF;
-	Fri, 18 Dec 2026 13:47:59 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 6868B42ABA;
+	Fri, 18 Dec 2026 13:47:58 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797601679;
-	b=hag5P7fZlCP4QXV+XabLIp64p9AN9vqAwCSJuSUn5u+kUs92j7cwkWnlz1cdrZ5s692v
-	 vHMzgjrMT8rbYqA55VJgNuk1ThrUv+5jfJX9qbu/g8UyIoMLAtIGgUE6MXrnhAurGI41k
-	 doO7OgIhs+jGhqay5lhWuoS35r+MqM0uJ2shpP+L0JF7PYfVZQyuaikblUWbJMFZJjwVa
-	 z4//+0wUBCz0+PGZ0GNUZeO7E5tr6REQ9MhleQKjB0Oor3pzCQYvcl5CAReakoO0Dv/mI
-	 u0YJIMbX6EES8OLbxR9RYeWBBINVhNkRqDS0BVAcvtquXciEkVI2uC0VHTUEW0z8qxA==
+	t=1797601678;
+	b=w/NP00FhOY+7u0wOwXGbqrzojgAMWdYPkrOcFPwMg9/zUAZwULYBjS9K/RBAF6TFiQs+
+	 VD9FWV9l3d7BZUnRpuz9RM5rQl4mui+tuBSElqYCxzuxN4zfQqxZZhwtpVpG5T+pcz928
+	 VcWfz6e2KwEmauCaquOlNBw26o82Apmy69h7bS82Wi65WXTujkmNzIrHi2RwCLGgI8EqT
+	 RbsmFkMRgfZDKf5oAT4fplFLoRDFiUS/IWkw+3Xc8VUAp9X+wMJiC4zjxMaIXm9WvZomv
+	 yIumAx2nAicOoduUGw2ykPQDuXYwQCmkaA6aqvuluLlHHy36pppD4WqLYtj7CPCg7uA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797601679;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=4BQrZ3+xmNEf1CYCnjJprBnkRy0NlxXjJHIrr/fmP14=;
-	b=aKlasdkklKEE26ePJRDe8oPWszJqZGGNHwhAx33eVGgNiwHVNkKOCUiysDKw5zn6Hqik
-	 j+pUNZ5ayNcEQN9/w+H5HD0p3WiuIVYHHF/6gM9XmQeud4X+pU4Pkm7EXNP/BchFAcBAQ
-	 StjQ6UfXYL3QPZVE60CPKPerndPOncFU0exwGqwuOgzqNBZTggguS/oB2DRnUbnNH3R3Z
-	 vHuC/RAw+/B4q0/qOlw8XQmJI6DZM1YJUOqF6D0SpeqfrnGbaJNj9mbWBiEK+zks99jEF
-	 DrLTcz1JCFykX+GWrwmFlNsbYepN3UvVJ9UJsYTfVatq1uWs3cO/3fh1H7uHzaWQOJw==
+	c=relaxed/relaxed; t=1797601678;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=GzmOyLAJ0oo4rsEpTO8NVMINPEIsizTHd9r6L6t09B8=;
+	b=eMNk9q5y71V3p5K0cuVmO3Yv8rngcD9wDho9fDyZJA1ski6nuLpEinPMZA6Lj1cbphoS
+	 xwZ624wsjcBKDqPPeA+IimJ+Gy9NJFiqeWZqecuDWiyFvgz36rYoEbAm7dce9ki050drw
+	 +3Uev62GMoQtuCOfQRpL5Z3w6xqxZhmNLFxwzB+BQBTj8slVZ66F3kx6BbSklrRzRj9Bt
+	 nR/8BlBUui6yZ3eqW0b+xwz3mSV7ewCbSH6+KixKIJm7wSIk155tvH+UIe/Zs2YyMT6bd
+	 Wam3viZlrqCjoWg3KBzvHGG29QtTsaPQFlITPOCnqI9J8Frw+JywYlwI6hW5WjhnW8w==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 1AB161F000E4;
-	Fri, 18 Dec 2026 13:47:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797601679;
-	bh=4BQrZ3+xmNEf1CYCnjJprBnkRy0NlxXjJHIrr/fmP14=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=YESc0QdZheaHtSDUvSS2rI9Xf+8JWI93ZKaD0D0TUs5DIIXtqTAsKGeyIWpJYcY9t
-	 qM0wqY9e9uULU2UjhTNYZMR7F/tG8ZzbTdU8cfsVA7HOiQ9m7mNwLCW4X53tTj24Zh
-	 j/wLptNB9eqEOx/hrD98iwz8La/x9dxM5V+wMescXPQ6/4xkQ9y87y1I0q79cIvPYw
-	 UwZmArfEfXtEx19XR1k+D8oDN/zPANgRzIGgjevjVH+I2Ezho+5bVkY6pZVPUVb+G4
-	 t/VDXJGmcaZynB/+9jJ1xXL5d7Y7HHEr4r+QZDRPc7rY8HBRK8WCGw4TV3tFjHVhkk
-	 2y9LxieWRgLCQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 988D95530B;
+	by smtp.kernel.org (Postfix) with ESMTPS id 9DB8E1F000DD;
 	Fri, 18 Dec 2026 13:47:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797601678;
+	bh=GzmOyLAJ0oo4rsEpTO8NVMINPEIsizTHd9r6L6t09B8=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=XTu/AxG5jAKjtIdGgqRMhg2s8w8iPM/541D6YlCYjcWzKziIXSnL6GWHO0EvMzhu0
+	 kSO+fqeVyNYaJ+9anL7Yjqq2CIEO/VfFmoLp7/CtTtErR88oBGcpzNo8ejUu2txu6e
+	 BS4xDsYnDRzJdOsRqQUWdj9CbEpHhPqGqOS3Xq4PErP+LGW4AUEKq4MafH2zYBeITh
+	 lsI0egKzQsjD0c1Xiqv+WPV1JNf+OU3DDMQF2rOIFUv2iNabiNHemq5G3KKw6KspgX
+	 tVFOWC0yPKjExWMZdBch+EGMYkmmv2xPAXQ1ITA3U3bo9nkq7PaIKAc/CyR5G/c55h
+	 h+cHfcznvw68g==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id EB33A55307;
+	Fri, 18 Dec 2026 13:47:56 +0000 (UTC)
 From: Ao Xu via B4 Relay <devnull+ao.xu.amlogic.com@kernel.org>
-Date: Fri, 18 Dec 2026 13:47:53 +0000
-Subject: [PATCH 02/20] drm/meson: Add RDMA channel management
+Subject: [PATCH 00/20] (no cover subject)
+Date: Fri, 18 Dec 2026 13:47:51 +0000
+Message-Id: <20261218-meson-vpu-pipeline-v1-0-f693ed1dc1d9@amlogic.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261218-meson-vpu-pipeline-v1-2-f693ed1dc1d9@amlogic.com>
-References: <20261218-meson-vpu-pipeline-v1-0-f693ed1dc1d9@amlogic.com>
-In-Reply-To: <20261218-meson-vpu-pipeline-v1-0-f693ed1dc1d9@amlogic.com>
+X-B4-Tracking: v=1; b=H4sIAIc5JWsC/yXMQQqDMBBG4avIrB1oEijSq5Qu2uS3jmgMmSqCe
+ HdjXX6L9zZSZIHSo9ooYxGVKRaYuiLfveMXLKGY7M3ejTUNj9Ap8pJmTpIwSAS7JiA4671xjkq
+ YMlpZ/9Pn67LOnx7+d55o3w+aB3zedgAAAA==
+X-Change-ID: 20261218-meson-vpu-pipeline-38ded32cc133
 To: Neil Armstrong <neil.armstrong@linaro.org>, 
  Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
  Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
@@ -92,11 +94,11 @@ Cc: dri-devel@lists.freedesktop.org, linux-amlogic@lists.infradead.org,
  devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
  linux-kernel@vger.kernel.org, Ao Xu <ao.xu@amlogic.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797601674; l=9196;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797601674; l=5741;
  i=ao.xu@amlogic.com; s=20261218; h=from:subject:message-id;
- bh=mSSexzjfiS0ff2UwV10wyHA/wMEBFdmDdfC2Pypm7KA=;
- b=ZT30TLE44mVtb3+ZeLYRSCb9Tx7oFmjwXAZP/HyuYXcnKmWvZaAaVTagp70yVpNgrEx2pM1Gm
- Na2h31qbs27CbaPP1haDNDQNbvf1gcuI7MxXuJt4h78bz8iXTvYRnLl
+ bh=k6Q00ULYotd9h5Sf1PzzTO7E9Sg6+j7LKiSBqoZJ/CU=;
+ b=DCbaY9mmg3q2f8yjEA28WdfU08u9GtNetS5o+cGJSLiYXAQLBR4heUl1VhdnqJzSNrt5txRYv
+ ujDbikJcIXHCF5t2VStMAwfqGEu9GcrcJJZFgKcXk0eskPGOatren/a
 X-Developer-Key: i=ao.xu@amlogic.com; a=ed25519;
  pk=duGfCOpxaKU6Z7ie8DKxuMHm87VSiFTXpNSxnh6xZbQ=
 X-Endpoint-Received: by B4 Relay for ao.xu@amlogic.com/20261218 with
@@ -122,358 +124,140 @@ X-Spam-Status: No, score=-18.1 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Ao Xu <ao.xu@amlogic.com>
+This series refactors the Amlogic Meson DRM driver to introduce a
+block-based VPU pipeline framework.
 
-Introduce an RDMA channel management framework for the Meson VPU.
+The existing driver handles VPU hardware configuration across several
+large source files, including meson_plane.c, meson_overlay.c,
+meson_viu.c and meson_vpp.c. Hardware-specific operations and SoC
+variations are spread across these files, making the driver increasingly
+difficult to maintain and extend to newer SoCs.
 
-Add an RDMA device to manage multiple hardware channels, including
-channel allocation, registration and unregistration.
+The goal of this series is to separate hardware block implementations
+from pipeline management and SoC-specific hardware descriptions,
+while preserving the existing DRM atomic interfaces.
 
-Initialize the RDMA manager and request the RDMA interrupt.Also provide
-a callback mechanism to notify clients when an RDMA channel completes
-its execution.
+Design overview
+
+The new framework introduces four main components:
+
+1. RDMA
+   The RDMA implementation is refactored to provide a more generic and
+   maintainable register update mechanism.
+
+   RDMA provides the register update mechanism used by the VPU pipeline
+   to synchronize hardware configuration changes with vblank.
+
+2. VPU blocks
+
+   Each hardware block is represented by a common descriptor and
+   operation interface.
+
+   Individual blocks implement their own initialization, atomic
+   checking, configuration, enable and disable operations.
+
+   The initial implementation covers OSD MIF, OSD AFBC, OSD scaler,
+   OSD blend, Video MIF, Video AFBC, Video scaler and VPP
+   preblend/postblend.
+
+3. VPU pipeline
+
+   A pipeline describes how hardware blocks are organized and
+   coordinated for a display pipeline.
+
+   The framework manages block initialization, pipeline state,
+   atomic checking and hardware updates.
+
+   Block configuration is performed according to the pipeline
+   topology, keeping the hardware programming sequence independent
+   of the DRM plane and CRTC implementations.
+
+4. SoC-specific descriptions
+
+   Hardware capabilities, register offsets and pipeline topology
+   are described through SoC-specific data structures.
+
+   This separates SoC variations from common block implementations
+   and provides a foundation for supporting additional Meson SoCs.
+
+DRM integration
+
+The final patches integrate the framework into the existing DRM driver.
+
+Plane atomic operations populate the pipeline state with framebuffer,
+source/destination geometry and blending information.
+
+The CRTC manages the pipeline state through its atomic state lifecycle
+and triggers pipeline atomic checking and hardware updates during
+atomic commits.
+
+The legacy plane and overlay hardware programming paths are replaced
+by the corresponding VPU block implementations.
+
+This refactoring aims to improve code organization, reduce
+SoC-specific conditionals in common hardware paths and make future
+hardware extensions easier to maintain.
+
+Comments and suggestions are welcome.
 
 Signed-off-by: Ao Xu <ao.xu@amlogic.com>
 ---
- drivers/gpu/drm/meson/meson_drv.h  |   2 +
- drivers/gpu/drm/meson/meson_rdma.c | 252 +++++++++++++++++++++++++++++++++++++
- drivers/gpu/drm/meson/meson_rdma.h |  25 +++-
- 3 files changed, 278 insertions(+), 1 deletion(-)
+Ao Xu (20):
+      dt-bindings: display: meson-vpu: allow RDMA interrupt
+      drm/meson: Add RDMA channel management
+      drm/meson: Add RDMA register buffer management
+      drm/meson: Add RDMA channel hardware configuration
+      arm64: dts: amlogic: add RDMA interrupt to VPU nodes
+      drm/meson: introduce VPU block definitions
+      drm/meson: introduce VPU pipeline definitions
+      drm/meson: add common VPU block definitions
+      drm/meson: introduce VPU pipeline framework
+      drm/meson: add OSD MIF block
+      drm/meson: add OSD AFBC block
+      drm/meson: add OSD scaler block
+      drm/meson: add OSD blend block
+      drm/meson: add video MIF block
+      drm/meson: add video AFBC block
+      drm/meson: add video scaler block
+      drm/meson: add VPP blend blocks
+      drm/meson: describe SoC-specific VPU pipelines
+      drm/meson: integrate VPU pipeline with planes
+      drm/meson: integrate VPU pipeline with CRTC
 
-diff --git a/drivers/gpu/drm/meson/meson_drv.h b/drivers/gpu/drm/meson/meson_drv.h
-index fcb5487b8950..5436d43d965b 100644
---- a/drivers/gpu/drm/meson/meson_drv.h
-+++ b/drivers/gpu/drm/meson/meson_drv.h
-@@ -16,6 +16,7 @@ struct drm_device;
- struct drm_plane;
- struct meson_drm;
- struct meson_afbcd_ops;
-+struct meson_rdma_dev;
- 
- enum vpu_compatible {
- 	VPU_COMPATIBLE_GXBB = 0,
-@@ -75,6 +76,7 @@ struct meson_drm {
- 	struct regmap *hhi;
- 	int vsync_irq;
- 
-+	struct meson_rdma_dev *rdma_dev;
- 	struct meson_canvas *canvas;
- 	u8 canvas_id_osd[2];
- 	u8 canvas_id_vd1_0;
-diff --git a/drivers/gpu/drm/meson/meson_rdma.c b/drivers/gpu/drm/meson/meson_rdma.c
-index 130382178c63..853df0aea9f6 100644
---- a/drivers/gpu/drm/meson/meson_rdma.c
-+++ b/drivers/gpu/drm/meson/meson_rdma.c
-@@ -6,6 +6,8 @@
- 
- #include <linux/bitfield.h>
- #include <linux/dma-mapping.h>
-+#include <linux/interrupt.h>
-+#include <linux/platform_device.h>
- 
- #include "meson_drv.h"
- #include "meson_registers.h"
-@@ -20,6 +22,256 @@
-  */
- 
- #define RDMA_DESC_SIZE	(sizeof(uint32_t) * 2)
-+#define MAX_RDMA_CHANNELS 8
-+#define RDMA_BUFFER_SIZE (16 * SZ_4K)
-+#define RDMA_BUFFER_NUM 2
-+
-+enum meson_rdma_state {
-+	RDMA_IDLE = 0,
-+	RDMA_PENDING,
-+	RDMA_RUNNING,
-+};
-+
-+struct rdma_entry {
-+	u32 reg;
-+	u32 val;
-+};
-+
-+struct meson_rdma_buf {
-+	struct rdma_entry *entry;
-+	dma_addr_t dma_addr;
-+	u32 write_ptr;
-+	u32 max_entries;
-+	struct xarray reg_map;
-+};
-+
-+struct meson_rdma_channel {
-+	struct meson_rdma_dev *rdma_dev;
-+	int id;
-+
-+	struct meson_rdma_buf buf[RDMA_BUFFER_NUM];
-+	int active;
-+	int pending;
-+
-+	enum meson_rdma_state state;
-+	spinlock_t lock;
-+
-+	/*
-+	 * Completion callback is invoked from IRQ context.
-+	 */
-+	void (*done_cb)(void *data);
-+	void *cb_data;
-+};
-+
-+struct meson_rdma_dev {
-+	struct device *dev;
-+	void __iomem *base;
-+	int irq;
-+	/* Serializes RMW updates to shared RDMA control registers. */
-+	spinlock_t reg_lock;
-+
-+	struct meson_rdma_channel *channels[MAX_RDMA_CHANNELS];
-+	DECLARE_BITMAP(channel_bitmap, MAX_RDMA_CHANNELS);
-+};
-+/*
-+ * Channel allocation only happens during driver
-+ * initialization and is not expected to be called
-+ * concurrently.
-+ */
-+struct meson_rdma_channel *meson_rdma_channel_register(struct meson_drm *priv)
-+{
-+	struct meson_rdma_channel *ch;
-+	int i, id;
-+	struct meson_rdma_dev *rdma_dev = priv->rdma_dev;
-+
-+	id = find_next_zero_bit(rdma_dev->channel_bitmap, MAX_RDMA_CHANNELS, 0);
-+	if (id >= MAX_RDMA_CHANNELS)
-+		return ERR_PTR(-ENOSPC);
-+
-+	ch = kzalloc_obj(*ch, GFP_KERNEL);
-+	if (!ch)
-+		return ERR_PTR(-ENOMEM);
-+
-+	set_bit(id, rdma_dev->channel_bitmap);
-+	spin_lock_init(&ch->lock);
-+
-+	for (i = 0; i < RDMA_BUFFER_NUM; i++) {
-+		xa_init(&ch->buf[i].reg_map);
-+		ch->buf[i].entry = dma_alloc_coherent(rdma_dev->dev,
-+						      RDMA_BUFFER_SIZE,
-+						      &ch->buf[i].dma_addr,
-+						      GFP_KERNEL);
-+		if (!ch->buf[i].entry)
-+			goto err;
-+		ch->buf[i].max_entries = RDMA_BUFFER_SIZE / sizeof(struct rdma_entry);
-+	}
-+
-+	ch->id = id;
-+	ch->pending = 1;
-+	ch->active = 0;
-+	ch->rdma_dev = rdma_dev;
-+
-+	rdma_dev->channels[id] = ch;
-+
-+	return ch;
-+
-+err:
-+	for (i = 0; i < RDMA_BUFFER_NUM; i++) {
-+		if (ch->buf[i].entry)
-+			dma_free_coherent(rdma_dev->dev, RDMA_BUFFER_SIZE,
-+					  ch->buf[i].entry,
-+					  ch->buf[i].dma_addr);
-+		xa_destroy(&ch->buf[i].reg_map);
-+	}
-+	clear_bit(id, rdma_dev->channel_bitmap);
-+	kfree(ch);
-+	return ERR_PTR(-ENOMEM);
-+}
-+
-+void meson_rdma_channel_unregister(struct meson_rdma_channel *ch)
-+{
-+	int i;
-+	struct meson_rdma_dev *rdma_dev;
-+
-+	if (!ch)
-+		return;
-+
-+	rdma_dev = ch->rdma_dev;
-+
-+	meson_rdma_channel_stop(ch);
-+	synchronize_irq(rdma_dev->irq);
-+	rdma_dev->channels[ch->id] = NULL;
-+
-+	for (i = 0; i < RDMA_BUFFER_NUM; i++) {
-+		xa_destroy(&ch->buf[i].reg_map);
-+		dma_free_coherent(rdma_dev->dev, RDMA_BUFFER_SIZE,
-+				  ch->buf[i].entry, ch->buf[i].dma_addr);
-+	}
-+
-+	clear_bit(ch->id, rdma_dev->channel_bitmap);
-+	kfree(ch);
-+}
-+
-+void meson_rdma_channel_set_callback(struct meson_rdma_channel *ch,
-+		void (*cb)(void *),
-+		void *data)
-+{
-+	unsigned long flags;
-+
-+	spin_lock_irqsave(&ch->lock, flags);
-+	ch->done_cb = cb;
-+	ch->cb_data = data;
-+	spin_unlock_irqrestore(&ch->lock, flags);
-+}
-+
-+static irqreturn_t meson_rdma_irq(int irq, void *data)
-+{
-+	struct meson_rdma_dev *rdma = data;
-+	struct meson_rdma_channel *ch;
-+	void (*done_cb)(void *data);
-+	void *cb_data;
-+	unsigned long flags;
-+	u32 status, ch_mask;
-+	int id;
-+
-+	status = readl(rdma->base + _REG(RDMA_STATUS));
-+	ch_mask = (status >> 24) & 0xff;
-+	if (!ch_mask)
-+		return IRQ_NONE;
-+
-+	while (ch_mask) {
-+		id = __ffs(ch_mask);
-+		ch_mask &= ch_mask - 1;
-+
-+		if (id >= MAX_RDMA_CHANNELS ||
-+		    !test_bit(id, rdma->channel_bitmap))
-+			continue;
-+
-+		ch = rdma->channels[id];
-+		if (!ch)
-+			continue;
-+
-+		spin_lock_irqsave(&ch->lock, flags);
-+		/* Stop and acknowledge before publishing IDLE. */
-+		meson_rdma_channel_stop_locked(ch);
-+		if (ch->state == RDMA_RUNNING) {
-+			ch->state = RDMA_IDLE;
-+			done_cb = ch->done_cb;
-+			cb_data = ch->cb_data;
-+		} else {
-+			done_cb = NULL;
-+			cb_data = NULL;
-+		}
-+		spin_unlock_irqrestore(&ch->lock, flags);
-+
-+		if (done_cb)
-+			done_cb(cb_data);
-+	}
-+
-+	return IRQ_HANDLED;
-+}
-+
-+int meson_rdma_manager_init(struct meson_drm *priv)
-+{
-+	int ret;
-+	struct meson_rdma_dev *rdma_dev;
-+	struct device *dev = priv->dev;
-+	struct platform_device *pdev = to_platform_device(dev);
-+
-+	rdma_dev = devm_kzalloc(dev, sizeof(*rdma_dev), GFP_KERNEL);
-+	if (!rdma_dev)
-+		return -ENOMEM;
-+
-+	spin_lock_init(&rdma_dev->reg_lock);
-+	bitmap_zero(rdma_dev->channel_bitmap, MAX_RDMA_CHANNELS);
-+
-+	/*
-+	 * Hardware channel 0 is reserved by VPU RDMA controller.
-+	 */
-+	set_bit(0, rdma_dev->channel_bitmap);
-+	rdma_dev->base = priv->io_base;
-+	rdma_dev->dev = dev;
-+
-+	ret = platform_get_irq_byname(pdev, "rdma");
-+	if (ret < 0)
-+		return ret;
-+	rdma_dev->irq = ret;
-+
-+	writel_relaxed(RDMA_CTRL_SW_RESET,
-+		       priv->io_base + _REG(RDMA_CTRL));
-+	writel_relaxed(RDMA_DEFAULT_CONFIG |
-+		       FIELD_PREP(RDMA_CTRL_AHB_WR_BURST, 3) |
-+		       FIELD_PREP(RDMA_CTRL_AHB_RD_BURST, 0),
-+		       priv->io_base + _REG(RDMA_CTRL));
-+
-+	ret = devm_request_irq(dev, rdma_dev->irq, meson_rdma_irq,
-+					IRQF_SHARED, "meson-rdma", rdma_dev);
-+	if (ret)
-+		return ret;
-+
-+	priv->rdma_dev = rdma_dev;
-+
-+	return 0;
-+}
-+
-+void meson_rdma_manager_remove(struct meson_drm *priv)
-+{
-+	int i;
-+	struct meson_rdma_dev *rdma_dev = priv->rdma_dev;
-+
-+	if (!rdma_dev)
-+		return;
-+
-+	for (i = 0; i < MAX_RDMA_CHANNELS; i++)
-+		meson_rdma_channel_unregister(rdma_dev->channels[i]);
-+
-+	devm_free_irq(rdma_dev->dev, rdma_dev->irq, rdma_dev);
-+	priv->rdma_dev = NULL;
-+}
-+
-+void meson_rdma_channel_stop(struct meson_rdma_channel *ch)
-+{
-+}
- 
- int meson_rdma_init(struct meson_drm *priv)
- {
-diff --git a/drivers/gpu/drm/meson/meson_rdma.h b/drivers/gpu/drm/meson/meson_rdma.h
-index 3870bff7b47f..ffcf720ac718 100644
---- a/drivers/gpu/drm/meson/meson_rdma.h
-+++ b/drivers/gpu/drm/meson/meson_rdma.h
-@@ -7,7 +7,21 @@
- #ifndef __MESON_RDMA_H
- #define __MESON_RDMA_H
- 
--#include "meson_drv.h"
-+#include <linux/types.h>
-+
-+struct meson_drm;
-+struct meson_rdma_channel;
-+
-+enum meson_rdma_trigger_type {
-+	MESON_RDMA_TRIGGER_VIU1_VSYNC,
-+	MESON_RDMA_TRIGGER_VDIN0_VSYNC,
-+	MESON_RDMA_TRIGGER_VDIN1_VSYNC,
-+	MESON_RDMA_TRIGGER_VD1_WR_IRQ,
-+	MESON_RDMA_TRIGGER_DI_PRE_IRQ,
-+	MESON_RDMA_TRIGGER_VIU1_LINE_N_IRQ,
-+	MESON_RDMA_TRIGGER_DI_POST_IRQ,
-+	MESON_RDMA_TRIGGER_VD0_WR_IRQ,
-+};
- 
- int meson_rdma_init(struct meson_drm *priv);
- void meson_rdma_free(struct meson_drm *priv);
-@@ -18,4 +32,13 @@ void meson_rdma_stop(struct meson_drm *priv);
- void meson_rdma_writel_sync(struct meson_drm *priv, uint32_t val, uint32_t reg);
- void meson_rdma_flush(struct meson_drm *priv);
- 
-+void meson_rdma_channel_stop(struct meson_rdma_channel *ch);
-+
-+void meson_rdma_channel_set_callback(struct meson_rdma_channel *ch,
-+				     void (*cb)(void *), void *data);
-+struct meson_rdma_channel *meson_rdma_channel_register(struct meson_drm *priv);
-+void meson_rdma_channel_unregister(struct meson_rdma_channel *ch);
-+int meson_rdma_manager_init(struct meson_drm *priv);
-+void meson_rdma_manager_remove(struct meson_drm *priv);
-+
- #endif /* __MESON_RDMA_H */
+ .../bindings/display/amlogic,meson-vpu.yaml        |  11 +-
+ arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi  |   4 +-
+ arch/arm64/boot/dts/amlogic/meson-gx.dtsi          |   4 +-
+ drivers/gpu/drm/meson/Makefile                     |  10 +-
+ drivers/gpu/drm/meson/blocks/meson_block_common.h  | 240 +++++++
+ drivers/gpu/drm/meson/blocks/meson_osd_afbc.c      | 426 ++++++++++++
+ drivers/gpu/drm/meson/blocks/meson_osd_blend.c     |  87 +++
+ drivers/gpu/drm/meson/blocks/meson_osd_mif.c       | 265 ++++++++
+ drivers/gpu/drm/meson/blocks/meson_osd_scaler.c    | 254 +++++++
+ drivers/gpu/drm/meson/blocks/meson_video_afbc.c    | 177 +++++
+ drivers/gpu/drm/meson/blocks/meson_video_mif.c     | 233 +++++++
+ drivers/gpu/drm/meson/blocks/meson_video_scaler.c  | 324 +++++++++
+ drivers/gpu/drm/meson/blocks/meson_vpp_blend.c     | 143 ++++
+ drivers/gpu/drm/meson/meson_block.h                | 135 ++++
+ drivers/gpu/drm/meson/meson_crtc.c                 | 736 ++++----------------
+ drivers/gpu/drm/meson/meson_crtc.h                 |  12 +
+ drivers/gpu/drm/meson/meson_drv.c                  |  98 +--
+ drivers/gpu/drm/meson/meson_drv.h                  | 104 +--
+ drivers/gpu/drm/meson/meson_overlay.c              | 738 ++-------------------
+ drivers/gpu/drm/meson/meson_pipeline.c             | 315 +++++++++
+ drivers/gpu/drm/meson/meson_pipeline.h             | 113 ++++
+ drivers/gpu/drm/meson/meson_plane.c                | 458 +++----------
+ drivers/gpu/drm/meson/meson_rdma.c                 | 601 +++++++++++++++++
+ drivers/gpu/drm/meson/meson_rdma.h                 |  34 +-
+ drivers/gpu/drm/meson/meson_viu.c                  |  97 ---
+ drivers/gpu/drm/meson/meson_vpu_data.c             | 202 ++++++
+ 26 files changed, 3906 insertions(+), 1915 deletions(-)
+---
+base-commit: 4ec6bc80cce1534fe02ad10f031a47952b7affa7
+change-id: 20261218-meson-vpu-pipeline-38ded32cc133
 
--- 
-2.53.0
+Best regards,
+--  
+Ao Xu <ao.xu@amlogic.com>
 
 
 
