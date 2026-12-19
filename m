@@ -2,59 +2,73 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 657C1606A32D
-	for <linux-amlogic@archiver.kernel.org>; Sat, 19 Dec 2026 06:36:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3ADFE606A331
+	for <linux-amlogic@archiver.kernel.org>; Sat, 19 Dec 2026 08:49:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=iT2FWYwn;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iKtWI+cW
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0nvNdmnY;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=mail.zgclab.edu.cn header.i=@mail.zgclab.edu.cn header.a=rsa-sha256 header.s=dkim header.b=UNWswmAX
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
-	List-Post:List-Archive:List-Unsubscribe:List-Id:Date:MIME-Version:References:
-	In-Reply-To:Cc:To:Subject:From:Message-ID:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=Brvm0Yp0m886urfgMmPQQg3jOcFlVD4vKxA3cmuk7G8=; b=iT2FWYwne3x8rvDTxhypc92L+2
-	vTLAY/O2et+7yYpVRkZ+n7pvTZWxfdHbG+1CQfSPmvwNarKWAUHeQPQ+PkadojszLv6FWwyE3JqrB
-	cv60epZiQQRuooIb0EYP/mQKW9sGTDW/PPZ0yqcat9JNxKmvBgfsA7YL0i+O8KkM0gbS+R39Z6FRY
-	hynbTDpQqZTv48N92iZ1SxHTTcRC90zHpLm4aBaQLWX2nXusJjiIIm5KZKuhUQ8xQbrdzzlQMhCgq
-	JIthrgR4lGQCeumjqnKrp2LCvkInynAg5levdN1FedKwhPs2Hl2lyU3UzRuPWdcRsNj6w3xjTtBZj
-	VcEcrTQw==;
+	bh=ckfSkXgT9oo7S9uLyNL1Z3rZd0X1P5GMX8yZySnBF8k=; b=0nvNdmnYy2V7p+u17h5UI3WMhL
+	PackAonBmTtRFZB87HUYNQuCnRCw+EWVsWTK5/OYY4UvIJ7rQ1bYGbEMXyC1ibG2fguqmN6Lh1YaQ
+	94Ucua6m9dAra2e4H7ITNf2DGHKRC/UxZvWHN2TVvjiiLLLHASCbtMKzKi8CWdjTqa+arPI5mdJDA
+	UIxXIdi4lIR2cBaRqgjjIGPBmLtZmOJDSqPbHUDdmWdFWeVQ7H3+cfcQiFhBVgBvmIVUpCr0dfkks
+	qNitjqjoJit9ea8FV/BiJ0Wu+1qqKELL4FzARFdo7UgKuZmT/KV9iLr1RmsxBt2kbjBuPopHgbhIX
+	ALGNUtJg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeo3Q-00000004EJq-3ALh;
-	Sat, 19 Dec 2026 06:36:28 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
-	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xeo3O-00000004EJf-0mWo
-	for linux-amlogic@lists.infradead.org;
-	Sat, 19 Dec 2026 06:36:28 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 58B7E60093;
-	Sat, 19 Dec 2026 06:36:25 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DB0CD1F000D9;
-	Sat, 19 Dec 2026 06:36:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797662185;
-	bh=fFMeF5DAo0xrNz1Yj9cWgc6nv2Iia5dNy7UoWo8kHLM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=iKtWI+cWsnTehmdIpUT1lLszzn6KvosnlgmSp/fQ4izNwZLHqo6BQhgTlLMgJ//Qs
-	 IOaYm1NcDiIWK7pwIq8LD7HLfo8carcX0QGyRLJaddLUEDMJW0rvHTvDLZpjembU+b
-	 LBowDpGARIp0gDTETftd8VofhlkBw9sZQxrd/MVTKzNgwa56eudg4LhQRetc+uxxvj
-	 1gcNuQbCKGvyKEjhtWXvDGrm2yAyxddVpRACmgtEbNm5M9jqAvuhkIzfrzNsjrqKjM
-	 DoBCmURDSFj2nWxG3DjfC+IC6r6o1mwtGClxWdZNdNB54tJnBLvadlfrWf7xlSIERw
-	 kg7wdlqSX6KTw==
-Message-ID: <sashiko-outbox-279118@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] PCI: meson: Raise N_FTS and advertise the matching L0s
- exit latency
-To: "Igor Velkov" <iav@iav.lv>
-Cc: linux-pci@vger.kernel.org, linux-amlogic@lists.infradead.org, neil.armstrong@linaro.org
-In-Reply-To: <20261219-b4-pci-meson-n-fts-v1-1-65985ef811c3@iav.lv>
-References: <20261219-b4-pci-meson-n-fts-v1-1-65985ef811c3@iav.lv>
+	id 1xeq8V-00000004Qfy-3JcX;
+	Sat, 19 Dec 2026 08:49:51 +0000
+Received: from zg8tndyumtaxlji0oc4xnzya.icoremail.net ([46.101.248.176])
+	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xeq8P-00000004Qe2-3rn9;
+	Sat, 19 Dec 2026 08:49:50 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=mail.zgclab.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=zrx0L4GDyRt/3jGCKoicfACTn6gC44x5FVG+nWJOjgM=; b=UNWswmAXKjaS+
+	mYLdsSP+AQ217EBWHrpA4xm9WxiK9Ya+JzZjkMp4GCqZL7Jf6e/D6DfGsg5ZD+RB
+	OGQ5k2ZRK9/VeVfddxuyUCBCQZHFtc8IOIoMx+F4g0JpTjS0jYhyaxGV6EfdBysk
+	0d7oXiivesBMBHBKJ6yGxEu4RUCaG4=
+Received: from [58.206.202.11] (unknown [58.206.202.11])
+	by web1 (Coremail) with UTF8SMTPA id yAQGZQAHkr0bRSZrGkkCAA--.6170S2;
+	Sat, 19 Dec 2026 16:49:31 +0800 (CST)
+From: Haoran Wang <wanghr2026@mail.zgclab.edu.cn>
+To: Thinh Nguyen <Thinh.Nguyen@synopsys.com>, Neil Armstrong <neil.armstrong@linaro.org>, Kevin Hilman <khilman@baylibre.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Jerome Brunet <jbrunet@baylibre.com>, Martin Blumenstingl <martin.blumenstingl@googlemail.com>, linux-usb@vger.kernel.org, linux-amlogic@lists.infradead.org, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: [PATCH v3 0/2] usb: dwc3: meson: g12a: fix remove() teardown
+Date: Sat, 19 Dec 2026 16:49:33 +0800
+Message-ID: <179767017329.10732.17414628640517495332@mail.zgclab.edu.cn>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Sat, 19 Dec 2026 06:36:24 +0000
+X-CM-TRANSID: yAQGZQAHkr0bRSZrGkkCAA--.6170S2
+X-Coremail-Antispam: 1UD129KBjvJXoW7urW5Cr4UZFW5Kr18GF4rXwb_yoW8Jw1Dpr
+	W3XFsYka1DXFyIvay3ZF40yF1rJrs5JayfAFy2g34UCw15tF1jqryxGFWYvFWfKrWfJa1j
+	qr4rJa43urykZaUanT9S1TB71UUUUUDqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUBqb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8JVWxJwA2z4x0Y4vEx4
+	A2jsIEc7CjxVAFwI0_Gr0_Gr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x2
+	0xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1Y6r17Mc
+	Ij6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lFIxG
+	xcIEc7CjxVA2Y2ka0xkIwI1lc7CjxVAaw2AFwI0_Jw0_GFylc2xSY4AK67AK6r43MxAIw2
+	8IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4l
+	x2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUtVW8ZwCIc40Y0x0EwIxGrw
+	CI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVW8JVWxJwCI
+	42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z2
+	80aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI43ZEXa7IU5dgA3UUUUU==
+X-CM-SenderInfo: pzdqwxbusqjlo62juzldeovvfxof0/1tbiAQEGD2slr-5vgAABs4
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261219_004946_282035_7716F3C8 
+X-CRM114-Status: UNSURE (   7.74  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-amlogic@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -64,9 +78,8 @@ List-Post: <mailto:linux-amlogic@lists.infradead.org>
 List-Help: <mailto:linux-amlogic-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-amlogic>,
  <mailto:linux-amlogic-request@lists.infradead.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "linux-amlogic" <linux-amlogic-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-10.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
@@ -75,47 +88,36 @@ X-Spam-Status: No, score=-10.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-VGhhbmsgeW91IGZvciB5b3VyIGNvbnRyaWJ1dGlvbiEgU2FzaGlrbyBBSSByZXZpZXcgZm91bmQg
-MSBwb3RlbnRpYWwKaXNzdWUgdG8gY29uc2lkZXI6Ci0gW01lZGl1bV0gUENJOiBtZXNvbjogTDBz
-IGV4aXQgbGF0ZW5jeSB1bmRlci1yZXBvcnRlZCBmb3IgR2VuMSB3aXRoIDI1NQogIE5fRlRTCi0t
-Cgpjb21taXQgMmNkZWU4N2E5YjdkZmI1MWUwMTcxMDNmYjhlYjc4NWU3NGJmZTgwOApBdXRob3I6
-IElnb3IgVmVsa292IDxpYXZAaWF2Lmx2PgoKUENJOiBtZXNvbjogUmFpc2UgTl9GVFMgYW5kIGFk
-dmVydGlzZSB0aGUgbWF0Y2hpbmcgTDBzIGV4aXQgbGF0ZW5jeQoKVGhpcyBwYXRjaCBzZXRzIEdl
-bjEgYW5kIEdlbjIgTl9GVFMgdG8gMjU1IGluIG1lc29uX3BjaWVfcHJvYmUoKSBhbmQKdXBkYXRl
-cyBQQ0lfRVhQX0xOS0NBUF9MMFNFTCBpbiBtZXNvbl9zZXRfbDBzX2V4aXRfbGF0ZW5jeSgpIHRv
-IGFkdmVydGlzZQphbiBMMHMgZXhpdCBsYXRlbmN5IG9mIDIgdXMgdG8gNCB1cy4KCj4gZGlmZiAt
-LWdpdCBhL2RyaXZlcnMvcGNpL2NvbnRyb2xsZXIvZHdjL3BjaS1tZXNvbi5jIGIvZHJpdmVycy9w
-Y2kvY29udHJvbGxlci9kd2MvcGNpLW1lc29uLmMKPiBpbmRleCBmY2ZkZDAzMmQ5MjU2Li4zN2Qz
-YTY3ODBiOTM3IDEwMDY0NAo+IC0tLSBhL2RyaXZlcnMvcGNpL2NvbnRyb2xsZXIvZHdjL3BjaS1t
-ZXNvbi5jCj4gKysrIGIvZHJpdmVycy9wY2kvY29udHJvbGxlci9kd2MvcGNpLW1lc29uLmMKPiBA
-QCAtMjg3LDYgKzI4NywyMiBAQCBzdGF0aWMgdm9pZCBtZXNvbl9zZXRfbWF4X3JkX3JlcV9zaXpl
-KHN0cnVjdCBtZXNvbl9wY2llICptcCwgaW50IHNpemUpCj4gIAlkd19wY2llX3dyaXRlbF9kYmko
-cGNpLCBvZmZzZXQgKyBQQ0lfRVhQX0RFVkNUTCwgdmFsKTsKPiAgfQo+ICAKPiArc3RhdGljIHZv
-aWQgbWVzb25fc2V0X2wwc19leGl0X2xhdGVuY3koc3RydWN0IG1lc29uX3BjaWUgKm1wKQo+ICt7
-Cj4gKwlzdHJ1Y3QgZHdfcGNpZSAqcGNpID0gJm1wLT5wY2k7Cj4gKwl1OCBvZmZzZXQgPSBkd19w
-Y2llX2dldF9wY2llX2NhcChwY2kpOwo+ICsJdTMyIHZhbDsKPiArCj4gKwlkd19wY2llX2RiaV9y
-b193cl9lbihwY2kpOwo+ICsKPiArCS8qIDJ1cyB0byA0dXM6IDI1NSBGVFMgdGFrZSAydXMgYXQg
-NSBHVC9zICovCj4gKwl2YWwgPSBkd19wY2llX3JlYWRsX2RiaShwY2ksIG9mZnNldCArIFBDSV9F
-WFBfTE5LQ0FQKTsKPiArCUZJRUxEX01PRElGWShQQ0lfRVhQX0xOS0NBUF9MMFNFTCwgJnZhbCwg
-MHg2KTsKPiArCWR3X3BjaWVfd3JpdGVsX2RiaShwY2ksIG9mZnNldCArIFBDSV9FWFBfTE5LQ0FQ
-LCB2YWwpOwo+ICsKPiArCWR3X3BjaWVfZGJpX3JvX3dyX2RpcyhwY2kpOwo+ICt9CgpbU2V2ZXJp
-dHk6IE1lZGl1bV0KRG9lcyBhZHZlcnRpc2luZyAweDYgKDIgdXMgdG8gbGVzcyB0aGFuIDQgdXMp
-IGZvciBQQ0lfRVhQX0xOS0NBUF9MMFNFTAp1bmRlci1yZXBvcnQgdGhlIEwwcyBleGl0IGxhdGVu
-Y3kgYXQgR2VuMSAoMi41IEdUL3MpPwoKbWVzb25fcGNpZV9wcm9iZSgpIGFsc28gc2V0cyBwY2kt
-Pm5fZnRzWzBdID0gMjU1IGZvciBHZW4xLiAgV2l0aCA4Yi8xMGIKZW5jb2RpbmcgKDQwIFVJIHBl
-ciBGVFMgb3JkZXJlZCBzZXQpLCAyNTUgRlRTIHRha2UgNC4wOCB1cyBhdCAyLjUgR1QvcwpiZWZv
-cmUgZWxlY3RyaWNhbCBpZGxlIGV4aXQgYW5kIHN5bWJvbCBsb2NrLCB3aGljaCBleGNlZWRzIDQg
-dXMgYW5kCnJlcXVpcmVzIGVuY29kaW5nIDB4NyAobW9yZSB0aGFuIDQgdXMpLgoKT24gYSBHZW4x
-IGxpbmsgd2l0aCBhbiBlbmRwb2ludCB3aG9zZSBhY2NlcHRhYmxlIEwwcyBleGl0IGxhdGVuY3kg
-aXMgNCB1cwooUENJX0VYUF9ERVZDQVBfTDBTID09IDB4NiksIHBjaWVfYXNwbV9jaGVja19sYXRl
-bmN5KCkgc2VlcyBib3RoIGFzIDQwOTYgbnMKYW5kIGxlYXZlcyB1cHN0cmVhbSBMMHMgZW5hYmxl
-ZCBkZXNwaXRlIHRoZSBleGl0IGxhdGVuY3kgZXhjZWVkaW5nIHRoZQplbmRwb2ludCBidWRnZXQs
-IHJpc2tpbmcgcmVwbGF5IHRpbWVvdXRzIG9yIGxpbmsgaW5zdGFiaWxpdHkuCgpBZHZlcnRpc2lu
-ZyAweDcgaW4gUENJX0VYUF9MTktDQVBfTDBTRUwgb3IgbG93ZXJpbmcgcGNpLT5uX2Z0c1swXSBz
-byB0b3RhbApHZW4xIEwwcyBleGl0IGxhdGVuY3kgc3RheXMgdW5kZXIgNCB1cyB3b3VsZCBrZWVw
-IHRoZSBhZHZlcnRpc2VkIGxhdGVuY3kKYWNjdXJhdGUgZm9yIGJvdGggc3BlZWRzLgoKLS0gClNh
-c2hpa28gQUkgcmV2aWV3IMK3IGh0dHBzOi8vc2FzaGlrby5kZXYvIy9wYXRjaHNldC8yMDI2MTIx
-OS1iNC1wY2ktbWVzb24tbi1mdHMtdjEtMS02NTk4NWVmODExYzNAaWF2Lmx2P3BhcnQ9MQoKX19f
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KbGludXgtYW1sb2dp
-YyBtYWlsaW5nIGxpc3QKbGludXgtYW1sb2dpY0BsaXN0cy5pbmZyYWRlYWQub3JnCmh0dHA6Ly9s
-aXN0cy5pbmZyYWRlYWQub3JnL21haWxtYW4vbGlzdGluZm8vbGludXgtYW1sb2dpYwo=
+Two fixes for missing cleanup and incorrect ordering in
+dwc3_meson_g12a_remove():
+
+ 1. The OTG ID interrupt is requested with devm_request_threaded_irq() and
+    is only released by devres after remove() returns, so it stays live
+    while remove() disables the clocks. A pending ID-change interrupt in
+    that window reads the glue registers with the clocks off, causing an
+    asynchronous external abort. Patch 1 stores the interrupt number and
+    frees it with devm_free_irq() before any teardown.
+
+ 2. The vbus regulator enabled by probe() is never disabled on removal:
+    pm_runtime_disable() and pm_runtime_set_suspended() short-circuit the
+    suspend callback that would have done it, so VBUS stays powered after
+    unbind. Patch 2 enables vbus only in host mode and disables it on
+    removal, which also fixes the peripheral (USB_DR_MODE_PERIPHERAL)
+    case where probe() used to enable the regulator even though a device
+    port must not drive VBUS.
+
+Patch 1 also removes the race that patch 2's vbus disable would otherwise
+have with the OTG ID interrupt thread.
+
+Haoran Wang (2):
+  usb: dwc3: meson: g12a: free otg irq before disabling clocks
+  usb: dwc3: meson: g12a: disable vbus on removal
+
+ drivers/usb/dwc3/dwc3-meson-g12a.c | 28 +++++++++++++++++++++-------
+ 1 file changed, 21 insertions(+), 7 deletions(-)
+
+
+_______________________________________________
+linux-amlogic mailing list
+linux-amlogic@lists.infradead.org
+http://lists.infradead.org/mailman/listinfo/linux-amlogic
