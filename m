@@ -2,64 +2,90 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74172606A680
-	for <linux-amlogic@archiver.kernel.org>; Mon, 21 Dec 2026 10:28:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC63A606A332
+	for <linux-amlogic@archiver.kernel.org>; Mon, 21 Dec 2026 10:43:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=l6Qzznil;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OnXwoQ5/
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=H4oWRUIE;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=dHiFfTYp
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
-	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
+	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
+	In-Reply-To:MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:
+	Reply-To:Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date
+	:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=GPfBaiEAWg1UHeTZ6/1HdisjLT5WOQ2My2+y16a3FY0=; b=l6QzznilTTftc23CrKEHm9Yx8v
-	n01MsWXuvldcgZm423wEbcwaynJ7f4upFwxjsA3xoVmp5+TpPnKkMt7rq/fcFK6QLRDlRuQbkslj4
-	UXccnYnZlJoT0wSvhwAbAn+p0Gay6+ECS5qQytAEjqiVo7t6kLbAhYXPlfAuNFUS+JAA9ytKorakM
-	/lYuZEw1MX1KBzDHe7Fo/9GqSdyiMLEGK09W2AiJQ+Cd1kAxDXvVIGESUYqYGWaFB9/02jMQvcWeD
-	waMkKuqv0kWeKVcNJxAuLwIr1sesi5IZBDlKp0xksxfOCZas1i+NZoQQTiYEPQTr3aC50up/5ZrXY
-	deyY9Ggw==;
+	bh=g/WiKqI1V3dZ9jZ36TT+MUsW9XM2cx4hKGAFg7xC/fU=; b=H4oWRUIECTJ49HcyYptPU8qIFE
+	DYht21o15vg00Gk6cJ9zuExz9jlP7ClL0XJer7uQrRbCGi96wLhoJcFqFxuK9vfNNq8Q5Y8ZoqCkR
+	3ieIlkjpqW1dTq6B9RcNimxEb2U8mT5GCtC7BaP4td8HcdW557V0/QlUbh/sax1lhAXWdizX7Ko/T
+	ut7bzoSxhnaddbszOu5Efx995aBxlkGQm9WSAi5OpBXY1oBJhEOoQ39ed2hgEdopnj7zxR3JOlrgD
+	XjWx1U0qgyFHyQWvN3po4M9nRrOmhloqFJlWOvTMbqjo+69OEHUQcftC/WifxKjYru7zGLmiebg+f
+	NR8OJ7VA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfadN-00000007icz-0ueR;
-	Mon, 21 Dec 2026 10:28:49 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xfarx-00000007kTT-3V2R;
+	Mon, 21 Dec 2026 10:43:53 +0000
+Received: from mx1.white.stw.pengutronix.de ([185.203.200.13])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfadK-00000007icn-3bHf;
-	Mon, 21 Dec 2026 10:28:48 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id E2E30601EE;
-	Mon, 21 Dec 2026 10:28:45 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E8A771F000D9;
-	Mon, 21 Dec 2026 10:28:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797848925;
-	bh=G3kye5v27WLvdjZ8eAVSC50SO/DXZAxepfxYXIiuSb0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=OnXwoQ5/ypjPhAOgG1d7CjYclR0ozeXfcFLUSKsIRhBUslcWqqLz2KVNvkGYrCRV/
-	 4aPTEMQEivasCxn7jrQa4Jt68SBX0Y/cDOnNxNp1XdudUW6s95YfnUrRTypfNGLDnU
-	 9SrlVuY+uoDeqmRFcM+c9roP6SqBmOLCKYk52St24pIMWLaMjagzYNKDX4xQG67TXp
-	 2ZB97QKDpG1j/h717BfCF3fpVxaJDweG2rwquFYgzeePSj81I/cLHtXelQ4FAQoX8S
-	 5Bmp6WM649Zf3m5o9Lt8l5jBHqSZVh3M3PQNb3CyEYGOmyIK7iN80SKgfYgUn0ZzN5
-	 vYN7dPYkEktjA==
-Date: Mon, 21 Dec 2026 11:28:42 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: zelong dong <zelong.dong@amlogic.com>
-Cc: Neil Armstrong <neil.armstrong@linaro.org>, 
-	Kevin Hilman <khilman@baylibre.com>, Rob Herring <robh@kernel.org>, 
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>, Jerome Brunet <jbrunet@baylibre.com>, 
-	Marc Kleine-Budde <mkl@pengutronix.de>, Vincent Mailhol <mailhol@kernel.org>, 
+	id 1xfars-00000007kLc-0Bea;
+	Mon, 21 Dec 2026 10:43:51 +0000
+Received: from pengutronix.de (ptz.office.stw.pengutronix.de [IPv6:2a0a:edc0:0:900:1d::77])
+	(Authenticated sender: mkl@pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 3A7CF2016D9;
+	Mon, 21 Dec 2026 11:43:45 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1797849825;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=b4rBEI8nh6c6rjZGMinCJYNuOrsxSPfTJaJV1JZGyeE=;
+	b=dHiFfTYp7iFHkmQ/ewHJE2/O041MJMbON8fb3lkO6FIScEQvKAL5EEDpP2TPyCZFeBSQT4
+	Gzt6WCj0O9d/kcR9BfuoUNE1PhkuaM22vrLsh34b5z4c4IUkVarBCBSP+Q2a42jPAEuXPd
+	duFDcf81ubxd87Qq4sToGktX5X6siE7xrUSuDEG6eFIQDIXSGyfkW+ybkLTcPStvE6iWFe
+	KMql+rLahMBkW/e8NfeLN6WDKTEnG+VBItAyRV9NV8e6DZ1kmu/HC/lg5xM+43WW0mBeeq
+	o4XiRZqy8nu02RSULCJhPbmT4H4bMSlz0J8OBMI9fG0Lg7eWt7V6s21FOZzwGA==
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797849825; a=rsa-sha256;
+	cv=none;
+	b=YIWxPOigX/KCcnC7hzQm9OIbzPLvCUt9nO96VV/ilBCBdMgOXpvxJslHFPl2Vs2goN4kr7
+	7Lx3drEDjCPl4jElgk2/SLi+PcijnbOnkvHzVcyWfkDrXHpnqqbGDv+PCVYK+nMtAHepJB
+	z6ihE2eA0lMbQ+CB3HOCSBklSI5aKxfTzHkjVRRZZPacuV5/nbfFgK48OHkA5M+AJXSZuv
+	vVamGLlHrUS14Vqa+aG26BLWH/9RxoNrngGBam8J+ducpADzYGHWuw+gWef0ZpQBqM8Th2
+	UCDQ6u3rk/kWzUZVrn/1BaAzShvJf3+RS3/UPAjK3qeX5F4Ladcmx6ShV/oeRQ==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1797849825;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=b4rBEI8nh6c6rjZGMinCJYNuOrsxSPfTJaJV1JZGyeE=;
+	b=Gb1YRUyb/8YV7bGpf4/gRntuEo0aDHbEJBOPOUxrleMRciHAHf37+3lrP2b5OfMmuoqQ+Z
+	leADoD2YQg3MAuR+zKyYFTrklNAGjvKDk8Y0ZvF6eC9FQW8WIzcmX7MgO2Z9m3XCOSbxCd
+	gqaLTB/Q6L3jOiJybskeYVXEmWxSVXegmO7PiTE3kROnu2aDgun16gsYt6V/mpQZIWi+NT
+	vGP+i3JIBjkl0Sklj8UkWzErgwZqlg5ixwDjN5Jqmbwpm48s9ATc5KXCKBQWK/rEOWfWB5
+	d1mnYYED1+p2DNttJ/uPv0DKXs3POKSJUU+M7dcpLMqLo922lKbsBlih2tThwA==
+Date: Mon, 21 Dec 2026 11:43:44 +0100
+From: Marc Kleine-Budde <mkl@pengutronix.de>
+To: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: zelong dong <zelong.dong@amlogic.com>, 
+	Neil Armstrong <neil.armstrong@linaro.org>, Kevin Hilman <khilman@baylibre.com>, 
+	Rob Herring <robh@kernel.org>, Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
+	Jerome Brunet <jbrunet@baylibre.com>, Vincent Mailhol <mailhol@kernel.org>, 
 	linux-kernel@vger.kernel.org, linux-amlogic@lists.infradead.org, 
 	linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, linux-can@vger.kernel.org
-Subject: Re: [PATCH v1 3/3] arm64: dts: amlogic: a9: add CAN controller
-Message-ID: <20261221-invincible-penguin-of-success-dfc6b3@quoll>
+Subject: Re: [PATCH v1 1/3] dt-bindings: net: can: flexcan: add amlogic a9
+ support
+Message-ID: <20261221-massive-brass-tuatara-ab378d-mkl@pengutronix.de>
 References: <20261208064513.857997-1-zelong.dong@amlogic.com>
- <20261208064513.857997-4-zelong.dong@amlogic.com>
+ <20261208064513.857997-2-zelong.dong@amlogic.com>
+ <20261221-lurking-sticky-tortoise-aeaa7e@quoll>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Disposition: inline
-In-Reply-To: <20261208064513.857997-4-zelong.dong@amlogic.com>
+In-Reply-To: <20261221-lurking-sticky-tortoise-aeaa7e@quoll>
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261221_024348_245557_6FCA9E34 
+X-CRM114-Status: GOOD (  10.69  )
+X-Spam-Score: -2.8 (--)
 X-BeenThere: linux-amlogic@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -69,47 +95,77 @@ List-Post: <mailto:linux-amlogic@lists.infradead.org>
 List-Help: <mailto:linux-amlogic-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-amlogic>,
  <mailto:linux-amlogic-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Content-Type: multipart/mixed; boundary="===============3085505480181243396=="
 Sender: "linux-amlogic" <linux-amlogic-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-5.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 08, 2026 at 02:45:13PM +0800, zelong dong wrote:
-> From: Zelong Dong <zelong.dong@amlogic.com>
-> 
-> Add the FlexCAN controller node for the Amlogic A9 SoC, together with
-> the pinctrl groups for the CAN pins, and enable the controller on the
-> BY401 board.
-> 
-> Signed-off-by: Zelong Dong <zelong.dong@amlogic.com>
-> ---
->  .../dts/amlogic/amlogic-a9-a311y3-by401.dts   |  7 +++++
->  arch/arm64/boot/dts/amlogic/amlogic-a9.dtsi   | 31 +++++++++++++++++++
->  2 files changed, 38 insertions(+)
-> 
-> diff --git a/arch/arm64/boot/dts/amlogic/amlogic-a9-a311y3-by401.dts b/arch/arm64/boot/dts/amlogic/amlogic-a9-a311y3-by401.dts
-> index a6b380ca47a5..58154f56e1e6 100644
-> --- a/arch/arm64/boot/dts/amlogic/amlogic-a9-a311y3-by401.dts
-> +++ b/arch/arm64/boot/dts/amlogic/amlogic-a9-a311y3-by401.dts
-> @@ -38,3 +38,10 @@ secmon_reserved: secmon@5000000 {
->  &uart_b {
->  	status = "okay";
->  };
-> +
-> +&flexcan0 {
 
-Are you sure you follow DTS coding style and dt-check-style?
+--===============3085505480181243396==
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="o3qmsyiq6yci7hgm"
+Content-Disposition: inline
 
-Best regards,
-Krzysztof
 
+--o3qmsyiq6yci7hgm
+Content-Type: text/plain; protected-headers=v1; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH v1 1/3] dt-bindings: net: can: flexcan: add amlogic a9
+ support
+MIME-Version: 1.0
+
+On 21.12.2026 11:27:11, Krzysztof Kozlowski wrote:
+> On Tue, Dec 08, 2026 at 02:45:11PM +0800, zelong dong wrote:
+> > From: Zelong Dong <zelong.dong@amlogic.com>
+> >
+> > Document the amlogic,a9-flexcan compatible. Besides the regular
+>
+> Why in FSL file? Your have entire commit msg to explain an oddities...
+
+Yes :) - FTR:
+
+The flexcan IP core [1] is used in the amlogic SoC.
+
+[1] https://www.nxp.com/products/nxp-product-information/ip-block-licensing=
+/flexcan-controller:FLEXCAN-CONTROLLER
+
+Marc
+
+--=20
+Pengutronix e.K.                 | Marc Kleine-Budde          |
+Embedded Linux                   | https://www.pengutronix.de |
+Vertretung N=C3=BCrnberg              | Phone: +49-5121-206917-129 |
+Amtsgericht Hildesheim, HRA 2686 | Fax:   +49-5121-206917-9   |
+
+--o3qmsyiq6yci7hgm
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQSl+MghEFFAdY3pYJLMOmT6rpmt0gUCaykC3gAKCRDMOmT6rpmt
+0mu8AP9D7lBC+BFxvHc9du7CBo3yPd8R5Pfbvi/B4wISGwcixQD/WH8zY+byc0YL
+qZ4Ny03XUYCLKAMHRQCmR7jikMXZwQg=
+=1WXy
+-----END PGP SIGNATURE-----
+
+--o3qmsyiq6yci7hgm--
+
+
+--===============3085505480181243396==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
+Content-Disposition: inline
 
 _______________________________________________
 linux-amlogic mailing list
 linux-amlogic@lists.infradead.org
 http://lists.infradead.org/mailman/listinfo/linux-amlogic
+
+--===============3085505480181243396==--
+
