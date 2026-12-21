@@ -2,59 +2,82 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB683606A31A
-	for <linux-amlogic@archiver.kernel.org>; Mon, 21 Dec 2026 20:20:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4962606A31A
+	for <linux-amlogic@archiver.kernel.org>; Mon, 21 Dec 2026 21:59:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=QtcFQhmd;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EcM+BLDy
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=GbXKyTJY
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
-	List-Post:List-Archive:List-Unsubscribe:List-Id:Date:MIME-Version:References:
-	In-Reply-To:Cc:To:Subject:From:Message-ID:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=usMtJTPsAOrlgilr12CcTleQWEdbrvKbWB3nIz6+AKU=; b=QtcFQhmdsqDH2M9HYw8VipakX6
-	heit2ngIU5I3aAQzP6ev4ttx3tZjtFKxxjijZyTAxocLdAzdOKbkdGdvvzO403BqEUKtKitE3zNDt
-	01T/NhKnM+gDoqsJoDO7RG9z+2kKhqpZYyj9CetuUUlozat30+uGYEXzQEBlN8KNZzyJlHEeMBvRL
-	w9huBOrp5ZqqH/RyLC9FzuDaF2vcfuxCkSBVwfgG0UU4+5NqvoXJJWn9btAzo7J4FsS+M4b6ulWsm
-	cduXVVBeZq2mQ4Sar0uCdI44++3nBdXg3O3jzwhfbxAThPusMk3qEdc/EEYRCrAayRZUYPCN2HM19
-	vc1dECCw==;
+	bh=GK3vfGFeogE1sAcJdxKN1CcjShVdOmutO1fDeOEq27U=; b=GbXKyTJYaG1hGc+daM1gvo4+Qr
+	QdMZBBIqnR/gt5W0PSTwUOVeitHI/nlsrNUQ4z9B1Nm056pBpznm587Offq8iyyAtxv5XthvQab4h
+	mOUqPhTVeGFQBR7m/PHOx0mSd2Lsh2hPJ4fPx2lbcVL6rtl9F6i2UvAMpjertSw9jORUwad7FdUB6
+	MKcgYwjlKv3aZ93oFAiRqkUfVUWJRZ5nsNKl6CU4loHaGyKlAQANPtAEfCx9jo82Wt+7Ni4xZd9hd
+	o6AGTo89te8VIow2n93FCVuF0/I0Po1BkeFLxY03rnAlpVuLFRBDFrIWfUUBiFiW2ToT6/VoXJCn/
+	4rytDhPw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfjrV-00000009B0f-2s17;
-	Mon, 21 Dec 2026 20:20:01 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xflPD-00000009H52-30s6;
+	Mon, 21 Dec 2026 21:58:55 +0000
+Received: from mail-wm1-f42.google.com ([209.85.128.42])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfjrU-00000009B0K-3krc
+	id 1xflPA-00000009H4I-3Gua
 	for linux-amlogic@lists.infradead.org;
-	Mon, 21 Dec 2026 20:20:01 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 3BDD860107;
-	Mon, 21 Dec 2026 20:20:00 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC51B1F000D9;
-	Mon, 21 Dec 2026 20:19:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797884399;
-	bh=29xtbRbrXSjBv3rSjWgnjmPqDyLONhTsPuAQ+WdNM2Y=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=EcM+BLDy0rRiV6rZzJ9gS+BQpcKrfXNdnK5JEFX1iOG8i4QEAc3RTXWhAbeqgc6nk
-	 BOnMeNOWS9m6pepXyS2Zl9To0cvrIarCMtMd75GjxmhDI+RYsd8ExNhaw27Q7NY/vc
-	 HkHvHEH8LRF71zsncd46pbR5MD/QXQGO6sIokWBnaqWEEaTeMt0Uc5wljO8Mz+p5RE
-	 MNZfP/FfRGfl9Bc++TpVEbHckcSsu6J4liUIjSCLRtU4t/33oDqseuEz+9hhdYze5O
-	 W1jaqCr5jAGB7/m6cuwQz5zrXCxPkznOHS2GidszCy8S5z4hHuavKJzXGuAjwKCTJA
-	 JvrcK2Ui+ZyaQ==
-Message-ID: <sashiko-outbox-283225@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 3/6] ASoC: Drop __maybe_unused for various *_device_id
-To: =?utf-8?b?VXdlIEtsZWluZS1Lw7ZuaWc=?= <u.kleine-koenig@baylibre.com>
-Cc: linux-sound@vger.kernel.org, linux-amlogic@lists.infradead.org, neil.armstrong@linaro.org
-In-Reply-To: <c9b9478eb6e1fe82cfb701b7030f07214d1f2435.1797875522.git.u.kleine-koenig@baylibre.com>
-References: <cover.1797875522.git.u.kleine-koenig@baylibre.com>
- <c9b9478eb6e1fe82cfb701b7030f07214d1f2435.1797875522.git.u.kleine-koenig@baylibre.com>
+	Mon, 21 Dec 2026 21:58:54 +0000
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bd46dde6e3so1236475e9.3
+        for <linux-amlogic@lists.infradead.org>; Mon, 21 Dec 2026 13:58:52 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797890331; x=1798495131;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=oOuElDqqoVJ9uu3UV6Zuc+pvGJ1Bz1/7oRj/BB6CtKw=;
+        b=GtL1Hp4xbmkmN7g7CHUuw09+ntoJR1Pt9Wks208UXL0Rlzos5dXVMv9bto5HNLJMC3
+         zBbPHTsngTS2sqYLffqjkp5xb8bmv2ZXzPKRr3j5TGjSjnarGlGK9DnRw4y+3CVyQPhV
+         38HARxknq51pnVZtX32xwpVkXPqPsMkkicERCmKimznOQrQSngLhQBRV9nw1wO18cSjc
+         2wL7wisMqr/1gwIpdwXk+tzxxrR5rFpC7tURV7gz6HmKt48p4EZJEGxZwSXyM8DZ3BRo
+         gv8afVojtf3218IdDUh7BubfqlDwFYqswOMUZDBNBjXdS756GkO+xJ/pjjT4yOhrZtNT
+         O6Eg==
+X-Forwarded-Encrypted: i=1; AL+hErFBRp+Zhw3DThYYJASx5z9QJTtHKqC/LNPTFUGhenkXzsJCTa5zIiDylhyKKIOcu+nSMBLNfiM0VDLMcpyj@lists.infradead.org
+X-Gm-Message-State: AB4q+uEOulktKTJGLn9aE+hVrShi15sMKpJPlxCdlGmrLy75WSikz0UP
+	z/nz5n8ggdCas+uG8ss+2Fh794X0WSmhFeOi2o2dweAGpaXADYPtfzPx
+X-Gm-Gg: AZFdTZdnuU8vtpYcqFBGM/Y3O8TgNYIPJgPleyO7bO3z7ifWs1IO1S/1uFo12tyNuJr
+	r0Acyz0oGbWZReBVViMge+Te2FYI1WueUankQv4HgYSFE6vUhu81QRr02fX2O5c9zFGiCTVjfkg
+	ppMsNdh8iB+6cowEPu53x0NUxwLaRrL8f5EzkdsnIr5ox9rNOoEX4tunOssKzKUHOuKopRMOOhA
+	L7OFNyVQY4t+D3fs2/kr/rYlDvUHvuPuxRKvR5XgktQTtDKC296j77Cv8sysdPLOEVlsJ2qMWsZ
+	jHXZ4J2fCMsgpONidreVPkuOO1PYQFSRopGcXeJnu3S8pzhrnc3wNOWdBBMoSMnAuBpHeJgGFJl
+	ADvFKJN8RxuygqrqmrI3+3nZTtC8hbgYvh+00FjFc7hHW4dv0ekOV0ZQjGCqpDHwUIkB8V2VCDE
+	TDTCx060qEoovJLy6bY/ERmI72Xtfp9cdAB1Z6kkkhAlTcUFW0sB0mMblmi2bxWC5wTlnDblPTz
+	NIlnIuFJ3XfBaThNF+ZjKmDXwzbl7YijqCu4lfY1EM4ucL9eeyymsunu0KH0PEo7ZwkHJnSUPoc
+	iWNcvDp69+ia2u8JtytUCzi9jdixPAsAzo4ZcEz00dIdnELinOKByWqmR5wKF0el5XDmLaM8cps
+	F9XJ522OskYSkdgWjkBqLnwJMDYKHjE+ND6vBk5tKNUJK8WlNjNaYw0wMag3cM36jFv4=
+X-Received: by 2002:a05:600c:34d3:b0:4bd:c114:f2a6 with SMTP id 5b1f17b1804b1-4bdcf8cc1a8mr2209735e9.16.1797890330595;
+        Mon, 21 Dec 2026 13:58:50 -0800 (PST)
+Received: from threads.localdomain ([84.68.176.78])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2f8c51sm244292515e9.6.2026.12.21.13.58.49
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 13:58:50 -0800 (PST)
+From: Lucas Tanure <tanure@linux.com>
+To: Sudeep Holla <sudeep.holla@kernel.org>,
+	Cristian Marussi <cristian.marussi@arm.com>
+Cc: arm-scmi@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-amlogic@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] firmware: arm: scmi: quirk: Read all clock rates on Amlogic
+Date: Mon, 21 Dec 2026 21:58:48 +0000
+Message-ID: <20261221215848.1182615-1-tanure@linux.com>
+X-Mailer: git-send-email 2.56.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Mon, 21 Dec 2026 20:19:59 +0000
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261221_135852_860427_BE5F969F 
+X-CRM114-Status: GOOD (  15.67  )
+X-Spam-Score: -1.0 (-)
 X-BeenThere: linux-amlogic@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -64,71 +87,118 @@ List-Post: <mailto:linux-amlogic@lists.infradead.org>
 List-Help: <mailto:linux-amlogic-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-amlogic>,
  <mailto:linux-amlogic-request@lists.infradead.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "linux-amlogic" <linux-amlogic-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-10.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-VGhhbmsgeW91IGZvciB5b3VyIGNvbnRyaWJ1dGlvbiEgU2FzaGlrbyBBSSByZXZpZXcgZm91bmQg
-MiBwb3RlbnRpYWwKaXNzdWVzIHRvIGNvbnNpZGVyOgotIFtNZWRpdW1dIEFTb0M6IGd0bTYwMTog
-TlVMTCBkZXJlZmVyZW5jZSBpbiBndG02MDFfcGxhdGZvcm1fcHJvYmUoKSBvbgogIEFDUEkgUFJQ
-MDAwMQotIFtNZWRpdW1dIEFTb0M6IGFrNTU1ODogQUs1NTUyIG1pc2lkZW50aWZpZWQgYXMgQUs1
-NTU4IGluCiAgYWs1NTU4X2kyY19wcm9iZSgpIHZpYSBBQ1BJCi0tCgpjb21taXQgMDQ2YzBiODMx
-YzgyNTk4MjZmZTNkNDc3OWI3ZTBmNTE5ZDgwMzFkMQpBdXRob3I6IFV3ZSBLbGVpbmUtS8O2bmln
-IDx1LmtsZWluZS1rb2VuaWdAYmF5bGlicmUuY29tPgoKQVNvQzogRHJvcCBfX21heWJlX3VudXNl
-ZCBmb3IgdmFyaW91cyAqX2RldmljZV9pZAoKVGhpcyBjb21taXQgcmVtb3ZlcyBfX21heWJlX3Vu
-dXNlZCBmcm9tIG9mX2RldmljZV9pZCBhbmQgYWNwaV9kZXZpY2VfaWQKdGFibGVzIGFjcm9zcyAy
-OSBBU29DIGRyaXZlcnMgYW5kIGRyb3BzIHRoZSBjb3JyZXNwb25kaW5nIG9mX21hdGNoX3B0cigp
-CmFuZCBBQ1BJX1BUUigpIHdyYXBwZXJzIGZyb20gdGhlaXIgZHJpdmVyIHN0cnVjdHMuCgo+IGRp
-ZmYgLS1naXQgYS9zb3VuZC9zb2MvY29kZWNzL2FrNTU1OC5jIGIvc291bmQvc29jL2NvZGVjcy9h
-azU1NTguYwo+IGluZGV4IDljZWJjYWY4Yjc0YzUuLjhlODAwYWUxZDM0YWQgMTAwNjQ0Cj4gLS0t
-IGEvc291bmQvc29jL2NvZGVjcy9hazU1NTguYwo+ICsrKyBiL3NvdW5kL3NvYy9jb2RlY3MvYWs1
-NTU4LmMKClsgLi4uIF0KCj4gQEAgLTUwNCw3ICs1MDQsNyBAQCBNT0RVTEVfREVWSUNFX1RBQkxF
-KG9mLCBhazU1NThfaTJjX2R0X2lkcyk7Cj4gIHN0YXRpYyBzdHJ1Y3QgaTJjX2RyaXZlciBhazU1
-NThfaTJjX2RyaXZlciA9IHsKPiAgCS5kcml2ZXIgPSB7Cj4gIAkJLm5hbWUgPSAiYWs1NTU4IiwK
-PiAtCQkub2ZfbWF0Y2hfdGFibGUgPSBvZl9tYXRjaF9wdHIoYWs1NTU4X2kyY19kdF9pZHMpLAo+
-ICsJCS5vZl9tYXRjaF90YWJsZSA9IGFrNTU1OF9pMmNfZHRfaWRzLAo+ICAJCS5wbSA9IHBtX3B0
-cigmYWs1NTU4X3BtKSwKPiAgCX0sCj4gIAkucHJvYmUgPSBhazU1NThfaTJjX3Byb2JlLAoKW1Nl
-dmVyaXR5OiBNZWRpdW1dCkNhbiByZW1vdmluZyBvZl9tYXRjaF9wdHIoKSBjYXVzZSBhbiBBSzU1
-NTIgdG8gYmUgbWlzaWRlbnRpZmllZCBhcyBhbgpBSzU1NTggb24gQ09ORklHX09GPW4sIENPTkZJ
-R19BQ1BJPXkgYnVpbGRzPwoKV2l0aCBvZl9tYXRjaF90YWJsZSB1bmNvbmRpdGlvbmFsbHkgc2V0
-LCBhbiBBQ1BJIFBSUDAwMDEgZGV2aWNlIHdpdGgKY29tcGF0aWJsZSAiYXNhaGkta2FzZWksYWs1
-NTUyIiBjYW4gbm93IHByb2JlIHRoaXMgZHJpdmVyLiAgSG93ZXZlciwKYWs1NTU4X2kyY19wcm9i
-ZSgpIHN0aWxsIGNhbGxzIG9mX2RldmljZV9nZXRfbWF0Y2hfZGF0YSgmaTJjLT5kZXYpLCB3aGlj
-aApyZXR1cm5zIE5VTEwgdW5kZXIgQ09ORklHX09GPW4uCgpCZWNhdXNlIEFLNTU1OCBpcyAwIGlu
-IGVudW0gYWs1NTV4X3R5cGUsIGNhc3RpbmcgTlVMTCB0byBkZXZfaWQgc2lsZW50bHkKaGl0cyBj
-YXNlIEFLNTU1OCBhbmQgcmVnaXN0ZXJzIHRoZSA4LWNoYW5uZWwgQUs1NTU4IGNvbXBvbmVudCBh
-bmQgREFJCmluc3RlYWQgb2YgQUs1NTUyLiAgVXNpbmcgZGV2aWNlX2dldF9tYXRjaF9kYXRhKCkg
-b3IgaTJjX2dldF9tYXRjaF9kYXRhKCkKaW4gYWs1NTU4X2kyY19wcm9iZSgpIHdvdWxkIGhhbmRs
-ZSBBQ1BJIFBSUDAwMDEgbWF0Y2ggZGF0YSBwcm9wZXJseS4KClsgLi4uIF0KCj4gZGlmZiAtLWdp
-dCBhL3NvdW5kL3NvYy9jb2RlY3MvZ3RtNjAxLmMgYi9zb3VuZC9zb2MvY29kZWNzL2d0bTYwMS5j
-Cj4gaW5kZXggMWYxNjVlNDY3MDFmNi4uMTkyNzJmY2NmMWU4ZCAxMDA2NDQKPiAtLS0gYS9zb3Vu
-ZC9zb2MvY29kZWNzL2d0bTYwMS5jCj4gKysrIGIvc291bmQvc29jL2NvZGVjcy9ndG02MDEuYwoK
-WyAuLi4gXQoKPiBAQCAtOTYsNyArOTYsNyBAQCBNT0RVTEVfREVWSUNFX1RBQkxFKG9mLCBndG02
-MDFfY29kZWNfb2ZfbWF0Y2gpOwo+ICBzdGF0aWMgc3RydWN0IHBsYXRmb3JtX2RyaXZlciBndG02
-MDFfY29kZWNfZHJpdmVyID0gewo+ICAJLmRyaXZlciA9IHsKPiAgCQkubmFtZSA9ICJndG02MDEi
-LAo+IC0JCS5vZl9tYXRjaF90YWJsZSA9IG9mX21hdGNoX3B0cihndG02MDFfY29kZWNfb2ZfbWF0
-Y2gpLAo+ICsJCS5vZl9tYXRjaF90YWJsZSA9IGd0bTYwMV9jb2RlY19vZl9tYXRjaCwKPiAgCX0s
-Cj4gIAkucHJvYmUgPSBndG02MDFfcGxhdGZvcm1fcHJvYmUsCj4gIH07CgpbU2V2ZXJpdHk6IE1l
-ZGl1bV0KRG9lcyBkcm9wcGluZyBvZl9tYXRjaF9wdHIoKSBpbnRyb2R1Y2UgYSBOVUxMIHBvaW50
-ZXIgZGVyZWZlcmVuY2UgaW4KZ3RtNjAxX3BsYXRmb3JtX3Byb2JlKCkgd2hlbiBwcm9iaW5nIGFu
-IEFDUEkgUFJQMDAwMSBkZXZpY2U/CgpPbiBDT05GSUdfT0Y9biwgQ09ORklHX0FDUEk9eSBidWls
-ZHMsIGFuIEFDUEkgUFJQMDAwMSBkZXZpY2UgbWF0Y2hpbmcKIm9wdGlvbixndG02MDEiIGNhbiBu
-b3cgYmluZC4gIGd0bTYwMV9wbGF0Zm9ybV9wcm9iZSgpIHRoZW4gZ2V0cyBOVUxMIGZyb20Kb2Zf
-ZGV2aWNlX2dldF9tYXRjaF9kYXRhKCkgYW5kIHBhc3NlcyBpdCB3aXRoIG51bV9kYWkgPSAxIHRv
-CmRldm1fc25kX3NvY19yZWdpc3Rlcl9jb21wb25lbnQoKS4KCkJlY2F1c2Ugc29jX2NvbXBvbmVu
-dF9kZXZfZ3RtNjAxIHNldHMgZW5kaWFubmVzcyA9IDEsCnNuZF9zb2NfY29tcG9uZW50X3JlZ2lz
-dGVyKCkgcGFzc2VzICZkYWlfZHJ2WzBdLnBsYXliYWNrIHRvCmNvbnZlcnRfZW5kaWFubmVzc19m
-b3JtYXRzKCkgYW5kIGRlcmVmZXJlbmNlcyBOVUxMLiAgVXNpbmcKZGV2aWNlX2dldF9tYXRjaF9k
-YXRhKCkgYW5kIGNoZWNraW5nIGZvciBOVUxMIHdvdWxkIHByZXZlbnQgdGhpcy4KCi0tIApTYXNo
-aWtvIEFJIHJldmlldyDCtyBodHRwczovL3Nhc2hpa28uZGV2LyMvcGF0Y2hzZXQvY292ZXIuMTc5
-Nzg3NTUyMi5naXQudS5rbGVpbmUta29lbmlnQGJheWxpYnJlLmNvbT9wYXJ0PTMKCl9fX19fX19f
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fCmxpbnV4LWFtbG9naWMgbWFp
-bGluZyBsaXN0CmxpbnV4LWFtbG9naWNAbGlzdHMuaW5mcmFkZWFkLm9yZwpodHRwOi8vbGlzdHMu
-aW5mcmFkZWFkLm9yZy9tYWlsbWFuL2xpc3RpbmZvL2xpbnV4LWFtbG9naWMK
+The kernel reads only the first rates of a clock and then the last one,
+which should be the maximum. When asked for only the last rate, the
+Amlogic T7 firmware returns a wrong one: 1704 MHz instead of 2208 MHz
+for the CPU clocks. The CPUs are then limited to 1704 MHz.
+
+Reading the full list returns the correct rates.
+
+Fixes: 26d04d592a47 ("firmware: arm_scmi: Use bound iterators to minimize discovered rates")
+Signed-off-by: Lucas Tanure <tanure@linux.com>
+---
+
+Tested on the Khadas VIM4 (Amlogic T7), where the kernel log says:
+SCMI Protocol v2.0 'AMLOGIC:' Firmware version 0x0
+
+Maximum rate of the two CPU clocks, as seen by the kernel:
+- before: 1704 MHz
+- after: 2208 MHz
+
+The full list has 15 rates, from 100 MHz to 2208 MHz, in ascending
+order. 1704 MHz is the 11th one. With this patch the Cortex-A73 cores
+run at 2204 MHz, measured with a cycle loop.
+
+sparse reports errors for quirks.c. They are not new: sparse does not
+support the __VA_OPT__ already used in that file.
+
+ drivers/firmware/arm/scmi/clock.c  | 11 ++++++++++-
+ drivers/firmware/arm/scmi/quirks.c |  2 ++
+ drivers/firmware/arm/scmi/quirks.h |  1 +
+ 3 files changed, 13 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/firmware/arm/scmi/clock.c b/drivers/firmware/arm/scmi/clock.c
+index 08f0db58661a..273ed8d864b5 100644
+--- a/drivers/firmware/arm/scmi/clock.c
++++ b/drivers/firmware/arm/scmi/clock.c
+@@ -624,11 +624,17 @@ scmi_clock_describe_rates_get_lazy(const struct scmi_protocol_handle *ph,
+ 	return ret;
+ }
+ 
++#define QUIRK_CLK_RATES_LAST_INDEX_WRONG	\
++({						\
++	lazy = false;				\
++})
++
+ static int
+ scmi_clock_describe_rates_get(const struct scmi_protocol_handle *ph,
+ 			      u32 clk_id, struct clock_info *cinfo)
+ {
+ 	struct scmi_clock_desc *clkd = &cinfo->clkds[clk_id];
++	bool lazy = PROTOCOL_REV_MAJOR(ph->version) > 0x1;
+ 	int ret;
+ 
+ 	/*
+@@ -636,7 +642,10 @@ scmi_clock_describe_rates_get(const struct scmi_protocol_handle *ph,
+ 	 * be discovered in ascending order, lazy enumeration cannot be use for
+ 	 * SCMI Clock v1.0 protocol.
+ 	 */
+-	if (PROTOCOL_REV_MAJOR(ph->version) > 0x1)
++	SCMI_QUIRK(clock_rates_last_index_wrong,
++		   QUIRK_CLK_RATES_LAST_INDEX_WRONG);
++
++	if (lazy)
+ 		ret = scmi_clock_describe_rates_get_lazy(ph, clkd);
+ 	else
+ 		ret = scmi_clock_describe_rates_get_full(ph, clkd);
+diff --git a/drivers/firmware/arm/scmi/quirks.c b/drivers/firmware/arm/scmi/quirks.c
+index f07de6b9b7f4..bef79a014492 100644
+--- a/drivers/firmware/arm/scmi/quirks.c
++++ b/drivers/firmware/arm/scmi/quirks.c
+@@ -173,6 +173,7 @@ struct scmi_quirk {
+ DEFINE_SCMI_QUIRK(clock_rates_triplet_out_of_spec, NULL, NULL, NULL);
+ DEFINE_SCMI_QUIRK(perf_level_get_fc_force, "Qualcomm", NULL, "0x20000-");
+ DEFINE_SCMI_QUIRK(clock_attributes_latency_missing, "AMLOGIC", NULL, "0x0");
++DEFINE_SCMI_QUIRK(clock_rates_last_index_wrong, "AMLOGIC", NULL, "0x0");
+ 
+ /*
+  * Quirks Pointers Array
+@@ -184,6 +185,7 @@ static struct scmi_quirk *scmi_quirks_table[] = {
+ 	__DECLARE_SCMI_QUIRK_ENTRY(clock_rates_triplet_out_of_spec),
+ 	__DECLARE_SCMI_QUIRK_ENTRY(perf_level_get_fc_force),
+ 	__DECLARE_SCMI_QUIRK_ENTRY(clock_attributes_latency_missing),
++	__DECLARE_SCMI_QUIRK_ENTRY(clock_rates_last_index_wrong),
+ 	NULL
+ };
+ 
+diff --git a/drivers/firmware/arm/scmi/quirks.h b/drivers/firmware/arm/scmi/quirks.h
+index 11b57ffb2d4d..bb08fdac4f5a 100644
+--- a/drivers/firmware/arm/scmi/quirks.h
++++ b/drivers/firmware/arm/scmi/quirks.h
+@@ -49,5 +49,6 @@ static inline void scmi_quirks_enable(struct device *dev, const char *vend,
+ DECLARE_SCMI_QUIRK(clock_rates_triplet_out_of_spec);
+ DECLARE_SCMI_QUIRK(perf_level_get_fc_force);
+ DECLARE_SCMI_QUIRK(clock_attributes_latency_missing);
++DECLARE_SCMI_QUIRK(clock_rates_last_index_wrong);
+ 
+ #endif /* _SCMI_QUIRKS_H */
+
+base-commit: 1c7085b7b1c1af7a491a7c8275f02acb853e4045
+-- 
+2.56.1
+
+
+_______________________________________________
+linux-amlogic mailing list
+linux-amlogic@lists.infradead.org
+http://lists.infradead.org/mailman/listinfo/linux-amlogic
