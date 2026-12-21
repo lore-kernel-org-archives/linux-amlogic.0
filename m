@@ -2,82 +2,71 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4962606A31A
-	for <linux-amlogic@archiver.kernel.org>; Mon, 21 Dec 2026 21:59:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7EF3606A31A
+	for <linux-amlogic@archiver.kernel.org>; Mon, 21 Dec 2026 22:16:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=GbXKyTJY
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=bgi++HYr;
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=aliel.fr header.i=@aliel.fr header.a=rsa-sha256 header.s=ovhex24454-selector1 header.b=is+Tcr7b
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
-	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:References:CC:To:Subject:
+	From:MIME-Version:Date:Message-ID:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=GK3vfGFeogE1sAcJdxKN1CcjShVdOmutO1fDeOEq27U=; b=GbXKyTJYaG1hGc+daM1gvo4+Qr
-	QdMZBBIqnR/gt5W0PSTwUOVeitHI/nlsrNUQ4z9B1Nm056pBpznm587Offq8iyyAtxv5XthvQab4h
-	mOUqPhTVeGFQBR7m/PHOx0mSd2Lsh2hPJ4fPx2lbcVL6rtl9F6i2UvAMpjertSw9jORUwad7FdUB6
-	MKcgYwjlKv3aZ93oFAiRqkUfVUWJRZ5nsNKl6CU4loHaGyKlAQANPtAEfCx9jo82Wt+7Ni4xZd9hd
-	o6AGTo89te8VIow2n93FCVuF0/I0Po1BkeFLxY03rnAlpVuLFRBDFrIWfUUBiFiW2ToT6/VoXJCn/
-	4rytDhPw==;
+	bh=KiirP1Op0yTvaoEp4W7BxdQ1adUdWrioMYvfPx5hN+8=; b=bgi++HYr44KFojBcP/2kE+5RNZ
+	7dNau4DpYucmUUX7vqPBm4vY4kKoM8dNOiyLPwQBPbTJ8q5tr3awUZIndD9TwXlavcSf03zSlFCW+
+	5i83pUT20nweNnS+2dY+MuxJLDvyYTFBwcQTQ/RyEmrFjAcDyBnKbmAN1AJRAhYPJihnS0O2yX4U2
+	qWTrI59zpdvpb8lRdDs709AyGIeV16xCci+U47LJuryMpnzPCzkb9fbI/8VHh270k9xhC4WvCWXjj
+	ixGOfzj2pw+dweJQlznphM7CbjFiVJfLx82O3RWjgHUxFCqtYQYTDiO5qdII+4mjxdqxAE20KKGca
+	xckqBV7w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xflPD-00000009H52-30s6;
-	Mon, 21 Dec 2026 21:58:55 +0000
-Received: from mail-wm1-f42.google.com ([209.85.128.42])
+	id 1xflgV-00000009HpL-06lN;
+	Mon, 21 Dec 2026 22:16:47 +0000
+Received: from 2.mo545.mail-out.ovh.net ([178.33.110.194])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xflPA-00000009H4I-3Gua
+	id 1xflgQ-00000009Ho9-3Roe
 	for linux-amlogic@lists.infradead.org;
-	Mon, 21 Dec 2026 21:58:54 +0000
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bd46dde6e3so1236475e9.3
-        for <linux-amlogic@lists.infradead.org>; Mon, 21 Dec 2026 13:58:52 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797890331; x=1798495131;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=oOuElDqqoVJ9uu3UV6Zuc+pvGJ1Bz1/7oRj/BB6CtKw=;
-        b=GtL1Hp4xbmkmN7g7CHUuw09+ntoJR1Pt9Wks208UXL0Rlzos5dXVMv9bto5HNLJMC3
-         zBbPHTsngTS2sqYLffqjkp5xb8bmv2ZXzPKRr3j5TGjSjnarGlGK9DnRw4y+3CVyQPhV
-         38HARxknq51pnVZtX32xwpVkXPqPsMkkicERCmKimznOQrQSngLhQBRV9nw1wO18cSjc
-         2wL7wisMqr/1gwIpdwXk+tzxxrR5rFpC7tURV7gz6HmKt48p4EZJEGxZwSXyM8DZ3BRo
-         gv8afVojtf3218IdDUh7BubfqlDwFYqswOMUZDBNBjXdS756GkO+xJ/pjjT4yOhrZtNT
-         O6Eg==
-X-Forwarded-Encrypted: i=1; AL+hErFBRp+Zhw3DThYYJASx5z9QJTtHKqC/LNPTFUGhenkXzsJCTa5zIiDylhyKKIOcu+nSMBLNfiM0VDLMcpyj@lists.infradead.org
-X-Gm-Message-State: AB4q+uEOulktKTJGLn9aE+hVrShi15sMKpJPlxCdlGmrLy75WSikz0UP
-	z/nz5n8ggdCas+uG8ss+2Fh794X0WSmhFeOi2o2dweAGpaXADYPtfzPx
-X-Gm-Gg: AZFdTZdnuU8vtpYcqFBGM/Y3O8TgNYIPJgPleyO7bO3z7ifWs1IO1S/1uFo12tyNuJr
-	r0Acyz0oGbWZReBVViMge+Te2FYI1WueUankQv4HgYSFE6vUhu81QRr02fX2O5c9zFGiCTVjfkg
-	ppMsNdh8iB+6cowEPu53x0NUxwLaRrL8f5EzkdsnIr5ox9rNOoEX4tunOssKzKUHOuKopRMOOhA
-	L7OFNyVQY4t+D3fs2/kr/rYlDvUHvuPuxRKvR5XgktQTtDKC296j77Cv8sysdPLOEVlsJ2qMWsZ
-	jHXZ4J2fCMsgpONidreVPkuOO1PYQFSRopGcXeJnu3S8pzhrnc3wNOWdBBMoSMnAuBpHeJgGFJl
-	ADvFKJN8RxuygqrqmrI3+3nZTtC8hbgYvh+00FjFc7hHW4dv0ekOV0ZQjGCqpDHwUIkB8V2VCDE
-	TDTCx060qEoovJLy6bY/ERmI72Xtfp9cdAB1Z6kkkhAlTcUFW0sB0mMblmi2bxWC5wTlnDblPTz
-	NIlnIuFJ3XfBaThNF+ZjKmDXwzbl7YijqCu4lfY1EM4ucL9eeyymsunu0KH0PEo7ZwkHJnSUPoc
-	iWNcvDp69+ia2u8JtytUCzi9jdixPAsAzo4ZcEz00dIdnELinOKByWqmR5wKF0el5XDmLaM8cps
-	F9XJ522OskYSkdgWjkBqLnwJMDYKHjE+ND6vBk5tKNUJK8WlNjNaYw0wMag3cM36jFv4=
-X-Received: by 2002:a05:600c:34d3:b0:4bd:c114:f2a6 with SMTP id 5b1f17b1804b1-4bdcf8cc1a8mr2209735e9.16.1797890330595;
-        Mon, 21 Dec 2026 13:58:50 -0800 (PST)
-Received: from threads.localdomain ([84.68.176.78])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdae2f8c51sm244292515e9.6.2026.12.21.13.58.49
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 21 Dec 2026 13:58:50 -0800 (PST)
-From: Lucas Tanure <tanure@linux.com>
-To: Sudeep Holla <sudeep.holla@kernel.org>,
-	Cristian Marussi <cristian.marussi@arm.com>
-Cc: arm-scmi@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-amlogic@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] firmware: arm: scmi: quirk: Read all clock rates on Amlogic
-Date: Mon, 21 Dec 2026 21:58:48 +0000
-Message-ID: <20261221215848.1182615-1-tanure@linux.com>
-X-Mailer: git-send-email 2.56.1
+	Mon, 21 Dec 2026 22:16:45 +0000
+Received: from ex.mail.ovh.net (unknown [10.108.54.185])
+	by mo545.mail-out.ovh.net (Postfix) with SMTP id 4jtXfW5qK7z9s3q;
+	Mon, 21 Dec 2026 22:16:35 +0000 (UTC)
+Message-ID: <d12c13f2-03a1-4958-a7f1-60462b7db9b7@aliel.fr>
+Date: Mon, 21 Dec 2026 23:16:34 +0100
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+From: Ronald Claveau <linux-kernel-dev@aliel.fr>
+Subject: Re: [PATCH RFT v3 11/11] clk: meson: g12a: enable rate setting for
+ vid_pll_div
+To: Lucas Tanure <tanure@linux.com>
+CC: Neil Armstrong <neil.armstrong@linaro.org>, Jerome Brunet
+	<jbrunet@baylibre.com>, Stephen Boyd <sboyd@kernel.org>, Brian Masney
+	<bmasney+clk@redhat.com>, Kevin Hilman <khilman@baylibre.com>, Martin
+ Blumenstingl <martin.blumenstingl@googlemail.com>, Jian Hu
+	<jian.hu@amlogic.com>, Chuan Liu <chuan.liu@amlogic.com>,
+	<linux-amlogic@lists.infradead.org>, <linux-clk@vger.kernel.org>,
+	<linux-arm-kernel@lists.infradead.org>, <linux-kernel@vger.kernel.org>
+References: <20261217-aml_pll_clock-v3-0-a4a73d5a8d9a@aliel.fr>
+ <20261217-aml_pll_clock-v3-11-a4a73d5a8d9a@aliel.fr>
+ <20261219092954.916158-1-tanure@linux.com>
+Content-Language: en-US
+In-Reply-To: <20261219092954.916158-1-tanure@linux.com>
+X-ClientProxiedBy: CAS5.indiv.local (172.16.1.5) To DAG11EX2.indiv.local
+ (172.16.2.112)
+DKIM-Signature: v=1; a=rsa-sha256; d=aliel.fr; s=ovhex24454-selector1;
+ c=relaxed/relaxed; t=1797891395; h=from:to:subject:date;
+ bh=jEbGQkeGxefYFj5FpvtvOxf0L7agAnnWzyIki6iu1sA=;
+ b=is+Tcr7bG3ilJ63+BUE9lGe2eSUqIyTiGyrw8RHi8UX4cMBKalBBaDm6aZ9aZ9L/Uzq7Y5bVmLm4rP6a8DaB32xM256TrmcGxXYIs7imPmOWBwkkmc8vHVlFH+fwvIAUKl2v9rSD3oKkHJNJVD6dXbdtcYNaU+bnpm51ezy3ePPo9F8e/LB2oFfgYCi4YtsG9SKjSZMO9k3IGs+37Ty2Ono0RxGDF98DH12B08mU8ISXV8bz1K7qMEzLATIYDjFnwMxZffK50KMpk2uAYR4t9RmamTylrpx0E7/0ROsMtQij1YhQ3MSmvWztunWUUq4LDvieCnQbzV9N1wxeHfGlEQ==
+x-ovh-tracer-id: 11908643317420592444
+X-VR-SPAMSTATE: OK
+X-VR-SPAMSCORE: -100
+X-VR-SPAMCAUSE: dmFkZTGRz0PNYoNm3cguc+ShDKDrxY2YGe6RMfku8LxGxvy0Sq+j8SjoIBPTy3/NnE+Ccl2A8S2q8Gjcd1i/CYaiHXAgUPj6KlkTz7WpAnP7/BkTiFmjYF3f3wPBZxJUqOTwS0gi1Szmap/E6Tb/76NN7WkMQHwBhhl2gkjUHPE6I2C/gsOte6E3A4f7ppjNW/imesXyinRS9I9u3IXQacX3kyl7kQOx6RZCQMhUDudp5lvYHhG0sYj2548ikkorn42R5l/dZ7LEwaEsDwex+xQhGViyQ2tMZCB/jvLDqtey9DL//SO+S45Z3YOI6gSa98SE0s+fc2YUeePJYhlj64TYuEShmcAKlZ/qyxzD5EVhsdooh1iemjYIlstiK6WlKnbyMXwUTvQ8orJXx3VkNKWneWcn26vxRq1rOaBiCIxaGuGvS6LjW1FYrveB+TmYtPC92VXBoTg0LqJTXLtsfvQgBQkhVgMREQUqUJn4tZzQLeR9KOCbXnspbWuQdURZ1yGeGDMTrFPbQ7oylDqUGeSmtxwMnHSUDHxcTNLDBBZMhiV7w9Hs+aR0OrnN9M4yNT2B1JAmoyQ6UH12tCvfh+jWbt6qt+yhCfAJWiAeqXEnR/NSOmdcPVOCbwUlXA9BI0s1dARcBAy5vOPtaYYiYxBuwaPJW/27SIP3FrmKle1UiHgTNQ
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261221_135852_860427_BE5F969F 
-X-CRM114-Status: GOOD (  15.67  )
-X-Spam-Score: -1.0 (-)
+X-CRM114-CacheID: sfid-20261221_141643_105095_14068636 
+X-CRM114-Status: GOOD (  20.50  )
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-amlogic@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -90,113 +79,70 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-amlogic>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-amlogic" <linux-amlogic-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-7.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_SANE_1
+	autolearn=no autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-The kernel reads only the first rates of a clock and then the last one,
-which should be the maximum. When asked for only the last rate, the
-Amlogic T7 firmware returns a wrong one: 1704 MHz instead of 2208 MHz
-for the CPU clocks. The CPUs are then limited to 1704 MHz.
+On 12/19/26 10:29, Lucas Tanure wrote:
+> Hi Ronald,
+> 
+> On 17/12/26 19:24, Ronald Claveau wrote:
+>> Add CLK_OPS_PARENT_ENABLE and CLK_SET_RATE_GATE to make sure vid_pll is
+>> disabled and its "hdmi_pll" parent is enabled.
+> 
+> I tested v3 on a Khadas VIM3 (G12B, A311D), on a4b9f7723cd9 with
+> Jian's meson_refactor_n v4. DRM_MESON is built in, and the monitor runs
+> 1920x1080@60 (pixel clock 154.19 MHz).
+> 
+> With this patch the screen goes black at boot. It is the High item
+> from sashiko: at "clk: Disabling unused clocks", CLK_OPS_PARENT_ENABLE
+> on vid_pll_div makes the core enable and then disable the hdmi_pll
+> chain. The enable does nothing, because the PLL already runs. The
+> disable drops the count to 0, and meson_clk_pll_disable() puts the PLL
+> in reset. CLK_IGNORE_UNUSED on hdmi_pll_dco does not stop this.
+> 
+> What I see:
+> - One second after the unused clocks are disabled:
+>   "[CRTC:44:meson_crtc] vblank wait timed out", then "flip_done timed
+>   out" every 10 s. User space comes up after about 9 minutes.
+> - clk-measure: encp, enci, hdmi_tx_pixel and vid_pll_div_out read 0 Hz.
+> - clk_summary: hdmi_pll_dco hardware enable is N.
+> 
+> With clk_ignore_unused, the picture stays. With only
+> CLK_OPS_PARENT_ENABLE removed from g12a_vid_pll_div, the picture also
+> stays, hdmi_pll_dco stays enabled, and encp measures 154.19 MHz.
+> 
+> I think it depends on the order. Here the DRM driver sets the mode
+> before the unused clocks are disabled. If meson-drm is a module, it
+> programs the PLL again after that, which may be why it works on your
+> VIM1. 06/11 adds the same flag to gxbb_vid_pll_div, so GXBB/GXL with
+> DRM_MESON=y may show the same. I have no GX board to check.
+> 
+> vid_pll_div has no gate, so the parent enable/disable during the
+> unused walk does nothing useful for it. If the flag is needed for the
+> set_rate sequence, maybe the parent can be enabled only there, until
+> the DRM driver holds a reference on the clock.
+> 
+> Also from sashiko: the commit message says gxbb_vid_pll_div, but this
+> patch changes g12a_vid_pll_div.
+> 
+> About the DRM part you dropped from v3: Neil suggested that my T7
+> display series should follow your work. Do you plan to post the
+> meson_vclk.c conversion as its own series? I would like to base on it,
+> and I can test it on the VIM3.
+> 
+> Thanks,
+> Lucas
 
-Reading the full list returns the correct rates.
+Thanks for your feedback Lucas, very interesting.
+I will send a new version of both series tomorrow.
 
-Fixes: 26d04d592a47 ("firmware: arm_scmi: Use bound iterators to minimize discovered rates")
-Signed-off-by: Lucas Tanure <tanure@linux.com>
----
-
-Tested on the Khadas VIM4 (Amlogic T7), where the kernel log says:
-SCMI Protocol v2.0 'AMLOGIC:' Firmware version 0x0
-
-Maximum rate of the two CPU clocks, as seen by the kernel:
-- before: 1704 MHz
-- after: 2208 MHz
-
-The full list has 15 rates, from 100 MHz to 2208 MHz, in ascending
-order. 1704 MHz is the 11th one. With this patch the Cortex-A73 cores
-run at 2204 MHz, measured with a cycle loop.
-
-sparse reports errors for quirks.c. They are not new: sparse does not
-support the __VA_OPT__ already used in that file.
-
- drivers/firmware/arm/scmi/clock.c  | 11 ++++++++++-
- drivers/firmware/arm/scmi/quirks.c |  2 ++
- drivers/firmware/arm/scmi/quirks.h |  1 +
- 3 files changed, 13 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/firmware/arm/scmi/clock.c b/drivers/firmware/arm/scmi/clock.c
-index 08f0db58661a..273ed8d864b5 100644
---- a/drivers/firmware/arm/scmi/clock.c
-+++ b/drivers/firmware/arm/scmi/clock.c
-@@ -624,11 +624,17 @@ scmi_clock_describe_rates_get_lazy(const struct scmi_protocol_handle *ph,
- 	return ret;
- }
- 
-+#define QUIRK_CLK_RATES_LAST_INDEX_WRONG	\
-+({						\
-+	lazy = false;				\
-+})
-+
- static int
- scmi_clock_describe_rates_get(const struct scmi_protocol_handle *ph,
- 			      u32 clk_id, struct clock_info *cinfo)
- {
- 	struct scmi_clock_desc *clkd = &cinfo->clkds[clk_id];
-+	bool lazy = PROTOCOL_REV_MAJOR(ph->version) > 0x1;
- 	int ret;
- 
- 	/*
-@@ -636,7 +642,10 @@ scmi_clock_describe_rates_get(const struct scmi_protocol_handle *ph,
- 	 * be discovered in ascending order, lazy enumeration cannot be use for
- 	 * SCMI Clock v1.0 protocol.
- 	 */
--	if (PROTOCOL_REV_MAJOR(ph->version) > 0x1)
-+	SCMI_QUIRK(clock_rates_last_index_wrong,
-+		   QUIRK_CLK_RATES_LAST_INDEX_WRONG);
-+
-+	if (lazy)
- 		ret = scmi_clock_describe_rates_get_lazy(ph, clkd);
- 	else
- 		ret = scmi_clock_describe_rates_get_full(ph, clkd);
-diff --git a/drivers/firmware/arm/scmi/quirks.c b/drivers/firmware/arm/scmi/quirks.c
-index f07de6b9b7f4..bef79a014492 100644
---- a/drivers/firmware/arm/scmi/quirks.c
-+++ b/drivers/firmware/arm/scmi/quirks.c
-@@ -173,6 +173,7 @@ struct scmi_quirk {
- DEFINE_SCMI_QUIRK(clock_rates_triplet_out_of_spec, NULL, NULL, NULL);
- DEFINE_SCMI_QUIRK(perf_level_get_fc_force, "Qualcomm", NULL, "0x20000-");
- DEFINE_SCMI_QUIRK(clock_attributes_latency_missing, "AMLOGIC", NULL, "0x0");
-+DEFINE_SCMI_QUIRK(clock_rates_last_index_wrong, "AMLOGIC", NULL, "0x0");
- 
- /*
-  * Quirks Pointers Array
-@@ -184,6 +185,7 @@ static struct scmi_quirk *scmi_quirks_table[] = {
- 	__DECLARE_SCMI_QUIRK_ENTRY(clock_rates_triplet_out_of_spec),
- 	__DECLARE_SCMI_QUIRK_ENTRY(perf_level_get_fc_force),
- 	__DECLARE_SCMI_QUIRK_ENTRY(clock_attributes_latency_missing),
-+	__DECLARE_SCMI_QUIRK_ENTRY(clock_rates_last_index_wrong),
- 	NULL
- };
- 
-diff --git a/drivers/firmware/arm/scmi/quirks.h b/drivers/firmware/arm/scmi/quirks.h
-index 11b57ffb2d4d..bb08fdac4f5a 100644
---- a/drivers/firmware/arm/scmi/quirks.h
-+++ b/drivers/firmware/arm/scmi/quirks.h
-@@ -49,5 +49,6 @@ static inline void scmi_quirks_enable(struct device *dev, const char *vend,
- DECLARE_SCMI_QUIRK(clock_rates_triplet_out_of_spec);
- DECLARE_SCMI_QUIRK(perf_level_get_fc_force);
- DECLARE_SCMI_QUIRK(clock_attributes_latency_missing);
-+DECLARE_SCMI_QUIRK(clock_rates_last_index_wrong);
- 
- #endif /* _SCMI_QUIRKS_H */
-
-base-commit: 1c7085b7b1c1af7a491a7c8275f02acb853e4045
 -- 
-2.56.1
-
+Best regards,
+Ronald
 
 _______________________________________________
 linux-amlogic mailing list
