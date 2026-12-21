@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3BB9606A332
-	for <linux-amlogic@archiver.kernel.org>; Mon, 21 Dec 2026 09:52:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02DAD606A334
+	for <linux-amlogic@archiver.kernel.org>; Mon, 21 Dec 2026 09:52:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=SbVGFck6;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SFJ9J90Z
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=cFtjq4H3;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I2pbLx/M
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,52 +14,51 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=pipJML3Cj0uYW8aBJcurybHVJUL/adu5mkkccAds4uk=; b=SbVGFck6Hv9aSGdJOnzZOSCqKd
-	KgXOgVubMErCW5wy1ZgVMM+XFdqO54c3yniMtvKoC/DIEEKZKBy+U4tJQyNIYg8Lyg3ruHp+JZU7X
-	N94Q1vNzfJ9yI0lVbyUe+Y5Sq5/ehGFY+CPHMK8kexnz0hNSx+mVdiMVFczS1lpeFA3IVjtFAVd7S
-	NaCOwz7vp1O+gWuIrbnFbfpYzZPnyoSlFxM7xVCcG5XXrycsBWfwd92UC25oEuIf/0uYd0UiFsnOH
-	h4tMUsMjWB9QmvjPSobcOIoDXAucgg47l+DVgt50w+lQQ++39zodOnQPIxpxHyhnbiP8qd25LJDXP
-	e6irafxQ==;
+	bh=NpjsSaJIooMNNGzqCe6lc5dCrvEMB51MXQVMGg6kLF4=; b=cFtjq4H37riiYqgpyDlvyUa98x
+	Y8+Sa4ZvAmRxNgyWqvaPnSaxIDW+Tnh2LSc09Cyz9gLgQt39xpxa8BoL/WMVIj7x9cPn6sIMfMTlt
+	DQOLPQ38mS5+VqfO7EVLQFfq/tQeRRMCoovuErcYCAim1zDXq9rTh26KEe2J5qTn1RsJpIt7jMQZ7
+	3nwvlSkiuReLO+7okUejv7Yqxw82GbCIcI0kWFYeVzR3XaFtdyu+ZpNNwoAm02T5BJ/booug426gF
+	ukT29GuxtQPt4i91jG4fZ+lDqLpM2uGMQHN9x+UC7sxrDX4TcNkIDjQ3njJFM62C0b0JhrZPTn1Uy
+	P0ng28fA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfa4U-00000007fQT-0lFI;
-	Mon, 21 Dec 2026 09:52:46 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xfa4T-00000007fPw-3YZp;
+	Mon, 21 Dec 2026 09:52:45 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfa4Q-00000007fPH-4Byi;
-	Mon, 21 Dec 2026 09:52:43 +0000
+	id 1xfa4Q-00000007fPG-2619;
+	Mon, 21 Dec 2026 09:52:42 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 185C760F27;
-	Mon, 21 Dec 2026 09:52:42 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1E5461F000DB;
+	by sea.source.kernel.org (Postfix) with ESMTP id DF281443E7;
+	Mon, 21 Dec 2026 09:52:41 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1FD9C1F000DC;
 	Mon, 21 Dec 2026 09:52:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797846761;
-	bh=z9I7+qgkq0yQHlPjkWuZ9hcR0mGc3vW59Gdjhwfb08g=;
+	bh=Ub3MykB2+1scZ5/ZdcHWDmmRsQ7wyzgv+dNdH+mn1Eg=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=SFJ9J90Zg5dead893uxmLaQkhpp0G45P8m3Zddr3s1A56i3xVKR1AaRN7DqHVWA3U
-	 USVO8IuIMCjsYIiXZ+wQYHnfDDhGW3MCKepHtE9XYa5LBoshzBhVakHikWIVjD+LrZ
-	 O2Ef/6P5wjivS9ZgDUqmd4CiRVBxC4ApV43SjZxefSawbbMGvrsyHzMIPB1RT/P3fb
-	 D5nqTuoQMw6ARkyF+U52/wQV+yfd93L6Pjjftx2ctmv642tksGtbqOyYvDnXZ+AMkC
-	 +zBHZ6NzEgN52r5NpwwcU7yYZ5hF3u4MZmnq49SAx1l7ApmvsaQONwQFgEeTFouHak
-	 Q2yNmlxTCnDSQ==
+	b=I2pbLx/M7zit5t/u7QfK4NCasobfPg8ZZoy4KkfGKKscF42+uV1dXVOMGj3Q6+xw1
+	 E9Opl6eNweLFXfh1Xv9dErVgyvZ9KnSzTY0R2jHBZUxu1COSppBH0+NC7Iq756pJSf
+	 yFv5VwuGJmywy2/aHlf27gNEmjqxpm62c3XkSYRHwppY5sIaz1PdqJrqBvjkyDxcMO
+	 I0baHV+8zGzdKT4ShtKHmoFJ6bhps/McaPoFAQqf4mGtpkM4WB2ff+rcBnKojBac5u
+	 Df9hgG7lNvTv4YhkGgFUl9sqpBpW5vJ4YdNZGt2Gfdo6wFPF9XXeG8kwGWBBoVbCke
+	 0NLA74J717HUA==
 Date: Mon, 21 Dec 2026 10:52:39 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Lucas Tanure <tanure@linux.com>
-Cc: Rob Herring <robh@kernel.org>, Jerome Brunet <jbrunet@baylibre.com>, 
-	Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org, linux-amlogic@lists.infradead.org, 
-	Neil Armstrong <neil.armstrong@linaro.org>, linux-arm-kernel@lists.infradead.org, 
-	Kevin Hilman <khilman@baylibre.com>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>
-Subject: Re: [PATCH v2 3/3] arm64: dts: amlogic: t7: add the clock measurer
- bus clock
-Message-ID: <20261221-proud-bipedal-bumblebee-8cdf16@quoll>
+Cc: Neil Armstrong <neil.armstrong@linaro.org>, 
+	Rob Herring <robh@kernel.org>, Jerome Brunet <jbrunet@baylibre.com>, 
+	Martin Blumenstingl <martin.blumenstingl@googlemail.com>, linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
+	linux-amlogic@lists.infradead.org, Conor Dooley <conor+dt@kernel.org>, 
+	Kevin Hilman <khilman@baylibre.com>, Krzysztof Kozlowski <krzk+dt@kernel.org>
+Subject: Re: [PATCH v2 2/3] soc: amlogic: clk-measure: enable the bus clock
+Message-ID: <20261221-hallowed-jackrabbit-of-tact-be2b4c@quoll>
 References: <20261219093827.1038690-1-tanure@linux.com>
- <20261219093827.1038690-4-tanure@linux.com>
+ <20261219093827.1038690-3-tanure@linux.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Disposition: inline
-In-Reply-To: <20261219093827.1038690-4-tanure@linux.com>
+In-Reply-To: <20261219093827.1038690-3-tanure@linux.com>
 X-BeenThere: linux-amlogic@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -80,17 +79,17 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
-On Sat, 19 Dec 2026 09:38:27 +0000, Lucas Tanure wrote:
-> The clock measurer node has no clock, so its bus clock gate is turned
-> off at the end of boot. After that, every clock in
-> /sys/kernel/debug/meson-clk-msr reads 0 Hz.
+On Sat, 19 Dec 2026 09:38:26 +0000, Lucas Tanure wrote:
+> On the T7, nothing enables the clock measurer bus clock, so it is
+> turned off at the end of boot as an unused clock. After that, every
+> clock in debugfs reads 0 Hz. Enable the clock when the device tree
+> gives one.
 > 
-> Fixes: d0a92020bb87 ("arm64: dts: amlogic: t7: Add clk measure support")
 > Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
 > Signed-off-by: Lucas Tanure <tanure@linux.com>
 > ---
->  arch/arm64/boot/dts/amlogic/amlogic-t7.dtsi | 1 +
->  1 file changed, 1 insertion(+)
+>  drivers/soc/amlogic/meson-clk-measure.c | 7 +++++++
+>  1 file changed, 7 insertions(+)
 > 
 
 Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
