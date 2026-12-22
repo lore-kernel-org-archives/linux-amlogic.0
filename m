@@ -2,113 +2,60 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2FD00606A334
-	for <linux-amlogic@archiver.kernel.org>; Tue, 22 Dec 2026 05:04:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48C5B606A339
+	for <linux-amlogic@archiver.kernel.org>; Tue, 22 Dec 2026 05:12:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=EWTDY0v0;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P+K5y2cD
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=CFWLR9ca;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VotSNh7U
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
-	List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References:
-	Message-Id:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
+	List-Post:List-Archive:List-Unsubscribe:List-Id:Date:MIME-Version:References:
+	In-Reply-To:Cc:To:Subject:From:Message-ID:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=4L8xs2xDd4bggmZ6SpwLVFD4Z9f+fMzvq04dRZo3Qlw=; b=EWTDY0v0xJkpdiTaV+5EN0SnWa
-	SavUN9ICWJJmriqXHBKFu/zjBFml2qUIziDLa4xfGio3Otrmrikhs+8tpd3DPHW9okYnZ2EtYB+p1
-	xx0STAGWCS5IWzlxhdITwfI/swTOhZF66//HHLjxr/DtvvLmqFuRk8p/Ujo6OotJGqnkGrbGCJslW
-	Sl0UPHQeEHtFtwJPJEUz/i0kQymgL5thJIpazpSFUzzi/DSNgpE5M+5s30Z75meesC6L4T6fbtjkM
-	3bbEXlOG93SCQEzG6G/iLiL4tbi0hCbD+8hC2eF8XeKIQiKWHFiB+CwRnR5tpofyEh/zHrHzg8VX2
-	2bB1Y8zQ==;
+	bh=LSV67octXgiAWctHsLJE1Y6H5GZX4alCrreoSaEsZIc=; b=CFWLR9ca/k7406Hqqc+pJZcY3O
+	36Scxvd9efdoHmidKFV2+9QP2iH0whE7xt6+WnmYQJErPwy6n02wyQw9q2vjaUkqyL2a0+75VHAnH
+	9ogRCJm+OZ8ord+8FL264s3Hu7CCfjvDIe3azRvcMYSwNSamIBmO8Uq++++U7pUhrXwYQukATbwa0
+	Q91SjxqegJ625bGGaaGB4xyIMX2SmNpvX4EEJB2NzaFnyUPALsIoqoMmFj/f/tGonfytKqICwD36W
+	88CKROqedRbhfd7rkEOFJ9mJGy9Y2iizGgw2rZ1rB++2zqKOjR4+Jxro+m2YSW7IAltBmqzXeLfSs
+	/KN/fE3A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfs2s-00000009iNy-2EhG;
-	Tue, 22 Dec 2026 05:04:18 +0000
+	id 1xfsAK-00000009jT1-41jZ;
+	Tue, 22 Dec 2026 05:12:00 +0000
 Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfs2r-00000009iMy-2PU3;
-	Tue, 22 Dec 2026 05:04:17 +0000
+	id 1xfsAK-00000009jSq-1ik3
+	for linux-amlogic@lists.infradead.org;
+	Tue, 22 Dec 2026 05:12:00 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 3762E43556;
-	Tue, 22 Dec 2026 05:04:17 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797915857;
-	b=yhwy14c7byEBEmSH8V3PWjH6tkse/saYV7jSD9Mq8zaJaooRMbvFoKPsvuVloy30JkWx
-	 4VND19Q4whe/desUJIxncdacHs9lWxagdaZp3NMkbSp2AwQ7qxLpuUzeLlT0qoisx9/+w
-	 a7gKQvjFSK9YskFkaIfjGkD5T94nyUOxKUohCW9y/E5Sic4RXuerpP6hyAlmkPBC64GdB
-	 xL/Qjb2092Jd+0whP8qU/wWsxYmtkPG7xXCUvRp+buihOZ0GDzChdMXB/sRZgl87pS1dY
-	 qHtB2KYWfMfZ+nV0irhgKTi8/MoKT07K9wTHyYGsKos3VFCy3+xuWAbaEn92Fbq4ziA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797915857;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=3WQQN0DOUMdv0tjRwqYZ9ONM38eMQ3raGSBlw38YqsU=;
-	b=Hdb7fpBl/jOMBb0LTObldfblTuQ43UDefhKvzm8eUepRvT+U3tatNB7fOSJIOco3aRt9
-	 SAzkqVZMSZNYD4lnsel6C/Na4u6jcGaJNsSYJ3rmDEZ8dk0BQ0t924/AZu8ZvWTVYLRpL
-	 JbSuVmiX0YI/hXJcx/ln7A70y5HaudUrvadUxL6bl4OTT+TaL2/tfvT0JxrpE3obxgc3I
-	 sIgQOo4G7Ls0hCv5CsFksYTcvqsLOt1dxeS1+JjHzK9rMmFsMU6s1b3f81X+EkXxCGk1S
-	 eu63loDduzdR9AOJIgDQHhxciBQPQtmgP7sMZNvGhlxz98URgjDUQwPB9JXmjV+6B0w==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 7E6211F000DB;
-	Tue, 22 Dec 2026 05:04:16 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 7A329404D6;
+	Tue, 22 Dec 2026 05:11:59 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 384031F000D9;
+	Tue, 22 Dec 2026 05:11:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797915857;
-	bh=3WQQN0DOUMdv0tjRwqYZ9ONM38eMQ3raGSBlw38YqsU=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=P+K5y2cDTjqBysT64aap6TZ54YLXtUAPQ+UzP4H9gaNVVRnEjf+CVvwAG/0S+iyLh
-	 j7vhOPgFFRX4+Dt1o3GdAKRb8pg8jUWjTsbmNMtIYCQGwEyvXSfDWeZ85o4eD/arso
-	 3fcNfsiOOvXJ2Plo8iK5dQ+cxXr8edbX/UTQVuFQbTCoinx/1qzMJwNHZ58Z/Q7Ka0
-	 4f2D823NAps3MH35rdO9CNheUNL3xBh8u21Z8X/rluRPlu4RFEryxFfLiXYCvgaedg
-	 qz5fllATN1c0opSiqQ2FK45cyPhUYNvR0ri5zWWH5Eec5PuOrUGJrl4K0VnCbwst+9
-	 BF53OYupj1+FA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 0F97D56626;
-	Tue, 22 Dec 2026 05:04:16 +0000 (UTC)
-From: Igor Velkov via B4 Relay <devnull+iav.iav.lv@kernel.org>
-Date: Tue, 22 Dec 2026 05:04:10 +0000
-Subject: [PATCH v3 2/2] PCI: meson: Raise N_FTS and advertise the matching
- L0s exit latency
+	s=k20260515; t=1797916319;
+	bh=Srw6ZKFGhyihuJl729cfalUBN2t1Ry1pccQEagUM31g=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=VotSNh7UDaFMA4hkrnUDEFHa9uOcGpvOEfsG55na9ZdmvTDk7RQ/5ndIwvNuj9rpM
+	 q6WRIwdAZUrhxHlEE50mNaIMzJEittajzkjsxnewtM2QYrNfoBHIeIKEAZavtjuI0e
+	 Mf0iR/teFcmKklm1413tPo4cvNr7uTqt8+8wIb9zUrMikSLk08o1o+HS+J+FKjUCVZ
+	 TFB1FJJkW9VRBhuO1aN+kZkpOhyei94vYycwZbFh0uyg+5fPimQaGOho1QVDTz+jtu
+	 CWTaZKBzN8GOb1wrMN2CKk3GGFau61+wVQ9+OGjnGWqlA6HtLVxFzIwFuW5anZzzC3
+	 djo9IrixwqlHQ==
+Message-ID: <sashiko-outbox-283789@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v3 1/2] PCI: dwc: Let drivers set the advertised L0s
+ exit latency
+To: "Igor Velkov" <iav@iav.lv>
+Cc: linux-pci@vger.kernel.org, linux-amlogic@lists.infradead.org, neil.armstrong@linaro.org
+In-Reply-To: <20261222-b4-pci-meson-n-fts-v3-1-5f84858b41d5@iav.lv>
+References: <20261222-b4-pci-meson-n-fts-v3-0-5f84858b41d5@iav.lv>
+ <20261222-b4-pci-meson-n-fts-v3-1-5f84858b41d5@iav.lv>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261222-b4-pci-meson-n-fts-v3-2-5f84858b41d5@iav.lv>
-References: <20261222-b4-pci-meson-n-fts-v3-0-5f84858b41d5@iav.lv>
-In-Reply-To: <20261222-b4-pci-meson-n-fts-v3-0-5f84858b41d5@iav.lv>
-To: Yue Wang <yue.wang@Amlogic.com>, 
- Lorenzo Pieralisi <lpieralisi@kernel.org>, 
- =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
- Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>, 
- Bjorn Helgaas <bhelgaas@google.com>, 
- Neil Armstrong <neil.armstrong@linaro.org>, 
- Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
- Heiko Stuebner <heiko@sntech.de>, Hanjie Lin <hanjie.lin@amlogic.com>, 
- Jingoo Han <jingoohan1@gmail.com>
-Cc: linux-pci@vger.kernel.org, linux-amlogic@lists.infradead.org, 
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
- Lucas Tanure <tanure@linux.com>, 
- Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>, 
- Shawn Lin <shawn.lin@rock-chips.com>, linux-rockchip@lists.infradead.org, 
- stable@vger.kernel.org, Igor Velkov <iav@iav.lv>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3497; i=iav@iav.lv;
- h=from:subject:message-id;
- bh=tSHGwHpFPgbDoh/UKMinpTWc8kGwBkG2M848fGaEmzo=;
- b=owGbwMvMwCVmNH1q96v4SmbG02pJDNlaLOd+hy6u9JuV9mKnn7i/A9u/wq/vdYNszGKXXww7E
- FtwOrOyo5SFQYyLQVZMkWXCIY1bGUuu/vX3MH8AM4eVCWQIAxenAEzkfxHD/5wZ+6t2l4kccI7d
- J6n0Pmh1tHkF84OguSf2PVszv06kQIrhf0Ht/9VLs85obHiZ0rxcePIb7aqI6qAPn7Rvc3/j6Fb
- /xwoA
-X-Developer-Key: i=iav@iav.lv; a=openpgp;
- fpr=90C228DA68A4D5FD4F4837E03297958BEA5F7903
-X-Endpoint-Received: by B4 Relay for iav@iav.lv/default with auth_id=1060
-X-Original-From: Igor Velkov <iav@iav.lv>
+Date: Tue, 22 Dec 2026 05:11:58 +0000
 X-BeenThere: linux-amlogic@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -118,128 +65,50 @@ List-Post: <mailto:linux-amlogic@lists.infradead.org>
 List-Help: <mailto:linux-amlogic-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-amlogic>,
  <mailto:linux-amlogic-request@lists.infradead.org?subject=subscribe>
-Reply-To: iav@iav.lv
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Reply-To: sashiko-reviews@lists.linux.dev
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Sender: "linux-amlogic" <linux-amlogic-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-10.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Igor Velkov <iav@iav.lv>
-
-The driver leaves N_FTS, the number of Fast Training Sequences the Root
-Port needs to get out of L0s, at the hardware default of 44.  On
-ODROID-HC4 (SM1, ASM1061 SATA behind the port, 5 GT/s x1) the link then
-drops when ASPM L0s and L1 are both on: rebinding ahci, which resets the
-SATA ports, loses the ASM1061 after 2 to 17 rounds, and it stays lost
-until PERST#.
-Since v6.18 the ASPM core turns both states on by default on devicetree
-platforms if both ends of the link support them.
-
-More FTS make the loss rarer: it came in rounds 6 and 11 with 128, in
-round 101 with 192, and not at all in 1700 rounds with 255.  Set 255, the
-maximum, as pcie-dw-rockchip does.
-
-255 FTS take 4.08 us at 2.5 GT/s, but the Root Port advertises an L0s
-exit latency of 512 ns to 1 us.  Advertise more than 4 us, so that the
-ASPM core leaves L0s towards the Root Port off for any endpoint that sets
-a limit.  The ASM1061 accepts at most 1 us; ODROID-HC4 now runs with L1
-only.
-
-Keep both values in match data, so that a controller that needs other
-ones can have them.
-
-Fixes: 9c0ef6d34fdb ("PCI: amlogic: Add the Amlogic Meson PCIe controller driver")
-Cc: stable@vger.kernel.org # 6.18.x
-Signed-off-by: Igor Velkov <iav@iav.lv>
----
- drivers/pci/controller/dwc/pci-meson.c | 23 +++++++++++++++++++++++
- 1 file changed, 23 insertions(+)
-
-diff --git a/drivers/pci/controller/dwc/pci-meson.c b/drivers/pci/controller/dwc/pci-meson.c
-index fcfdd032d925..a7c9bc31a0e5 100644
---- a/drivers/pci/controller/dwc/pci-meson.c
-+++ b/drivers/pci/controller/dwc/pci-meson.c
-@@ -9,6 +9,7 @@
- #include <linux/clk.h>
- #include <linux/delay.h>
- #include <linux/gpio/consumer.h>
-+#include <linux/of.h>
- #include <linux/pci.h>
- #include <linux/platform_device.h>
- #include <linux/reset.h>
-@@ -59,6 +60,11 @@ struct meson_pcie_rc_reset {
- 	struct reset_control *apb;
- };
- 
-+struct meson_pcie_of_data {
-+	u8 n_fts;		/* N_FTS for Gen1 and Gen2 */
-+	u8 l0s_exit_latency;	/* LNKCAP L0SEL that covers n_fts */
-+};
-+
- struct meson_pcie {
- 	struct dw_pcie pci;
- 	void __iomem *cfg_base;
-@@ -361,11 +367,16 @@ static const struct dw_pcie_ops dw_pcie_ops = {
- 
- static int meson_pcie_probe(struct platform_device *pdev)
- {
-+	const struct meson_pcie_of_data *data;
- 	struct device *dev = &pdev->dev;
- 	struct dw_pcie *pci;
- 	struct meson_pcie *mp;
- 	int ret;
- 
-+	data = of_device_get_match_data(dev);
-+	if (!data)
-+		return -EINVAL;
-+
- 	mp = devm_kzalloc(dev, sizeof(*mp), GFP_KERNEL);
- 	if (!mp)
- 		return -ENOMEM;
-@@ -373,6 +384,9 @@ static int meson_pcie_probe(struct platform_device *pdev)
- 	pci = &mp->pci;
- 	pci->dev = dev;
- 	pci->ops = &dw_pcie_ops;
-+	pci->n_fts[0] = data->n_fts; /* Gen1 */
-+	pci->n_fts[1] = data->n_fts; /* Gen2 */
-+	pci->l0s_exit_latency = data->l0s_exit_latency;
- 	pci->pp.ops = &meson_pcie_host_ops;
- 	pci->num_lanes = 1;
- 
-@@ -441,12 +455,21 @@ static void meson_pcie_remove(struct platform_device *pdev)
- 	meson_pcie_power_off(mp);
- }
- 
-+/* With the default N_FTS of 44 the link can drop with L0s and L1 on */
-+static const struct meson_pcie_of_data meson_pcie_data = {
-+	.n_fts = 255,
-+	/* More than 4 us: 255 FTS take 4.08 us at 2.5 GT/s */
-+	.l0s_exit_latency = 0x7,
-+};
-+
- static const struct of_device_id meson_pcie_of_match[] = {
- 	{
- 		.compatible = "amlogic,axg-pcie",
-+		.data = &meson_pcie_data,
- 	},
- 	{
- 		.compatible = "amlogic,g12a-pcie",
-+		.data = &meson_pcie_data,
- 	},
- 	{},
- };
-
--- 
-2.53.0
-
-
-
-_______________________________________________
-linux-amlogic mailing list
-linux-amlogic@lists.infradead.org
-http://lists.infradead.org/mailman/listinfo/linux-amlogic
+VGhhbmsgeW91IGZvciB5b3VyIGNvbnRyaWJ1dGlvbiEgU2FzaGlrbyBBSSByZXZpZXcgZm91bmQg
+MSBwb3RlbnRpYWwKaXNzdWUgdG8gY29uc2lkZXI6Ci0gW0xvd10gUENJOiBkd2M6IGVwOiBtaXNz
+aW5nIFBDSV9FWFBfTE5LQ0FQX0wwU0VMIG1pcnJvciB0byBzZWNvbmRhcnkKICBFUCBmdW5jdGlv
+bnMKLS0KCmNvbW1pdCBhOTU5Nzg3ZWIyMzUzODUyNGRlYjkzNTFiY2FjMWQ2ZWM5NjIyYzE1CkF1
+dGhvcjogSWdvciBWZWxrb3YgPGlhdkBpYXYubHY+CgpQQ0k6IGR3YzogTGV0IGRyaXZlcnMgc2V0
+IHRoZSBhZHZlcnRpc2VkIEwwcyBleGl0IGxhdGVuY3kKClRoaXMgY29tbWl0IGFkZHMgYW4gbDBz
+X2V4aXRfbGF0ZW5jeSBmaWVsZCB0byBzdHJ1Y3QgZHdfcGNpZSBhbmQgcHJvZ3JhbXMKUENJX0VY
+UF9MTktDQVBfTDBTRUwgaW4gZHdfcGNpZV9zZXR1cCgpIHdoZW4gaXQgaXMgbm9uLXplcm8uCgo+
+IGRpZmYgLS1naXQgYS9kcml2ZXJzL3BjaS9jb250cm9sbGVyL2R3Yy9wY2llLWRlc2lnbndhcmUu
+YyBiL2RyaXZlcnMvcGNpL2NvbnRyb2xsZXIvZHdjL3BjaWUtZGVzaWdud2FyZS5jCj4gaW5kZXgg
+ZjdkMjJhN2ExZjRmMy4uZjZkZjViYTQ1NGFlYSAxMDA2NDQKPiAtLS0gYS9kcml2ZXJzL3BjaS9j
+b250cm9sbGVyL2R3Yy9wY2llLWRlc2lnbndhcmUuYwo+ICsrKyBiL2RyaXZlcnMvcGNpL2NvbnRy
+b2xsZXIvZHdjL3BjaWUtZGVzaWdud2FyZS5jCgpbIC4uLiBdCgo+IEBAIC0xMjkxLDYgKzEyOTIs
+MTQgQEAgdm9pZCBkd19wY2llX3NldHVwKHN0cnVjdCBkd19wY2llICpwY2kpCj4gIAkJZHdfcGNp
+ZV93cml0ZWxfZGJpKHBjaSwgTElOS19XSURUSF9TUEVFRF9DVFJMLCB2YWwpOwo+ICAJfQo+ICAK
+PiArCS8qIENvbmZpZ3VyZSB0aGUgYWR2ZXJ0aXNlZCBMMHMgRXhpdCBMYXRlbmN5ICovCj4gKwlp
+ZiAocGNpLT5sMHNfZXhpdF9sYXRlbmN5KSB7Cj4gKwkJb2Zmc2V0ID0gZHdfcGNpZV9nZXRfcGNp
+ZV9jYXAocGNpKTsKPiArCQl2YWwgPSBkd19wY2llX3JlYWRsX2RiaShwY2ksIG9mZnNldCArIFBD
+SV9FWFBfTE5LQ0FQKTsKPiArCQlGSUVMRF9NT0RJRlkoUENJX0VYUF9MTktDQVBfTDBTRUwsICZ2
+YWwsIHBjaS0+bDBzX2V4aXRfbGF0ZW5jeSk7Cj4gKwkJZHdfcGNpZV93cml0ZWxfZGJpKHBjaSwg
+b2Zmc2V0ICsgUENJX0VYUF9MTktDQVAsIHZhbCk7Cj4gKwl9CgpbU2V2ZXJpdHk6IExvd10KU2hv
+dWxkIFBDSV9FWFBfTE5LQ0FQX0wwU0VMIGFsc28gYmUgbWlycm9yZWQgdG8gc2Vjb25kYXJ5IGZ1
+bmN0aW9ucyBpbgpkd19wY2llX2VwX2luaXRfbm9uX3N0aWNreV9yZWdpc3RlcnMoKT8KCmR3X3Bj
+aWVfc2V0dXAoKSB3cml0ZXMgUENJX0VYUF9MTktDQVAgb25seSBmb3IgRnVuY3Rpb24gMCwgd2hp
+bGUKZHdfcGNpZV9lcF9pbml0X25vbl9zdGlja3lfcmVnaXN0ZXJzKCkgbWlycm9ycyBvbmx5IFBD
+SV9FWFBfTE5LQ0FQX01MVwphbmQgUENJX0VYUF9MTktDQVBfU0xTIHRvIHNlY29uZGFyeSBmdW5j
+dGlvbnMuICBBbnkgbXVsdGktZnVuY3Rpb24KZW5kcG9pbnQgc2V0dGluZyBsMHNfZXhpdF9sYXRl
+bmN5IHdvdWxkIHZpb2xhdGUgUENJZSByNy4wIHNlY3Rpb24gNy41LjMuNi4KClNpbmNlIFBDSV9F
+WFBfTE5LQ0FQX0wwU0VMIGlzIG5vdCBjb250aWd1b3VzIHdpdGggUENJX0VYUF9MTktDQVBfTUxX
+IHwKUENJX0VYUF9MTktDQVBfU0xTLCBtaXJyb3JpbmcgaXQgdGhlcmUgbmVlZHMgYSBzZXBhcmF0
+ZQpGSUVMRF9HRVQoKS9GSUVMRF9NT0RJRlkoKSBvciBleHBsaWNpdCBtYXNrLgoKLS0gClNhc2hp
+a28gQUkgcmV2aWV3IMK3IGh0dHBzOi8vc2FzaGlrby5kZXYvIy9wYXRjaHNldC8yMDI2MTIyMi1i
+NC1wY2ktbWVzb24tbi1mdHMtdjMtMC01Zjg0ODU4YjQxZDVAaWF2Lmx2P3BhcnQ9MQoKX19fX19f
+X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KbGludXgtYW1sb2dpYyBt
+YWlsaW5nIGxpc3QKbGludXgtYW1sb2dpY0BsaXN0cy5pbmZyYWRlYWQub3JnCmh0dHA6Ly9saXN0
+cy5pbmZyYWRlYWQub3JnL21haWxtYW4vbGlzdGluZm8vbGludXgtYW1sb2dpYwo=
