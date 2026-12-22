@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C931606A333
-	for <linux-amlogic@archiver.kernel.org>; Tue, 22 Dec 2026 20:51:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78C9C606A333
+	for <linux-amlogic@archiver.kernel.org>; Tue, 22 Dec 2026 20:52:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=FNH32qNB;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FCsHVU8Y
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=1Snqnd6Q;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FJEU744C
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
@@ -14,71 +14,71 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-Id:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=BowuLfV/rdeKSFqdoUWqFT60qqaAtRT7Qaqxvdwgy3A=; b=FNH32qNBtOhTGJls8Pi2yYRbd6
-	LYianxrux5ODpfEndPzwzq639ehzCKZDCZAP0E4Ctjm1LUSy57SdFAZ8A7v+tZ4dlQKm10WnFMXr7
-	9fMgdZ8CA/n9BL/72Zc3TR4Qdn4o2aFdh7+0uT62mH5EDmRqI4u+2QLeX192SqM8JghHf+0qgLbO0
-	gu+rFBRGBNlJNnpNgvJQ87JTXW6qBWtivQmU1ZxARaa29zcFLpUUlaR4yvblfnGVy/tme3bK8g1RQ
-	ST1+a42UMavx1GOJ8yJ0Rkrb31xKd2GqdFe6pmWyr4iOd5EN7TXJ5oVV1a9qhyvDCM1pJBlf3TthO
-	NqOMbmbw==;
+	bh=UMZfRfvBdSWEdzlI4nxkIBA0SmrVP4ZWBUJyOXzyr5s=; b=1Snqnd6QBPROJn/CcnJi0DTW5o
+	AlIHDSBLA8ShLsWGBeK7QMBvOzuePJhTJo3673swq95bjoJBwhlWxpyUOPff2dYb1u4YVhlIi6Mv8
+	gs6c28jXgZI17s990OpE3E32v6ZR1Prj0NbvBYblmJXSg9ZGVWluIPsuERfmHQkoN7chWi+S8JuRh
+	FArJIs/Dr2DnV8hQ50vUFWicMaaPQbfjwGfB47wFTqhI7l7sSEtf9Kr81zH3Lq5gHNtSfje8E8/5V
+	2+MDTpwL9bkxp6En24XsrfWBdpxMJlKpfcSYGSFYIzBtJOoWxGSLKvDjuOCAH5RC5a2wCJSucGAPs
+	2t2ur9kQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xg6py-0000000BYgx-3tyE;
-	Tue, 22 Dec 2026 20:51:58 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xg6qA-0000000BYqY-0T1o;
+	Tue, 22 Dec 2026 20:52:10 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xg6pH-0000000BXxG-30RF;
+	id 1xg6pH-0000000BXwo-2gyl;
 	Tue, 22 Dec 2026 20:51:16 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 7274541357;
+	by sea.source.kernel.org (Postfix) with ESMTP id 411E742E98;
 	Tue, 22 Dec 2026 20:51:15 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1797972675;
-	b=qsBh6OBgf365orDLLkjYzxgAkxH+LFy/NGw3y8WiELkCAfSwu6gOJLMUjAmZddR9BglC
-	 orAFnpaFv5p9wwXP46ZV/QBv10H/YqjaPclxEHP5azxrmAeOFhmX+a4vTBx1WQueni4DX
-	 Y14Fd3CXqnujVn/OCHbqyxuogxp2EsUMdNDBdLP4q+GAoyP7Y7lQPfS3RrJPfV+TwAsNw
-	 zaExq8lW8M4hyxaE8u4yuaeF9H8h63b6cTQ1U2mYN+WR8nKQVB+SL2ojrrymXJTzPuRMU
-	 ykNzyQGqtywYVf5+pcV3U0HlwcIOLpFyq164bvXkjtmDKQ4u7mcRo+dhOaw4pvJEHVQ==
+	b=mzrIzwF1UgCiT3yXdkW1uEHKleeJrOkfQS05pT4SQqqSel0nj7PddRiXnsoT7cbX2cSz
+	 aqVvcYZDxE+sueSqE8c7jW6Zmcjdb6474pBhIdNAAzidAK1BKjbfQV7Yg72xSlmyFeigv
+	 Eg+FkgXhcqdhl+D45i5KPCI/VARetHQI9N6oY7GTIWa7k81GeY8Mch6A0EYWWju291563
+	 n9QWe3xxW4Ab6CtpWqSzofblrG+AbK2uM0e/FGwv2f02I3+uHN0By+l+adfEpLnUt84lV
+	 wCyXS3PGHgAm30oC4zaQdQBcT/Qa99EA2oYz713Ygg52iIkaeF1KBlhY1M+D4WCuiLQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1797972675;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=7DMkATg1W/b1xgsh7peRVT1iXsIEfpo9NJc3tGwsIIQ=;
-	b=CCqOOLWzcbs86WxSAEgP/YvgoNEyovZC2WSWvLvJI373lIfjo7SpzCQ7cbk+J7VWeV2j
-	 8fRGbpILXhfzeufCxij8rW/Kc2qJWCLDQSrMJzPjW6D6eYzouBNhbtQEaOVkL0T3eTHsT
-	 KvblleOJl1M3H+/Kvj/uK9SLczY1Ab5YOyPV97tZ6EYGKHWKDGDTxi0PpvwEoGoOZDfqS
-	 HoEAUoEkh7heU4LzXlqM6tvvISs5tWg+V6wFlh6aRUVMG5Pk1pWcEf8JpGO1o7dfyBXqa
-	 BbK5vRZIvrk0S08WFIgS6w1fUOxAsJ3p30Odec3C7I4uFKPje+wd4zhTNnEguUPLNvQ==
+	bh=pCkEoFloQ4J2TsJgaWU/Y+yqJKSVoPnI6MLkoGay49Y=;
+	b=Ohe15jrlnhbHsaoCt85pwEr1mj71wcNsr5DbcaMBi6hzCd60cTB+KOi1lp1XWYivrvv7
+	 pwbzc2sabwiaxF/tcZ2/82VQ4r9uXX2L+JdI68v6by/qDxrMtdaE5/LnIm24g4eF+MXNw
+	 cxXzRuZ/D2LWW8DDvoRgOh8Gt53BoqBWw2HPEpB3Gl0v6rYrbrXlW3rT2ab+gRj/y2EW8
+	 SchgvdTIwRUVbFdhXj29qVLIOu6/5SnIcrUy7DE5ssW1GYlmJyt37VYBT2WcClilBldWl
+	 xLQEWCKRlRTGHqKc442/V7tQXINHRuPgjxSdlax5OcminsyqGHad4kqcEmSyl3hpbag==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 636051F00AEB;
+	by smtp.kernel.org (Postfix) with ESMTPS id 1FCC81F00AE9;
 	Tue, 22 Dec 2026 20:51:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1797972675;
-	bh=7DMkATg1W/b1xgsh7peRVT1iXsIEfpo9NJc3tGwsIIQ=;
+	bh=pCkEoFloQ4J2TsJgaWU/Y+yqJKSVoPnI6MLkoGay49Y=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=FCsHVU8YdoKqvdaw0HwTvxxdIp9Rr/LlhpeRIFkPFmyjQp6xdFzYFfs9Y+fD2uAlv
-	 +I2mkaIk8tf9HUOcQBiJjFKn1qb0eobzp+v/wS63PhGza/8/u6WKkZmEYoVWaBlc0g
-	 4dhfjVHeSkovDM4TtF6nW/XYy2STjBsjNO9nP7458weDTzjzg5MacG96PSJ8C0hII8
-	 v5DDeXuzyAXNc9ljjkomfefcbVA4MfQObaIb1NZ/RXF/QLZVP39OJQBlw9NUGopdXe
-	 ZEeTHV/HB0DtLzA9ziASJQfQD1zSbUF7uX4rtilYpQ1QRyy3koAlKiCiy97s7Zvkel
-	 lYaP5g0XkRMqw==
+	b=FJEU744CzAg4rnZ0KHzzqlKu98vsgMFQpjz0HXADKJW4ivqBlmQqxLmM2n0RL1qg6
+	 IbVes2qU1YZPe7gXwojUDEyo/+/LZlvzEvyYxvk5XyCq4PEE9cgiFpsnoHZU3jQ90X
+	 1xiHhdBrUE+ROfK/phzgOCm96DMxdELwn7FO7U0vj79Jdb1RfGLWwa6BBOV3Ipy5ZK
+	 orMKgbjiZljyfZc974c0yp27oQwI/XEiKOXMjV+3cwqeQBvUe8tPYQfGcW30oFnKSc
+	 1ZfQDVfp40WYqc6eZUaFQ00iBBYrWZVSMSS00P//8X40mSwk6E1ZrJLD9GHkQz2oLj
+	 ahkJ4e9aItTew==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id E7FD456AF4;
+	by lkml.kernel.org (Postfix) with ESMTP id 9DBA956AF1;
 	Tue, 22 Dec 2026 20:51:13 +0000 (UTC)
 From: Ronald Claveau via B4 Relay <devnull+linux-kernel-dev.aliel.fr@kernel.org>
-Date: Tue, 22 Dec 2026 21:50:24 +0100
-Subject: [PATCH RFT v4 12/13] clk: meson: gxbb: allow reparenting of the
- CTS and HDMI TX muxes
+Date: Tue, 22 Dec 2026 21:50:23 +0100
+Subject: [PATCH RFT v4 11/13] clk: meson: g12a: enable rate setting for
+ vid_pll_div
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261222-aml_pll_clock-v4-12-ea35e7707803@aliel.fr>
+Message-Id: <20261222-aml_pll_clock-v4-11-ea35e7707803@aliel.fr>
 References: <20261222-aml_pll_clock-v4-0-ea35e7707803@aliel.fr>
 In-Reply-To: <20261222-aml_pll_clock-v4-0-ea35e7707803@aliel.fr>
 To: Neil Armstrong <neil.armstrong@linaro.org>, 
@@ -90,13 +90,13 @@ Cc: Lucas Tanure <tanure@linux.com>, linux-amlogic@lists.infradead.org,
  linux-clk@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
  linux-kernel@vger.kernel.org, Ronald Claveau <linux-kernel-dev@aliel.fr>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1209;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2032;
  i=linux-kernel-dev@aliel.fr; h=from:subject:message-id;
- bh=J4444Y/q1PQ1JZCbx7TZj8RATeVp6sakQVnVk4Je2TY=;
- b=owGbwMvMwCWm1SvKXP3cUInxtFoSQ7bWo92xjuIH55V4Xavs8TopuDWvZ49tBteLZdM1dnwWL
- it+V5XeUcrCIMbFICumyNI/1/LEu8tHz3zdo54CM4eVCWQIAxenAEyE2ZyRYfPtXyWnXi3ffKrj
- wde3ksGNt+J2KX0R/qakf6hpz+elP9sYGfo/p21Qnl6c4NEeMi+CfzWPJOuxX4vCX7GGBM6ZbKa
- axQwA
+ bh=H7XH9xlOS0WpuK8LBVaE2/orSHbJxWUCoHK7x0iU+eo=;
+ b=owGbwMvMwCWm1SvKXP3cUInxtFoSQ7bWo13PmE5/XvHwTQGbm5a32WH33U3H56y6+8Ld9eXyt
+ qMsawu2dJSyMIhxMciKKbL0z7U88e7y0TNf96inwMxhZQIZwsDFKQATeeXDyPC480PYHfd10sV3
+ 3mpu4uOODVooxrTzhv4JA4ZIt7+2pisY/ocUXDn0MmPPNrH0uYpS8h6lZQE18gsNX+cUe5xvWFT
+ 1iQcA
 X-Developer-Key: i=linux-kernel-dev@aliel.fr; a=openpgp;
  fpr=DFD863F61375BF917F0012173953305EF1D0EC3E
 X-Endpoint-Received: by B4 Relay for linux-kernel-dev@aliel.fr/default with
@@ -124,35 +124,62 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Ronald Claveau <linux-kernel-dev@aliel.fr>
 
-CLK_SET_RATE_NO_REPARENT prevents the CTS and HDMI TX muxes from
-selecting another parent on a rate request, so the display driver
-cannot get the divider it needs through clk_set_rate().
+Now that `meson_vid_pll_div_ops` supports rate configuration, switch
+`g12a_vid_pll_div` from read-only to read-write clock operations.
 
-Drop the flag to let the clock framework select the parent whose rate
-best matches the request.
+Add the `preset` bitfield definition in `HHI_VID_PLL_CLK_DIV` and drop
+`CLK_SET_RATE_PARENT` so the video PLL divider can adjust its ratio
+independently of its parent clock.
+
+Add CLK_OPS_PARENT_ENABLE and CLK_SET_RATE_GATE to make sure vid_pll is
+disabled and its "hdmi_pll" parent is enabled.
 
 Signed-off-by: Ronald Claveau <linux-kernel-dev@aliel.fr>
 ---
- drivers/clk/meson/gxbb.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ drivers/clk/meson/g12a.c | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/clk/meson/gxbb.c b/drivers/clk/meson/gxbb.c
-index 09850160d7a5..4301c2a23365 100644
---- a/drivers/clk/meson/gxbb.c
-+++ b/drivers/clk/meson/gxbb.c
-@@ -2491,7 +2491,7 @@ static struct clk_regmap gxbb_cts_encp_sel = {
- 		.ops = &clk_regmap_mux_ops,
- 		.parent_hws = gxbb_cts_parents,
- 		.num_parents = ARRAY_SIZE(gxbb_cts_parents),
--		.flags = CLK_SET_RATE_NO_REPARENT | CLK_GET_RATE_NOCACHE,
-+		.flags = CLK_GET_RATE_NOCACHE,
+diff --git a/drivers/clk/meson/g12a.c b/drivers/clk/meson/g12a.c
+index b403fb3aeb73..4558d1a0b831 100644
+--- a/drivers/clk/meson/g12a.c
++++ b/drivers/clk/meson/g12a.c
+@@ -2907,6 +2907,11 @@ static struct clk_regmap g12a_vid_pll_div = {
+ 			.shift   = 0,
+ 			.width   = 15,
+ 		},
++		.preset = {
++			.reg_off = HHI_VID_PLL_CLK_DIV,
++			.shift   = 15,
++			.width   = 1,
++		},
+ 		.sel = {
+ 			.reg_off = HHI_VID_PLL_CLK_DIV,
+ 			.shift   = 16,
+@@ -2915,10 +2920,10 @@ static struct clk_regmap g12a_vid_pll_div = {
+ 	},
+ 	.hw.init = &(struct clk_init_data) {
+ 		.name = "vid_pll_div",
+-		.ops = &meson_vid_pll_div_ro_ops,
++		.ops = &meson_vid_pll_div_ops,
+ 		.parent_hws = (const struct clk_hw *[]) { &g12a_hdmi_pll.hw },
+ 		.num_parents = 1,
+-		.flags = CLK_SET_RATE_PARENT | CLK_GET_RATE_NOCACHE,
++		.flags = CLK_GET_RATE_NOCACHE | CLK_SET_RATE_GATE,
  	},
  };
  
-@@ -2592,7 +2592,7 @@ static struct clk_regmap gxbb_hdmi_tx_sel = {
+@@ -2932,6 +2937,7 @@ static struct clk_regmap g12a_vid_pll_sel = {
+ 		.offset = HHI_VID_PLL_CLK_DIV,
+ 		.mask = 0x1,
+ 		.shift = 18,
++		.flags = CLK_MUX_ROUND_CLOSEST,
+ 	},
+ 	.hw.init = &(struct clk_init_data){
+ 		.name = "vid_pll_sel",
+@@ -2942,7 +2948,7 @@ static struct clk_regmap g12a_vid_pll_sel = {
  		 */
- 		.parent_hws = gxbb_hdmi_tx_parents,
- 		.num_parents = ARRAY_SIZE(gxbb_hdmi_tx_parents),
+ 		.parent_hws = g12a_vid_pll_parents,
+ 		.num_parents = ARRAY_SIZE(g12a_vid_pll_parents),
 -		.flags = CLK_SET_RATE_NO_REPARENT | CLK_GET_RATE_NOCACHE,
 +		.flags = CLK_GET_RATE_NOCACHE,
  	},
