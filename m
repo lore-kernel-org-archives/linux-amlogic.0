@@ -2,60 +2,101 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48C5B606A339
-	for <linux-amlogic@archiver.kernel.org>; Tue, 22 Dec 2026 05:12:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 66EA3606A336
+	for <linux-amlogic@archiver.kernel.org>; Tue, 22 Dec 2026 08:41:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=CFWLR9ca;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VotSNh7U
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=JgLXhYKm;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=OqWvG+1B
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
-	List-Post:List-Archive:List-Unsubscribe:List-Id:Date:MIME-Version:References:
-	In-Reply-To:Cc:To:Subject:From:Message-ID:Content-ID:Content-Description:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:References
+	:In-Reply-To:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=LSV67octXgiAWctHsLJE1Y6H5GZX4alCrreoSaEsZIc=; b=CFWLR9ca/k7406Hqqc+pJZcY3O
-	36Scxvd9efdoHmidKFV2+9QP2iH0whE7xt6+WnmYQJErPwy6n02wyQw9q2vjaUkqyL2a0+75VHAnH
-	9ogRCJm+OZ8ord+8FL264s3Hu7CCfjvDIe3azRvcMYSwNSamIBmO8Uq++++U7pUhrXwYQukATbwa0
-	Q91SjxqegJ625bGGaaGB4xyIMX2SmNpvX4EEJB2NzaFnyUPALsIoqoMmFj/f/tGonfytKqICwD36W
-	88CKROqedRbhfd7rkEOFJ9mJGy9Y2iizGgw2rZ1rB++2zqKOjR4+Jxro+m2YSW7IAltBmqzXeLfSs
-	/KN/fE3A==;
+	bh=1e5ObSxRVZFAxf+9OtwcRoju/O5a61nHixxrlelWq8Y=; b=JgLXhYKm1Qma66swcfM965RUef
+	JSZOVUvFEqQmyr1MtEo2QwfF6XsHPBxfX3QE+KhR7eRnpmldJyVgpaIJsryeTYqYPT2YuVbRuNgl3
+	WDMJVkKb4Fktvl5gBXeBHi/oDIEsHwqQGyghcwJx1lR2hTR0ZBdp+7RyjlfxAM4jTsPzXE+Y/OQ+Z
+	PIg/MBGgS8DfOJs8NYOjBy/ACrqeN6vyctRqfwNMNxfHtxGlb2wbmYGaYG6/PONv/BDFM71bIItx9
+	TFpoQSkr6jU46pX/OhF2fLE3Y/9BTOWY8/zg0r1Ne0Gde8cJPr6AZJlaHuLXdp1KwGWkmCkPKcL2s
+	PWXpcfiQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfsAK-00000009jT1-41jZ;
-	Tue, 22 Dec 2026 05:12:00 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xfvRR-0000000A7sb-21kj;
+	Tue, 22 Dec 2026 08:41:53 +0000
+Received: from smtpout-04.galae.net ([185.171.202.116])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfsAK-00000009jSq-1ik3
-	for linux-amlogic@lists.infradead.org;
-	Tue, 22 Dec 2026 05:12:00 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 7A329404D6;
-	Tue, 22 Dec 2026 05:11:59 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 384031F000D9;
-	Tue, 22 Dec 2026 05:11:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797916319;
-	bh=Srw6ZKFGhyihuJl729cfalUBN2t1Ry1pccQEagUM31g=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=VotSNh7UDaFMA4hkrnUDEFHa9uOcGpvOEfsG55na9ZdmvTDk7RQ/5ndIwvNuj9rpM
-	 q6WRIwdAZUrhxHlEE50mNaIMzJEittajzkjsxnewtM2QYrNfoBHIeIKEAZavtjuI0e
-	 Mf0iR/teFcmKklm1413tPo4cvNr7uTqt8+8wIb9zUrMikSLk08o1o+HS+J+FKjUCVZ
-	 TFB1FJJkW9VRBhuO1aN+kZkpOhyei94vYycwZbFh0uyg+5fPimQaGOho1QVDTz+jtu
-	 CWTaZKBzN8GOb1wrMN2CKk3GGFau61+wVQ9+OGjnGWqlA6HtLVxFzIwFuW5anZzzC3
-	 djo9IrixwqlHQ==
-Message-ID: <sashiko-outbox-283789@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 1/2] PCI: dwc: Let drivers set the advertised L0s
- exit latency
-To: "Igor Velkov" <iav@iav.lv>
-Cc: linux-pci@vger.kernel.org, linux-amlogic@lists.infradead.org, neil.armstrong@linaro.org
-In-Reply-To: <20261222-b4-pci-meson-n-fts-v3-1-5f84858b41d5@iav.lv>
-References: <20261222-b4-pci-meson-n-fts-v3-0-5f84858b41d5@iav.lv>
- <20261222-b4-pci-meson-n-fts-v3-1-5f84858b41d5@iav.lv>
+	id 1xfvRM-0000000A7pR-2rJQ;
+	Tue, 22 Dec 2026 08:41:51 +0000
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 33D1CC07282;
+	Tue, 22 Dec 2026 08:41:44 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id A5C5F602E5;
+	Tue, 22 Dec 2026 08:41:44 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 9D3BD103C1A6A;
+	Tue, 22 Dec 2026 09:41:23 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797928901; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 in-reply-to:references; bh=wB4YAJ6dYwDG8cZ8YXbsST0bdcEPXU16a0vUj+tMB6c=;
+	b=OqWvG+1B3IrehoVjj4vXhpz0VFImxyRyiStyGyhxsLOE/iUPe5Mo/zTe/JUfyB9R15Od4C
+	sfaN9JFkQBsVBb8IO/egNf5/GKBeLvQtDUej73jotZFn8bSE4TpTUCLYp4m3dwouAtvzuB
+	JvONYh6o1AqcRLmvyYnJgmjty0FIKhD/bbC9/GBVv2ZGdBvfkrDPYpH/f2/bj5XffSi1+0
+	BNm6Yp9Jb0mt0akI5iSEiBUDLuUuDd8n7gQbgIxVT7wouKbhRzVJ2ARyUk8Ph65lYyk5dU
+	iIyCI/HwNLrwy6CSrM3qlW/nlcl9sKn2ZguNWm0Ri2nuojWv9YLyoc3uwk0yBQ==
+From: Miquel Raynal <miquel.raynal@bootlin.com>
+To: Mark Brown <broonie@kernel.org>
+Cc: Liang Yang <liang.yang@amlogic.com>,  Feng Chen <feng.chen@amlogic.com>,
+  Xianwei Zhao <xianwei.zhao@amlogic.com>,  Han Xu <han.xu@nxp.com>,  Conor
+ Dooley <conor.dooley@microchip.com>,  Valentina Fernandez
+ <valentina.fernandezalanis@microchip.com>,  Daire McNamara
+ <daire.mcnamara@microchip.com>,  Haibo Chen <haibo.chen@nxp.com>,  Jyan
+ Chou <jyanchou@realtek.com>,  Yu-Chun Lin <eleanor.lin@realtek.com>,
+  Maxime Coquelin <mcoquelin.stm32@gmail.com>,  Alexandre Torgue
+ <alexandre.torgue@foss.st.com>,  Pratyush Yadav <pratyush@kernel.org>,
+  Michael Walle <mwalle@kernel.org>,  Takahiro Kuwano
+ <takahiro.kuwano@infineon.com>,  Richard Weinberger <richard@nod.at>,
+  Vignesh Raghavendra <vigneshr@ti.com>,  Tudor Ambarus
+ <tudor.ambarus@linaro.org>,  Steven Rostedt <rostedt@goodmis.org>,  Masami
+ Hiramatsu <mhiramat@kernel.org>,  Mathieu Desnoyers
+ <mathieu.desnoyers@efficios.com>,  Nicolas Ferre
+ <nicolas.ferre@microchip.com>,  Alexandre Belloni
+ <alexandre.belloni@bootlin.com>,  Claudiu Beznea
+ <claudiu.beznea@tuxon.dev>,  Matthias Brugger <matthias.bgg@gmail.com>,
+  AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+  Yogesh Gaur <yogeshgaur.83@gmail.com>,  Chris Packham
+ <chris.packham@alliedtelesis.co.nz>,  Jonathan =?utf-8?Q?Neusch=C3=A4fer?=
+ <j.neuschaefer@gmx.net>,  Michal Simek <michal.simek@amd.com>,  Thomas
+ Petazzoni <thomas.petazzoni@bootlin.com>,  Alvin Zhou
+ <alvinzhou@mxic.com.tw>,  Cheng Ming Lin <chengminglin@mxic.com.tw>,
+  linux-spi@vger.kernel.org,  linux-kernel@vger.kernel.org,
+  linux-amlogic@lists.infradead.org,  imx@lists.linux.dev,
+  linux-riscv@lists.infradead.org,
+  linux-stm32@st-md-mailman.stormreply.com,
+  linux-arm-kernel@lists.infradead.org,  linux-mtd@lists.infradead.org,
+  linux-trace-kernel@vger.kernel.org,  linux-mediatek@lists.infradead.org,
+  openbmc@lists.ozlabs.org
+Subject: Re: [PATCH RFC v2 00/35] spi: spi-mem: Express the dummy phase
+ using cycles when relevant
+In-Reply-To: <7d87de3c-c3b6-4b31-8d58-d978104fd0d7@sirena.org.uk> (Mark
+	Brown's message of "Mon, 21 Dec 2026 16:47:01 +0000")
+References: <20261127-macronix-upstreaming-spi-mem-cycles-v2-0-5c93f5e5d630@bootlin.com>
+	<d95e931f-0521-42db-85ac-a4d1fc4018fd@sirena.org.uk>
+	<878q1nddxf.fsf@bootlin.com>
+	<2a1bbc4a-63f9-40cd-89dc-91ea4f07b25e@sirena.org.uk>
+	<878q1iaakj.fsf@bootlin.com>
+	<7d87de3c-c3b6-4b31-8d58-d978104fd0d7@sirena.org.uk>
+User-Agent: mu4e 1.12.12; emacs 30.2
+Date: Tue, 22 Dec 2026 09:41:22 +0100
+Message-ID: <87wlp1907h.fsf@bootlin.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Tue, 22 Dec 2026 05:11:58 +0000
+X-Last-TLS-Session-Version: TLSv1.3
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261222_004148_861953_7E38372B 
+X-CRM114-Status: UNSURE (   6.16  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-amlogic@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -65,50 +106,27 @@ List-Post: <mailto:linux-amlogic@lists.infradead.org>
 List-Help: <mailto:linux-amlogic-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-amlogic>,
  <mailto:linux-amlogic-request@lists.infradead.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "linux-amlogic" <linux-amlogic-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-10.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-5.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-VGhhbmsgeW91IGZvciB5b3VyIGNvbnRyaWJ1dGlvbiEgU2FzaGlrbyBBSSByZXZpZXcgZm91bmQg
-MSBwb3RlbnRpYWwKaXNzdWUgdG8gY29uc2lkZXI6Ci0gW0xvd10gUENJOiBkd2M6IGVwOiBtaXNz
-aW5nIFBDSV9FWFBfTE5LQ0FQX0wwU0VMIG1pcnJvciB0byBzZWNvbmRhcnkKICBFUCBmdW5jdGlv
-bnMKLS0KCmNvbW1pdCBhOTU5Nzg3ZWIyMzUzODUyNGRlYjkzNTFiY2FjMWQ2ZWM5NjIyYzE1CkF1
-dGhvcjogSWdvciBWZWxrb3YgPGlhdkBpYXYubHY+CgpQQ0k6IGR3YzogTGV0IGRyaXZlcnMgc2V0
-IHRoZSBhZHZlcnRpc2VkIEwwcyBleGl0IGxhdGVuY3kKClRoaXMgY29tbWl0IGFkZHMgYW4gbDBz
-X2V4aXRfbGF0ZW5jeSBmaWVsZCB0byBzdHJ1Y3QgZHdfcGNpZSBhbmQgcHJvZ3JhbXMKUENJX0VY
-UF9MTktDQVBfTDBTRUwgaW4gZHdfcGNpZV9zZXR1cCgpIHdoZW4gaXQgaXMgbm9uLXplcm8uCgo+
-IGRpZmYgLS1naXQgYS9kcml2ZXJzL3BjaS9jb250cm9sbGVyL2R3Yy9wY2llLWRlc2lnbndhcmUu
-YyBiL2RyaXZlcnMvcGNpL2NvbnRyb2xsZXIvZHdjL3BjaWUtZGVzaWdud2FyZS5jCj4gaW5kZXgg
-ZjdkMjJhN2ExZjRmMy4uZjZkZjViYTQ1NGFlYSAxMDA2NDQKPiAtLS0gYS9kcml2ZXJzL3BjaS9j
-b250cm9sbGVyL2R3Yy9wY2llLWRlc2lnbndhcmUuYwo+ICsrKyBiL2RyaXZlcnMvcGNpL2NvbnRy
-b2xsZXIvZHdjL3BjaWUtZGVzaWdud2FyZS5jCgpbIC4uLiBdCgo+IEBAIC0xMjkxLDYgKzEyOTIs
-MTQgQEAgdm9pZCBkd19wY2llX3NldHVwKHN0cnVjdCBkd19wY2llICpwY2kpCj4gIAkJZHdfcGNp
-ZV93cml0ZWxfZGJpKHBjaSwgTElOS19XSURUSF9TUEVFRF9DVFJMLCB2YWwpOwo+ICAJfQo+ICAK
-PiArCS8qIENvbmZpZ3VyZSB0aGUgYWR2ZXJ0aXNlZCBMMHMgRXhpdCBMYXRlbmN5ICovCj4gKwlp
-ZiAocGNpLT5sMHNfZXhpdF9sYXRlbmN5KSB7Cj4gKwkJb2Zmc2V0ID0gZHdfcGNpZV9nZXRfcGNp
-ZV9jYXAocGNpKTsKPiArCQl2YWwgPSBkd19wY2llX3JlYWRsX2RiaShwY2ksIG9mZnNldCArIFBD
-SV9FWFBfTE5LQ0FQKTsKPiArCQlGSUVMRF9NT0RJRlkoUENJX0VYUF9MTktDQVBfTDBTRUwsICZ2
-YWwsIHBjaS0+bDBzX2V4aXRfbGF0ZW5jeSk7Cj4gKwkJZHdfcGNpZV93cml0ZWxfZGJpKHBjaSwg
-b2Zmc2V0ICsgUENJX0VYUF9MTktDQVAsIHZhbCk7Cj4gKwl9CgpbU2V2ZXJpdHk6IExvd10KU2hv
-dWxkIFBDSV9FWFBfTE5LQ0FQX0wwU0VMIGFsc28gYmUgbWlycm9yZWQgdG8gc2Vjb25kYXJ5IGZ1
-bmN0aW9ucyBpbgpkd19wY2llX2VwX2luaXRfbm9uX3N0aWNreV9yZWdpc3RlcnMoKT8KCmR3X3Bj
-aWVfc2V0dXAoKSB3cml0ZXMgUENJX0VYUF9MTktDQVAgb25seSBmb3IgRnVuY3Rpb24gMCwgd2hp
-bGUKZHdfcGNpZV9lcF9pbml0X25vbl9zdGlja3lfcmVnaXN0ZXJzKCkgbWlycm9ycyBvbmx5IFBD
-SV9FWFBfTE5LQ0FQX01MVwphbmQgUENJX0VYUF9MTktDQVBfU0xTIHRvIHNlY29uZGFyeSBmdW5j
-dGlvbnMuICBBbnkgbXVsdGktZnVuY3Rpb24KZW5kcG9pbnQgc2V0dGluZyBsMHNfZXhpdF9sYXRl
-bmN5IHdvdWxkIHZpb2xhdGUgUENJZSByNy4wIHNlY3Rpb24gNy41LjMuNi4KClNpbmNlIFBDSV9F
-WFBfTE5LQ0FQX0wwU0VMIGlzIG5vdCBjb250aWd1b3VzIHdpdGggUENJX0VYUF9MTktDQVBfTUxX
-IHwKUENJX0VYUF9MTktDQVBfU0xTLCBtaXJyb3JpbmcgaXQgdGhlcmUgbmVlZHMgYSBzZXBhcmF0
-ZQpGSUVMRF9HRVQoKS9GSUVMRF9NT0RJRlkoKSBvciBleHBsaWNpdCBtYXNrLgoKLS0gClNhc2hp
-a28gQUkgcmV2aWV3IMK3IGh0dHBzOi8vc2FzaGlrby5kZXYvIy9wYXRjaHNldC8yMDI2MTIyMi1i
-NC1wY2ktbWVzb24tbi1mdHMtdjMtMC01Zjg0ODU4YjQxZDVAaWF2Lmx2P3BhcnQ9MQoKX19fX19f
-X19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KbGludXgtYW1sb2dpYyBt
-YWlsaW5nIGxpc3QKbGludXgtYW1sb2dpY0BsaXN0cy5pbmZyYWRlYWQub3JnCmh0dHA6Ly9saXN0
-cy5pbmZyYWRlYWQub3JnL21haWxtYW4vbGlzdGluZm8vbGludXgtYW1sb2dpYwo=
+
+>> So I guess I'll anyway try sending this massive 70-patch conversion
+>> series (still working on it), you'll tell me if you want it to be
+>> handled differently.
+>
+> Sure, that sounds good - base it off -rc1 when that is released or
+> something.
+
+Yes
+
+_______________________________________________
+linux-amlogic mailing list
+linux-amlogic@lists.infradead.org
+http://lists.infradead.org/mailman/listinfo/linux-amlogic
