@@ -2,101 +2,106 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB4D1606A683
-	for <linux-amlogic@archiver.kernel.org>; Tue, 22 Dec 2026 09:08:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E2A2606A333
+	for <linux-amlogic@archiver.kernel.org>; Tue, 22 Dec 2026 09:08:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=VT78bLo3;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QoGmITt9
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=IL2kSxBv;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BTgVAV22
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
-	List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References:
-	Message-Id:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
+	List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:References:In-Reply-To:
+	MIME-Version:Message-Id:Date:Subject:From:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=BPvHeFiobIa1dsK1eQDjtD+OHhHBIOuM8jpu6XnoWjg=; b=VT78bLo3OrF9dYBWQ7u6wodIf9
-	R+GDUc/E30tTaMV3NfqQBGEUWpbhiWLs6ypXbbMv48LHRG14v7Q+BdxUPr66Jv1/FF5/GWS7jmIKm
-	/pfOBAXdhd+8GP33sa1h8EgViHzAejG+5Zl8bhaNQviX2g6xNyt6qli1tQKncU9cSFddSKg+ygS6/
-	uLsPO8RmMyz6NZfty70/VoCn0fpUokTY+1tFOh/uTA2WXq33k1PcMa2sxR7PMjJpNqR4QdIDrvoZK
-	bKA7uDpy0KmXqBsOXKXws40SL8qedOFUj9JputJRWCx0UIOvVOpDREMGJuKLu0Rtnc54F9dbNO4hm
-	KJec9SSA==;
+	bh=oiE/LORf4ES8fF5FWktGKacTAumltGC6j03g0kRwrOs=; b=IL2kSxBv8nhMgsJpFlBuoiR+dt
+	Y8d7ul0u7kBqldBiKcQXplDivnG6v2madQ7mt3qvHwRT/nsKG1CBRaGYvickn60OhxJEl3faIqehF
+	S2d/6PLY05kxZBGqsCY+VTwYBOdXpjPgnxqF2O8ln08pb3EIsvWVZJ3AFpKzewxG9MVXkaKGV57Dr
+	n4QgsaXH68u6Zn/1s00TzkyE3qrVLPZR94ZRkN9hW7rz2DQUnBD3i7b2ET4zZoQRl9hNF3zfy8yKe
+	vYHWwX2QhtTDoWRNz9CPHldq/Ssi90SqtzbvQ1PtIrMR6OQRAOczJZgqe7/WH3+Os8pmhiB3u4vz/
+	5JxfUrRA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfvr3-0000000ACBC-2cOW;
-	Tue, 22 Dec 2026 09:08:21 +0000
+	id 1xfvrR-0000000ACaA-06BR;
+	Tue, 22 Dec 2026 09:08:45 +0000
 Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xfvqe-0000000ABuA-22rI;
-	Tue, 22 Dec 2026 09:08:00 +0000
+	id 1xfvqv-0000000AC5a-0cCr;
+	Tue, 22 Dec 2026 09:08:13 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 3F1E0451FE;
-	Tue, 22 Dec 2026 09:07:56 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id E237F45212;
+	Tue, 22 Dec 2026 09:08:12 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797930476;
-	b=ucdAJ5IXVxR7g3ueWTZhc3l1jFRgxYcDe1IqBlZXC+sEMcBgL3ZX2CwrtZAtk3lLWHSH
-	 2vxOOQM4QcaMRJ2LCetgi/MoK+Ye2asUrEQASp3BaabIenfQHCCS+x7Uv6V00Ie7lkz9l
-	 ETQpVHHLXZpP7TjfT4mV2zQHwLlevMQMdDdtd+qGAly6k4qUhLSRngjt5j0um1f424Dx/
-	 ECYP0TXFC8zLISbxP4WxM0q6A7iB4JGNaPwYfIl7pVMhORdgygt3lt/wGpmEv7YzyHs8H
-	 0Td+cV7ooP6Ja+X1CduGQxANAKDDdur2gtG2mrxcyFewizQBs+3RY6a8rk0S7vISU+Q==
+	t=1797930492;
+	b=XT7Rn9/J/hWxkddC7Whbwxpi3XT6EhgaHXuodVmA7cLsn95a5oZCKK8rzJXx7wJFR6hy
+	 Kffz/pPMsjfu3X5iOGTHZ5XI92/ljXWMO2Pls17rTxiaR4d1P0VO9i7gXVQEOI/xj2b1P
+	 dfw5XD+b6uw35kooLgQiolM5ssF476G/UAeRxmvV2j2nQyJYjIOdVrv7JfJXVebPe6yGB
+	 jL9wvz7rKQ/OSQQINNWJDOMfd7bTsg5KKZzOsi8zZA9qqnR7GS7CZ31Eh9gsrnbwDi0rh
+	 jscqiq2B8AnsL2bkjvTtUhEAx0l8HbCQRNZ4acgdsc1gSJgoMAZZOQ4t2DSdXrw0D5Q==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797930476;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=WP2DFKGU4mhgE1/nr+r+MAuAdjRzLdacdX3mHewsVXc=;
-	b=mveUH1Nognc6Gp7baAndjGIOy+rzDztbT+Zkhd4oF9PtFv3i5VsJu2J6IT5S8CxJ4Oer
-	 vGvSZUJLBhwEi9LxmL9QUhb1vmh/8XpN66xmkrgIhhUB1K0rTLrjQCrEf97xOERBkTZxk
-	 K7TVGqlW5TrZ1KFp7JXklGvEAj1IuXTdDs0Gbu3dC8deX8aD3TMnZgSJUf6vHI6PzZLl9
-	 T7iP7WdxV+kfJgPCJ2hy4hTLdp86WoGXDw7MkZ26CY7BRsT2sQWOhqEn38kuMCQacmInt
-	 bYc64q7nGYhT6TT7R8O5bTtkESXcSIsxfXwFTW2LW+723N8KHgxH8TdAlu5DXvHbYgg==
+	c=relaxed/relaxed; t=1797930492;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:
+	 In-Reply-To:References:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=usRsRj3zqd4PFQFU8stJw6Jam/eYTnmlp2OYJbRccHw=;
+	b=cYF20ukNa7QNGhQs9ssALWctYpyCh/ij9LQzO4z25Trqx+GmZ54S2EKJQNsfbJzDwzdZ
+	 pFpNf/czteRspLsZn2m3swQxCj1SR6VLLR/0gjNSGAO0Pi3ZJVY632Tk0kGWBrwzntu2i
+	 e4DLR3zeVnn3fEDHGCpi6v4bX9OoUJTEfqUS2wE3MqAhXkxANnthl2FYIExIEAzOD1BSU
+	 R3y6ruz3+uSJty1u2hir2Y7oZL35h5yVenK3UGdgXzvWOX8J+oY37fNB9J0uRiqyUbuK1
+	 ex0Sf1Ky/JYKT63qBTiulFVb1nPC7rgA9fCR2dG6MnmWEwmx3c2jaK/lktjeKTyqmnA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 7ECA51F000E8;
-	Tue, 22 Dec 2026 09:07:55 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 4C4931F000D9;
+	Tue, 22 Dec 2026 09:08:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797930476;
-	bh=WP2DFKGU4mhgE1/nr+r+MAuAdjRzLdacdX3mHewsVXc=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=QoGmITt9FPLrtjPJIhfCmoue24NPXYsmzw9Razz9lirK4A0xq6LRxRBmUWzjeQmtY
-	 RgRrAYOhJyuyqypnPoFh1nxk+Gjy5WxciL/zvoPFjD46kH9oLp+Ok3dPY5C/aOr+8G
-	 9iFW1mXWZAMdFrp0qojl49j2XFM7uh+pN5X8R/A6QCZL5MMsEoZzYEbH8w2DYcZVVH
-	 fn1nkYfgslxnjVHUCNJIdWijDiDazAv6gTDW4S7WcDTZjaJd2KUpSgG4B06ZjuRjsX
-	 2Rq+MNqL7pyOXcrpelvutOk2FJuLA8conLk1bDsJLep0LkkuT7RQpGITa1MdB7rhy2
-	 BqamAjGT6qRMQ==
+	s=k20260515; t=1797930492;
+	bh=usRsRj3zqd4PFQFU8stJw6Jam/eYTnmlp2OYJbRccHw=;
+	h=From:Subject:Date:In-Reply-To:References:To:Cc:Reply-To;
+	b=BTgVAV22QS4GmWPMeSVfZU+XzL2UP+X4wvZ1mgQe0tiTjnY3zB71M2g236ngfNhtN
+	 o+QM/TIBvbIb3rxA5qdar/+S50N0bbDUsm5rvX6jTCVZmFXa4MOu3v94nRhbxEPcRf
+	 muSK6Y+6VQw2WF1LBEMfZ+v/YePbAEHvYlVKaFog1eWn9WBeHWW7FKTDqAdwvXQus7
+	 0FU5p9BE/BVvTAYDb3hNlNNbqDenGz3wD0KEn9pb4uRozbU4MuBfsqwBo/0BS9HPIN
+	 9rM1Iz9rGBjAK1PyfLEOAykNY2dmPMrSZ/74R8TCSgrHa5c5WMz+F+7xaqDGoy6iB7
+	 XnYKvDN4FNzWA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 06D13566ED;
-	Tue, 22 Dec 2026 09:07:55 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id CD5EF566D4;
+	Tue, 22 Dec 2026 09:08:11 +0000 (UTC)
 From: Mayank Raut via B4 Relay <devnull+msingh2127.gmail.com@kernel.org>
-Date: Tue, 22 Dec 2026 09:07:56 +0000
-Subject: [PATCH v2 4/4] clk: meson: s4: Add SC2 peripheral controller data
+Subject: [PATCH v2 0/2] pmdomain: amlogic: Add SC2 secure power controller
+ support
+Date: Tue, 22 Dec 2026 09:08:09 +0000
+Message-Id: <20261222-sc2-pmdomain-v2-0-9fd7065c6aec@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261222-sc2-clk-v2-4-028b71d9e1a6@gmail.com>
-References: <20261222-sc2-clk-v2-0-028b71d9e1a6@gmail.com>
-In-Reply-To: <20261222-sc2-clk-v2-0-028b71d9e1a6@gmail.com>
-To: Neil Armstrong <neil.armstrong@linaro.org>, 
- Jerome Brunet <jbrunet@baylibre.com>, Stephen Boyd <sboyd@kernel.org>, 
- Brian Masney <bmasney+clk@redhat.com>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
+X-B4-Tracking: v=1; b=H4sIAPk9KmsC/3WOyw6CMBBFf4V07RhaiEVX/Idh0ccUaqQlLRIM4
+ d9t0a3Lc3PnzN1IxGAxkluxkYCLjda7BOxUEDUI1yNYnZiwkl0oo1eIisE0aj8K66BppNKVMty
+ IiqSTKaCx66G7d1+OL/lANWdHbkgREWQQTg05yjZZg8N1ht8LnmuDjbMP72PWQrPuz4KFQgnMc
+ CG0lhpr3vYpf56VH0m37/sH7qIcLOEAAAA=
+X-Change-ID: 20261219-sc2-pmdomain-88bcd3cf7fa3
+In-Reply-To: <20261219-sc2-pmdomain-v1-0-2f7aaddbde47@gmail.com>
+References: <20261219-sc2-pmdomain-v1-0-2f7aaddbde47@gmail.com>
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, Ulf Hansson <ulfh@kernel.org>
 Cc: Kevin Hilman <khilman@baylibre.com>, 
+ Jerome Brunet <jbrunet@baylibre.com>, 
  Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
- Yu Tu <yu.tu@amlogic.com>, linux-amlogic@lists.infradead.org, 
- linux-clk@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
- Jian Hu <jian.hu@amlogic.com>
+ Jianxin Pan <jianxin.pan@amlogic.com>, devicetree@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-amlogic@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org, 
+ Xianwei Zhao <xianwei.zhao@amlogic.com>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797930473; l=3718;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797930490; l=2474;
  i=msingh2127@gmail.com; s=20261216; h=from:subject:message-id;
- bh=dNb/G9/+7d16Ldo3xiDbLO8doZ22+rj5Hb1PQDPIaP4=;
- b=sjmW7mrv2zSdvAhYx1SaQjh/mX5VMxBE/tQmRLq10joV9Lo9BquStqbziYVFvmYh/nR/5g1bU
- 3x90iUkM72cDL6L1q0sRTYiIhcx7didDBHGph6lCvd4URD8+yQYDP3L
+ bh=VoI70P3FlglUVLv4e+i3ayv91RAP5qZGoRCODbH1Mes=;
+ b=1xjrOr9wTPtI1AtSg+6JQyzxWAkBZxePUb9VoSkcp3ETCZ8iSK1nSg0EM5bl8kfeBJJh8Vzka
+ MtDkXLEfk5kDGse5CqIZcJDOzkyDh1PsBziw64dKL3CK51prmIPQnLx
 X-Developer-Key: i=msingh2127@gmail.com; a=ed25519;
  pk=ovdfAebwOSneWpC4XMCc7d3WfD6+yQ/WxX4HXjHzoWc=
 X-Endpoint-Received: by B4 Relay for msingh2127@gmail.com/20261216 with
@@ -115,104 +120,73 @@ Reply-To: msingh2127@gmail.com
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-amlogic" <linux-amlogic-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-16.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-11.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FREEMAIL_REPLYTO_END_DIGIT,
-	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_CR_TRAILER,INCLUDES_PATCH,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham
-	autolearn_force=no version=4.0.1
+	HEADER_FROM_DIFFERENT_DOMAINS,INCLUDES_PATCH,MAILING_LIST_MULTI,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Mayank Raut <msingh2127@gmail.com>
+The Amlogic SC2 (S905X4) firmware controls 11 power domains. Add their
+IDs and the SC2 compatible, then register the domains with the existing
+Meson secure power controller driver. Keep the Ethernet domain on for
+wake-up, as in the Amlogic vendor kernel.
 
-SC2 lacks the demodulator control register (0x200), which on S4 also
-drives the external ADC clock. Keep the demodulator gate and both clock
-paths on S4 only, leave their IDs empty on SC2 and share the remaining
-definitions. This includes the HDCP22 gate and the HDCP22 ESM and SKP
-clocks, which SC2 has at the same registers as S4.
+The SC2 device tree needs the power IDs from patch 1. Please make
+the binding patch available on an immutable branch if needed.
 
-Only expose the common subset for initial SC2 support. SC2-specific
-peripherals can be added separately as their consumers are enabled.
+The ID header in patch 1 is adapted from Amlogic's dual-licensed
+sc2-pd.h [1], keeping its copyright notice.
 
-Link: https://lore.kernel.org/r/e6eac847-05cb-4488-af21-0c9c62e297bf@amlogic.com
-Link: https://lore.kernel.org/r/25249fa0-cb0c-4102-be2c-9e37f225ef1b@amlogic.com
-Signed-off-by: Mayank Raut <msingh2127@gmail.com>
+Testing: Booted the combined SC2 series on next-20261217 on a Jio
+JMSC200A. Unused clock and power domain shutdown were disabled.
+The secure power controller probed and Ethernet negotiated 100 Mb/s
+full duplex. Suspend and Ethernet wake-up were not tested.
+
+[1] https://nest-open-source.googlesource.com/manifest_repos/kernel/+/3826944a9160b6e9b8cc883d9696bc516f4cf019/include/dt-bindings/power/sc2-pd.h
+
+Tool use: Claude (Anthropic) and GPT (OpenAI) assisted with porting,
+review, builds, hardware tests and drafting the submission.
+
 ---
- drivers/clk/meson/s4-peripherals.c | 23 +++++++++++++++++++----
- 1 file changed, 19 insertions(+), 4 deletions(-)
+Changes in v2:
+- Use amlogic,sc2-pwrc in the binding and driver.
+- Use GPL-2.0-only OR MIT for the adapted domain ID header.
+- Move the source reference from the commit message to this letter.
+- Link to v1: https://lore.kernel.org/r/20261219-sc2-pmdomain-v1-0-2f7aaddbde47@gmail.com
 
-diff --git a/drivers/clk/meson/s4-peripherals.c b/drivers/clk/meson/s4-peripherals.c
-index 0d275628e78f..5742b8fec18a 100644
---- a/drivers/clk/meson/s4-peripherals.c
-+++ b/drivers/clk/meson/s4-peripherals.c
-@@ -2999,8 +2999,8 @@ static S4_PCLK(s4_pwm_ef,	CLKCTRL_SYS_CLK_EN0_REG3,  9, CLK_IGNORE_UNUSED);
- static S4_PCLK(s4_pwm_gh,	CLKCTRL_SYS_CLK_EN0_REG3, 10, CLK_IGNORE_UNUSED);
- static S4_PCLK(s4_pwm_ij,	CLKCTRL_SYS_CLK_EN0_REG3, 11, CLK_IGNORE_UNUSED);
- 
--/* Array of all clocks provided by this provider */
--static struct clk_hw *s4_peripherals_hw_clks[] = {
-+/* Clocks shared by S4 and SC2 */
-+static struct clk_hw *s4_peripherals_hw_clks[CLKID_ADC_EXTCLK_IN + 1] = {
- 	[CLKID_RTC_32K_CLKIN]		= &s4_rtc_32k_by_oscin_clkin.hw,
- 	[CLKID_RTC_32K_DIV]		= &s4_rtc_32k_by_oscin_div.hw,
- 	[CLKID_RTC_32K_SEL]		= &s4_rtc_32k_by_oscin_sel.hw,
-@@ -3211,7 +3211,6 @@ static struct clk_hw *s4_peripherals_hw_clks[] = {
- 	[CLKID_RSA]			= &s4_rsa.hw,
- 	[CLKID_CPU_DEBUG]		= &s4_cpu_debug.hw,
- 	[CLKID_VPU_INTR]		= &s4_vpu_intr.hw,
--	[CLKID_DEMOD]			= &s4_demod.hw,
- 	[CLKID_SAR_ADC]			= &s4_sar_adc.hw,
- 	[CLKID_GIC]			= &s4_gic.hw,
- 	[CLKID_PWM_AB]			= &s4_pwm_ab.hw,
-@@ -3230,6 +3229,10 @@ static struct clk_hw *s4_peripherals_hw_clks[] = {
- 	[CLKID_CDAC_SEL]		= &s4_cdac_sel.hw,
- 	[CLKID_CDAC_DIV]		= &s4_cdac_div.hw,
- 	[CLKID_CDAC]			= &s4_cdac.hw,
-+};
-+
-+static struct clk_hw *s4_peripherals_soc_clks[ARRAY_SIZE(s4_peripherals_hw_clks)] = {
-+	[CLKID_DEMOD]			= &s4_demod.hw,
- 	[CLKID_DEMOD_CORE_SEL]		= &s4_demod_core_sel.hw,
- 	[CLKID_DEMOD_CORE_DIV]		= &s4_demod_core_div.hw,
- 	[CLKID_DEMOD_CORE]		= &s4_demod_core.hw,
-@@ -3239,6 +3242,14 @@ static struct clk_hw *s4_peripherals_hw_clks[] = {
- };
- 
- static const struct meson_clkc_data s4_peripherals_clkc_data = {
-+	.hw_clks = {
-+		.hws = s4_peripherals_hw_clks,
-+		.num = ARRAY_SIZE(s4_peripherals_hw_clks),
-+		.soc_hws = s4_peripherals_soc_clks,
-+	},
-+};
-+
-+static const struct meson_clkc_data sc2_peripherals_clkc_data = {
- 	.hw_clks = {
- 		.hws = s4_peripherals_hw_clks,
- 		.num = ARRAY_SIZE(s4_peripherals_hw_clks),
-@@ -3250,6 +3261,10 @@ static const struct of_device_id s4_peripherals_clkc_match_table[] = {
- 		.compatible = "amlogic,s4-peripherals-clkc",
- 		.data = &s4_peripherals_clkc_data,
- 	},
-+	{
-+		.compatible = "amlogic,sc2-peripherals-clkc",
-+		.data = &sc2_peripherals_clkc_data,
-+	},
- 	{}
- };
- MODULE_DEVICE_TABLE(of, s4_peripherals_clkc_match_table);
-@@ -3263,7 +3278,7 @@ static struct platform_driver s4_peripherals_clkc_driver = {
- };
- module_platform_driver(s4_peripherals_clkc_driver);
- 
--MODULE_DESCRIPTION("Amlogic S4 Peripherals Clock Controller driver");
-+MODULE_DESCRIPTION("Amlogic S4 and SC2 Peripherals Clock Controller driver");
- MODULE_AUTHOR("Yu Tu <yu.tu@amlogic.com>");
- MODULE_LICENSE("GPL");
- MODULE_IMPORT_NS("CLK_MESON");
+To: Rob Herring <robh@kernel.org>
+To: Krzysztof Kozlowski <krzk+dt@kernel.org>
+To: Conor Dooley <conor+dt@kernel.org>
+To: Neil Armstrong <neil.armstrong@linaro.org>
+To: Kevin Hilman <khilman@baylibre.com>
+To: Jerome Brunet <jbrunet@baylibre.com>
+To: Martin Blumenstingl <martin.blumenstingl@googlemail.com>
+To: Jianxin Pan <jianxin.pan@amlogic.com>
+To: Ulf Hansson <ulfh@kernel.org>
+Cc: devicetree@vger.kernel.org
+Cc: linux-arm-kernel@lists.infradead.org
+Cc: linux-amlogic@lists.infradead.org
+Cc: linux-kernel@vger.kernel.org
+Cc: linux-pm@vger.kernel.org
 
--- 
-2.43.0
+---
+Mayank Raut (2):
+      dt-bindings: power: amlogic,meson-sec-pwrc: Add SC2
+      pmdomain: amlogic: meson-secure-pwrc: Add SC2
+
+ .../bindings/power/amlogic,meson-sec-pwrc.yaml     |  1 +
+ drivers/pmdomain/amlogic/meson-secure-pwrc.c       | 25 ++++++++++++++++++++++
+ include/dt-bindings/power/amlogic,sc2-pwrc.h       | 21 ++++++++++++++++++
+ 3 files changed, 47 insertions(+)
+---
+base-commit: 4ec6bc80cce1534fe02ad10f031a47952b7affa7
+change-id: 20261219-sc2-pmdomain-88bcd3cf7fa3
+
+Best regards,
+--  
+Mayank Raut <msingh2127@gmail.com>
 
 
 
