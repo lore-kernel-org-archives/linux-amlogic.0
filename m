@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6643A606A31A
-	for <linux-amlogic@archiver.kernel.org>; Tue, 22 Dec 2026 20:07:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D984606A31A
+	for <linux-amlogic@archiver.kernel.org>; Tue, 22 Dec 2026 20:07:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Ucusi6DW;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=WwD6tH8h
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=dTMxQkci;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=cwX1k9A2
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,74 +14,73 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=JFsDPdkIyfFylE/B/j6rodeJ1mEXpnHN2E037/Msnqw=; b=Ucusi6DWDAwOnCugfHiAKAPL6J
-	kDqVVJAOJm6k/rMvoorOHc8BOJXFnkrwRuugRP8OOFp/uPDknd8c1cj/k0VhDFIgYt+Cimf4Up00e
-	PdIj2f9oNSkQGZ+P+b0x6LpQ9Cw0VY+s26hGmY58sum3Sk0T6yscA75hT3/CX6Xty9adefhUXndMZ
-	z3sNYUMu0PfizSiU589I7SNb9gn7JCvSCxRmqnLR9Oy7LmZT6SawAg9PUf9DYnV517EMY0lZxzMkf
-	YURVXJBwhqTxUzZrqN2Km4OWmD+P4avjrIPwt7eNoD4PycyDOhDjrf2RZahH/+52QBh24O4u7EAUf
-	3H0Y+xNA==;
+	bh=9N54I1HcFRnamFRkjmRKc4xKRlXWY9NXTSE5vUPNUwU=; b=dTMxQkciZBeEjFrKQBFBQkTHWK
+	b99tNOgoaEeQVVuvtt4hcst7I2BCfXZtx/iwTv+JxLuaGneCmcAZa8b1V/tejdJruQ1w96ja667Bx
+	F4dhOzWxRDfKSQ+TWQAu7VpgH8D1puRnCJw0ZtYQEtev4VQA/LLbGfu7xlwKmfrlYTA1Mqh/w4sBg
+	rOJK3j1Fgej73ul4Jki+FhQhuwo0q/mCkeIjYOOEJgS9+0p4T7HUAEdtvC6P6BCUlFAVmetyvKFl6
+	1FhTLTLnB/8wLpvI9+O514jU8BeJbsQWfIlPFj1dMuITXIOTRChWvYA4gF9y12iVbMioVoet24UV7
+	2j6VD18w==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xg68V-0000000BQm1-0QUw;
-	Tue, 22 Dec 2026 20:07:03 +0000
-Received: from mail-wr1-x429.google.com ([2a00:1450:4864:20::429])
+	id 1xg68c-0000000BQrx-2cjS;
+	Tue, 22 Dec 2026 20:07:10 +0000
+Received: from mail-wr1-x42f.google.com ([2a00:1450:4864:20::42f])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xg68A-0000000BQVZ-3rcn
+	id 1xg68C-0000000BQWM-0q0e
 	for linux-amlogic@lists.infradead.org;
-	Tue, 22 Dec 2026 20:06:44 +0000
-Received: by mail-wr1-x429.google.com with SMTP id ffacd0b85a97d-4ef5f92842eso820024f8f.3
-        for <linux-amlogic@lists.infradead.org>; Tue, 22 Dec 2026 12:06:42 -0800 (PST)
+	Tue, 22 Dec 2026 20:06:45 +0000
+Received: by mail-wr1-x42f.google.com with SMTP id ffacd0b85a97d-4ed8035ab61so825432f8f.1
+        for <linux-amlogic@lists.infradead.org>; Tue, 22 Dec 2026 12:06:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1797970001; x=1798574801; darn=lists.infradead.org;
+        d=baylibre.com; s=google; t=1797970002; x=1798574802; darn=lists.infradead.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=lh6wPdSvuG7dkn+WW+pmaLP5ICQkBB1uI7vs+2dnZLo=;
-        b=WwD6tH8htADsWva122Zz4Fcr958PKH1eN0T+pTrF6jmwRhc9BdhNcM8YNTazKWOFtG
-         Lv0JGehIBcbI0Ax11HLhsSds5kODjGFXLB9q1U/RHpi1ilWITGZCUfxIQfsMgGLJ8v4m
-         89JLhuW+clNqcFYcUKiuZUqnG1WjpO6x+7aYL6kxQZYXKFpVnXoSKvc5+58G1pxVpJLW
-         pyLtEE/nvb2EK3fcbhAIUSKinDrlc5fMjtng2CJzFMPBq/d3q9Xs3UJogFEPTm0poblf
-         CMiobYpIEXtPe29plM/i98cquoCJcfO2NFVd5sjwCpzE3oKfqDQj93prfcKMTMoesXv0
-         o+Tw==
+        bh=8sfeznvovWV0UGb5SY3CLewdtB470rPtY+L/KdCLTmE=;
+        b=cwX1k9A2kZ1kgiIxs5HEk5pZ1Icjbg0PCvsKEggcRkUIOSReDo+8EXrMJayhHVk3xI
+         c+xXpRW+S+FeVS5gMoIWCYG6bokhs7K3CDtYDnHxPW/dvy3KQz7SJtHOVe8YzkN+EKPW
+         ULb5O84BIV10CQm4tsZyBAKq0ZbLCU4YuPIboZFUOQRextsTDJ9ycZCDaIAwaborU3dB
+         8wVbgEYCVR+8amUpOICMaFFYksti9xs3JFpVFCr1QlU/d3ctuB+OHQf2EMVPQfAGXm3j
+         UHeG9JEPWlgUuNkSX/kcVTZngzmKx9M9V3xsJInW4HkPcZ4Gn7NYUs65/Wou640w5PAa
+         J+zA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797970001; x=1798574801;
+        d=1e100.net; s=20260707; t=1797970002; x=1798574802;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=lh6wPdSvuG7dkn+WW+pmaLP5ICQkBB1uI7vs+2dnZLo=;
-        b=EUahVdGW/lDxIchZQReSefWp6bCO9IAg76Mni3X8Jg4o0v2yYWDmCYrPAHCzkHrndz
-         EgNmDcwLMaVP1zRtg5QZU6YyU0ANl2hZjuLT8xg0lr6Dj5BlRYDOy81s3ZJNfIcddjw8
-         OENlR7ZOBoJe6chwbCMRkJWwgxgFTDQqGpk+ihL2tQ7WpYYZKZBXdtfYxziF/kb+v8ZP
-         hWrahuUtPJOUOrW3E5eEnfmJRaBSy07/pe8McH7vp+WPjrlfieIDONMos45vHzkc/2HM
-         bXU5DJGd/kRAg6kUGW3YrKcQKhn+Wn/SvuH0+5OpnkIswJLHz1W8wfgvEypZL6TFuY+B
-         n3gw==
-X-Forwarded-Encrypted: i=1; AL+hErG4bOet+/N9ALvT1Y+oOLYwNHVWiLcng8OO3mvtd9GBaX+nofPGA/N8/zGpK7poDIhanECa/r3XY7wAtPGo@lists.infradead.org
-X-Gm-Message-State: AB4q+uGEiInzmdtx+qvzsjBvoewOEMAO5ixrHC3X3Jc7TEws0+bHSGi1
-	gWPxo5z5YDQRYPbZc5WHbJtx5GTZtvc0p9n38SKy5jqxQdVI6Ey0MLi3rVvaSB9ovfA=
-X-Gm-Gg: AZFdTZdo7Hc1m0kX3+fGb/QcwxGNLgVp6Jv0lr2RMH+arqSpByJeAVaOASN4FeFrji8
-	rQREOy9Us2tucjR6+EKhWWV/yoL2oU/VbEFq28w8JWH1GllLPhDhs7eQBdu8iPrA5E/8Zq2K+39
-	mXqAPW5a0zuD8oJy5DaQDBWGJM15PYzzTsiuzgjAs/e0CMbkWrGRZfutgZASL/hmsL0mcwkOnP2
-	zik+SzdNMGAyOPK7rrN8Z0sx0OCPC4EgAqAh5jQuLRAUHvJFi0CHIQzZxxXYVSwgYMvxr1xPiOG
-	qaTg2cso1T0ekhfgS8+mLqYIcqgbBkUI71O2KHhz0/ZUoaypr78OyMmny+oXdS982Szu1trVUX4
-	EKGJgnfw5WjP3Yd4co9e/EZPz8/qFBAUuIlkIgsGWfbw44D709nJbZ1+0bmfGmH85GByhv9dWtR
-	1JXmqsR3xOwJdfXH8fGMsYJwcHZ5tKlno3XYYO6RNfHaCNsRIDvjBItgPX86+uzw9hfvXJTzb8u
-	/kyjXUR4wSB8fhuz7AxnBvGQQ4njaz5czolHfmTgAw2JBO/DtLeJih7a3dSi81H+rD6f5m/30vJ
-	7xRIRTQ+cP37n0m9eXyTzM0s8YvFRoe5X9tek5JTkUnt2DaMJNB+HzuRrJeDcHro3MBWPNbV4Q=
-	=
-X-Received: by 2002:a05:6000:2f86:b0:4ef:df65:edcd with SMTP id ffacd0b85a97d-4f00def0ed3mr5912325f8f.38.1797970000879;
-        Tue, 22 Dec 2026 12:06:40 -0800 (PST)
+        bh=8sfeznvovWV0UGb5SY3CLewdtB470rPtY+L/KdCLTmE=;
+        b=ccgL12KFEcAlLTUab7pCsMKMTEjyYYnjk8N4vaK144Yi86bLBBuGlj76xr3dQmubZK
+         FShewRoFz4WWog7gznAGKwU6BQfriHK7RP2ucmVs4AtavgWWnXmGERggfWkCrqrHhQ8R
+         n4Rmgpfa0ClaOTj4sq17IRt0pwLam2ANkRiCIRNAQGbEfv+X+P/ci9F9QD7N9hB2U0df
+         XRAw67+W559HSGFwbhdP4uAYFcGMCDcpYYK9OkyKqat2t/HGJ0rNZ4jIvQakN5ymIKe/
+         pYDhYIBSkQjbwTWDVz+C2A3YWQ/d0N9J5lrJK6sY6XD+uky0ganMNnoH78211qTd6Q3r
+         9G5w==
+X-Forwarded-Encrypted: i=1; AL+hErFa9DBzZ0YltTPz/6AAKJAaeDggy9+u+BwmAgK/rUlyH828SYz7QLNaM6pEjoM2Fipf8APa5UKEQ46ypKsZ@lists.infradead.org
+X-Gm-Message-State: AB4q+uFkfYVCj2qfFsfxhBgq4r43n1TivGA70gzgCmE+c2qOPM2SdImL
+	1GAOJDZQKgtCT0K0WLFc1+QcD2q3M8YJfBZ0FC0YhUfqSUXtyec2F+knr4TGWku2jOY=
+X-Gm-Gg: AZFdTZclvfSo0a2902qMHU6vT8DcmJbOLF1GGTBluQY0uiiPCIkNAkSxGingxCcRQAQ
+	Rurzni/kPGq7wu0hCkyY/WXn0rsPuFUufTpHimY0E2otFbaTNTV/sdZ4NZx3ysss48UMeYHbjfF
+	wiGO/3aYPrWPOvzU93LTLqVtDa+EeT/tptSGrTiWEVc6tmtF00/nryRytbow6bdV/J17yHqWKrV
+	zLK38usjMJGT7CutgRC3aIxPD1cEO70HBD/8xWX3HqKipDDJN4TZbzPJmsauP80EgDoK/UyO9ni
+	bTdyvHRrLOXFL32faX7Kg+gX2F1SuIAC4oTeU6D0RMsJ1cWUWmWdnxVjtpwGrp/g0xmgcFAsDfd
+	yKASuZQKXcmElqO7Cvloii7eNUuhSQ4zvE6tTtW3iC56uTLpQpdq22vaTBSkLhsggVU4LJJnyaU
+	owSsEckYl4WfyWS2ZBh5UwKX0MbBanHPlQVeuX4pITQKhj4YgUfaKb+udky0+li7VyLZs5kh3qa
+	Mlcx/SUt+RzO9XP7/kg84KIEzRZW8FBKHBMUcDuY288Lce41e/84/yRp7F2pB2Do5RTJsDTLCAz
+	6ZKjR38gr9s72mHmpgI96T8hLpWEl+g54jVQ0/tfkdPQM1FXCnF8e/fThNrK5pXB0wO0w3XX
+X-Received: by 2002:a05:6000:4702:b0:4ef:495a:396e with SMTP id ffacd0b85a97d-4eff7a21c2amr9809974f8f.5.1797970002211;
+        Tue, 22 Dec 2026 12:06:42 -0800 (PST)
 Received: from [127.0.1.1] ([2a01:e0a:e50:3860::e1d1:d182])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efef94c775sm13005547f8f.31.2026.12.22.12.06.40
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efef94c775sm13005547f8f.31.2026.12.22.12.06.41
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 12:06:40 -0800 (PST)
+        Tue, 22 Dec 2026 12:06:41 -0800 (PST)
 From: Guillaume La Roque <glaroque@baylibre.com>
-Date: Tue, 22 Dec 2026 21:04:47 +0100
-Subject: [PATCH 3/8] drm/meson: move the G12A RDMA reset to
- meson_rdma_setup()
+Date: Tue, 22 Dec 2026 21:04:48 +0100
+Subject: [PATCH 4/8] drm/meson: stop vsync and planes before completing a
+ pending flip
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261222-meson-flip-fixes-v1-3-888a015f0f3c@baylibre.com>
+Message-Id: <20261222-meson-flip-fixes-v1-4-888a015f0f3c@baylibre.com>
 References: <20261222-meson-flip-fixes-v1-0-888a015f0f3c@baylibre.com>
 In-Reply-To: <20261222-meson-flip-fixes-v1-0-888a015f0f3c@baylibre.com>
 To: Neil Armstrong <neil.armstrong@linaro.org>, 
@@ -97,17 +96,16 @@ Cc: dri-devel@lists.freedesktop.org, linux-amlogic@lists.infradead.org,
  Simona Vetter <simona.vetter@ffwll.ch>, 
  Guillaume La Roque <glaroque@baylibre.com>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797969996; l=1557;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797969996; l=6924;
  i=glaroque@baylibre.com; s=20261019; h=from:subject:message-id;
- bh=RA1k4RRaUdBDs44UvkHhXYpT4Xw/z+SZqOSvEXb7QU8=;
- b=GHO0KUBndKGjy+bf2AzXvfsX+/Vc4C4cdlaijxujzYrh9g04HbJ68ZGirLcbMeT65rvO8wKHE
- c96vewFmkGbAstFcdZNjL0lEaWGS5GCdsiVXKX491yeqAYtAyaodSoT
+ bh=90//sFDbXXB8ho3FqJhARSsn8V+Kc8jdfxW4JyCmQrw=;
+ b=Vd7516SRfoiJtLUSuH+so+wBOJbTneJZsEfxU/Cz1o9tQDukvvwPzqtL37cCGeBXXTXLZy2pP
+ nRFU3xWFG+yBRCrHNLi14yoYW5LtuV+yo1rPshEILBuwR9yMsv9s5DZ
 X-Developer-Key: i=glaroque@baylibre.com; a=ed25519;
  pk=nMpSg4NT6M6q143E089emouMc+MXpHO9CWmnEUfjhjI=
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261222_120642_983797_AA8CCF7A 
-X-CRM114-Status: UNSURE (   9.09  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261222_120644_306062_5B02FF3B 
+X-CRM114-Status: GOOD (  16.62  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-amlogic@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -128,49 +126,192 @@ X-Spam-Status: No, score=-18.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-An RDMA replay can outlive the vsync IRQ. To stop it on a modeset,
-we need to reset and configure the controller without allocating
-the table again.
+After a flip timeout, the IRQ can take the pending event and drop
+event_lock just before a modeset sends the disable event.
 
-Read back RDMA_CTRL before restoring the configuration.
+Drain the IRQ and disable the planes before sending either event.
+The primary plane disable callback removes OSD1 from the blend but
+leaves the block enabled. Clear its enable bits before completing
+the flip so the encoder can restart without fetching the old buffer.
+Skip the second plane disable in drm_atomic_helper_commit_planes().
 
+Ignore a late IRQ before it can program the planes again. AFBC can
+keep vsync running with vblank off, so clear vsync_forced and stop VENC
+vsync directly. The vblank callback reads this flag outside event_lock.
+
+On G12A, stop and reset RDMA before plane disable rewrites the AFBC
+table. Reset alone leaves the trigger armed on VIM3.
+
+Fixes: 031cb26cef49 ("drm/meson: publish pending plane updates with the flip event")
 Signed-off-by: Guillaume La Roque <glaroque@baylibre.com>
 ---
- drivers/gpu/drm/meson/meson_rdma.c | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ drivers/gpu/drm/meson/meson_crtc.c | 64 +++++++++++++++++++++++++++-----------
+ drivers/gpu/drm/meson/meson_drv.c  |  4 ++-
+ 2 files changed, 49 insertions(+), 19 deletions(-)
 
-diff --git a/drivers/gpu/drm/meson/meson_rdma.c b/drivers/gpu/drm/meson/meson_rdma.c
-index 130382178c63..02ab3011c568 100644
---- a/drivers/gpu/drm/meson/meson_rdma.c
-+++ b/drivers/gpu/drm/meson/meson_rdma.c
-@@ -35,13 +35,6 @@ int meson_rdma_init(struct meson_drm *priv)
+diff --git a/drivers/gpu/drm/meson/meson_crtc.c b/drivers/gpu/drm/meson/meson_crtc.c
+index 7756bd0c1a02..b13067fce43a 100644
+--- a/drivers/gpu/drm/meson/meson_crtc.c
++++ b/drivers/gpu/drm/meson/meson_crtc.c
+@@ -10,6 +10,7 @@
+  */
  
- 	priv->rdma.offset = 0;
+ #include <linux/bitfield.h>
++#include <linux/interrupt.h>
+ #include <linux/soc/amlogic/meson-canvas.h>
  
--	writel_relaxed(RDMA_CTRL_SW_RESET,
--		       priv->io_base + _REG(RDMA_CTRL));
--	writel_relaxed(RDMA_DEFAULT_CONFIG |
--		       FIELD_PREP(RDMA_CTRL_AHB_WR_BURST, 3) |
--		       FIELD_PREP(RDMA_CTRL_AHB_RD_BURST, 0),
--		       priv->io_base + _REG(RDMA_CTRL));
--
- 	return 0;
+ #include <drm/drm_atomic.h>
+@@ -64,7 +65,7 @@ static void meson_crtc_disable_vblank(struct drm_crtc *crtc)
+ 	struct meson_crtc *meson_crtc = to_meson_crtc(crtc);
+ 	struct meson_drm *priv = meson_crtc->priv;
+ 
+-	if (!meson_crtc->vsync_forced) {
++	if (!READ_ONCE(meson_crtc->vsync_forced)) {
+ 		WRITE_ONCE(meson_crtc->vsync_disabled, true);
+ 		meson_venc_disable_vsync(priv);
+ 	}
+@@ -252,6 +253,10 @@ static void meson_crtc_reset_planes(struct drm_crtc *crtc, struct drm_atomic_com
+ 	vd1 = active && priv->viu.vd1_enabled &&
+ 	       !drm_atomic_get_new_plane_state(state, priv->overlay_plane);
+ 
++	drm_atomic_helper_disable_planes_on_crtc(drm_atomic_get_old_crtc_state(state, crtc),
++						 false);
++
++	meson_crtc_disable_osd(priv, 0);
+ 	priv->viu.osd[0].enabled = osd1;
+ 	priv->viu.osd[0].commit = false;
+ 	if (priv->osd2_plane) {
+@@ -263,6 +268,33 @@ static void meson_crtc_reset_planes(struct drm_crtc *crtc, struct drm_atomic_com
+ 	priv->viu.vd1_commit = false;
  }
  
-@@ -61,6 +54,13 @@ void meson_rdma_free(struct meson_drm *priv)
- 
- void meson_rdma_setup(struct meson_drm *priv)
- {
-+	writel(RDMA_CTRL_SW_RESET, priv->io_base + _REG(RDMA_CTRL));
-+	readl(priv->io_base + _REG(RDMA_CTRL));
-+	writel_relaxed(RDMA_DEFAULT_CONFIG |
-+		       FIELD_PREP(RDMA_CTRL_AHB_WR_BURST, 3) |
-+		       FIELD_PREP(RDMA_CTRL_AHB_RD_BURST, 0),
-+		       priv->io_base + _REG(RDMA_CTRL));
++static void meson_crtc_stop_vsync(struct drm_crtc *crtc)
++{
++	struct meson_crtc *meson_crtc = to_meson_crtc(crtc);
++	struct meson_drm *priv = meson_crtc->priv;
 +
- 	/* Channel 1: Write Flag, No Address Increment */
- 	writel_bits_relaxed(RDMA_ACCESS_RW_FLAG_CHAN1 |
- 			    RDMA_ACCESS_ADDR_INC_CHAN1,
++	drm_crtc_vblank_off(crtc);
++
++	/* AFBC can keep the VENC interrupt running with vblank off. */
++	spin_lock_irq(&crtc->dev->event_lock);
++	WRITE_ONCE(meson_crtc->vsync_forced, false);
++	if (!READ_ONCE(meson_crtc->vsync_disabled)) {
++		WRITE_ONCE(meson_crtc->vsync_disabled, true);
++		meson_venc_disable_vsync(priv);
++	}
++	readl(priv->io_base + _REG(VENC_INTFLAG));
++	spin_unlock_irq(&crtc->dev->event_lock);
++
++	/* The IRQ may have taken a flip event but not sent it yet. */
++	synchronize_irq(priv->vsync_irq);
++
++	/* Reset any replay already triggered before reusing the AFBC table. */
++	if (meson_vpu_is_compatible(priv, VPU_COMPATIBLE_G12A)) {
++		meson_rdma_stop(priv);
++		meson_rdma_setup(priv);
++	}
++}
++
+ static void meson_g12a_crtc_atomic_disable(struct drm_crtc *crtc,
+ 					   struct drm_atomic_commit *state)
+ {
+@@ -272,10 +304,10 @@ static void meson_g12a_crtc_atomic_disable(struct drm_crtc *crtc,
+ 
+ 	DRM_DEBUG_DRIVER("\n");
+ 
+-	drm_crtc_vblank_off(crtc);
++	meson_crtc_stop_vsync(crtc);
++	meson_crtc_reset_planes(crtc, state);
+ 
+ 	spin_lock_irqsave(&priv->drm->event_lock, flags);
+-	meson_crtc_reset_planes(crtc, state);
+ 	meson_crtc_send_pending_event(crtc);
+ 	spin_unlock_irqrestore(&priv->drm->event_lock, flags);
+ 
+@@ -297,10 +329,10 @@ static void meson_crtc_atomic_disable(struct drm_crtc *crtc,
+ 
+ 	DRM_DEBUG_DRIVER("\n");
+ 
+-	drm_crtc_vblank_off(crtc);
++	meson_crtc_stop_vsync(crtc);
++	meson_crtc_reset_planes(crtc, state);
+ 
+ 	spin_lock_irqsave(&priv->drm->event_lock, flags);
+-	meson_crtc_reset_planes(crtc, state);
+ 
+ 	/* Disable VPP Postblend */
+ 	writel_bits_relaxed(VPP_OSD1_POSTBLEND | VPP_VD1_POSTBLEND |
+@@ -438,11 +470,14 @@ static void meson_g12a_crtc_enable_vd1(struct meson_drm *priv)
+ void meson_crtc_irq(struct meson_drm *priv)
+ {
+ 	struct meson_crtc *meson_crtc = to_meson_crtc(priv->crtc);
+-	struct drm_pending_vblank_event *event = NULL;
++	struct drm_pending_vblank_event *event;
+ 	unsigned long flags;
+-	bool vsync_disabled;
+ 
+ 	spin_lock_irqsave(&priv->drm->event_lock, flags);
++	if (READ_ONCE(meson_crtc->vsync_disabled)) {
++		spin_unlock_irqrestore(&priv->drm->event_lock, flags);
++		return;
++	}
+ 
+ 	if (meson_vpu_is_compatible(priv, VPU_COMPATIBLE_G12A) &&
+ 	    priv->viu.osd[1].commit) {
+@@ -464,7 +499,7 @@ void meson_crtc_irq(struct meson_drm *priv)
+ 				priv->afbcd.ops->reset(priv);
+ 				priv->afbcd.ops->disable(priv);
+ 			}
+-			meson_crtc->vsync_forced = false;
++			WRITE_ONCE(meson_crtc->vsync_forced, false);
+ 		}
+ 
+ 		writel_relaxed(priv->viu.osd_sc_ctrl0,
+@@ -504,7 +539,7 @@ void meson_crtc_irq(struct meson_drm *priv)
+ 			priv->afbcd.ops->reset(priv);
+ 			priv->afbcd.ops->setup(priv);
+ 			priv->afbcd.ops->enable(priv);
+-			meson_crtc->vsync_forced = true;
++			WRITE_ONCE(meson_crtc->vsync_forced, true);
+ 		}
+ 	}
+ 	priv->viu.osd[0].commit = false;
+@@ -778,18 +813,11 @@ void meson_crtc_irq(struct meson_drm *priv)
+ 	}
+ 	priv->viu.vd1_commit = false;
+ 
+-	vsync_disabled = READ_ONCE(meson_crtc->vsync_disabled);
+ 	/* Complete only the event associated with the updates just applied. */
+-	if (!vsync_disabled) {
+-		event = meson_crtc->event;
+-		meson_crtc->event = NULL;
+-	}
+-
++	event = meson_crtc->event;
++	meson_crtc->event = NULL;
+ 	spin_unlock_irqrestore(&priv->drm->event_lock, flags);
+ 
+-	if (vsync_disabled)
+-		return;
+-
+ 	drm_crtc_handle_vblank(priv->crtc);
+ 
+ 	spin_lock_irqsave(&priv->drm->event_lock, flags);
+diff --git a/drivers/gpu/drm/meson/meson_drv.c b/drivers/gpu/drm/meson/meson_drv.c
+index ed6e45d02231..bbff709b1644 100644
+--- a/drivers/gpu/drm/meson/meson_drv.c
++++ b/drivers/gpu/drm/meson/meson_drv.c
+@@ -151,7 +151,9 @@ static void meson_atomic_commit_tail(struct drm_atomic_commit *state)
+ 
+ 	drm_atomic_helper_commit_modeset_disables(dev, state);
+ 	drm_atomic_helper_commit_modeset_enables(dev, state);
+-	drm_atomic_helper_commit_planes(dev, state, DRM_PLANE_COMMIT_ACTIVE_ONLY);
++	drm_atomic_helper_commit_planes(dev, state,
++					DRM_PLANE_COMMIT_ACTIVE_ONLY |
++					DRM_PLANE_COMMIT_NO_DISABLE_AFTER_MODESET);
+ 	drm_atomic_helper_fake_vblank(state);
+ 	drm_atomic_helper_commit_hw_done(state);
+ 	drm_atomic_helper_wait_for_flip_done(dev, state);
 
 -- 
 2.34.1
