@@ -2,47 +2,47 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D07AE606A33A
-	for <linux-amlogic@archiver.kernel.org>; Tue, 22 Dec 2026 19:51:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20242606A334
+	for <linux-amlogic@archiver.kernel.org>; Tue, 22 Dec 2026 19:51:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=OHf+3T39;
-	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=daika.dev header.i=@daika.dev header.a=rsa-sha256 header.s=key1 header.b=DVhL1Ns5
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=fa3joSpB;
+	dkim=fail reason="signature verification failed" (2048-bit key, unprotected) header.d=daika.dev header.i=@daika.dev header.a=rsa-sha256 header.s=key1 header.b=SVsnfyEd
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
-	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
+	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=hwUTPNQCeFgHqpP73xsnDv84gLWq0qtJC7GxzQuAGAU=; b=OHf+3T39M1CxMyBZ4S0whTNZ1Y
-	aZnB+vVEhU2Uz7pnnB3FvvXY021EBJtWoLa6D1MLhycvLGUvrPQZMDFLL4GCBn4gkdaj55wX4lD5i
-	RknecLyU+2NpdDySpn01xeKdDVFn1FWXQM0XdYuGdsEcg5cvYCMgIU+yjU6efeCynnAVyxm8Iqgpo
-	xYA4gwaz0paevv4unTipEXWb1ihkBb+xa7Bywn3KcaKglf6TBux+Va+ln2B2TTU3GKNUeh669krpM
-	9+o6M7Sv1O/1JwjwXYJMEbn/upZVWlGEtYtzkkT22RhBUHVhA7qV/rpd0n12rCbHZxVIelKQChIep
-	9YSgyGiQ==;
+	bh=RCMJ7BzeEGOOcbvhkO4daqNkdSaaJB/eYAXivlPFFfY=; b=fa3joSpBhvFlB8sO0hIbNlRmri
+	T2F6fKSu7uGiNaErkr5xYp8ComxzYdTPxfedYHa5dPLCrFYr0FdSrjBOX278QK53ivHlPzjYWHmS0
+	BzV5eSG7hJtbTVtIDVCaWe3IPBhRxjyQYExXiGG2zgA+dJxpx/yzOhYEk04jd2JgqwX1psNZo/tVz
+	0W9GaSlKiH2k0YiltSbxVBfBjqJad5R00z3JJkljexuNrD64NX3ldwwcA1GRWsliJKO3Ce4nRQil/
+	9H9hct5D9oAg/SJ8Pqa+vyWc0Q/tgoZYp7Q+si7SnMpp3bx2fjU9wNtCe4doAd0eFrlR++LNPzBHd
+	f73sJe0Q==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xg5tZ-0000000BP6P-2UIW;
-	Tue, 22 Dec 2026 19:51:37 +0000
-Received: from out-129.mta1.migadu.com ([2001:41d0:203:375::81] helo=mta1.migadu.com)
+	id 1xg5th-0000000BPA2-3TbN;
+	Tue, 22 Dec 2026 19:51:46 +0000
+Received: from out-209.mta0.migadu.com ([2001:41d0:1004:224b::d1] helo=mta0.migadu.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xg5tW-0000000BP4x-2YzG
+	id 1xg5tY-0000000BP57-1uiQ
 	for linux-amlogic@lists.infradead.org;
-	Tue, 22 Dec 2026 19:51:36 +0000
+	Tue, 22 Dec 2026 19:51:38 +0000
 X-Envelope-To: linux-amlogic@lists.infradead.org
-DKIM-Signature: a=rsa-sha256; bh=dK86DzhBQaTuzoLswurm+Yp3B0iLqo/1Kq/Kce5IQSE=;
+DKIM-Signature: a=rsa-sha256; bh=lNWyqc/obH2+LKKBF877ZlsV0bIl1NnhpZQdKSaFoiE=;
  c=simple/simple; d=daika.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797969090; v=1; x=1798573890;
- b=DVhL1Ns5tH358pb3xu0ow5SyuPJF3ehHPL8FnC52WDFEGQglU6tRWk4jAwK+hf9F6t/xEdU1
- w3oy6hmQto09OOtt9FqvxAMHtfqcMXFowxzDuOmDapVL5ABNwhysPq7tVJNrSmY/W2+FjWsoaXl
- cC3mTNL1LOCiv82lWzs2DFi0zt0aVxndGMBEk7hYXMvhi4vmWbwB0SLm3m44OG847jV5Iqt14uP
- +LQQJhWle2eZJXmtLJAkUx4K8O5upt1F0QK/OpFy380LN/1ySLlKepTKHXObEj4sNXg7ZR+g9x5
- co3ODE9SwZ2c+72IYxHYtg4n3/DH5ki5WA0NQa1BZmh/Q==
+ t=1797969094; v=1; x=1798573894;
+ b=SVsnfyEdmWGnvjvo9RMmIVXaXORX+ewYr0i1Oy9QikvUF4ysuq/sQB203TV5LnMETya4z6pN
+ BVZx6PFzR9NewLOZJxUZhm4yGkGn/IAh7SuNLrTvgeoHBZF+8eIkEydhjWjG2s411his1dx62Kf
+ JGI2uxys93XbX+c48whTrZ6Tjn9+rLTGRTcsGn4Ff2Vs96JpXmoORUfMGCf+bCAISjkBot/f2tD
+ TvoQ6sCbK9iFN88K5wGLn6qdzIJ1wLNVFgbJ/tBV5xxXTS0BuxG/lJWPkhQgu7wsrRwIbVeltGd
+ Rb0QfgwJVpuEISBr0Gkxm0wueW5FQUsQDCgys7nRvZ1jA==
 X-Envelope-To: linux-amlogic@lists.infradead.org
-Received: by mta12.migadu.com with ESMTPS id 6e010f2472170aac;
-	Tue, 22 Dec 2026 19:51:30 +0000
-X-Mizu-Trace-ID: 6e010f2472170aac
+Received: by mta12.migadu.com with ESMTPS id 07687ac3ef4bdd47;
+	Tue, 22 Dec 2026 19:51:34 +0000
+X-Mizu-Trace-ID: 07687ac3ef4bdd47
 X-Migadu-Flow: FLOW_OUT
 From: David Lishchyshen <david@daika.dev>
 To: Rob Herring <robh@kernel.org>,
@@ -53,19 +53,23 @@ To: Rob Herring <robh@kernel.org>,
 	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
 	Jerome Brunet <jbrunet@baylibre.com>
 Cc: David Lishchyshen <david@daika.dev>,
+	Conor Dooley <conor.dooley@microchip.com>,
 	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-amlogic@lists.infradead.org
-Subject: [PATCH v2 0/2] arm64: dts: amlogic: add Xiaomi TV Stick 4K (soul)
-Date: Tue, 22 Dec 2026 21:50:55 +0200
-Message-ID: <20261222195107.440675-1-david@daika.dev>
+Subject: [PATCH v2 1/2] dt-bindings: arm: amlogic: add Xiaomi TV Stick 4K
+Date: Tue, 22 Dec 2026 21:50:56 +0200
+Message-ID: <20261222195107.440675-2-david@daika.dev>
 X-Mailer: git-send-email 2.98.0
+In-Reply-To: <20261222195107.440675-1-david@daika.dev>
+References: <20261222195107.440675-1-david@daika.dev>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261222_115134_791268_9AE47F5E 
-X-CRM114-Status: GOOD (  10.05  )
+X-CRM114-CacheID: sfid-20261222_115136_639663_757D0C00 
+X-CRM114-Status: UNSURE (   6.79  )
+X-CRM114-Notice: Please train this message.
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-amlogic@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -79,65 +83,34 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-amlogic>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-amlogic" <linux-amlogic-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This series adds initial Device Tree binding and board support for the
-Xiaomi TV Stick 4K (codename "soul", model MDZ-27-AA), based on the
-Amlogic Meson S4 S905Y4 SoC.
+Add compatible string for the Xiaomi TV Stick 4K (codename soul, model
+MDZ-27-AA), based on the Amlogic Meson S4 S905Y4 SoC.
 
-Device specifications:
-- Amlogic S905Y4 (Meson S4) quad-core Cortex-A35 SoC
-- 2 GiB LPDDR4 RAM
-- 8 GiB eMMC storage
-- Onboard MediaTek MT7663U USB2 Wi-Fi 5 / Bluetooth 5.0 combo chip
-- White PWM status LED (PWM_G)
-- Micro-USB power/OTG port and HDMI output
+Acked-by: Conor Dooley <conor.dooley@microchip.com>
+Signed-off-by: David Lishchyshen <david@daika.dev>
+---
+ Documentation/devicetree/bindings/arm/amlogic.yaml | 1 +
+ 1 file changed, 1 insertion(+)
 
-Changes since v1:
-- Patch 1:
-  - Collected Acked-by from Conor Dooley.
-- Patch 2 (addressing Sashiko AI review feedback):
-  - Drop permanent gpio-hogs for MT7663U power (GPIOD_6) and BT reset
-    (GPIOD_10) so they do not block proper power/reset management once
-    upstream S4 USB support is added.
-  - Fix vddcpu regulator supply property from vin-supply to pwm-supply.
-  - Drop unused pwm-dutycycle-range from vddcpu (voltage-table mode is
-    used).
-  - Bind pwm_j_pins via pinctrl-0 on &pwm_ij.
-  - Rename pwm-leds node to generic led-controller.
-
-Notes on testing and limitations:
-- Bindings and the compiled DTB were validated cleanly with
-  dt_binding_check, dt-validate, and checkpatch.pl --strict.
-- Hardware configuration (eMMC, memory layout, PWM regulators/LED) was
-  derived from the vendor DTB and verified on real Xiaomi TV Stick 4K
-  hardware running a downstream 6.18 Amlogic kernel carrying out-of-tree
-  S4 USB nodes.
-- Because S4 USB/xHCI nodes are not yet present in upstream
-  meson-s4.dtsi, this mainline DTB has not been boot-tested end-to-end
-  on mainline yet (the stick boots external Linux installations over USB
-  OTG and has no exposed UART console header).
-
-Tooling disclosure (per Documentation/process/generated-content.rst):
-An AI coding assistant was used during vendor DTB analysis, hardware
-bring-up debugging, and drafting the DTS and commit text. All changes
-were reviewed and verified by the submitter.
-
-David Lishchyshen (2):
-  dt-bindings: arm: amlogic: add Xiaomi TV Stick 4K
-  arm64: dts: amlogic: add Xiaomi TV Stick 4K
-
- .../devicetree/bindings/arm/amlogic.yaml      |   1 +
- arch/arm64/boot/dts/amlogic/Makefile          |   1 +
- .../amlogic/meson-s4-s905y4-xiaomi-soul.dts   | 172 ++++++++++++++++++
- 3 files changed, 174 insertions(+)
- create mode 100644 arch/arm64/boot/dts/amlogic/meson-s4-s905y4-xiaomi-soul.dts
-
+diff --git a/Documentation/devicetree/bindings/arm/amlogic.yaml b/Documentation/devicetree/bindings/arm/amlogic.yaml
+index 3c732230bfa13..3a7c488e38441 100644
+--- a/Documentation/devicetree/bindings/arm/amlogic.yaml
++++ b/Documentation/devicetree/bindings/arm/amlogic.yaml
+@@ -260,6 +260,7 @@ properties:
+         items:
+           - enum:
+               - khadas,vim1s
++              - xiaomi,soul
+           - const: amlogic,s905y4
+           - const: amlogic,s4
+ 
 -- 
 2.98.0
 
