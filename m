@@ -2,90 +2,85 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6756606A6BE
-	for <linux-amlogic@archiver.kernel.org>; Tue, 22 Dec 2026 20:51:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 257AE606A31A
+	for <linux-amlogic@archiver.kernel.org>; Tue, 22 Dec 2026 20:51:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=QwEE9YeB;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aDo690Qb
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=a2+z0sHm;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iG252tKU
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
-	List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:MIME-Version:Message-Id
-	:Date:Subject:From:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References:
+	Message-Id:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=pGDNICaXv7Obw/vHpFjqSJjQDVm1Vm+jK0vp28A4KwE=; b=QwEE9YeBMeo0QNe02cUIAhTXd3
-	VG0YdbzaATice/t4/AzDvN250wVka++/ncMZKMoNsKUOYmBCKeHB7g5H03ARbWEQGcbZ16C+GHh/s
-	UKHImGpXgLRGY8oLw3fcwjWG/N4/FjWtrmz/f/VVpI/KQz15wLZF9LUIRYr/ddRP7z0x6doy+jk0P
-	8qfNHtw0GkVcN19otkh61+MbKvNugG9AYGxO4A/rZyPhibSVThRV1zwSKH5rVDTO4nVDWPEAhRXUW
-	APKPBjjXTAMX3kH2PKPPlv0AJeCmX9+4qZwJggJYbJhsxKcVfASV0VG+1+9oK64tu9sgT8lwNn1Iy
-	Bgqw73/Q==;
+	bh=c2CoL6IPx8zfuiqUCwz9SB+D/85O8FBbFuNgMwwMFho=; b=a2+z0sHm6InJ2fpdJFkhOd2z2q
+	AA0YB4dqhMiNfzs2pXY0oGxTbaBMZIArOMndArOf7B2gzFlsP7mXjZbFvsCUBaBSRuiiKLVv3GvUv
+	ct+tVXC6YMysh6rOYoE874Y6rFfctTgm6DDP6QLE3Gcz/0sgqyWtx37EtnsDqO6ZMJPfCrM0V97RF
+	62XPsc4qJ3k9mtcdHGtFuUbQYfwZZTtuekGql6TzlhDe2NXoDD1GAKNjE0paJuEfZdWbroQxCBN7U
+	Oj+JxCbdPiEDu0FRApUYTUwdTiZ8fiZgg6IE9nSOViSnWKH+KD2eIp94ZLGQ4ViDcFIisXpEYY4V5
+	ainTmi0A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xg6pG-0000000BXuy-1bHe;
-	Tue, 22 Dec 2026 20:51:14 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xg6pL-0000000BY4r-3Afi;
+	Tue, 22 Dec 2026 20:51:19 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xg6pE-0000000BXtO-3Dp8;
+	id 1xg6pF-0000000BXuE-3NyI;
 	Tue, 22 Dec 2026 20:51:13 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 3BC4A609F2;
-	Tue, 22 Dec 2026 20:51:12 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 8AE2B4434E;
+	Tue, 22 Dec 2026 20:51:13 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797972671;
-	b=wxjiuUcLKDuABpFUqJIVRIIh/bm287fVrcnoG10kzqx6UIcx3xTdl88L6XJtQ6Qg6km9
-	 Unad4rNFfiEt8VZhyMU1QDpYdzkwTTVubybOsPP5WZF+2QPF+vGZJN32od5XTu3+MGpfa
-	 8zb2vOPpHClFnwBoz/NsGSMFKb//q+ZROXmaeJb6SfUEVGEGFEcHOiFozmc/NP9xW9wjC
-	 STsEOZD5mlk6uFfjMMPQ/pBiohTa4w90HPBRoGiACXEn8ToKj7/WVOEN8viRF1Egs2u4X
-	 XuFvxRBfdUV8MkyIzJaI28LUMao50kRkMXRV2uJcJ+XzpBhrU+2++uvGR4moOUfElnA==
+	t=1797972673;
+	b=m3wsIV4nVNxErTQSxxGnl5rb7qahH7x0hjcHWVIBbVjmHF02hfBIk+z7jIjdwnXpG/vk
+	 EhpW9Vpz45hDgOCu6Y+vA1HeVRnbCDSzvgOzYBOnV8M5+mOmYiLhTRg8VBRLRCc3LH4vW
+	 4nHBITmzaOOmETI1l4Jdh+62eElLOg1w+w8+q1N617UByzfU1TpHgE6q3TGZjpGbzu80W
+	 AnRYojZ9olNyYBy9+XdnWJV/qQno0ErZyBze4QHkGSh9tBXCDQoMo55PeCzy0k1HWFOWv
+	 oVbOEHfeznwHsVOO433EKwxbr2UXlv4s70VJzEPgCwMQgPb0cDCBfGLfWWtGZYKO0bw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797972671;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=OqT1Ad/XY/6c+WrSPEbgee2jT6Fsw0cHXsV1D/F0zoc=;
-	b=17EWnbJvQ1id/Fg9IuNl+nzyZhPfgz7svb8nurjIQcjZj97NpVoCDMIVlCr+q7GHIV3z
-	 TQGHrHkQ1uU/bNrVglBiqWknfdPiYED/E+McFjJAAtaws+jpOyNgWi8AUqBdIAWEWRLdV
-	 f3v1vFNvrzXTe8UjHzWNT380YldbLZdOAhOK2HH2+s2w32D5ArAUMGGZSHs3rS4mm/Py3
-	 BPFWFt4ooyN4BYb4PQwbp4tI7HQZmKoE1OzLh07PBDU4RcT71itiJ5Mg0Td8RpJEkOXQP
-	 V7PTF1exresz9em8MRetiVqN500zryeKlySoIDkc0aAQngBjUXJ8Kk30OJ7eByJRONA==
+	c=relaxed/relaxed; t=1797972673;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=8FS+P1oxREx0CxX71qtpqnXMJF0JQkV94wNkTDl7E78=;
+	b=qxibXUtOwi0hDwxRw2lZ6oi9FZe/qg3eQqtw7Pbd24LkCoT+iwgaERSIDI/ZkKdhfje8
+	 DCNWWO6dsxCLlRoflJFgPrq+VRZLtECoMJ3JYydXfo3ZafvQk9c0u9uF2iSfBvCF2lj6l
+	 Bcmh63VLgHYxbTRgXBA0Q1LkjQ/mVxhr7If1U60xbWGJW+SpxOjLYl4TACLpVgxQCHSE4
+	 +GrTEBmvII4Pri+8AthAnHYX1m7AvO2rHykKSUEdmTf0V5elX/awV9IgSSInAU1TohpVt
+	 kSnG4OFIv0c7ZKGTVPbvZPHByWrrnFsxdFnGIiGgpLbQClulPOmhGwzBhKbCgJ2ajeg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 0664E1F000D9;
-	Tue, 22 Dec 2026 20:51:11 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 4D3DC1F000DA;
+	Tue, 22 Dec 2026 20:51:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797972671;
-	bh=OqT1Ad/XY/6c+WrSPEbgee2jT6Fsw0cHXsV1D/F0zoc=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=aDo690Qbt53SXIwRR5K60/lCCuouJepZTWXMUuEonngz+j5TC5ynb7/9K6KTFlSAw
-	 42gqxqCbdPp2wCPKJRTxSiKEjg4Gks7uos0BhduRTO2CVNpy9LpI8IjOo8DZZY/YtW
-	 CMotWqvfD3JyV8gPPcRJ9z7bfJu36O0X8TDkSsi2CnPsBEZ53tA/Wm+7dMq5se82GD
-	 fM6b5t8MUUNqY/0QyQpLj360EXHKwdAWH+GuxIiVJYhuVkMlRP8IsORsIF2sUEoonU
-	 JHB7Gky9H12BBkB5WQseYBxjDVDSXo1SyyIz/oxEdzaSEYE8KIsbhULRrMa43sUwA3
-	 aRZdvI5Zu//gg==
+	s=k20260515; t=1797972673;
+	bh=8FS+P1oxREx0CxX71qtpqnXMJF0JQkV94wNkTDl7E78=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=iG252tKURte2eRftZV/FMbTtAtFVL0/VSs+WStD2lTN96/nbF9CC+1aGmM+mWpvLh
+	 YTtJMSXfo6x+ioxtdgICMabZr88lCalbsdCKvfK4mh9atVETOYMOKCFv9xcI4nryCu
+	 p5b7jyQ4hmCunztNJ6O8IgLC10Ls5rwz6wGSykejVFAkBbJJUJL/IREN4xitdBjx1e
+	 0Hz8r/2RW46Wg4jtgQf38DPY4WJ8ugmtK3uXSzYsCx7a4H1mM6WkA7UDQZ3WM+8hl7
+	 gPahV45u1iK6OS0SS9m/iAQJJOPgEIqZ+NbqwqPRBvHM1vvFU8LvCFYn6kgtLoZYhp
+	 7OaiwppOdYT1g==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 599C256ACE;
-	Tue, 22 Dec 2026 20:51:10 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id AC28D56ADE;
+	Tue, 22 Dec 2026 20:51:11 +0000 (UTC)
 From: Ronald Claveau via B4 Relay <devnull+linux-kernel-dev.aliel.fr@kernel.org>
-Subject: [PATCH RFT v4 00/13] clk: meson: gxbb: let CCF drive the HDMI PLL
- and the VPU VCLK tree
-Date: Tue, 22 Dec 2026 21:50:12 +0100
-Message-Id: <20261222-aml_pll_clock-v4-0-ea35e7707803@aliel.fr>
+Date: Tue, 22 Dec 2026 21:50:17 +0100
+Subject: [PATCH RFT v4 05/13] clk: meson: gxbb: enable rate setting for GXL
+ HDMI PLL
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-B4-Tracking: v=1; b=H4sIAITiKmsC/12QzWrDMBCEX8XoXAX9OJZsSsmpD1B6K8WspFWi1
- D+p5ZiWkHevouYQfJxlv5nZvZCIU8BImuJCJlxCDOOQRPlUEHuAYY80uKSJYKLinEsKfdeeuq6
- 13Wi/qNNgFNPAhPIkMacJffjJfh/k7fWdfP4P49kc0c43p/vahN/nlDbfd3uMEXJaUzznMMEZT
- dNxaJMn2Hmc2oEuJWXU1lYzbUpQ4Hapz7gPdmPH/uVmbSAiTaIPc1NAaWqvlJDW1ZVBpmum0Xh
- ZC40et1aClluty1zzEGIK+c2vWHhudS/CV1cvPLUQtxLKV4Z5voMuYLfxUzZaxCMs1rBIMAppK
- oYapNMrWD7Cag3LBEO6XLotaFfDA3y9Xv8AThOhSc8BAAA=
-X-Change-ID: 20261113-aml_pll_clock-d8ab708a027f
+Message-Id: <20261222-aml_pll_clock-v4-5-ea35e7707803@aliel.fr>
+References: <20261222-aml_pll_clock-v4-0-ea35e7707803@aliel.fr>
+In-Reply-To: <20261222-aml_pll_clock-v4-0-ea35e7707803@aliel.fr>
 To: Neil Armstrong <neil.armstrong@linaro.org>, 
  Jerome Brunet <jbrunet@baylibre.com>, Stephen Boyd <sboyd@kernel.org>, 
  Brian Masney <bmasney+clk@redhat.com>, Kevin Hilman <khilman@baylibre.com>, 
@@ -95,13 +90,13 @@ Cc: Lucas Tanure <tanure@linux.com>, linux-amlogic@lists.infradead.org,
  linux-clk@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
  linux-kernel@vger.kernel.org, Ronald Claveau <linux-kernel-dev@aliel.fr>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=6864;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4392;
  i=linux-kernel-dev@aliel.fr; h=from:subject:message-id;
- bh=ZGZqDZ39dhqdJJkUXUqOBbxEqLC7ObOl1CIxWrHWo14=;
- b=owGbwMvMwCWm1SvKXP3cUInxtFoSQ7bWozU6E/PufevLUphgHOfu+nfjTJY7Xy7U86196HDQK
- lbqd0xBRykLgxgXg6yYIkv/XMsT7y4fPfN1j3oKzBxWJpAhDFycAjCRl34M/5Qcuh4ZT3i+ckvR
- 1UTbH06zxVRlIzcEXwtZdUPsy8zNqlsZGZbOn+7i3XNzQV/Q1hSH78svNL/+cLCbd6fOx+XX7uf
- 9T2EAAA==
+ bh=jUUjVEkh80GLOPBUz1xijS8VRmU7Q8lq7S20fdIUaJo=;
+ b=owGbwMvMwCWm1SvKXP3cUInxtFoSQ7bWo833ZZZaLL8l9u2pftv8vWsKT5Ueu2FZPEVObptV7
+ eOjnTv2dZSyMIhxMciKKbL0z7U88e7y0TNf96inwMxhZQIZwsDFKQATcZVm+CsUNEXXWsL27+7M
+ d9r73bbs8t1xXfixxYwDLR93aD7ud5VnZJhX61K+Y0rUj3aZaKeJArYFjbste4r/lqVulBYIr7+
+ fyg4A
 X-Developer-Key: i=linux-kernel-dev@aliel.fr; a=openpgp;
  fpr=DFD863F61375BF917F0012173953305EF1D0EC3E
 X-Endpoint-Received: by B4 Relay for linux-kernel-dev@aliel.fr/default with
@@ -127,144 +122,144 @@ X-Spam-Status: No, score=-18.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi,
+From: Ronald Claveau <linux-kernel-dev@aliel.fr>
 
-The meson DRM driver currently programs the HDMI PLL, the vid_pll
-divider and most of the VCLK muxes/dividers/gates through direct HHI
-regmap writes, with per-SoC (GXBB/GXL/GXM/G12A) m/frac/od tables and
-PLL "magic" register sequences. The clock controller drivers already
-describe most of these clocks, but the HDMI PLL chain and vid_pll_div
-are registered read-only, so the CCF view of the tree is incomplete
-and the DRM driver bypass it.
+Like GXBB, the GXL HDMI PLL and its output dividers are currently
+registered with read-only operations.
 
-This series makes those clocks writable in the GX clock controller, so the
-VPU driver can ask CCF for rates instead of open-coding register
-sequences. The goal is to simplify meson_vclk.c and to make it cheaper
-to add new SoCs to the VCLK code: describing the clocks is enough, no
-new register sequence is needed.
+Configure the multiplier range, initialization register sequence, and
+switch it along with the `gxl_hdmi_pll_od`, `gxl_hdmi_pll_od2`, and
+`gxl_hdmi_pll` dividers from read-only to read-write clock ops.
 
-Patches:
+Also drop `CLK_SET_RATE_PARENT` from the output dividers so they can
+scale independently without always propagating rate changes up to the
+DCO.
 
- 01: g12a: fix hdmi_pll_dco fractional width (17 bits, not 16).
- 02: pll: optional "fractional mode enable" bit, needed by the GXBB HDMI
-     PLL.
- 03: vid-pll-div: add set_rate()/determine_rate(), reusing the existing
-     divider table, with the preset sequence of the DRM driver.
- 04: gxbb: make the GXBB HDMI PLL rate-settable (mult range, init regs,
-     frac_mode, RW ops for DCO and OD dividers).
- 05: gxbb: same for the GXL/GXM HDMI PLL.
- 06: gxbb: make vid_pll_div rate-settable.
- 07: pll: avoid infinite recursion when rolling back to the old rate
-     after a lock failure. Setting the rate is now reachable from the
-     display driver, so a lock failure is a realistic path.
- 08: gxbb: only expose vid_pll input 4 for vclk2. vclk2_sel can only
-     select input 4 for vid_pll.
- 09: pll: add a prepare_lock() callback invoked in set_rate.
- 10: g12a: make the G12A rate-settable like GXs, and add a
-     prepare_lock() callback to adjust magic numbers according to mult
-     and frac values.
- 11: g12a: make vid_pll_div rate-settable.
- 12: gxbb: drop CLK_SET_RATE_NO_REPARENT flag for encp and hdmi tx
-     muxes.
- 13: g12a: same for g12a encp and hdmi muxes.
+Now that init_regs is set, meson_clk_pll_init() resets the PLL and
+rewrites HHI_HDMI_PLL_CNTL2..6 when the clock controller probes.
 
-The OD dividers drop CLK_SET_RATE_PARENT: the OD1/OD2/OD3 split is
-chosen by the VPU driver (as the legacy code does), so each stage is
-set explicitly instead of propagating rates up to the DCO.
+The bootloader may have already enabled the HDMI PLL, in which case the
+display it set up keeps running until the display driver takes over.
+Resetting the PLL at probe time would interrupt it.
 
-Dependencies: the GXL HDMI PLL only locks reliably with n = 1. I rely
-on https://lore.kernel.org/r/20261210-meson_refactor_n-v4-0-c9c808b4a7ad@amlogic.com for that.
-
-Question for reviewers:
-
-PLL init registers shared by CVBS and HDMI
-
-The legacy CVBS and HDMI paths use different tuning values for the same
-PLL. Comparing them: on GXBB only the fields owned by CCF (m, n, frac,
-frac_mode, od) differ; on GXL/GXM HHI_HDMI_PLL_CNTL3/4 differ beyond
-the od fields; on G12A the values also depend on the DCO rate. Since
-init_regs are applied once at clock init, they cannot be per-use.
-This series uses one set (the HDMI one) for init and CVBS. Do you know a
-clean way to manage this situation ?
-
-Tested on GXL Khadas VIM1 HDMI.
+Set CLK_MESON_PLL_NOINIT_ENABLED so that a PLL found enabled at probe
+time is left untouched, and init_regs is only applied when it is off.
 
 Signed-off-by: Ronald Claveau <linux-kernel-dev@aliel.fr>
 ---
-Changes in v4:
-- Patch 3: Improve cyclic shifter comment.
-- Patch 4,5,10: set CLK_DIVIDER_ROUND_CLOSEST for pll dividers.
-- Patch 6,11: Remove CLK_OPS_PARENT_ENABLE.
-- Add Patch 12 and 13 to allow reparenting on enc and hdmi_tx.
-- Link to v3: https://patch.msgid.link/20261217-aml_pll_clock-v3-0-a4a73d5a8d9a@aliel.fr
+ drivers/clk/meson/gxbb.c | 37 +++++++++++++++++++++++++++++--------
+ 1 file changed, 29 insertions(+), 8 deletions(-)
 
-Changes in v3:
-- Patch 2: Ignore frac in recalc_rate() when frac_mode is cleared.
-  (Sashiko)
-- Patch 3: Use a shared helper, vid_pll_div_calc_rate(), for the rate
-  computation. (Sashiko)
-- Patch 3: Honour req->min_rate and req->max_rate in determine_rate()
-  (Sashiko)
-- Patch 3: Select the first valid candidate in determine_rate().
-  (Sashiko)
-- Patch 3: - Rework the vid_pll_div programming sequence: keep the output low while
-  reconfiguring and add 10us delays so the cyclic shifter loads each
-  configuration. Thanks to Chuan's feedback.
-- Patch 4-5,10: Add CLK_MESON_PLL_NOINIT_ENABLED flag on hdmi_pll_dco. (Sashiko)
-- Patch 6,11: Add CLK_OPS_PARENT_ENABLE on vid_pll_div as Chuan suggested.
-- Link to v2: https://patch.msgid.link/20261212-aml_pll_clock-v2-0-e23b60e8a3d8@aliel.fr
+diff --git a/drivers/clk/meson/gxbb.c b/drivers/clk/meson/gxbb.c
+index 9ed33ca9e96f..4d692c28f452 100644
+--- a/drivers/clk/meson/gxbb.c
++++ b/drivers/clk/meson/gxbb.c
+@@ -325,6 +325,19 @@ static struct clk_regmap gxl_hdmi_prediv = {
+ 	},
+ };
+ 
++static const struct pll_mult_range gxl_hdmi_pll_mult_range = {
++	.min = 106,
++	.max = 247,
++};
++
++static const struct reg_sequence gxl_hdmi_pll_init_regs[] = {
++	{ .reg = HHI_HDMI_PLL_CNTL2, .def = 0x800cb000 },
++	{ .reg = HHI_HDMI_PLL_CNTL3, .def = 0x860f30c4 },
++	{ .reg = HHI_HDMI_PLL_CNTL4, .def = 0x0c8e0000 },
++	{ .reg = HHI_HDMI_PLL_CNTL5, .def = 0x001fa729 },
++	{ .reg = HHI_HDMI_PLL_CNTL6, .def = 0x01a31500 },
++};
++
+ static struct clk_regmap gxl_hdmi_pll_dco = {
+ 	.data = &(struct meson_clk_pll_data){
+ 		.en = {
+@@ -358,10 +371,15 @@ static struct clk_regmap gxl_hdmi_pll_dco = {
+ 			.shift   = 28,
+ 			.width   = 1,
+ 		},
++		.range = &gxl_hdmi_pll_mult_range,
++		.init_regs = gxl_hdmi_pll_init_regs,
++		.init_count = ARRAY_SIZE(gxl_hdmi_pll_init_regs),
++		.flags = CLK_MESON_PLL_ROUND_CLOSEST |
++			 CLK_MESON_PLL_NOINIT_ENABLED,
+ 	},
+ 	.hw.init = &(struct clk_init_data){
+ 		.name = "hdmi_pll_dco",
+-		.ops = &meson_clk_pll_ro_ops,
++		.ops = &meson_clk_pll_ops,
+ 		.parent_hws = (const struct clk_hw *[]) {
+ 			&gxl_hdmi_prediv.hw
+ 		},
+@@ -370,7 +388,7 @@ static struct clk_regmap gxl_hdmi_pll_dco = {
+ 		 * Display directly handle hdmi pll registers ATM, we need
+ 		 * NOCACHE to keep our view of the clock as accurate as possible
+ 		 */
+-		.flags = CLK_GET_RATE_NOCACHE,
++		.flags = CLK_GET_RATE_NOCACHE | CLK_IGNORE_UNUSED,
+ 	},
+ };
+ 
+@@ -446,15 +464,16 @@ static struct clk_regmap gxl_hdmi_pll_od = {
+ 		.shift = 21,
+ 		.width = 2,
+ 		.table = gxl_hdmi_pll_od_div_table,
++		.flags = CLK_DIVIDER_ROUND_CLOSEST,
+ 	},
+ 	.hw.init = &(struct clk_init_data){
+ 		.name = "hdmi_pll_od",
+-		.ops = &clk_regmap_divider_ro_ops,
++		.ops = &clk_regmap_divider_ops,
+ 		.parent_hws = (const struct clk_hw *[]) {
+ 			&gxl_hdmi_pll_dco.hw
+ 		},
+ 		.num_parents = 1,
+-		.flags = CLK_GET_RATE_NOCACHE | CLK_SET_RATE_PARENT,
++		.flags = CLK_GET_RATE_NOCACHE,
+ 	},
+ };
+ 
+@@ -464,15 +483,16 @@ static struct clk_regmap gxl_hdmi_pll_od2 = {
+ 		.shift = 23,
+ 		.width = 2,
+ 		.table = gxl_hdmi_pll_od_div_table,
++		.flags = CLK_DIVIDER_ROUND_CLOSEST,
+ 	},
+ 	.hw.init = &(struct clk_init_data){
+ 		.name = "hdmi_pll_od2",
+-		.ops = &clk_regmap_divider_ro_ops,
++		.ops = &clk_regmap_divider_ops,
+ 		.parent_hws = (const struct clk_hw *[]) {
+ 			&gxl_hdmi_pll_od.hw
+ 		},
+ 		.num_parents = 1,
+-		.flags = CLK_GET_RATE_NOCACHE | CLK_SET_RATE_PARENT,
++		.flags = CLK_GET_RATE_NOCACHE,
+ 	},
+ };
+ 
+@@ -482,15 +502,16 @@ static struct clk_regmap gxl_hdmi_pll = {
+ 		.shift = 19,
+ 		.width = 2,
+ 		.table = gxl_hdmi_pll_od_div_table,
++		.flags = CLK_DIVIDER_ROUND_CLOSEST,
+ 	},
+ 	.hw.init = &(struct clk_init_data){
+ 		.name = "hdmi_pll",
+-		.ops = &clk_regmap_divider_ro_ops,
++		.ops = &clk_regmap_divider_ops,
+ 		.parent_hws = (const struct clk_hw *[]) {
+ 			&gxl_hdmi_pll_od2.hw
+ 		},
+ 		.num_parents = 1,
+-		.flags = CLK_GET_RATE_NOCACHE | CLK_SET_RATE_PARENT,
++		.flags = CLK_GET_RATE_NOCACHE,
+ 	},
+ };
+ 
 
-Changes in v2:
-- This series has been rebased on clk-amlogic branch.
-- Patch 11-18: Cut the meson DRM code into small logical pieces and add
-  the clocks in the DT. Neil's feedback.
-- Link to v1: https://patch.msgid.link/20261211-aml_pll_clock-v1-0-2c8087f6b0f1@aliel.fr
-
----
-Ronald Claveau (13):
-      clk: meson: g12a: fix hdmi_pll_dco fractional width
-      clk: meson: pll: add support for fractional mode enable bit
-      clk: meson: vid-pll-div: add set_rate and determine_rate support
-      clk: meson: gxbb: enable rate setting for HDMI PLL
-      clk: meson: gxbb: enable rate setting for GXL HDMI PLL
-      clk: meson: gxbb: enable rate setting for vid_pll_div
-      clk: meson: pll: avoid infinite recursion when rolling back rate
-      clk: meson: gxbb: only expose vid_pll input 4 for vclk2_sel
-      clk: meson: pll: add optional prepare_lock callback
-      clk: meson: g12a: enable rate setting for HDMI PLL
-      clk: meson: g12a: enable rate setting for vid_pll_div
-      clk: meson: gxbb: allow reparenting of the CTS and HDMI TX muxes
-      clk: meson: g12a: allow reparenting of the CTS and HDMI TX muxes
-
- drivers/clk/meson/clk-pll.c     |  52 ++++++++++++------
- drivers/clk/meson/clk-pll.h     |   5 ++
- drivers/clk/meson/g12a.c        |  75 +++++++++++++++++++++-----
- drivers/clk/meson/gxbb.c        | 115 +++++++++++++++++++++++++++++++---------
- drivers/clk/meson/vid-pll-div.c | 102 ++++++++++++++++++++++++++++++++++-
- drivers/clk/meson/vid-pll-div.h |   2 +
- 6 files changed, 295 insertions(+), 56 deletions(-)
----
-base-commit: a4b9f7723cd96be08908ebf3928efe5c3a835884
-change-id: 20261113-aml_pll_clock-d8ab708a027f
-prerequisite-message-id: <20261210-meson_refactor_n-v4-0-c9c808b4a7ad@amlogic.com>
-prerequisite-patch-id: e57efd47f102c875c1352d2ab7f4bd41abaf5dc9
-prerequisite-patch-id: 4c7b6eda67e0586be7749f290843130a569470ce
-prerequisite-patch-id: 10457a93fc1d0697698a612e70c9b07e8e41abb8
-prerequisite-patch-id: ae0b6b910f2a9b4adbabbd557f1e4c5fb8cedcae
-prerequisite-patch-id: 0b9b30d61296fd0a1047374e5b66ce6ba96138e6
-prerequisite-patch-id: 124aa654c0709a75b6fc50a1f9eb90a7c1354b73
-prerequisite-patch-id: 7f372817cbf0f5d102cd9a82403bb05dbd8e5c6e
-prerequisite-patch-id: ea484ab10644ba2dd2f16399e844450b0719117a
-prerequisite-patch-id: feae7bf27ca4812891f3a182989a9f8213aa77d5
-prerequisite-patch-id: 056fa6c49de3d5c912458601951cb358ce3a02f4
-prerequisite-patch-id: e5d0dae078c94167be3811886c67293376fc7a1b
-prerequisite-patch-id: 0f7331fe5205cdb163dc20cdaccff4a027648139
-prerequisite-patch-id: 338a6cfcd47632de0c7e41fdf2df90527be36ad5
-prerequisite-patch-id: 1c25b6602fce7aa5e8ccaa4ca57510551ca775c6
-
-Best regards,
---  
-Ronald Claveau <linux-kernel-dev@aliel.fr>
+-- 
+2.56.1
 
 
 
