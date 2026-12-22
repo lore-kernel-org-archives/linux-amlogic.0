@@ -2,87 +2,88 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA8AD606A686
-	for <linux-amlogic@archiver.kernel.org>; Tue, 22 Dec 2026 20:06:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23B16606A69F
+	for <linux-amlogic@archiver.kernel.org>; Tue, 22 Dec 2026 20:06:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Pk76bdZJ;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=EHvojmmO
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=o+GngQ5A;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=ecF/VKAJ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:Cc:To:MIME-Version:Message-Id:Date:
-	Subject:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References:Message-Id
+	:MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=ZRTkGWk4IMgBFK5o9km4YAKNh5YT+8r/P6KM/FXxPB4=; b=Pk76bdZJQGSvtOuHckHWLKThzk
-	9eaqjPeT7g2pdZgv+FkN6jmy6pkHVkQe3qdVc5vpDhK/+yMfm4Js54Nk1utX1QEIQ96HGzF1jQPI/
-	u6v1F6xWkYVYJhp7WD1F+Wn2YD+2jD9jslcK37l5hgsyL3FAHmM5BKJPY5uxkNx4jclxGzx3UY2Sf
-	4bQcWdo5Rtb2Ec4kGKrLguCGHnYXLhSwK/Cp1rUC0gGJHgNxPnMbpezCsMmhEtAVQw/GIU3Z8Mcsk
-	6bgL0p0qTdY+OKq29kJOl3AXVl6ZAT8u+6UrAuf2rkxPcKCsWA93BUhzx7ZV782nQvQPYll6UUfWZ
-	MeNHlPPQ==;
+	bh=tlFqD9BLp5rK+E+gXCd1ATLNtJgyI25zLVzbnV4amug=; b=o+GngQ5AdFKbQ4UGMB1s8Sk7dq
+	cYfSqu2Zi0htm8a10goiVgTJ9i5zhaxcY5E1YuRlnWnZMCxhhLGXr5SocHCZ+xpJpFIwTuvq0cghl
+	tvlSyEQAHbYwLNd/4NEKkTmb0VWqp4oIQhzCgUvMY8sb1dHcHECQkiwX0zTe+sGRVWFjNdGHDYM8y
+	2sWBfZkKlZdT8E/t1H1wtVPF34bbzfdrmBuyQD0w+Bz3El5UCgxs+ueLxU1Wtn4G9OQejBqmTltQn
+	BSg7FsQmuzbrZWFj2b9eSL1re1yBqOxbMiopeaqkit1N7wzynyuiCOBm3Vapcr8D3Zpge3Dd54dcl
+	TGCN6heg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xg68B-0000000BQWz-2FDm;
-	Tue, 22 Dec 2026 20:06:43 +0000
-Received: from mail-wr1-x432.google.com ([2a00:1450:4864:20::432])
+	id 1xg68C-0000000BQYY-3IJe;
+	Tue, 22 Dec 2026 20:06:44 +0000
+Received: from mail-wr1-x42b.google.com ([2a00:1450:4864:20::42b])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xg688-0000000BQUY-1mPm
+	id 1xg688-0000000BQUb-2d6W
 	for linux-amlogic@lists.infradead.org;
-	Tue, 22 Dec 2026 20:06:42 +0000
-Received: by mail-wr1-x432.google.com with SMTP id ffacd0b85a97d-4ee2f54783bso917989f8f.3
-        for <linux-amlogic@lists.infradead.org>; Tue, 22 Dec 2026 12:06:39 -0800 (PST)
+	Tue, 22 Dec 2026 20:06:43 +0000
+Received: by mail-wr1-x42b.google.com with SMTP id ffacd0b85a97d-4ef78b685b8so889374f8f.3
+        for <linux-amlogic@lists.infradead.org>; Tue, 22 Dec 2026 12:06:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1797969998; x=1798574798; darn=lists.infradead.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=n6JeLUfefnPjKgNmRNyFfxYMeme5fAsE3le6umZFyGE=;
-        b=EHvojmmOBukb7gjpQV0c+antxhkK33SqC5aQqq3WzhaX/2ke5kzx9B8bAyzwmz3BZv
-         VFeZblgwHD6/zxw51LpjXGUwm66ACAHUaenzayNDGTyShZwQWRNeyWMMoT3igDm8hyX2
-         tYfH/7Xq9woihvpGE0SQmh6QsWhynRHcGHNTBzcX5JBYMLUGwW+GDGoFU2AOq+nxAm7i
-         KEvE9drHlsivIC3t0g1JsjCe+hSXzNaYUbjK79h43t1cqjVJkaKggiKKzsx8qYmn1mJL
-         TalBI8wAVv3xB+z77Nuf3xQI9NwRSvBqTW7+9X9s6Ikp+zaJgsTp81m51V2Yefd/Y47J
-         ZdJw==
+        d=baylibre.com; s=google; t=1797969999; x=1798574799; darn=lists.infradead.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=cp6kH0XhNb6yxAzBM/LQ/xYpxiHMWeA0D3u3j+J0aTM=;
+        b=ecF/VKAJQ3pV2DCpThigPopv2A2YZF91TywElBnj3WdBa8vrjFqJsemKEJq7mqr2O8
+         dyer8gnUbJV71kfZB6TU809YcPsSo8ibXglXEG+ggl95Yf2PATG8OIooqgn6lpamsyb0
+         KG6qEMf2f91jTQbFRbCU4V83+ns5nPIqEtPL/y8YCXD454gLyvpuxcHu4alxk1t849de
+         xWIpcMrWKwMPMGe3IbIwFUxrJIz+Kmosop4GNbjWnjvs3LA00FnRpG4auUQHYal9PR9S
+         phJ7JA3nnUGTwZvGggHEvgU/l/rLHuqQoy3TYZstfimhaSTsCYCIczzOEbHgb42KT4sg
+         PLfA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797969998; x=1798574798;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=n6JeLUfefnPjKgNmRNyFfxYMeme5fAsE3le6umZFyGE=;
-        b=Bf8Ok6Et98B2jUncJXabIOi+zzhMVblpJMacQPsxsirEZnIi9WtwkCILODNNyk+3/r
-         Luxp27DQZ9O6hKxBogjaIiL4mnsn3yxtgIZqRfTQYEZU3MBq/gtPEnKPqIn3AlhO2Bct
-         3mUTyjdo8eB839BTfK4i/iaeC4CkrxB2m4el13sdZj8yvF7ZFYZtf4WVkC0Ia+zOiu9t
-         FCjE8UDrgYI+MZSyLzLL9/DaJbROAklgN7AlRtGutxpmrCT272SLpVJD/w7ofoFtZuDQ
-         H331TP5pDknAPkzMTs1LXoOGSwApD5C5HX4zkOYToVq2+nLMMjbzMfle93ytMsGvehYS
-         D90w==
-X-Forwarded-Encrypted: i=1; AL+hErEoHlMh6Q5KeJoO6jEBBviZPlzH9ZcV9qQomc4mQqj+bF6lThB5yPwdGVvtpVDdPpTkXbFHdUz8OKlTMSmn@lists.infradead.org
-X-Gm-Message-State: AB4q+uHS1lR2OckfLo9SH+MRYI1VTCSL98BNgQ3MeJnEp75ksgJeUomZ
-	8DQboPjsNuffjiXRTblp7+L6x74RUfDXJ++U4YGlUatLdSijz4XIzX96CjoDxNG9qw8=
-X-Gm-Gg: AZFdTZdT+/fllM2Ha6tOHf4BWBenJJ9WMVFK7qQhlxhiM1goqCvsaCvKJPnhnPYRNDe
-	g6dq3SkRoiFq+og4QxYLiLQWo9jAtpO3acOXg7nE1f+sSwkSvA8JrqSLJGMtMoVBLIcgmFKihsi
-	yz5eerJ6LMgjXuDWAtpv/yGuaAevZy3jjrSi2lqsIzKro4IBtc8iB2hB8MibxvYMOYGEbGzuKt3
-	CZEHOOaK/N9x62ptXsomJxLsjLrvPI5yAQlOiawRyw38EIKER123DS6xd5tR7e1XcyOKr20ptKS
-	YxSMh4bTOJJhXiJ06uvU5TYZ7azDqJgI0yC3+RUHVFgx2hY3VMbkccs49HJZThSjEJMPX/XdG+8
-	imR8ZmhAuboEBI0gj2pCMjnpjTKC5h8IxCKPjS4cUKC5Yghm/UGFm1fwoEH6U1/wmRgCv1nf6dn
-	lWckP/5YFAgL9QZV0RZ6MS1yafl1yxguzHLeVKvKvOHyvbd6ihXON0HtYFSr/ymh8ZpTMXjdz8D
-	oF/Bzw40L33Ymb0XPN/V8WcQ0upb7Ja8SOm8tqQ0VKL7zq512j6jHAPN+7hU420pIWtJ8LMlszm
-	OjpxclYoch1cd7v4+BNmljp6hFBWg/C/EdSbupVHfAUzUdQqAHUrRF6Xn/mXY8IXmF3gnKXE
-X-Received: by 2002:a05:6000:290a:b0:4e4:7bb0:8ffe with SMTP id ffacd0b85a97d-4effee7c909mr6451177f8f.12.1797969997987;
-        Tue, 22 Dec 2026 12:06:37 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797969999; x=1798574799;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=cp6kH0XhNb6yxAzBM/LQ/xYpxiHMWeA0D3u3j+J0aTM=;
+        b=f0r98wBvBRln70z2LDvfm/atVrl9VfQgma4cEPGi12o8Odn1ZFuEdI36VhO7fhyrtf
+         qZwjPmYCnRX223V0JKwWTrOLdy2KO3/fuODrz2YOPktmzSRb6Jp26S1stU3Ji0ecfPLq
+         KFIlarYhzWjkcbenIgMire0aGnUolzN2T22DRJ38c1oOwNA8KBWIvv0hEPgYQksRn56f
+         dLu+/UmrVptdKdRz04x2yyKDtkjHXNFeOgMKGq6AgTnyqp61y4059lxZGEftg48N6UcT
+         xpJZyls/n7GRf5DtD5/zqhU4MW7kKGvn8cQ4NC0QfzvfaxRvxTdiwNPsyNyuS/2s0gkh
+         HQ4Q==
+X-Forwarded-Encrypted: i=1; AL+hErEEe2POwXjYPE2Z/mutZ4tQmYPmEt4r8Xr3NRZ9bh6QKWN0msENNsms/PASS3VX8swwPw1vZ9OBY+PPRhVW@lists.infradead.org
+X-Gm-Message-State: AB4q+uHg+m1azn2ur6R1gz0vQ0NsE9ypMfg6bGkTSXUwoYXpykooEmRg
+	ztVv8Iby3OCSW/arms7IDp1drOeIorrnYzJIVEZefq1GuMOGSfBNCGmVoigDFsAttIBN2ZWYxNQ
+	HoqRL
+X-Gm-Gg: AZFdTZfl7LKA79C7wphqXhfFdVSuodl27aeUo4FJq2VV0Z6+kTmCAkJKtGTal53My7O
+	bHUdF7jOGcNmTSgDttrVyTWWstYWFAJZ/+g/jden43G1Z/rgmheO5TEzrv58HqLyh+UAEpVzdTJ
+	rxH3H6/D5hkE0h3rhBba9m9FzjGeAMqtwq/HSndbcPPvikCl7njoW/dvEXaGzBH2CfwTPXrHLg1
+	LFlJnm9/ouEhoaI9hZsr+1lw2G1hfCA2n9u2aKBXpFQGx0fX2BUB/JVaCnbRCwTmqh3FV8bHC4X
+	Z5ww2YgcHyMpJdhDQyQBVziE/tS+eXVgd4Zysw0sJp++uYJvwseSUVmveebSMGHgBglVT84QDx+
+	NmSXt9YyL0/tg+5YzYeaG2wa1wvBydXBZyaP2y0zgsdulXV7BLuFJLj8JfcQpd3rur/8rVkPbJP
+	X4T2paMCHX6ue7JagSNJ9FaKhgBCYnMcUCzzJApW6UEb5PAzLhx4oqq+hMMkTL0lVXz7l5FzRyv
+	25q5DhGD8jbbz6uFhcSI1PaylpJTEp2qeiSY2MWtAuhbNm+vb5m4bK6Y8ZMRi5OoFny6TTw23XY
+	XJez4pBqC//DBlnjky41oPdRud3DUH69CtvN7bhBy6n+xkVWnlObbHhAwD13Zlah3vqTNZ7J
+X-Received: by 2002:a05:6000:454f:b0:4f1:3c7a:5a0b with SMTP id ffacd0b85a97d-4f13c7a5b4bmr1658635f8f.41.1797969998768;
+        Tue, 22 Dec 2026 12:06:38 -0800 (PST)
 Received: from [127.0.1.1] ([2a01:e0a:e50:3860::e1d1:d182])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efef94c775sm13005547f8f.31.2026.12.22.12.06.37
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4efef94c775sm13005547f8f.31.2026.12.22.12.06.38
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 22 Dec 2026 12:06:37 -0800 (PST)
+        Tue, 22 Dec 2026 12:06:38 -0800 (PST)
 From: Guillaume La Roque <glaroque@baylibre.com>
-Subject: [PATCH 0/8] drm/meson: fix page flips after a vsync timeout
-Date: Tue, 22 Dec 2026 21:04:44 +0100
-Message-Id: <20261222-meson-flip-fixes-v1-0-888a015f0f3c@baylibre.com>
+Date: Tue, 22 Dec 2026 21:04:45 +0100
+Subject: [PATCH 1/8] drm/meson: only unbind components after a successful
+ bind
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-B4-Tracking: v=1; b=H4sIAOXXKmsC/zWMywrCMBBFf6XM2sEktUX8FXGRx9SOmLRkqhRK/
- 91EcXfPfW0glJkELs0Gmd4sPKUC+tCAH226E3IoDEaZXht9wkgyJRyePOPAKwmeA6m27axSfQd
- lNmf6BmV1vf1YXu5Bfqk/teGsELpskx+rFXLEyOKPf4GJ1gX2/QM3F8iNnQAAAA==
-X-Change-ID: 20261214-meson-flip-fixes-8de0335a0065
+Message-Id: <20261222-meson-flip-fixes-v1-1-888a015f0f3c@baylibre.com>
+References: <20261222-meson-flip-fixes-v1-0-888a015f0f3c@baylibre.com>
+In-Reply-To: <20261222-meson-flip-fixes-v1-0-888a015f0f3c@baylibre.com>
 To: Neil Armstrong <neil.armstrong@linaro.org>, 
  Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
  Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
@@ -96,16 +97,16 @@ Cc: dri-devel@lists.freedesktop.org, linux-amlogic@lists.infradead.org,
  Simona Vetter <simona.vetter@ffwll.ch>, 
  Guillaume La Roque <glaroque@baylibre.com>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797969996; l=2637;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797969996; l=1938;
  i=glaroque@baylibre.com; s=20261019; h=from:subject:message-id;
- bh=QUhgOjO8qswkyL7f2amnc3j2zleG166jVbHOgFOn2vU=;
- b=Y82LncYgRudpxHaE1aUMQ8TH5PicOTfNxRj+OngsFa5BRMCAdcz9P/AN/3L0ioKCIg6fpL9TE
- Y8Ft8//N0LwCBtaaWyCRKdL+WZvDiG+wbddpybIAdnhGnFVNDu4WETm
+ bh=4Sc04oI+GNC989CGilIoVpA/vSz2cex1q1pz/omoXq0=;
+ b=l6BY2M+GuMXLco+lb27j+36/UqBUhZn3KxsK3Hj/raeFuontjt9NCVxN21w4heWPZWwt5doPv
+ HviBpHBSwDyCTLDoAvFeKndfqW+pAoYSr+6d2X+13O4qdmNj8WFrmoJ
 X-Developer-Key: i=glaroque@baylibre.com; a=ed25519;
  pk=nMpSg4NT6M6q143E089emouMc+MXpHO9CWmnEUfjhjI=
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261222_120640_496306_235CDE0C 
-X-CRM114-Status: GOOD (  10.40  )
+X-CRM114-CacheID: sfid-20261222_120640_715795_5BAB726C 
+X-CRM114-Status: GOOD (  12.07  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-amlogic@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -126,62 +127,65 @@ X-Spam-Status: No, score=-18.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-This series follows up on two issues reported during review of the
-OSD2 series [1]. A late vsync can deliver a flip event after the CRTC
-disable event. A lost vsync can leave subsequent nonblocking flips
-returning -EBUSY.
+A failure before component_bind_all() leads to a WARN_ON() in
+component_unbind(). If allocating priv fails, the encoder cleanup
+code dereferences NULL before we even get there.
 
-To preserve event ordering, drain the vsync IRQ and stop the planes
-before completing a pending flip. On G12A, RDMA can replay the AFBC
-registers even after the IRQ handler has returned, so stop and reset
-RDMA before reusing the table.
+Return early in that case and only unbind components we bound.
 
-On VIM3, reprogramming the VENC interrupt after a timeout gets
-flips working again. If the encoder has stopped, we still need to
-keep the old buffers until the flip completes or scanout stops.
-
-A flip can still be pending at unbind. The series keeps the CRTC
-and planes alive, serializes unbind with shutdown and prevents
-delayed commits from programming the VPU after IRQ removal.
-
-Checking the teardown paths also uncovered a bug in the bind error
-path. If the CVBS encoder probe fails, the driver tries to unbind
-components it has yet to bind. The first patch fixes this.
-
-Testing on VIM3 also showed that changing HDR_OUTPUT_METADATA alone
-turned off OSD2. The HDMI bridge requests a modeset after the helpers
-have collected the planes. Restore unchanged planes on the next vsync
-as they won't get an atomic_update().
-
-[1] https://lore.kernel.org/r/sashiko-outbox-254912@kernel.org
-
+Fixes: 6a044642988b ("drm/meson: fix unbind path if HDMI fails to bind")
 Signed-off-by: Guillaume La Roque <glaroque@baylibre.com>
 ---
-Guillaume La Roque (8):
-      drm/meson: only unbind components after a successful bind
-      drm/meson: restore planes after an HDMI HDR metadata change
-      drm/meson: move the G12A RDMA reset to meson_rdma_setup()
-      drm/meson: stop vsync and planes before completing a pending flip
-      drm/meson: keep the CRTC and planes alive until DRM device release
-      drm/meson: serialize component unbind with shutdown
-      drm/meson: serialize commit programming with IRQ removal
-      drm/meson: keep the old buffers on a flip timeout
+ drivers/gpu/drm/meson/meson_drv.c | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
- drivers/gpu/drm/meson/meson_crtc.c    | 332 +++++++++++++++++++++++++++-------
- drivers/gpu/drm/meson/meson_crtc.h    |   6 +
- drivers/gpu/drm/meson/meson_drv.c     |  74 ++++----
- drivers/gpu/drm/meson/meson_overlay.c |  20 +-
- drivers/gpu/drm/meson/meson_plane.c   |  63 +++----
- drivers/gpu/drm/meson/meson_rdma.c    |  14 +-
- 6 files changed, 347 insertions(+), 162 deletions(-)
----
-base-commit: c4b75eeff93cf05527ce68286612324f7ba2e084
-base-tree: https://gitlab.freedesktop.org/drm/misc/kernel.git drm-misc-next
-change-id: 20261214-meson-flip-fixes-8de0335a0065
+diff --git a/drivers/gpu/drm/meson/meson_drv.c b/drivers/gpu/drm/meson/meson_drv.c
+index d6742e857644..ed6e45d02231 100644
+--- a/drivers/gpu/drm/meson/meson_drv.c
++++ b/drivers/gpu/drm/meson/meson_drv.c
+@@ -278,6 +278,7 @@ static int meson_drv_bind_master(struct device *dev, bool has_components)
+ 	const struct meson_drm_match_data *match;
+ 	struct meson_drm *priv;
+ 	struct drm_device *drm;
++	bool components_bound = false;
+ 	struct resource *res;
+ 	void __iomem *regs;
+ 	int ret, i;
+@@ -298,8 +299,8 @@ static int meson_drv_bind_master(struct device *dev, bool has_components)
+ 
+ 	priv = devm_kzalloc_obj(dev, *priv);
+ 	if (!priv) {
+-		ret = -ENOMEM;
+-		goto free_drm;
++		drm_dev_put(drm);
++		return -ENOMEM;
+ 	}
+ 	drm->dev_private = priv;
+ 	priv->drm = drm;
+@@ -411,10 +412,9 @@ static int meson_drv_bind_master(struct device *dev, bool has_components)
+ 		ret = component_bind_all(dev, drm);
+ 		if (ret) {
+ 			dev_err(drm->dev, "Couldn't bind all components\n");
+-			/* Do not try to unbind */
+-			has_components = false;
+ 			goto exit_afbcd;
+ 		}
++		components_bound = true;
+ 	}
+ 
+ 	ret = meson_encoder_hdmi_probe(priv);
+@@ -487,7 +487,7 @@ static int meson_drv_bind_master(struct device *dev, bool has_components)
+ 	meson_encoder_hdmi_remove(priv);
+ 	meson_encoder_cvbs_remove(priv);
+ 
+-	if (has_components)
++	if (components_bound)
+ 		component_unbind_all(dev, drm);
+ 
+ 	return ret;
 
-Best regards,
---  
-Guillaume La Roque <glaroque@baylibre.com>
+-- 
+2.34.1
 
 
 _______________________________________________
