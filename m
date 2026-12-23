@@ -2,108 +2,93 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC331606A31F
-	for <linux-amlogic@archiver.kernel.org>; Wed, 23 Dec 2026 13:09:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6847C606A31F
+	for <linux-amlogic@archiver.kernel.org>; Wed, 23 Dec 2026 21:58:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=C3VWOCe6;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=aFcoThFw
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=u9JHJeTK;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=d4+BZyqk
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
+	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=p18XDHV8s6BeCMj5FAXF7lqAIIjrCbIIX3ZFSZ8IE1o=; b=C3VWOCe6iobztx5rAVRf+59go4
-	aQCyrDpRDYO4Gsrgq8r5X/MwDBdc5aFzfE3xRhLu0xtDEH1m1wkkjoehx4ifrZyY2K5jbfmZfOxov
-	q/UwmrGOiSDydD1ZL+wx5DgEpgJ/LYziLoDfd6xk/zcJfxXpBv9XUqg6thhA8H7QchWrvKtTIV27S
-	S64X6yg7yrXMMvpJCmWYeFplE3kySKAbdrL+Hhi0dQxtYJBTXtd5gXqgzq3CK6qZgs0yRxTDcrDSb
-	CpKn4OA+TldVb7uJChmb9idCC6gvq1v5xk/yyTdP8U4kvBzZLmZalBuBN1fXUBYuPd/dmy96BSCBe
-	Cirszxlw==;
+	bh=XLM+OlcOuMhuJmlv1AOna7z2pk+0ZQer7/IC2n8foy0=; b=u9JHJeTKymhSaLdGLo/fBVibin
+	HkkP8LZaCMBMqtIdpT97O/L/cIq+rQi8uZA40SGr9rDGN+JtzREue9bi9moXe6rBM5udTykFCI676
+	5rgtxSdMPf4hYZXKUxINZzH6jIJTEro4B3/mmXajKteoocmJuW0i4Mrz5qETpDpfrxrNhHeZ/9zs/
+	H/HWe8RiJvLEcgATl5my4k9HlrfMHWGa7XiRs0CTdICHMw7BLDBFYghj/JS+my9X0s27mqZCT+cgK
+	+OW0mGcwe5D1toqKBC5Y3Wqb+hj9PssMwU6tLiozTb6uXZjsRqFrSMrkVSZToRInLmPcuWjaZoFcL
+	2tkEoMcg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgM65-0000000DRJ0-2Ds7;
-	Wed, 23 Dec 2026 13:09:37 +0000
-Received: from casper.infradead.org ([2001:8b0:10b:1236::1])
+	id 1xgUME-0000000E8V5-0yUp;
+	Wed, 23 Dec 2026 21:58:50 +0000
+Received: from mgamail.intel.com ([192.198.163.5])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgM64-0000000DRIi-3LlZ
-	for linux-amlogic@bombadil.infradead.org;
-	Wed, 23 Dec 2026 13:09:36 +0000
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=casper.20170209; h=Content-Transfer-Encoding:Content-Type:
-	MIME-Version:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender
-	:Reply-To:Content-ID:Content-Description;
-	bh=TYsKOO2QHQt099/yOeUU+Fn4xGgs5m9AUVLR6TMleJE=; b=aFcoThFwvyWyOpkT35eHB0fg7A
-	X9O8gMaAg1EBHc69pNPknpw5AV0wGqaUWjg7CCGA9B34q97cJd1Fu77oTJgmzegfp/Yejd+p+Rsau
-	Davb0UGE5ED8oj37rRNvF2YaAHWBunyr0OGymRG5XIAULy03T8+uKbybAROo3Xd6tOoQtFTyQItUI
-	MHyzRiqSWoIsHnWtHMfr6QP41YUyqmGZXUSmzO9upnG7UTPb+NOdaBhQfhYFrYx8pBMy+PdEsIc3O
-	yC8igZCxi3CHlrRwGE9M+8SGQux4cYy56rNo/9lBFoBSJdi2jnVB0LsxOJW9sCcvFW2ey4IOuusEf
-	vPQT0t+Q==;
-Received: from mail-wm1-f46.google.com ([209.85.128.46])
-	by casper.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgM62-00000008K2Z-0ANx
-	for linux-amlogic@lists.infradead.org;
-	Wed, 23 Dec 2026 13:09:35 +0000
-Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bdd71a0288so5582145e9.1
-        for <linux-amlogic@lists.infradead.org>; Wed, 23 Dec 2026 05:09:33 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798031373; x=1798636173;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=TYsKOO2QHQt099/yOeUU+Fn4xGgs5m9AUVLR6TMleJE=;
-        b=oUTYtT2pLgww6T4EGc0Jdee2LZMfaJJyjQlTWaAXBUluox8xDKr1fAUe2zBenB1qrY
-         i6Y51nYeKBEJ8gxwGCQjYfvdSxW/xKbeYlfgNz+qEgGsml+8taX+DjcaZRMCktr9Ortu
-         bdMiMwo06pqYcKL03UZhOuswC1Ed83rZQV2S/eTsijQMpgoQUVioS2u83etNgHA0kJ/X
-         65+aSVimNtk10eMMqAsQ1bt16c6r1LieDJo/b2l/z64yk1ZzP/zq30V9dDrNEMeQgq6K
-         r12leNVaOk1u/wuHEohh5EM87xsLQ+/fkCAhBVJJQ76zFR2StdWUF4+4ZOKE9daaTdxU
-         IoaQ==
-X-Forwarded-Encrypted: i=1; AL+hErHvbgTKzdRRo9pAQSaK0ZClNA3OVrJwMK0myrkYVPfc03vBTGEPzpIkV7LJxHRiayTH8D3xG8hZghHUjlpl@lists.infradead.org
-X-Gm-Message-State: AB4q+uGXKMoUBlsCOpg6IVCvL3n0rbv//ZdZRAowTPXEviQ4idPXVTfr
-	2veRDz8jzF9g6HzvMjg4XyfrASil1wLs4JrGd9VfpTDPmMv8Nc01ndn/
-X-Gm-Gg: AZFdTZfaFvl/oB6NeWUWI2+l0YzcklVFbANqzqaNty9d/HslYVuRhWkTGCXYX1WP2Sr
-	W4VRgtQJPpt/SMatUs9+zrGt6SMp7DYOim5y90RzIsoq2GahSJtMzr5iV3xVnIW5HG0hu7orpDj
-	49/dMqBJgAaTvNPiw6gxivZ91W3VcTQztfwwOp06PuzKWN56J1Qf/bmuUF1ZSjH02Vh1ontmbEU
-	ZedExQzX7pi9h2yzcZje1Ow7GvvbgI5oRlVE01lYaLx680jXUEIXbO8H3CeLkN9c3KJbT86Swom
-	Pc1tKZx1LgE6/v+mk7Pd8JSGLozkHDjFX9T0DD5A79OHCcmC1oSyVnCfDcV1U7qovXuA9m+d83G
-	mfyh/klLXgyblmBwW6gt90yZbSHOb8qdqSgxtoo/RQLHwoN6hfZ27gPTirllgjJqCx8NZYstqZi
-	bXIGVIQvTkxtbkXhbzzbjAuN+t+48XN1s9o6p7527l8CyEy6YgttwhFfayPoEJlRPvyXPyhuROZ
-	J9WCJQkLrlMVJf8WDET/CuVuZAYkZvcz+Z3dYthGr284tJWyWSXor7OnQSG7PmSKTh96GSgT9XO
-	WrAMATKcIOlcOokJcP31iB5Yp1yJt1VLr2tkR7/fJx25pz5ztpz8pYBmcHLOqECc8GLUUybDgzz
-	CoY8k3K7rGQfOEfimYBv7sqYkq0uJ75whEhlhB4ThHjDUdA==
-X-Received: by 2002:a05:600c:8b74:b0:4bd:c248:797a with SMTP id 5b1f17b1804b1-4bdcf88f629mr99358095e9.5.1798031372727;
-        Wed, 23 Dec 2026 05:09:32 -0800 (PST)
-Received: from threads.localdomain ([84.68.176.78])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bdc3a3fc58sm190787325e9.13.2026.12.23.05.09.31
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 23 Dec 2026 05:09:32 -0800 (PST)
-From: Lucas Tanure <tanure@linux.com>
-To: Ronald Claveau <linux-kernel-dev@aliel.fr>
-Cc: Neil Armstrong <neil.armstrong@linaro.org>,
-	Jerome Brunet <jbrunet@baylibre.com>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
+	id 1xgUMB-0000000E8Ug-0VVj;
+	Wed, 23 Dec 2026 21:58:48 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798063127; x=1829599127;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=7OdvkxkKsprdS2aE3+6DZpIKWxJrSvvsqchliZ5jwxE=;
+  b=d4+BZyqkow12MFpp6S5v5ZCOgdL+JB2F6pHivgEUO8gST6nCZ1eSf/bV
+   1kCLNFmRPyCRe8/fAR4eWqwBg2Dt7tSKe5mXJtKbV0+NTrDVl2omogw1Y
+   6P0a80lqFBzOZ/ep7AefeqINcXGGyM6SblMVGqnvNBrbRP2mCN5SRl+sK
+   IMYhjXZVL0BuCl0AuGtlGyYYKzAUAN1DdgNfmS8NXoUcP++CVV46+GZTZ
+   32H+T9lcvak5o7jAqsptJG5Xp+TkxdyESARdL7wdb/9dIeV2r60PY0d7F
+   BHjfcYKvgAHQ1gLmIX30SKKSkSqRanLMeuRykWqvHkdzcQvWk43cjO7hA
+   Q==;
+X-CSE-ConnectionGUID: KrNmBMHlQPa2HyP1ttlXLA==
+X-CSE-MsgGUID: 3AVUbX2LRkuex1Z2ngS9Ow==
+X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="1089608"
+X-IronPort-AV: E=Sophos;i="6.29,123,1794902400"; 
+   d="scan'208";a="1089608"
+Received: from fmviesa011.fm.intel.com ([10.60.135.151])
+  by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 13:58:43 -0800
+X-CSE-ConnectionGUID: p65RhsrNQTq444lgRdNUew==
+X-CSE-MsgGUID: BVRTaM5GT7e6qKol0qDUMQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,123,1794902400"; 
+   d="scan'208";a="21104000"
+Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
+  by fmviesa011.fm.intel.com with ESMTP; 23 Dec 2026 13:58:39 -0800
+Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xgUM1-000000001Uh-0eJv;
+	Wed, 23 Dec 2026 21:58:37 +0000
+Date: Wed, 23 Dec 2026 22:58:15 +0100
+From: kernel test robot <lkp@intel.com>
+To: Wenjie Qiao via B4 Relay <devnull+wenjie.qiao.amlogic.com@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
 	Kevin Hilman <khilman@baylibre.com>,
+	Jerome Brunet <jbrunet@baylibre.com>,
 	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
-	Jian Hu <jian.hu@amlogic.com>,
-	linux-amlogic@lists.infradead.org,
-	linux-clk@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH RFT v4 00/13] clk: meson: gxbb: let CCF drive the HDMI PLL and the VPU VCLK tree
-Date: Wed, 23 Dec 2026 13:09:30 +0000
-Message-ID: <20261223130930.1093677-1-tanure@linux.com>
-X-Mailer: git-send-email 2.98.0
-In-Reply-To: <20261222-aml_pll_clock-v4-0-ea35e7707803@aliel.fr>
-References: <20261222-aml_pll_clock-v4-0-ea35e7707803@aliel.fr>
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
+	dri-devel@lists.freedesktop.org, linux-amlogic@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
+	Wenjie Qiao <wenjie.qiao@amlogic.com>
+Subject: Re: [PATCH 1/3] drm/meson: add IVCS HDMI TX bridge support [1/3]
+Message-ID: <20261223224817.TUDoHAlI-lkp@intel.com>
+References: <20261223-ivcs-bridge-v1-1-fafd18e39de8@amlogic.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+Content-Disposition: inline
+In-Reply-To: <20261223-ivcs-bridge-v1-1-fafd18e39de8@amlogic.com>
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261223_130934_096644_46E2FDF4 
-X-CRM114-Status: UNSURE (   6.06  )
+X-CRM114-CacheID: sfid-20261223_135847_201548_17560FEE 
+X-CRM114-Status: UNSURE (   8.85  )
 X-CRM114-Notice: Please train this message.
-X-Spam-Score: -1.0 (-)
+X-Spam-Score: -3.2 (---)
 X-BeenThere: linux-amlogic@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -116,39 +101,39 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-amlogic>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-amlogic" <linux-amlogic-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-13.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-10.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,
-	USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Ronald,
+Hi Wenjie,
 
-On 22/12/26 21:50, Ronald Claveau wrote:
-> Tested on GXL Khadas VIM1 HDMI.
+kernel test robot noticed the following build errors:
 
-I tested v4 on a Khadas VIM3 (G12B) together with your DRM CCF series
-[1], so the G12A set_rate paths are really used. The black screen from
-v3 11/11 is gone.
+[auto build test ERROR on 204d9a62039b78714199e4e77b03d07618af1f3e]
 
-The HDMI PLL, vid_pll_div, vclk and the ENCP/HDMI TX clocks give the
-right rates for all 13 modes I tried, from 27 to 154.19 MHz, DMT and
-CEA, with and without the 1000/1001 rate (DCO from 2.967 to 5.76 GHz).
-clk_summary, meson-clk-msr and the mode pixel clock agree each time,
-and the picture is good in all EDID modes.
+url:    https://github.com/intel-lab-lkp/linux/commits/Wenjie-Qiao-via-B4-Relay/drm-meson-add-IVCS-HDMI-TX-bridge-support-1-3/20261223-075224
+base:   204d9a62039b78714199e4e77b03d07618af1f3e
+patch link:    https://lore.kernel.org/r/20261223-ivcs-bridge-v1-1-fafd18e39de8%40amlogic.com
+patch subject: [PATCH 1/3] drm/meson: add IVCS HDMI TX bridge support [1/3]
+config: csky-randconfig-2000-20261223 (https://download.01.org/0day-ci/archive/20261223/20261223224817.TUDoHAlI-lkp@intel.com/config)
+compiler: csky-linux-gcc (GCC) 16.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261223/20261223224817.TUDoHAlI-lkp@intel.com/reproduce)
 
-A small thing: the commit messages of 06/13 and 11/13 still say "Add
-CLK_OPS_PARENT_ENABLE", but v4 no longer adds it.
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261223224817.TUDoHAlI-lkp@intel.com/
 
-I have no GX board, so this covers only the G12A patches:
+All errors (new ones prefixed by >>, old ones prefixed by <<):
 
-Tested-by: Lucas Tanure <tanure@linux.com> # VIM3 (G12B)
+>> ERROR: modpost: drivers/gpu/drm/meson/meson_ivcs_hdmi.ko: symbol '__udivdi3' undefined!
 
-[1] https://lore.kernel.org/r/20261222-aml-drm-to-ccf-v1-0-da0a6effd5ab@aliel.fr
-
-Thanks,
-Lucas
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
 
 _______________________________________________
 linux-amlogic mailing list
