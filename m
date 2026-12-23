@@ -2,60 +2,106 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83367606A31A
-	for <linux-amlogic@archiver.kernel.org>; Wed, 23 Dec 2026 03:44:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CCAF606A6AD
+	for <linux-amlogic@archiver.kernel.org>; Wed, 23 Dec 2026 07:52:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=1sZI+tjY;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AQQkPQW6
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=D+dwdx9Y;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cMdrdg4o
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
-	List-Post:List-Archive:List-Unsubscribe:List-Id:Date:MIME-Version:References:
-	In-Reply-To:Cc:To:Subject:From:Message-ID:Content-ID:Content-Description:
+	List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References:
+	Message-Id:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=5x8bl0TJ1dznJEz4qPpM5M1uc0XvDKS5c0aUdpDc8Gw=; b=1sZI+tjY5JaiimSGQKtyQXN/nA
-	9qLH57n3FAEzZu8hE4BoM0NBr3kue9Fi18XRbSaM/nddIajPF/zgyDFkap0DWZt/vdgNJm1K99tf2
-	Jke3i93u96TL4hlWwsxxBjPycXkCoyWOuPhz8fetKV/bFlKb4hmf4gPB2oFwxHRqygjeuhtqLSvk3
-	M9jeAcsEvnlOhDv8P5bC7GALyb0XiF+CsHt7pwZR8T69eaMwf7h3hcfk8PxHnYl2sqELMz3UyeGyS
-	cK8M08MJCipKw0N/MFag5QfokWpHNzfhhnbIePUH2AY0cl4v+tP6TmugbgdRJNxWINl5XNkqZP3Pz
-	2Qytuxlg==;
+	bh=nMyCTi4GSTBfcBfYbMiopGd0nnsys5mQcZ1OT+ZHjgY=; b=D+dwdx9YKmqg2pcruAIutau7+I
+	xmxgWXbS1VGCp03fpj50UN3ebe4+NtEeUNm0hSHbdhzEcfWV9uPpdSn15o4M5YCgWYVgA2jz5I/z+
+	i6NBRhmwsSAn2fc7LallZgnJVpWi7hmnRcY3kxygyGlmIb3Uo39qpYUQxNFIMqvVsVdPdxRI965Ty
+	b3fJIwlhSDQbLtkMA4ax9ZzqA9Gn6qkGe7b5iHnZQ86ucFPmH697R5Qb2n/oIHofCd3vg1+QQOw6z
+	/FrlUe9d+f3GbQVPinhyjWX4HEealocLQttYRs8Az8uA7fca4efwOEib/XYQXapiYQGpd407TZb7K
+	4v+BdkWw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgDHE-0000000CF6E-0y4s;
-	Wed, 23 Dec 2026 03:44:39 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xgH9H-0000000Ck9s-1WiC;
+	Wed, 23 Dec 2026 07:52:35 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgDEU-0000000CDCF-1Yw8
-	for linux-amlogic@lists.infradead.org;
-	Wed, 23 Dec 2026 03:41:42 +0000
+	id 1xgH9F-0000000Ck9G-4951;
+	Wed, 23 Dec 2026 07:52:34 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 40C0261CA9;
-	Wed, 23 Dec 2026 03:41:40 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BC31A1F000DC;
-	Wed, 23 Dec 2026 03:41:39 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 2CFDA601C0;
+	Wed, 23 Dec 2026 07:52:33 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798012352;
+	b=SHAoDIFKRxlLgLZS+6os73JkpWtjzXRC/Po7i5Z4jteR39VuSB4SsAjTMv+mUbt2GKak
+	 qwWv7t/wNM5xjAllZbJCD2yHahnciIXOkLAyigEpDHz/BBNm8hwGxzYduM2ZSJqZ62wKG
+	 UL8841Y1VXhrM+VK8kCYlce6Q/ca+4R9fV5p07ZeHQWJ9oFMQIQxyWkfcqp3AwajbcFrL
+	 EAAKNK/TfCywJshsoDoY5G7+FMTRxObP6XiTG2fK6SHFVfds6aJ9xbSLWmKcW5E/Uep1H
+	 mg3InDz7qdr7pFiGixODm0kuejipsLOvaqhcnL4M27Nos8p3ZkuZw2C/kGuCFUktySA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798012352;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=EPeI6JqjxT5hLJHLagSks9EOPYwBbVpk8/+h6fkBqhE=;
+	b=WCbii+9SvNxvjQoRTyiqAvzFsPukOz30+PtcsUqrA9zXEFUUhi0901zdtXjgAYhaRgDN
+	 YM6/+cb5pIoe00JO6z+qbwfhpVPPs4WrpCp8aLzRtXfkmoP564DnA4enBf2/vb0gOFovA
+	 WoFojV3IgfqxK6QPOv1befo7m2IEDwtOntzSd9ztxp4J0YxVAy4FvJEc4vnQ2lXnzlZbF
+	 v4+Tu2g7q8wHZ0UrpwvGDpujZuKOknYhiC74GyZiO7oMifeQ/INBQ5fT9C0seQXQOh8T5
+	 AOEezvxp/3/MR+PFl1r2lFHuiOdyx7yA8W2FfqIZurQMLrORGlWCqHnUFg6AwbycJJQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 141E91F000DD;
+	Wed, 23 Dec 2026 07:52:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797997300;
-	bh=XSHtiy1/ZIafRHcGI7aLFFUx7YNwoCDS4NPql+DYRCA=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=AQQkPQW6JOJ/sMVXSvkpVuYlA6b6qteX4vsW6NYSg0Cj20SQ8nEk6FbutOvbZtSgy
-	 gPury8BjXz2nG+5GRVbaN/9U2ys0c0QtLjDlUQ8Fu5XuB2rq1vmHZePj8TH4VnPvtn
-	 6POCFkL92CddFa/UxJBZUWWkpnPJZTMRw65siy5RwskIhbP9Wp2UgPRnQ607fkJPK3
-	 QeE0vilPbUtP6XgUT2/yVTXZd4qIbZb6CB4xXh3MyEvHcBmuLlW2/69Ih61Q8zZp3g
-	 WiPvHujx2Lk6giIQtXEyeUJfkGx/7q86IgLZJKJaulKE4m+pQ22d8bEYt7QQVg3m1n
-	 J2H6T2B8VhCrw==
-Message-ID: <sashiko-outbox-285395@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH v3 2/2] mmc: meson-mx-sdio: Handle command IRQs in the
- IRQ thread
-To: ShanShanZhang <shanshanzhang711@gmail.com>
-Cc: linux-amlogic@lists.infradead.org, linux-rt-devel@lists.linux.dev, neil.armstrong@linaro.org, linux-kernel@vger.kernel.org
-In-Reply-To: <45cc385e0f4acb0495ead182cdf197e64780acda.1797996154.git.shanshanzhang711@gmail.com>
-References: <cover.1797996154.git.shanshanzhang711@gmail.com>
- <45cc385e0f4acb0495ead182cdf197e64780acda.1797996154.git.shanshanzhang711@gmail.com>
+	s=k20260515; t=1798012352;
+	bh=EPeI6JqjxT5hLJHLagSks9EOPYwBbVpk8/+h6fkBqhE=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=cMdrdg4ocVTMmpGNcyg4QLZ1SDyiplv8TO6VOMGiuA5L0Azh5nTj3sdc1T8LhRu7y
+	 g5VjAxvqfLuhCypIhOASLlaDwnCYgp9Up5ZGEVQLavphMb6WDl3Pvcknnn8DL61Fff
+	 XZB+K7Fki4GYUcDtSNVrIhydwvh59ClNgbOvwmfaiw0RqQY8ZTrldUl7GsyvQ70lbA
+	 DNs5u9lcKZtj22gbC6Gv0Y4bmsahBnB+ETtiV9xp8yidHeDtqv1PjQRdQ4jFmCxMw5
+	 iAqmq7UON0PQnu7211nEwi5Ljw8XEG6h7bZxJ7PbtX1WklQ2qQav4nvIY65e2w6tf8
+	 Ltfa+kYnncgOQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 8E02656E7F;
+	Wed, 23 Dec 2026 07:52:31 +0000 (UTC)
+From: Wenjie Qiao via B4 Relay <devnull+wenjie.qiao.amlogic.com@kernel.org>
+Date: Wed, 23 Dec 2026 07:52:26 +0000
+Subject: [PATCH 3/3] dt-bindings: display: add Amlogic IVCS HDMI TX [3/3]
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Wed, 23 Dec 2026 03:41:39 +0000
+Message-Id: <20261223-ivcs-bridge-v1-3-fafd18e39de8@amlogic.com>
+References: <20261223-ivcs-bridge-v1-0-fafd18e39de8@amlogic.com>
+In-Reply-To: <20261223-ivcs-bridge-v1-0-fafd18e39de8@amlogic.com>
+To: Neil Armstrong <neil.armstrong@linaro.org>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+ linux-amlogic@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
+ devicetree@vger.kernel.org, Wenjie Qiao <wenjie.qiao@amlogic.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798012348; l=3594;
+ i=wenjie.qiao@amlogic.com; s=20261223; h=from:subject:message-id;
+ bh=Yv8ppRKXd1VqO8ga5M05gnXwcalLGRUV+rMykl5SUsY=;
+ b=/Vn7zyd9azZZg3UHHpOGv7v9SORNN+B5GrDU7wdCt2CsTHQuo4NBdWivVO56xziXyso48ghEf
+ TEIJKwM+X7PBhRqAjJrfk2cbPYdPDt8uVZdQaKLqKNfrC4fdMhtBknv
+X-Developer-Key: i=wenjie.qiao@amlogic.com; a=ed25519;
+ pk=cuwaEIAXbeUkQh9w+f/oJ9ZCei1JcBeA854qs492Ab0=
+X-Endpoint-Received: by B4 Relay for wenjie.qiao@amlogic.com/20261223 with
+ auth_id=1974
+X-Original-From: Wenjie Qiao <wenjie.qiao@amlogic.com>
 X-BeenThere: linux-amlogic@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -65,76 +111,145 @@ List-Post: <mailto:linux-amlogic@lists.infradead.org>
 List-Help: <mailto:linux-amlogic-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-amlogic>,
  <mailto:linux-amlogic-request@lists.infradead.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Reply-To: wenjie.qiao@amlogic.com
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "linux-amlogic" <linux-amlogic-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-10.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
-	autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-VGhhbmsgeW91IGZvciB5b3VyIGNvbnRyaWJ1dGlvbiEgU2FzaGlrbyBBSSByZXZpZXcgZm91bmQg
-MSBwb3RlbnRpYWwKaXNzdWUgdG8gY29uc2lkZXI6Ci0gW01lZGl1bV0gbW1jOiBtZXNvbi1teC1z
-ZGlvOiByZWdtYXBfc2V0X2JpdHMoKSBhbmQgdGhyZWFkZWQgSVJRIGxlYXZlCiAgc3RhbGUgQ01E
-X0lOVAotLQoKY29tbWl0IDc3ZWEwNTYxNWJhZWZmYzMyNTFjNDJlMmI3NDRkODZlNDY0NzY4MzgK
-QXV0aG9yOiBTaGFuU2hhblpoYW5nIDxzaGFuc2hhbnpoYW5nNzExQGdtYWlsLmNvbT4KCm1tYzog
-bWVzb24tbXgtc2RpbzogSGFuZGxlIGNvbW1hbmQgSVJRcyBpbiB0aGUgSVJRIHRocmVhZAoKVGhp
-cyBjb21taXQgcmVtb3ZlcyB0aGUgcHJpbWFyeSBoYXJkaXJxIGhhbmRsZXIgYW5kIG1vdmVzIElS
-USBzdGF0dXMKcmVhZGluZywgcmVzcG9uc2UgcmVhZGluZywgYW5kIGludGVycnVwdCBhY2tub3ds
-ZWRnbWVudCBpbnRvIHRoZSB0aHJlYWRlZApJUlEgaGFuZGxlciBzbyBzcGlubG9ja190IGxvY2tz
-IGFyZSBubyBsb25nZXIgdGFrZW4gaW4gaGFyZGlycSBjb250ZXh0IG9uClBSRUVNUFRfUlQuCgo+
-IGRpZmYgLS1naXQgYS9kcml2ZXJzL21tYy9ob3N0L21lc29uLW14LXNkaW8uYyBiL2RyaXZlcnMv
-bW1jL2hvc3QvbWVzb24tbXgtc2Rpby5jCj4gaW5kZXggMWVlMGQyOGRiMTAwNS4uODNhZTEzMTA2
-MDkyOSAxMDA2NDQKPiAtLS0gYS9kcml2ZXJzL21tYy9ob3N0L21lc29uLW14LXNkaW8uYwo+ICsr
-KyBiL2RyaXZlcnMvbW1jL2hvc3QvbWVzb24tbXgtc2Rpby5jCgpbIC4uLiBdCgo+IEBAIC02ODEs
-OSArNjY1LDggQEAgc3RhdGljIGludCBtZXNvbl9teF9tbWNfcHJvYmUoc3RydWN0IHBsYXRmb3Jt
-X2RldmljZSAqcGRldikKPiAgCQlnb3RvIGVycm9yX3VucmVnaXN0ZXJfc2xvdF9wZGV2Owo+ICAJ
-fQo+ICAKPiAtCXJldCA9IGRldm1fcmVxdWVzdF90aHJlYWRlZF9pcnEoaG9zdC0+Y29udHJvbGxl
-cl9kZXYsIGlycSwKPiAtCQkJCQltZXNvbl9teF9tbWNfaXJxLAo+IC0JCQkJCW1lc29uX214X21t
-Y19pcnFfdGhyZWFkLCBJUlFGX09ORVNIT1QsCj4gKwlyZXQgPSBkZXZtX3JlcXVlc3RfdGhyZWFk
-ZWRfaXJxKGhvc3QtPmNvbnRyb2xsZXJfZGV2LCBpcnEsIE5VTEwsCj4gKwkJCQkJbWVzb25fbXhf
-bW1jX2lycSwgSVJRRl9PTkVTSE9ULAo+ICAJCQkJCU5VTEwsIGhvc3QpOwo+ICAJaWYgKHJldCkK
-PiAgCQlnb3RvIGVycm9yX3VucmVnaXN0ZXJfc2xvdF9wZGV2OwoKW1NldmVyaXR5OiBNZWRpdW1d
-CkNhbiBkZWZlcnJpbmcgdGhlIE1FU09OX01YX1NESU9fSVJRUyByZWFkIGFuZCBBQ0sgdG8gdGhl
-IElSUSB0aHJlYWQgYWxsb3cKYSBkZWxheWVkIG1lc29uX214X21tY19pcnEoKSB0byBzdGVhbCBh
-IG5ld2x5IHN0YXJ0ZWQgaG9zdC0+Y21kPwoKV2l0aCBoYW5kbGVyIHNldCB0byBOVUxMLCBpcnFf
-ZGVmYXVsdF9wcmltYXJ5X2hhbmRsZXIoKSBvbmx5IG1hc2tzIHRoZQpsaW5lIGFuZCB3YWtlcyB0
-aGUgSVJRIHRocmVhZCB3aXRob3V0IGNsYWltaW5nIGhvc3QtPmNtZCBvciBjbGVhcmluZwpNRVNP
-Tl9NWF9TRElPX0lSUVNfQ01EX0lOVC4gIElmIGEgY29tbWFuZCBjb21wbGV0ZXMgcmlnaHQgYXMg
-aXRzIHRpbWVvdXQKZmlyZXMsIFRJTUVSX1NPRlRJUlEgY2FuIHJ1biBiZWZvcmUgdGhlIHdva2Vu
-IElSUSB0aHJlYWQgaXMgc2NoZWR1bGVkOgoKQ1BVMCAgICAgICAgICAgICAgICAgICAgICAgICAg
-ICAgICAgICBDUFUxCjxoYXJkaXJxPgogIGlycV9kZWZhdWx0X3ByaW1hcnlfaGFuZGxlcigpCiAg
-ICB3YWtlIGlycSB0aHJlYWQgKENNRF9JTlQgc3RheXMgMSkKPHNvZnRpcnE+CiAgbWVzb25fbXhf
-bW1jX3RpbWVvdXQoKQogICAgbWVzb25fbXhfbW1jX3Rha2VfY21kKGhvc3QpIFtjbWQxXQogICAg
-cmVnbWFwX2NsZWFyX2JpdHMoLi4uX0NNRF9JTlRfRU4pCiAgICBtZXNvbl9teF9tbWNfcmVxdWVz
-dF9kb25lKGNtZDEpCm1lc29uX214X21tY19zdGFydF9jbWQoY21kMikKICBob3N0LT5jbWQgPSBj
-bWQyCiAgcmVnbWFwX3NldF9iaXRzKC4uLiwgQ01EX0lOVCkKICAgIC8qIHRtcCA9PSBvcmlnLCB3
-cml0ZSBza2lwcGVkICovCiAgcmVnbWFwX3dyaXRlKC4uLiwgTUVTT05fTVhfU0RJT19TRU5EKQog
-ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIG1lc29uX214X21tY19pcnEoKQog
-ICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgcmVnbWFwX3JlYWQoLi4uLCBJ
-UlFTKSBbc3RhbGUgMV0KICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgIG1l
-c29uX214X21tY190YWtlX2NtZCgpIFtjbWQyXQogICAgICAgICAgICAgICAgICAgICAgICAgICAg
-ICAgICAgICAgICAgZG1hX3VubWFwX3NnKC4uLikgPC0tIGFjdGl2ZSBETUEKCm1lc29uX214X21t
-Y190aW1lb3V0KCkgZGlzYWJsZXMgTUVTT05fTVhfU0RJT19JUlFDX0FSQ19DTURfSU5UX0VOIHdp
-dGhvdXQKQUNLaW5nIE1FU09OX01YX1NESU9fSVJRU19DTURfSU5ULgoKSW4gbWVzb25fbXhfbW1j
-X3N0YXJ0X2NtZCgpLCByZWdtYXBfc2V0X2JpdHMoKSBmcm9tIDU5NDcyZThjMjk0MyAoIm1tYzoK
-bWVzb24tbXgtc2RpbzogU3dpdGNoIHRvIHJlZ21hcCBmb3IgcmVnaXN0ZXIgYWNjZXNzIikgcGFz
-c2VzCmZvcmNlX3dyaXRlID0gZmFsc2UgdG8gX3JlZ21hcF91cGRhdGVfYml0cygpLCBzbyB0aGUg
-d3JpdGUtMS10by1jbGVhcgp3cml0ZSBpcyBza2lwcGVkIHdoZW5ldmVyIE1FU09OX01YX1NESU9f
-SVJRU19DTURfSU5UIGlzIGFscmVhZHkgMS4KCklmIG1lc29uX214X21tY19zb2Z0X3Jlc2V0KCkg
-ZG9lcyBub3QgY2xlYXIgTUVTT05fTVhfU0RJT19JUlFTX0NNRF9JTlQsCnRoZSBkZWxheWVkIElS
-USB0aHJlYWQgc2VlcyB0aGUgc3RhbGUgYml0LCB0YWtlcyBjbWQyIHdpdGggc3RhbGUgc3RhdHVz
-LApjYWxscyBkbWFfdW5tYXBfc2coKSB3aGlsZSBETUEgaXMgYWN0aXZlLCBhbmQgY29tcGxldGVz
-IHRoZSByZXF1ZXN0CnByZW1hdHVyZWx5LCByaXNraW5nIERNQSB1c2UtYWZ0ZXItZnJlZSBhbmQg
-ZGF0YSBjb3JydXB0aW9uLgoKVXNpbmcgcmVnbWFwX3dyaXRlX2JpdHMoKSBpbiBtZXNvbl9teF9t
-bWNfc3RhcnRfY21kKCkgYW5kIEFDS2luZwpNRVNPTl9NWF9TRElPX0lSUVNfQ01EX0lOVCB1bmRl
-ciBob3N0LT5pcnFfbG9jayBpbiBtZXNvbl9teF9tbWNfdGltZW91dCgpCndvdWxkIHByZXZlbnQg
-YSBzdGFsZSBpbnRlcnJ1cHQgYml0IGZyb20gc3Vydml2aW5nIGludG8gdGhlIG5leHQgY29tbWFu
-ZC4KCi0tIApTYXNoaWtvIEFJIHJldmlldyDCtyBodHRwczovL3Nhc2hpa28uZGV2LyMvcGF0Y2hz
-ZXQvY292ZXIuMTc5Nzk5NjE1NC5naXQuc2hhbnNoYW56aGFuZzcxMUBnbWFpbC5jb20/cGFydD0y
-CgpfX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fXwpsaW51eC1h
-bWxvZ2ljIG1haWxpbmcgbGlzdApsaW51eC1hbWxvZ2ljQGxpc3RzLmluZnJhZGVhZC5vcmcKaHR0
-cDovL2xpc3RzLmluZnJhZGVhZC5vcmcvbWFpbG1hbi9saXN0aW5mby9saW51eC1hbWxvZ2ljCg==
+From: Wenjie Qiao <wenjie.qiao@amlogic.com>
+
+Add the DT binding schema for the Amlogic IVCS HDMI transmitter found on
+the T7C, S7D and A9 SoCs.
+
+The transmitter is composed of a TOP control block that handles interrupts
+and the HPD signal, and a CORE block that generates the TMDS output.
+Pixel data arrives from the VENC block in 4:4:4 format, and the TMDS
+signal is driven by an external HDMI PHY.
+
+The HPD and DDC pins are muxed through a pinctrl state named "default".
+
+Signed-off-by: Wenjie Qiao <wenjie.qiao@amlogic.com>
+---
+ .../bindings/display/amlogic,ivcs-hdmi-tx.yaml     | 98 ++++++++++++++++++++++
+ 1 file changed, 98 insertions(+)
+
+diff --git a/Documentation/devicetree/bindings/display/amlogic,ivcs-hdmi-tx.yaml b/Documentation/devicetree/bindings/display/amlogic,ivcs-hdmi-tx.yaml
+new file mode 100644
+index 000000000000..70b3906f5f86
+--- /dev/null
++++ b/Documentation/devicetree/bindings/display/amlogic,ivcs-hdmi-tx.yaml
+@@ -0,0 +1,98 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++# Copyright 2026 Amlogic, Inc.
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/display/amlogic,ivcs-hdmi-tx.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Amlogic IVCS HDMI TX Controller
++
++maintainers:
++  - Wenjie Qiao <wenjie.qiao@amlogic.com>
++
++description: |
++  The Amlogic IVCS HDMI transmitter is the HDMI 2.x TX encoder embedded in
++  the Amlogic T7C, S7D and A9 SoCs. It is composed of
++  - A TOP control block handling the interrupts and the HPD signal
++  - The HDMI controller CORE block generating the TMDS signal
++
++   ___________________________________
++  |            HDMI TOP               |<= HPD
++  |___________________________________|
++  |                  |                |
++  |    HDMI TX Core  | VPU interface  |<= VENC pixel stream
++  |                  |________________|
++  |___________________________________|<=> DDC
++                    |
++             External HDMI PHY  => TMDS
++
++  Pixel data arrives in "4:4:4" format from the VENC block and the VPU
++  interface block feeds it to the HDMI TX core. The TMDS output is driven
++  by the external HDMI PHY connected through the "hdmi" PHY.
++
++  The HPD and DDC pins are muxed with a pinctrl state named
++  "default".
++
++  The HDMI audio output is exposed as a sound DAI connected through the
++  port@2 graph port to the SoC audio controller.
++
++properties:
++  compatible:
++    enum:
++      - amlogic,a9-hdmi-tx
++
++  reg:
++    maxItems: 2
++
++  reg-names:
++    items:
++      - const: top
++      - const: core
++
++  interrupts:
++    maxItems: 1
++
++  pinctrl-names:
++    const: default
++
++  pinctrl-0:
++    minItems: 1
++    maxItems: 2
++    description:
++      HPD and DDC pin groups for the HDMI transmitter
++
++  "#address-cells":
++    const: 1
++
++  "#size-cells":
++    const: 0
++
++required:
++  - compatible
++  - reg
++  - reg-names
++  - interrupts
++  - "#address-cells"
++  - "#size-cells"
++  - pinctrl-names
++  - pinctrl-0
++
++additionalProperties: false
++
++examples:
++  - |
++    #include <dt-bindings/interrupt-controller/arm-gic.h>
++
++    hdmi_tx: hdmi-tx@fe300000 {
++        compatible = "amlogic,a9-hdmi-tx";
++        reg = <0x0 0xfe300000 0x0 0x10000>,
++              <0x0 0xfe310000 0x0 0x10000>;
++        reg-names = "top",
++                    "core";
++        interrupts = <GIC_SPI 204 IRQ_TYPE_LEVEL_HIGH>;
++        #address-cells = <1>;
++        #size-cells = <0>;
++        pinctrl-names = "default";
++        pinctrl-0 = <&hdmitx_hpd_pins>, <&hdmitx_ddc_pins>;
++
++    };
+
+-- 
+2.53.0
+
+
+
+_______________________________________________
+linux-amlogic mailing list
+linux-amlogic@lists.infradead.org
+http://lists.infradead.org/mailman/listinfo/linux-amlogic
