@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA5BA606A68F
-	for <linux-amlogic@archiver.kernel.org>; Wed, 23 Dec 2026 08:14:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E8FD606A31A
+	for <linux-amlogic@archiver.kernel.org>; Wed, 23 Dec 2026 11:42:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=GrVBAJeD;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dbC5hvz6
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=HN/Ki1sf;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oGbyQbdE
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,56 +14,54 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=IwF8t/rB7NmzMELHiMjo1AebCU36r9hiDCtSNWopqOg=; b=GrVBAJeDwoJ36ulUGL95UFXWVZ
-	n+CmkGPXPDhfeZhSWCtpZgWVkyNmiC6DiQEOPfTjmhvpK/qcMWzXzZnIHzFd3qYv+2JWv2Xf+npLW
-	pMeBFcSLIAXs6rNq0l8/yhwAVC+gojWUmdgEOj+7JKptEpHPGl6n4Cwa8115YrYX7z5wyTE1rsYFm
-	a2f4etR+8U6nB9stIw1dBmv3t6nYuJNohFfzZ4ro9Q4OH2QEBiV3Kgmf76S30XUEGxT2oMvZjBfsi
-	HdDeJ/rcfjeL+MwCtjotFEhgVyXdiKSDr7d2TMMFXulPN+VazxYpXr68wtDj8ytZjvQP76UlXGN7l
-	AOQzswwQ==;
+	bh=fT88WAPvGvwwf1617u+HHFYqiyIyfyHwIlKnJUBOkoY=; b=HN/Ki1sfey/xkFXheAXLiGagUr
+	ZSzyxH1oZXY14TBlq3GAewyX4vPFxHETEhAg7pRWc6rjDzJe8ZS8JGGuxhtLGMzPArT6w3mfAD4pc
+	0U3zSgHMhUJxb0OFLXFXqdE9jywzJuapTeh7MysvYPGCQXv38yKQfhV4kNlrhSGW/DE7ixNrYDvVu
+	ST9eqyuKsj7EYEc5GC6N3mD5WYFq2l3JHcrdrvQOhXO8PiNMC9b1LNUQE30ivqw2nAvDF8jNLeIX/
+	xlC5ZXNpPFR9EMEazZXLeBKJYpcgiJLYOxH29oJ6qZBWSamkQmnHHASfrA0XIytru5CkOufDXbuEY
+	iLgDAfiQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgHUU-0000000CmNU-2JBJ;
-	Wed, 23 Dec 2026 08:14:30 +0000
-Received: from sea.source.kernel.org ([172.234.252.31])
+	id 1xgKjO-0000000D4WN-2JIX;
+	Wed, 23 Dec 2026 11:42:06 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgHUT-0000000CmN5-3R4M;
-	Wed, 23 Dec 2026 08:14:29 +0000
+	id 1xgKjN-0000000D4Vw-0WEV;
+	Wed, 23 Dec 2026 11:42:05 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 6B61843AB1;
-	Wed, 23 Dec 2026 08:14:29 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A0D191F000DA;
-	Wed, 23 Dec 2026 08:14:28 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 4EB9D600B9;
+	Wed, 23 Dec 2026 11:42:04 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 53CAC1F000D9;
+	Wed, 23 Dec 2026 11:42:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798013669;
-	bh=Hp8zHYjSH+MfQlzTfss76FDKe97ednRIY3SBzeGkHlA=;
+	s=k20260515; t=1798026124;
+	bh=/ejHNMY+tVp/7GC8nW31XY/jh1Uvj/ehjyM5DH0ztG0=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=dbC5hvz6MIXOp/dzpBMzHG8ET+eYJGV063dS/VDeWdlKoOEVxP4eTP62H4pADOiKR
-	 IjXunzDBsXlRSpimYWlWcfhLASesrnm8+ZaMfBMvz79qM03kVRJFk5ZzFdUuNd2VBg
-	 tkFZd6rJim7HkwCqjM332ALy2m1RFqG+qQiSvYoOiAjfd1dlZxVVxpFmyTWq2PSh4t
-	 urDXWhEEVSylKB8piDBYqAGLBZqccsjdJx6KKSdhiaEMsYYLHbSgLjk5/9MeZOBHwx
-	 9OCPwR5cI0J/C5Rugmqnc0WRKQ5OYAl7waxALMjWvawiIBhK19lkexuvWTXm37qmd9
-	 O4M+27lMay/BQ==
-Date: Wed, 23 Dec 2026 09:14:26 +0100
+	b=oGbyQbdEYSCC29eoogua6WM4t6JMxcClIJCkOtwzXhN4m4WugWZikpKppZPnKO4MG
+	 6RnNVl10BGDFUpZS3QbEN16NvMneC4rcfVxgxNbPu1X/4ZcfUm2ql55HIvRsetgbi9
+	 5KgDvx4WFoIkLIL+CTZsV/g7Z3DgzNazx6z622xpbhq/oBA+YNOQYltYIoUgRh2A1e
+	 aGl0nbv1IGGgXeFDMrxFB8wYO7JEstdCz4lUJPwM9mu2MOh5OjqYwpl4AVWU9wngAG
+	 z/os3dH9NMjeMPrTuK6HUtY1azpD/RG4rcOVLmDweRV5cTDrYBgHGdPuTCID/z4rTb
+	 D3ZmaKLqjqOoQ==
+Date: Wed, 23 Dec 2026 12:42:00 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Ao Xu <ao.xu@amlogic.com>
-Cc: linux-kernel@vger.kernel.org, 
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, devicetree@vger.kernel.org, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, dri-devel@lists.freedesktop.org, 
-	linux-amlogic@lists.infradead.org, Simona Vetter <simona@ffwll.ch>, 
-	Thomas Zimmermann <tzimmermann@suse.de>, Neil Armstrong <neil.armstrong@linaro.org>, 
-	David Airlie <airlied@gmail.com>, Kevin Hilman <khilman@baylibre.com>, 
-	Conor Dooley <conor+dt@kernel.org>, Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
-	Jerome Brunet <jbrunet@baylibre.com>, Rob Herring <robh@kernel.org>, 
-	Maxime Ripard <mripard@kernel.org>, linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH 01/20] dt-bindings: display: meson-vpu: allow RDMA
- interrupt
-Message-ID: <20261223-sassy-flying-shrimp-6c2bff@quoll>
-References: <20261218-meson-vpu-pipeline-v1-0-f693ed1dc1d9@amlogic.com>
- <20261218-meson-vpu-pipeline-v1-1-f693ed1dc1d9@amlogic.com>
+To: Valerio Setti <vsetti@baylibre.com>
+Cc: linux-amlogic@lists.infradead.org, Kevin Hilman <khilman@baylibre.com>, 
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, Liam Girdwood <lgirdwood@gmail.com>, 
+	Neil Armstrong <neil.armstrong@linaro.org>, Jerome Brunet <jbrunet@baylibre.com>, 
+	Mark Brown <broonie@kernel.org>, Conor Dooley <conor+dt@kernel.org>, linux-sound@vger.kernel.org, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
+	linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
+	Martin Blumenstingl <martin.blumenstingl@googlemail.com>, Rob Herring <robh@kernel.org>
+Subject: Re: [PATCH v2 1/2] ASoC: dt-bindings: amlogic,gxbb-audin: extend
+ register range to 1KB
+Message-ID: <20261223-invisible-mosquito-of-election-fcfd7f@quoll>
+References: <20261222-audin-increase-reg-range-v2-0-b2a3fafd59ba@baylibre.com>
+ <20261222-audin-increase-reg-range-v2-1-b2a3fafd59ba@baylibre.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Disposition: inline
-In-Reply-To: <20261218-meson-vpu-pipeline-v1-1-f693ed1dc1d9@amlogic.com>
+In-Reply-To: <20261222-audin-increase-reg-range-v2-1-b2a3fafd59ba@baylibre.com>
 X-BeenThere: linux-amlogic@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -84,25 +82,20 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
 
-On Fri, 18 Dec 2026 13:47:52 +0000, Ao Xu wrote:
-> The Amlogic VPU embeds a Register DMA (RDMA) that can replay register
-> writes on VSYNC events. On GX and G12 SoCs, the RDMA completion
-> interrupt is a separate GIC SPI (SPI 89) in addition to the existing
-> VENC VSYNC interrupt (SPI 3).
+On Tue, 22 Dec 2026 18:05:04 +0100, Valerio Setti wrote:
+> Following an offline discussion with Amlogic engineers, it turned out that
+> AUDIN actually takes the full 1KB range. Update the example
+> accordingly.
 > 
-> The current binding restricts the VPU node to a single interrupt.
-> Relax the constraint to allow one or two interrupts, with the second
-> being the RDMA interrupt, and add interrupt-names so thedriver can
-> look up the RDMA interrupt by name. Existing DTS files that only
-> specify the VSYNC interrupt remain valid.
-> 
-> Signed-off-by: Ao Xu <ao.xu@amlogic.com>
+> Reviewed-by: Martin Blumenstingl <martin.blumenstingl@googlemail.com>
+> Reviewed-by: Jerome Brunet <jbrunet@baylibre.com>
+> Signed-off-by: Valerio Setti <vsetti@baylibre.com>
 > ---
->  .../devicetree/bindings/display/amlogic,meson-vpu.yaml        | 11 ++++++++++-
->  1 file changed, 10 insertions(+), 1 deletion(-)
+>  Documentation/devicetree/bindings/sound/amlogic,gxbb-audin.yaml | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
 > 
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
 Best regards,
 Krzysztof
