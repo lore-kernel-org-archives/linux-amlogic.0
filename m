@@ -2,66 +2,92 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0ED7D606A338
-	for <linux-amlogic@archiver.kernel.org>; Wed, 23 Dec 2026 23:10:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDA49606A31A
+	for <linux-amlogic@archiver.kernel.org>; Wed, 23 Dec 2026 23:32:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=joZGEs78;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Polvs79Y
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=CHcaGysi;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dx/Hfue5
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
-	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	In-Reply-To:MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:
-	Reply-To:Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date
-	:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
+	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=yxMT4eXGP3ver1+PyNniBZ4ZXzwYxPiRqhU6c6eRotM=; b=joZGEs78Vja/IiLzRmcdypdNiY
-	/tE+jsDcz4wt+GBC+h0GUnpT+6UHkG9X47RwDlkCb4iemDCpa/qB6zqepvH/GGUdghvQytt96FtBt
-	hCqH33tIDp0vJl/jZXxGjSAsK+SYaBxpooTtHBrPjIyd7dPzyKI96gTTkXt3/yTVMRsmAQIdZKTbc
-	vhnxn7r+qZqlcrOO63AbN3W4yh4eMsE1Lnys92nQiBT9nepgQlWnncid5iGAfeNzNVvqBOKcZLlDk
-	lW2pD0vIT4rn+nEATY5tWnN2ijKl9xtbMim5KwmXFUAumZaCZPVtYPyNXIPBY8aLRk2QmYxL2TtLC
-	pIlPQv8w==;
+	bh=ydysVzKhlhZ1KKj8bWASFDFvim3MTLaMypfhysulDJs=; b=CHcaGysiTU2o2EDpnERjMVY4Ui
+	jC6Cq+VyieU8j2bG602XRhm+MqlqAD6/etdvGpdwSlMUIQFTnqs3BfrI43YC+CNr+FrC/ez2rOzhI
+	pad4MueueqwfIH8SQIEIJFQKGSsQWBXAZIqstYhaK+P3mq5w1gISTGj5etB3WlqUa8r5g2b1B768W
+	+NuJ+6w7FQlOZMFw8IXFFsYatKoY4JNfXWeEXZoKatuL/tavvStBfCSd/u0E43JeEj80Z9gdQrMgB
+	wQqliWaU6isw8/R+NvVtWNLzQKyi7FIfgsOs9RHixKzrNQJ2ujrotvr5jWenhQ0NfZ5R+g0tmb9n6
+	elQWFV4A==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgVTp-0000000EBQs-3MAQ;
-	Wed, 23 Dec 2026 23:10:45 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xgVpF-0000000ED2Y-31cR;
+	Wed, 23 Dec 2026 23:32:53 +0000
+Received: from mgamail.intel.com ([198.175.65.11])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgVTp-0000000EBQf-0BYA;
-	Wed, 23 Dec 2026 23:10:45 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 80A9960DF6;
-	Wed, 23 Dec 2026 23:10:44 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BDBC71F000D9;
-	Wed, 23 Dec 2026 23:10:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798067444;
-	bh=Z3PfBVfrdX+P0EQXJv0md9pdkI/V/FfccxkI/TQg1sQ=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Polvs79YyGxGrh0+gnN/EduI4xb92Y6qfWF1GbElmR0HRZYa0N2oz+nLBf8myPARn
-	 SISXp8EUXqDM6v/LWXjEITIaebLb2aObgxRwuEH6mfUYIQMI+qRgcB6Tdm6UgVmxdX
-	 lGm/XvaWxqX1MIG1b62/2WhyQZqYs5rurXl3JZT5MguomgB/lVA/w603fR9dyjzBrV
-	 N7KrXjE9fjVZB3PMKUnj2+OJeuQNeFLPQnDhPgp25gFY7nfmRUrDL3PGXimuoXI0ez
-	 pEQCLP7MaY4atJxfGb8fFD7UO+Dkcv/R23zzy8cRSoLHmdPZsf6DQsi68943cSrPxM
-	 zgHzEbrwryKzg==
-Date: Wed, 23 Dec 2026 23:10:39 +0000
-From: Conor Dooley <conor@kernel.org>
-To: msingh2127@gmail.com
-Cc: Philipp Zabel <p.zabel@pengutronix.de>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
+	id 1xgVpC-0000000ED29-0Spx;
+	Wed, 23 Dec 2026 23:32:52 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1798068771; x=1829604771;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=q0B9f54eS47Riu56cOfyl8nqR7mkxZ32K2mZrQQizeg=;
+  b=dx/Hfue55P6SBq9XR8gaJ+oNqGHgGrdM9UTb6V4QCUG1X5/2VlkXpGi3
+   WGyTMOgpAQPB7XNtizFQieA/DhxPJI2qskfLUvvqtyB+m+121IXDg8gYr
+   HLkK2WOXc0mS4Fgnx2u5raL5RX1OmYLF6682wmiBG24QBD53BmEwxDQF4
+   RdHiNeWiTgN2MMViDmxKQKcw8pubGOfPyaaqSCGqBC7sGBHDoGM8e2wcC
+   dX4KFbbQ+Sj+bPI4DQPoHwNiy4z9OaEj5YI9BfxYh5U3iIHvpKiAbgN1V
+   UBhY1yMEcn1s5Kp/VFGccrNTtEoPX/3QB6edireJiqkK49g6sZj7Ma62S
+   Q==;
+X-CSE-ConnectionGUID: qX5B0i4MTGqzVLCoWuNMsA==
+X-CSE-MsgGUID: 5XG3qwuQT6+kbCpRZn1h+w==
+X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="7083864"
+X-IronPort-AV: E=Sophos;i="6.29,123,1794902400"; 
+   d="scan'208";a="7083864"
+Received: from orviesa004.jf.intel.com ([10.64.159.144])
+  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 15:32:49 -0800
+X-CSE-ConnectionGUID: 0mv6PSN/SK2GJB1WNLip7g==
+X-CSE-MsgGUID: VH8twePkRsuUmUGj+qLRlA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,123,1794902400"; 
+   d="scan'208";a="19166537"
+Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
+  by orviesa004.jf.intel.com with ESMTP; 23 Dec 2026 15:32:44 -0800
+Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xgVp4-000000001Yt-0WFp;
+	Wed, 23 Dec 2026 23:32:42 +0000
+Date: Thu, 24 Dec 2026 00:32:19 +0100
+From: kernel test robot <lkp@intel.com>
+To: Wenjie Qiao via B4 Relay <devnull+wenjie.qiao.amlogic.com@kernel.org>,
 	Neil Armstrong <neil.armstrong@linaro.org>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
 	Kevin Hilman <khilman@baylibre.com>,
 	Jerome Brunet <jbrunet@baylibre.com>,
 	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
-	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-amlogic@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] dt-bindings: reset: amlogic,meson-reset: Add SC2
-Message-ID: <20261223-overdress-reversing-6701b201f514@spud>
-References: <20261219-sc2-reset-v1-0-74419932c585@gmail.com>
- <20261222-sc2-reset-v2-1-e9f9bf2457d6@gmail.com>
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
+	dri-devel@lists.freedesktop.org, linux-amlogic@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
+	Wenjie Qiao <wenjie.qiao@amlogic.com>
+Subject: Re: [PATCH 1/3] drm/meson: add IVCS HDMI TX bridge support [1/3]
+Message-ID: <20261224002602.nQiOEdhd-lkp@intel.com>
+References: <20261223-ivcs-bridge-v1-1-fafd18e39de8@amlogic.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-In-Reply-To: <20261222-sc2-reset-v2-1-e9f9bf2457d6@gmail.com>
+Content-Disposition: inline
+In-Reply-To: <20261223-ivcs-bridge-v1-1-fafd18e39de8@amlogic.com>
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261223_153250_200302_37B81192 
+X-CRM114-Status: GOOD (  11.98  )
+X-Spam-Score: -5.5 (-----)
 X-BeenThere: linux-amlogic@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -71,51 +97,96 @@ List-Post: <mailto:linux-amlogic@lists.infradead.org>
 List-Help: <mailto:linux-amlogic-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-amlogic>,
  <mailto:linux-amlogic-request@lists.infradead.org?subject=subscribe>
-Content-Type: multipart/mixed; boundary="===============0403494226102193391=="
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "linux-amlogic" <linux-amlogic-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-10.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
 	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============0403494226102193391==
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="FNeItIoKHObGmppT"
-Content-Disposition: inline
+Hi Wenjie,
 
---FNeItIoKHObGmppT
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+kernel test robot noticed the following build errors:
 
-Acked-by: Conor Dooley <conor.dooley@microchip.com>
-pw-bot: not-applicable
+[auto build test ERROR on 204d9a62039b78714199e4e77b03d07618af1f3e]
 
---FNeItIoKHObGmppT
-Content-Type: application/pgp-signature; name=signature.asc
+url:    https://github.com/intel-lab-lkp/linux/commits/Wenjie-Qiao-via-B4-Relay/drm-meson-add-IVCS-HDMI-TX-bridge-support-1-3/20261223-075224
+base:   204d9a62039b78714199e4e77b03d07618af1f3e
+patch link:    https://lore.kernel.org/r/20261223-ivcs-bridge-v1-1-fafd18e39de8%40amlogic.com
+patch subject: [PATCH 1/3] drm/meson: add IVCS HDMI TX bridge support [1/3]
+config: m68k-randconfig-r2109-20261223 (https://download.01.org/0day-ci/archive/20261224/20261224002602.nQiOEdhd-lkp@intel.com/config)
+compiler: m68k-linux-gcc (GCC) 9.5.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261224/20261224002602.nQiOEdhd-lkp@intel.com/reproduce)
 
------BEGIN PGP SIGNATURE-----
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261224002602.nQiOEdhd-lkp@intel.com/
 
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayxU7wAKCRB4tDGHoIJi
-0voKAQCH7iDc+YSTvDvZfeaChbzBp/j4k+6yGlsKMpGubqXY5AEAyw2RQYuKvaYi
-yNrcmb2B5lUq0iemdD+tcca0PLOQlw8=
-=SJcw
------END PGP SIGNATURE-----
+All errors (new ones prefixed by >>):
 
---FNeItIoKHObGmppT--
+   m68k-linux-ld: drivers/gpu/drm/meson/meson_ivcs_hdmi.o: in function `meson_ivcs_hdmi_audio_set_acr':
+>> drivers/gpu/drm/meson/meson_ivcs_hdmi.c:1499: undefined reference to `__udivdi3'
+>> m68k-linux-ld: drivers/gpu/drm/meson/meson_ivcs_hdmi.c:1497: undefined reference to `__udivdi3'
+   m68k-linux-ld: drivers/gpu/drm/meson/meson_ivcs_hdmi.c:1504: undefined reference to `__udivdi3'
 
 
---===============0403494226102193391==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
+vim +1499 drivers/gpu/drm/meson/meson_ivcs_hdmi.c
+
+  1473	
+  1474	/*
+  1475	 * ACR configuration, ports the vendor set_aud_acr_pkt(). The N tables
+  1476	 * are keyed by the pixel clock: it equals the TMDS char rate for
+  1477	 * YUV422, is scaled by 16/bpc for YUV420 and by 8/bpc for RGB/YUV444.
+  1478	 * N must be a multiple of 4 for Dolby Digital Plus, but the audio
+  1479	 * codec type is not conveyed by the DRM bridge audio API, so that
+  1480	 * case is skipped.
+  1481	 */
+  1482	static void meson_ivcs_hdmi_audio_set_acr(struct meson_ivcs_hdmi *priv,
+  1483						  unsigned int sample_rate,
+  1484						  enum drm_output_color_format cs,
+  1485						  unsigned int bpc,
+  1486						  unsigned long long tmds_char_rate)
+  1487	{
+  1488		unsigned long long pixel_freq = tmds_char_rate;
+  1489		u32 n;
+  1490	
+  1491		/* CTS is generated from the measured TMDS clock, no FRL */
+  1492		regmap_clear_bits(priv->regmap_core, ACR_CTS_CLK_DIV_IVCTX,
+  1493				  ACR_CTS_CLK_DIV_IVCTX_FRL_SEL);
+  1494	
+  1495		if (cs == DRM_OUTPUT_COLOR_FORMAT_YCBCR420)
+  1496			/* half of the pixels are carried by the TMDS link */
+> 1497			pixel_freq = tmds_char_rate * 16 / bpc;
+  1498		else if (cs != DRM_OUTPUT_COLOR_FORMAT_YCBCR422)
+> 1499			pixel_freq = tmds_char_rate * 8 / bpc;
+  1500	
+  1501		if (cs == DRM_OUTPUT_COLOR_FORMAT_YCBCR422)
+  1502			n = meson_ivcs_hdmi_audio_get_n_paras(sample_rate,
+  1503							      COLORDEPTH_24B,
+  1504							      pixel_freq / 1000);
+  1505		else if (cs == DRM_OUTPUT_COLOR_FORMAT_YCBCR420)
+  1506			n = meson_ivcs_hdmi_audio_get_n_paras(sample_rate, bpc,
+  1507							      pixel_freq / 2 / 1000);
+  1508		else
+  1509			n = meson_ivcs_hdmi_audio_get_n_paras(sample_rate, bpc,
+  1510							      pixel_freq / 1000);
+  1511	
+  1512		/* reg_aud_n is a 24 bits value, programmed as 3 bytes, little endian */
+  1513		regmap_write(priv->regmap_core, N_SVAL1_IVCTX, n & 0xff);
+  1514		regmap_write(priv->regmap_core, N_SVAL2_IVCTX, (n >> 8) & 0xff);
+  1515		regmap_write(priv->regmap_core, N_SVAL3_IVCTX, (n >> 16) & 0xff);
+  1516	}
+  1517	
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
 
 _______________________________________________
 linux-amlogic mailing list
 linux-amlogic@lists.infradead.org
 http://lists.infradead.org/mailman/listinfo/linux-amlogic
-
---===============0403494226102193391==--
-
