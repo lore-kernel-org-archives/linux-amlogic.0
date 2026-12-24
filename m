@@ -2,92 +2,110 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDA49606A31A
-	for <linux-amlogic@archiver.kernel.org>; Wed, 23 Dec 2026 23:32:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F3E6606A31F
+	for <linux-amlogic@archiver.kernel.org>; Thu, 24 Dec 2026 06:40:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=CHcaGysi;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dx/Hfue5
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=zJgx3oI/;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=byxiUh8y
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
-	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
+	List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:MIME-Version:Message-Id
+	:Date:Subject:From:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=ydysVzKhlhZ1KKj8bWASFDFvim3MTLaMypfhysulDJs=; b=CHcaGysiTU2o2EDpnERjMVY4Ui
-	jC6Cq+VyieU8j2bG602XRhm+MqlqAD6/etdvGpdwSlMUIQFTnqs3BfrI43YC+CNr+FrC/ez2rOzhI
-	pad4MueueqwfIH8SQIEIJFQKGSsQWBXAZIqstYhaK+P3mq5w1gISTGj5etB3WlqUa8r5g2b1B768W
-	+NuJ+6w7FQlOZMFw8IXFFsYatKoY4JNfXWeEXZoKatuL/tavvStBfCSd/u0E43JeEj80Z9gdQrMgB
-	wQqliWaU6isw8/R+NvVtWNLzQKyi7FIfgsOs9RHixKzrNQJ2ujrotvr5jWenhQ0NfZ5R+g0tmb9n6
-	elQWFV4A==;
+	bh=5vIRS4XtWriMlwELSJqav5uyZuvLj+5mvvyFuu5eAVM=; b=zJgx3oI/WGlkEg8hKkaxP3kHAt
+	gASXida3PPL9hHikl4db7Y2SndUXphJagemKXXp5wvei4xa1ZaSl/s0CjS9RDMsDjfqsuPWR6NXCi
+	/kM+n5OMxcyXj59iOj774I0rxXLf+m9SPArd6S6UdG0anVwT2pWXO6oV4xSHQTvs/UZGF19Jum28K
+	eccOeo8t8bG8cMKB4AMnBIK1r2xEMJcUbK0DUOB1NjIEdom3XuQxjgbvrWeapTo941/+5HPpkd2lB
+	GemFJbu9BxkWvheYS5UYi7+x4fp5OhodVanwu8afiX86aRgzGs1I+2vgeDci2ltvhj2u5TVS8ldEI
+	WWCttIOQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgVpF-0000000ED2Y-31cR;
-	Wed, 23 Dec 2026 23:32:53 +0000
-Received: from mgamail.intel.com ([198.175.65.11])
+	id 1xgcUx-0000000Ea0M-0bs2;
+	Thu, 24 Dec 2026 06:40:25 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgVpC-0000000ED29-0Spx;
-	Wed, 23 Dec 2026 23:32:52 +0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1798068771; x=1829604771;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=q0B9f54eS47Riu56cOfyl8nqR7mkxZ32K2mZrQQizeg=;
-  b=dx/Hfue55P6SBq9XR8gaJ+oNqGHgGrdM9UTb6V4QCUG1X5/2VlkXpGi3
-   WGyTMOgpAQPB7XNtizFQieA/DhxPJI2qskfLUvvqtyB+m+121IXDg8gYr
-   HLkK2WOXc0mS4Fgnx2u5raL5RX1OmYLF6682wmiBG24QBD53BmEwxDQF4
-   RdHiNeWiTgN2MMViDmxKQKcw8pubGOfPyaaqSCGqBC7sGBHDoGM8e2wcC
-   dX4KFbbQ+Sj+bPI4DQPoHwNiy4z9OaEj5YI9BfxYh5U3iIHvpKiAbgN1V
-   UBhY1yMEcn1s5Kp/VFGccrNTtEoPX/3QB6edireJiqkK49g6sZj7Ma62S
-   Q==;
-X-CSE-ConnectionGUID: qX5B0i4MTGqzVLCoWuNMsA==
-X-CSE-MsgGUID: 5XG3qwuQT6+kbCpRZn1h+w==
-X-IronPort-AV: E=McAfee;i="6800,10657,12005"; a="7083864"
-X-IronPort-AV: E=Sophos;i="6.29,123,1794902400"; 
-   d="scan'208";a="7083864"
-Received: from orviesa004.jf.intel.com ([10.64.159.144])
-  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 23 Dec 2026 15:32:49 -0800
-X-CSE-ConnectionGUID: 0mv6PSN/SK2GJB1WNLip7g==
-X-CSE-MsgGUID: VH8twePkRsuUmUGj+qLRlA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,123,1794902400"; 
-   d="scan'208";a="19166537"
-Received: from igk-lkp-server01.igk.intel.com (HELO 13bce203e7ed) ([10.211.93.152])
-  by orviesa004.jf.intel.com with ESMTP; 23 Dec 2026 15:32:44 -0800
-Received: from kbuild by 13bce203e7ed with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xgVp4-000000001Yt-0WFp;
-	Wed, 23 Dec 2026 23:32:42 +0000
-Date: Thu, 24 Dec 2026 00:32:19 +0100
-From: kernel test robot <lkp@intel.com>
-To: Wenjie Qiao via B4 Relay <devnull+wenjie.qiao.amlogic.com@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-	Kevin Hilman <khilman@baylibre.com>,
-	Jerome Brunet <jbrunet@baylibre.com>,
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
-	dri-devel@lists.freedesktop.org, linux-amlogic@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
-	Wenjie Qiao <wenjie.qiao@amlogic.com>
-Subject: Re: [PATCH 1/3] drm/meson: add IVCS HDMI TX bridge support [1/3]
-Message-ID: <20261224002602.nQiOEdhd-lkp@intel.com>
-References: <20261223-ivcs-bridge-v1-1-fafd18e39de8@amlogic.com>
+	id 1xgcUv-0000000EZzS-1Apx
+	for linux-amlogic@lists.infradead.org;
+	Thu, 24 Dec 2026 06:40:21 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id A47AF40817;
+	Thu, 24 Dec 2026 06:40:20 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798094420;
+	b=NVot//uNs6+AISjyWplnjXfIKcPmBkv8A8vDXUVMRh6exSaWUQ//uohBB66Arr2aXlAY
+	 z+Gt6pR+Df5HMOffd7J1wkEslKzzgeyNLL9ldOiWXUEOSuLYZX3lEi79ATrQv7XWirY0S
+	 9slKqo8ZMFaG5TlX1xeAHNPmYt6Ilf7USYW0RJMr7EvrvU4VMittfXt4bZJAPFdfdW4b8
+	 kkY832cYxyYTMeZ45oJILL/6kmfuSswne2YC60H/vlRVCKjbpOPd2nr4Dz8215RZ9hF1Y
+	 kzFosvAKPa/wzo9ELh+UNb2El5QMemcxoIfB1iQFE4eNQnY3atGHDE2mRj90pgJ8W4g==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798094420;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=0iFhnZBESgbW8sslJzTlw3oEKqwvB3ogSwR1oElR0CM=;
+	b=r551RHqNfKOlZQojsP9ulN93lYvQSO02R0vKUsQJivz4n2iQY5jHVOW2jxVpvi5cJn2p
+	 ve5I/20pGI8HhSjfBc3dFDxRgxCYJzo52Y6tvc6ifs9lSu1c6YoSbnBqbnxKTl48wKM9/
+	 mscpKRlKXFXeuyhrs6JT+JR2THN93RhTHFqx8E+Erx323cbXMULBaK1bLR0zwOHEGyFsz
+	 s6wGLmt33oaK0VmQ7dxX/6GN8Y68dqyii9VcLML5wGSN2XnuISb6d+/W8C/ShZ27I4J+o
+	 IRR202IQzuecvRckJwM8SPFvs32I8DavnOtpEIbqWXWCsGSGxNZDFuGq1JYxGOIUp4w==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 14D881F000D9;
+	Thu, 24 Dec 2026 06:40:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798094420;
+	bh=0iFhnZBESgbW8sslJzTlw3oEKqwvB3ogSwR1oElR0CM=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=byxiUh8yLEifklUgG1cuhphbE1gohXGRHNUzXv7mWlvnyWcn5DWHdL3gvb/k02M3e
+	 tZlRnoiAt0FAhJ2XebhNlhIXUJqypZ0PeL5lp4kvaeEKU/R7vj5MV9LI25yHfDnZC9
+	 tLRz4KEjlUxM0BR+9cRaNQOlMM7AWO4Nf8nU+jxqmbAU2/eZO8R2ilMO1jDjPce9fO
+	 cGb6SSUUhoZCkP6y2zf7RPp6uVqtm8sa5/7JDOUQkhI2Lp+juvnZ41KJYjsvcCnzUT
+	 pX/2BeGvUoelp+XJb9FJkP9y92RY3vJJaBYH6BsACZ2UElhgrjLzjTpC1skoJd3Kju
+	 JHPGUKiyVA81w==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 6D60A573B5;
+	Thu, 24 Dec 2026 06:40:19 +0000 (UTC)
+From: Xianwei Zhao via B4 Relay <devnull+xianwei.zhao.amlogic.com@kernel.org>
+Subject: [PATCH v8 0/2] thermal: Add support A9
+Date: Thu, 24 Dec 2026 06:40:04 +0000
+Message-Id: <20261224-a9-thermal-v8-0-a29f54d8c6b9@amlogic.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Content-Disposition: inline
-In-Reply-To: <20261223-ivcs-bridge-v1-1-fafd18e39de8@amlogic.com>
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261223_153250_200302_37B81192 
-X-CRM114-Status: GOOD (  11.98  )
-X-Spam-Score: -5.5 (-----)
+X-B4-Tracking: v=1; b=H4sIAEW+LGsC/2XRTWrDMBAF4KsEreuiGVl/XfUepQt5NIoFcVzsY
+ FqC7145lMbCyzfwPTSju5h5yjyLt9NdTLzkOY/XEtzLSVAfrmducixZoEQjrVRN8M2t52kIlyY
+ ZJE6Gg4ckCviaOOXvR9nHZ8l9nm/j9PPoXmCb/tUoua9ZoJFNtM5EZakL2r2H4TKeM73SOIita
+ MEndgAVxoJtjKRUB9D5cMRqh7HGqmDJNnRJ+RZYHXG7x7rC7fZsl8g77SkhHrF+Yg/1zrpg5zF
+ a7ywqhiM2/xgQXIXNtjNb5w2nZMgesd1hrD5tsQWTpEDl0kqTr/G6rr8GsSyvFAIAAA==
+X-Change-ID: 20260703-a9-thermal-f62cef6ea91f
+To: Guillaume La Roque <glaroque@baylibre.com>, 
+ "Rafael J. Wysocki" <rafael@kernel.org>, 
+ Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
+ Lukasz Luba <lukasz.luba@arm.com>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: linux-pm@vger.kernel.org, linux-amlogic@lists.infradead.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Xianwei Zhao <xianwei.zhao@amlogic.com>, 
+ Conor Dooley <conor.dooley@microchip.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798094415; l=2641;
+ i=xianwei.zhao@amlogic.com; s=20251216; h=from:subject:message-id;
+ bh=VovljA2FZd3/eokOi5awY1/XiVJzKVS65Ug4qebqkDg=;
+ b=JihN0DuPtxreHL3cIPRFnJnPde3OmMRP2F5693oXzqG3IbVIv2PrHbDFphDHAxT8n1CRhfvo0
+ a1OJscvV9VlDtGn0+VPhuod/0VBTaVCI/nxviIunIH9zpZSHRehsr4R
+X-Developer-Key: i=xianwei.zhao@amlogic.com; a=ed25519;
+ pk=dWwxtWCxC6FHRurOmxEtr34SuBYU+WJowV/ZmRJ7H+k=
+X-Endpoint-Received: by B4 Relay for xianwei.zhao@amlogic.com/20251216 with
+ auth_id=578
+X-Original-From: Xianwei Zhao <xianwei.zhao@amlogic.com>
 X-BeenThere: linux-amlogic@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -97,94 +115,74 @@ List-Post: <mailto:linux-amlogic@lists.infradead.org>
 List-Help: <mailto:linux-amlogic-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-amlogic>,
  <mailto:linux-amlogic-request@lists.infradead.org?subject=subscribe>
+Reply-To: xianwei.zhao@amlogic.com
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-amlogic" <linux-amlogic-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-10.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,SPF_HELO_NONE,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Wenjie,
+Document the thermal controller compatibles for the Amlogic A9 SoC
+And add driver support for the Amlogic A9 thermal controller.
 
-kernel test robot noticed the following build errors:
+Signed-off-by: Xianwei Zhao <xianwei.zhao@amlogic.com>
+---
+Changes in v8:
+- Clamp negative and out-of-range temperature codes before applying bit masking, and use reset_temp to check reset configuration.
+- Link to v7: https://lore.kernel.org/r/20261223-a9-thermal-v7-0-c0caca5835c9@amlogic.com
 
-[auto build test ERROR on 204d9a62039b78714199e4e77b03d07618af1f3e]
+Changes in v7:
+- Remove redundant descriptions "bindings".
+- Reuse existing register definitions and FIELD_PREP() for reboot time configuration.
+- Improve temperature code calculation and ensure hardware reset is disabled safely during thermal sensor setup and teardown.
+- Link to v6: https://lore.kernel.org/r/20261218-a9-thermal-v6-0-7e7896eff6c7@amlogic.com
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Wenjie-Qiao-via-B4-Relay/drm-meson-add-IVCS-HDMI-TX-bridge-support-1-3/20261223-075224
-base:   204d9a62039b78714199e4e77b03d07618af1f3e
-patch link:    https://lore.kernel.org/r/20261223-ivcs-bridge-v1-1-fafd18e39de8%40amlogic.com
-patch subject: [PATCH 1/3] drm/meson: add IVCS HDMI TX bridge support [1/3]
-config: m68k-randconfig-r2109-20261223 (https://download.01.org/0day-ci/archive/20261224/20261224002602.nQiOEdhd-lkp@intel.com/config)
-compiler: m68k-linux-gcc (GCC) 9.5.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261224/20261224002602.nQiOEdhd-lkp@intel.com/reproduce)
+Changes in v6:
+- Bindings: rebase code, only add compatibles for A9.
+- Driver: rebase code, adapt the exit code, and modify reset_temp only support A9.
+- Link to v5: https://lore.kernel.org/r/20260910-a9-thermal-v5-0-892d798723e1@amlogic.com
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261224002602.nQiOEdhd-lkp@intel.com/
+Changes in v5:
+- Check enable clock func returns and set the restart time of register separately.
+- Link to v4: https://lore.kernel.org/r/20260825-a9-thermal-v4-0-d8fc9859cf22@amlogic.com
 
-All errors (new ones prefixed by >>):
+Changes in v4:
+- Fix type error in comit mesage, and set factor valid value. 
+- Link to v3: https://lore.kernel.org/r/20260821-a9-thermal-v3-0-0e7abf3941e3@amlogic.com
 
-   m68k-linux-ld: drivers/gpu/drm/meson/meson_ivcs_hdmi.o: in function `meson_ivcs_hdmi_audio_set_acr':
->> drivers/gpu/drm/meson/meson_ivcs_hdmi.c:1499: undefined reference to `__udivdi3'
->> m68k-linux-ld: drivers/gpu/drm/meson/meson_ivcs_hdmi.c:1497: undefined reference to `__udivdi3'
-   m68k-linux-ld: drivers/gpu/drm/meson/meson_ivcs_hdmi.c:1504: undefined reference to `__udivdi3'
+Changes in v3:
+- Binding: add restrictive conditions for clock, and remove remove "amlogic,hw-reset-temp" property.
+- Driver: add private data reset_temp instead of get value from DTS.
+- Link to v2: https://lore.kernel.org/r/20260811-a9-thermal-v2-0-7ddc33b11b9a@amlogic.com
 
+Changes in v2:
+- Fix the spelling mistakes (clock-names) and reset-temp properties is visible to old chips.
+- Adjust the clock enable sequence in resume func and remove the clock disable in remove func.
+- Add the judgment on the divisor zero.
+- Add description of support for over-temperature reset for old chips in commit message.
+- Link to v1: https://lore.kernel.org/r/20260730-a9-thermal-v1-0-d786d37cba58@amlogic.com
 
-vim +1499 drivers/gpu/drm/meson/meson_ivcs_hdmi.c
+---
+Xianwei Zhao (2):
+      dt-bindings: thermal: amlogic: Add A9 thermal controller
+      thermal: amlogic: Add support for A9 thermal controller
 
-  1473	
-  1474	/*
-  1475	 * ACR configuration, ports the vendor set_aud_acr_pkt(). The N tables
-  1476	 * are keyed by the pixel clock: it equals the TMDS char rate for
-  1477	 * YUV422, is scaled by 16/bpc for YUV420 and by 8/bpc for RGB/YUV444.
-  1478	 * N must be a multiple of 4 for Dolby Digital Plus, but the audio
-  1479	 * codec type is not conveyed by the DRM bridge audio API, so that
-  1480	 * case is skipped.
-  1481	 */
-  1482	static void meson_ivcs_hdmi_audio_set_acr(struct meson_ivcs_hdmi *priv,
-  1483						  unsigned int sample_rate,
-  1484						  enum drm_output_color_format cs,
-  1485						  unsigned int bpc,
-  1486						  unsigned long long tmds_char_rate)
-  1487	{
-  1488		unsigned long long pixel_freq = tmds_char_rate;
-  1489		u32 n;
-  1490	
-  1491		/* CTS is generated from the measured TMDS clock, no FRL */
-  1492		regmap_clear_bits(priv->regmap_core, ACR_CTS_CLK_DIV_IVCTX,
-  1493				  ACR_CTS_CLK_DIV_IVCTX_FRL_SEL);
-  1494	
-  1495		if (cs == DRM_OUTPUT_COLOR_FORMAT_YCBCR420)
-  1496			/* half of the pixels are carried by the TMDS link */
-> 1497			pixel_freq = tmds_char_rate * 16 / bpc;
-  1498		else if (cs != DRM_OUTPUT_COLOR_FORMAT_YCBCR422)
-> 1499			pixel_freq = tmds_char_rate * 8 / bpc;
-  1500	
-  1501		if (cs == DRM_OUTPUT_COLOR_FORMAT_YCBCR422)
-  1502			n = meson_ivcs_hdmi_audio_get_n_paras(sample_rate,
-  1503							      COLORDEPTH_24B,
-  1504							      pixel_freq / 1000);
-  1505		else if (cs == DRM_OUTPUT_COLOR_FORMAT_YCBCR420)
-  1506			n = meson_ivcs_hdmi_audio_get_n_paras(sample_rate, bpc,
-  1507							      pixel_freq / 2 / 1000);
-  1508		else
-  1509			n = meson_ivcs_hdmi_audio_get_n_paras(sample_rate, bpc,
-  1510							      pixel_freq / 1000);
-  1511	
-  1512		/* reg_aud_n is a 24 bits value, programmed as 3 bytes, little endian */
-  1513		regmap_write(priv->regmap_core, N_SVAL1_IVCTX, n & 0xff);
-  1514		regmap_write(priv->regmap_core, N_SVAL2_IVCTX, (n >> 8) & 0xff);
-  1515		regmap_write(priv->regmap_core, N_SVAL3_IVCTX, (n >> 16) & 0xff);
-  1516	}
-  1517	
+ .../bindings/thermal/amlogic,thermal.yaml          |  5 +-
+ drivers/thermal/amlogic_thermal.c                  | 94 ++++++++++++++++++++++
+ 2 files changed, 98 insertions(+), 1 deletion(-)
+---
+base-commit: 1c7085b7b1c1af7a491a7c8275f02acb853e4045
+change-id: 20260703-a9-thermal-f62cef6ea91f
 
+Best regards,
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Xianwei Zhao <xianwei.zhao@amlogic.com>
+
+
 
 _______________________________________________
 linux-amlogic mailing list
