@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21F6A606A31A
-	for <linux-amlogic@archiver.kernel.org>; Thu, 24 Dec 2026 13:35:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8DA0606A31A
+	for <linux-amlogic@archiver.kernel.org>; Thu, 24 Dec 2026 13:59:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MbZ68LXD;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=DkDRo2DQ
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=TQNRFbNf;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=zpohAON6
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,37 +14,36 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	:In-Reply-To:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=v/J9YpTcbF/Tf5XDMjQCebJ/8kXCi8Uq2Ooev3CQ3zw=; b=MbZ68LXDB/ZXAdEYjiSFhs7XmN
-	RDxACgOSCncAPk9/evdgzD22lr2e7V1tuUdP4nq1AIzzVo0brg8lqTA5r91b4aZCqOoD9L1En5n+q
-	WsjuxcMeGCTe4PN8E2vOvI4cPXAzr4avwxwfCTdY8iIMzVHL2GiD6IXxNi1RVOuMxdZ3bi+jxYdhF
-	VoCytPO2pFD5EEZDN9bwjNuNAjLu2lfNa/xKulqxMQgPAshd/su08mX321uCSDUsrmfAaUASNMNQq
-	JbXhvMnXi7K8XPSEKJgZH6YW9SG5KMU1vSaeYNMD8eOLGTDRmuBVvdVf/1w0RfEBCBGcHrFoP8obd
-	qzuMButQ==;
+	bh=NWN1jWpg2mfPPg7CSsvHg8q/LrjpoQcPFxWZuNczWbQ=; b=TQNRFbNf6LU8wqmsxBR2iYTtDt
+	gw3187pZHNW3fONuseL2YUnlxxbSSHVtmpuCYStAvLTEU/73pr9d2C5Qo1M9Q/k8F8nB+rR9tuWS6
+	6chflbnQ7fn4KVQqG2bh6fZcYcuhOp8Gsq1u0goIJEqyOmogPt08eoGgg97LYpWm2QzDSPmnl9DAQ
+	UreMd8i9RPVZ9KgO1+z58/TtoWqGKK6DFjOy32rNHXkXHYUPy9ulRrXwbU4qnX5M2R3j2wz49ufUu
+	gsrw15Kt8WLaxJnLMXvUa15G4o1GWeCnAK8GAs2zgi/sWyH3wI0X+upCFab8lwov+Mpaqh8fihIC8
+	rWg6txDA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgiyK-0000000FD45-1Qd6;
-	Thu, 24 Dec 2026 13:35:08 +0000
-Received: from smtpout-02.galae.net ([185.246.84.56])
+	id 1xgjLa-0000000FEvS-2cv9;
+	Thu, 24 Dec 2026 13:59:10 +0000
+Received: from smtpout-03.galae.net ([185.246.85.4])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgiyG-0000000FD3F-0s8e
-	for linux-amlogic@lists.infradead.org;
-	Thu, 24 Dec 2026 13:35:06 +0000
+	id 1xgjLX-0000000FEu9-02KB;
+	Thu, 24 Dec 2026 13:59:08 +0000
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id C65791A1BE2;
-	Thu, 24 Dec 2026 13:35:01 +0000 (UTC)
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 084B04E41A33;
+	Thu, 24 Dec 2026 13:59:04 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 8D81B604ED;
-	Thu, 24 Dec 2026 13:35:01 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 2EB57103C1A89;
-	Thu, 24 Dec 2026 14:34:48 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id B626D604ED;
+	Thu, 24 Dec 2026 13:59:03 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 3204B103C12BD;
+	Thu, 24 Dec 2026 14:58:54 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1798119299; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 in-reply-to:references; bh=4L9KOlANj8ugbmDmypcFDhGNOH2bW0gx8akPTivLczA=;
-	b=DkDRo2DQHbC2Vztpb7Ol8U82IMGSFAmiYTS7gp1D+M5502bmeecr6rbHnBKeWVubzrC67s
-	oLdsepjqTGaCnZ9wTjUYPHUs+AWpj//3JtVeh8i6pYuI7u6Xay6y/DhsyaTfJLNbQbF7Cx
-	FvYUUQi8QU9Lygq9s+tboUbPofVOtxWo7JMKgSsh6SaB7e05/ixjjLc7tmBTHBzIpAUwhT
-	LAOnUQa9riPgcbIpjmH6YobM1vHV92XrA49DZuqi4Ng/JwlCw40u/mygqlPLM3pZzH7oo/
-	vgqF7Z7Zd3KlAYo7NtJZA/RTg6FRMKQIarqcCM1HjdVDLNwAc/YvNZBD5hWOow==
+	t=1798120741; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 in-reply-to:references; bh=eDERO0+plM97Ru/EvscMrfFpJVq/8J7zPbbty4xXhKA=;
+	b=zpohAON6vTm1C1yBxA3OgueTy9eV6iXlZ5O1s2YaTuV+uxYrnc+n1Rdx7YvCklazqqIVXB
+	VEvN6nQEFOyuAFUe0I8/4T2YklGHEO+o9/u94QxjBv6Iuxujb1yfXWM2zb2PMeccFWsK6O
+	n5/SyBu8MBKa57Fju7tS9/eKqimP7Ncpp2VQyrboMMp9+vATo/qaKK7T8zsGmwBnVHScq8
+	PVhZb9pTwRPgZo3yUA0gHBQgTLJpxuo4NfgcecaVpgQi9/CQUzLxjzY/PXWPfafEZgTbC1
+	deihlZuqOLlnBmh6J/nsuZdD6meRd6t82P3lLGMrcSMzjyTdn5KuohuWaAHuAA==
 From: Miquel Raynal <miquel.raynal@bootlin.com>
 To: Jerome Brunet <jbrunet@baylibre.com>
 Cc: Stephen Boyd <sboyd@kernel.org>,  Brian Masney <bmasney+clk@redhat.com>,
@@ -63,20 +62,21 @@ Cc: Stephen Boyd <sboyd@kernel.org>,  Brian Masney <bmasney+clk@redhat.com>,
  <sboyd@codeaurora.org>,  linux-arm-kernel@lists.infradead.org,
   linux-rockchip@lists.infradead.org,  linux-amlogic@lists.infradead.org,
   linux-doc@vger.kernel.org
-Subject: Re: [PATCH 2/9] clk: only set req_rate when a consumer asks for a rate
-In-Reply-To: <20261218-clk-ccf-range-fixups-v1-2-3c515a04a7f4@baylibre.com>
-	(Jerome Brunet's message of "Fri, 18 Dec 2026 20:05:08 +0100")
+Subject: Re: [PATCH 4/9] clk: report a refused parent switch from
+ clk_set_rate()
+In-Reply-To: <20261218-clk-ccf-range-fixups-v1-4-3c515a04a7f4@baylibre.com>
+	(Jerome Brunet's message of "Fri, 18 Dec 2026 20:05:10 +0100")
 References: <20261218-clk-ccf-range-fixups-v1-0-3c515a04a7f4@baylibre.com>
-	<20261218-clk-ccf-range-fixups-v1-2-3c515a04a7f4@baylibre.com>
+	<20261218-clk-ccf-range-fixups-v1-4-3c515a04a7f4@baylibre.com>
 User-Agent: mu4e 1.12.12; emacs 30.2
-Date: Thu, 24 Dec 2026 14:34:47 +0100
-Message-ID: <87sdzm4xag.fsf@bootlin.com>
+Date: Thu, 24 Dec 2026 14:58:53 +0100
+Message-ID: <87mrpu4w6a.fsf@bootlin.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-Last-TLS-Session-Version: TLSv1.3
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261224_053505_105849_01137CB6 
-X-CRM114-Status: GOOD (  23.66  )
+X-CRM114-CacheID: sfid-20261224_055907_187267_D244B4C3 
+X-CRM114-Status: GOOD (  12.72  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-amlogic@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -90,67 +90,32 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-amlogic>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-amlogic" <linux-amlogic-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-10.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hello,
+On 18/12/2026 at 20:05:10 +01, Jerome Brunet <jbrunet@baylibre.com> wrote:
 
-On 18/12/2026 at 20:05:08 +01, Jerome Brunet <jbrunet@baylibre.com> wrote:
-
-> req_rate is the rate that a range change aims for. It must be the last
-> rate that a consumer requested. Currently, this is not always true:
+> The hardware can refuse a parent switch during a rate change. In this
+> case, clk_change_rate() continues as if the clock has the new parent,
+> and clk_set_rate() returns 0. A failure of clk_pm_runtime_get() is also
+> silent. In the two cases, the notifiers that got PRE_RATE_CHANGE get
+> POST_RATE_CHANGE for a change that did not occur, or get no other event.
 >
-> - At registration, req_rate gets the current rate of the clock. A
->   topology change also writes the current rate to req_rate. Thus a
->   range change can move a clock back to an old rate that no consumer
->   requested.
-> - clk_set_rate_range() records the clamped rate as a request. When the
->   range becomes wider again, the clock does not return to the rate that
->   the consumer requested.
-> - clk_set_rate() returns early if the clock already runs at the
->   requested rate. It does not record the request, and an older request
->   stays in place.
+> Return the first error from clk_change_rate(). The clock that cannot
+> change and the clocks below it get ABORT_RATE_CHANGE. The remaining part
+> of the plan is still applied, and the rates are then recalculated.
 >
-> Record req_rate only when a consumer requests a rate: clk_set_rate(),
-> clk_set_rate_exclusive() and debugfs. A value of zero means that there
-> is no request. In this case, a range change aims for the current rate.
+> The parent that CLK_OPS_PARENT_ENABLE enables is now released before the
+> clock is gated again. This has no effect on the hardware, because an
+> enabled clock keeps its parent enabled.
 >
-> A topology change now drops the request of the clocks that it moves.
-> This replaces the fix-up done at orphan adoption.
-
- Nice.
-
+> Fixes: 71472c0c06cf ("clk: add support for clock reparent on set_rate")
+> Fixes: 9a34b45397e5 ("clk: Add support for runtime PM")
 > Signed-off-by: Jerome Brunet <jbrunet@baylibre.com>
-> ---
->  drivers/clk/clk.c      | 55 +++++++++++++++---------------
->  drivers/clk/clk_test.c | 90 ++++++++++++++++++++++++++++++++++++++++++++++++++
->  2 files changed, 117 insertions(+), 28 deletions(-)
->
-> diff --git a/drivers/clk/clk.c b/drivers/clk/clk.c
-> index 4feffd45244c..c8ab47762194 100644
-> --- a/drivers/clk/clk.c
-> +++ b/drivers/clk/clk.c
-> @@ -79,9 +79,9 @@ struct clk_parent_map {
->   * @num_parents:       Number of possible parents.
->   * @new_parent_index:  Index of the new parent during parent change operations.
->   * @rate:              Current cached clock rate (Hz).
-> - * @req_rate:          The last rate requested by a call to clk_set_rate(). It's
-> - *                     initialized to clk_core->rate. It's also updated to
-> - *                     clk_core->rate every time the clock is reparented, and
-> + * @req_rate:          The last rate requested by a call to clk_set_rate(), or
-> + *                     zero when there is none. The request is dropped every
-> + *                     time the clock or one of its parents is reparented, and
-
-I don't know how precise we want to be here, but while I understand what
-you mean, I believe we do not want to reset req_rate when reparenting is
-taking place during a clk_set_rate(). Maybe we could add something like
-"(except during clk_set_rate())".
-
-Regardless of this, it's a good step forward.
 
 Reviewed-by: Miquel Raynal <miquel.raynal@bootlin.com>
 
