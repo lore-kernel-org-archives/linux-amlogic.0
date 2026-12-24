@@ -2,106 +2,66 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DABD606A684
-	for <linux-amlogic@archiver.kernel.org>; Thu, 24 Dec 2026 06:53:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A621C606A32A
+	for <linux-amlogic@archiver.kernel.org>; Thu, 24 Dec 2026 09:02:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2qpc++du;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dluVFtBw
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=0SrGiWFP;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L2XBXdvE
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
-	List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References:
-	Message-Id:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
+	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=MjMyya1qR3BkiwvSaA7uuFbkRmnaVR/ZuoqnBtMX6aM=; b=2qpc++dupjik3pBhyHFRzG9ciP
-	MeVjiP7N8deTbBUi/2rKY05z18Lv0Nl0Ror+0/d7/w4dOycwqOn0X5mSk86+RC5aCr8W1ACmMrLaL
-	/NOCsJfT2KeQqwb1AM2qoLtuU/HkxsvCcXrUfmoEvYDzMdA/XXcmXlKM12x7Leegc3pLnFZH6Wxxb
-	hWFBvli4j/1RwLY80SwAIrdJoxPPswbtVv1NLjSq6ziOG9f2+xlZXhyL+KFpdEGY6BIxNPWyXh4BW
-	NXJCqmvhxLLm6ygHy39HCJEOD835f/fQx9vTLPaEMoA4k8Tzwa8VG7lD/T39AawlG9a2B2NIJEeK8
-	UbPc59JQ==;
+	bh=k9qzBLb1WYMCSYHN4DLGYJKl+OX5XeUbu68dR1O5fHo=; b=0SrGiWFPgOGL5gJDNv/bVaGy6J
+	iKG5ocBjgx6OwB0HRLfoKeTlQO0/s73Zoxax1uda9BEwymdWViACgXnsLsn0IYJvDFCpmjzIGS92I
+	45xipdxJaYMmenWc8RtCsGus6pF+Ibh/jf+qk/1ssQ4TXa+H0WeThYZuE3Hj7CoCGvMuiMZnE38tC
+	X5AvKxZmPQI9rinjOsSlA/7lAH8i9PrKEDi/0XFOKMiIfg8v5U3lEXOoi3H8SakwtvUk5iadDeXsB
+	UBdGMMqEv1j5O8frFf26cBC88YumFfCHmd6ckWF7LrJVg5sVnV5Qoi/6pMrwU/3HG180ZbhRJgj5r
+	b92Q2iAg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgchj-0000000EaNU-1Lbd;
-	Thu, 24 Dec 2026 06:53:35 +0000
+	id 1xgeik-0000000EjQF-33oR;
+	Thu, 24 Dec 2026 09:02:46 +0000
 Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgchg-0000000EaMm-0e4C
-	for linux-amlogic@lists.infradead.org;
-	Thu, 24 Dec 2026 06:53:32 +0000
+	id 1xgeij-0000000EjQ1-2apM;
+	Thu, 24 Dec 2026 09:02:45 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id A3E4E430D7;
-	Thu, 24 Dec 2026 06:53:31 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798095211;
-	b=LARUlGvS91q3B9IqS8NbJGqhPuPBnxDuz/z1eAZv6jY9ps5CIqdUtB3tPxWWosdmT/n7
-	 PUAcc/8I7VvTSxG8kpjGQQxYLrSAnJctAew6K5a10/yzIG8xXLcabqt93pNkVdMd00Vh5
-	 ryzks/nRFrZpqR44aLhhBRHICPiKvvZxhS2fifFHMUE2thmJ5xWIprUTJvBwq5hnqZNgO
-	 5J/A/xJDeElGy0LTkgbvGzscD7rAShIMQoVoCwyUy3Ewrvs1uis67B1OnJrFvzLYtGKWz
-	 Mo3UE9u7Ns9twWV2LtYKlHgOLgQuNm7nUsFVzoOiaPR3j3QHYBqlr4xoAoaXw8WJKFg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798095211;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ZspM+PLkAQcRwWi5M7eioTEpYtFX1Fi3DhHqtLMQcOw=;
-	b=uKK+Yg+yh7En/HJC0ugQGkzlML3SjNcxiZzqvEb0p2S8jSeJ8onkvmPs6JxSrv7wkach
-	 keIO6HzmYVDEgkyf/LSXVTP1Pl3HR3B0BEuX/L4lSpCjMmnfMzFRGQwWGsCnU5glm640f
-	 OpMLwqO8K+fE0du1NIMjwt87h2RtVTPjMPqbLju+ScfpyEW57x9AvLRh4T9k7et6rk4QO
-	 L14JHOK39cPwCTtDJd1AlLzsp6fARLL35ehKEYni40bbBvxUefsiz/qTYNycy7ol53xO8
-	 u7UOIPAaIADtv8HPRBaxaSYKQWHTNh9TSV+4ZscrSsFubkDVP8rbAJKv8eRTMZICx6A==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 85A2E1F00ACA;
-	Thu, 24 Dec 2026 06:53:30 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 1188E44D82;
+	Thu, 24 Dec 2026 09:02:45 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 22CED1F000D9;
+	Thu, 24 Dec 2026 09:02:43 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798095211;
-	bh=ZspM+PLkAQcRwWi5M7eioTEpYtFX1Fi3DhHqtLMQcOw=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=dluVFtBw0T1QCu2+rYQULSQ460DUoBqzRvrceLPalORoArje6UoP9NPBfLXC1R8fr
-	 HYnXDDcOUyrhtR8gmj1BO9ToNL5/f6tyA1zZWl68cILvJIlCupEsNnMMY8mhyTtQd5
-	 lSbu74xU8fF5ofiMIUevUgDZ3Zo4CYEfJG6Cf4ZbXEJcIvu47fkFmJx3tYeY/+guAY
-	 xm2jm/F5VRp0pU/sxDy1dtmXci7+4f6PLYvzIUWQcJJniwVOc3NZyO6vYDpYCnVwLO
-	 +XsSc9G1WLKrfGzntVX69+Ry2V7HywGhKwB/xDyFAmjFef+tA+9Hc4cW45a/NXRVGf
-	 F8JRik6UsFofw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 0C966573CC;
-	Thu, 24 Dec 2026 06:53:30 +0000 (UTC)
-From: Xianwei Zhao via B4 Relay <devnull+xianwei.zhao.amlogic.com@kernel.org>
-Date: Thu, 24 Dec 2026 06:53:27 +0000
-Subject: [PATCH v9 2/2] thermal: amlogic: Add support for A9 thermal
- controller
+	s=k20260515; t=1798102964;
+	bh=DAzyU2w9jc0LHO8AY8ZzGhTTrxY3IfpmTpifLutjCRU=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=L2XBXdvEK/jqKAPgGcbtO+rls8MWwIsA7Iwxk6DaCChK0dONTRTlPcRNg5aanJq1b
+	 9zracnGrEinv3A7cNqFSCOlqm4xLtO3lbgM/KhwMRtK3XnAHnssPNXbJKWcRHRQ2Jh
+	 G9n5hx+feQ80g09hOz3O748EOF5bt6Rs9ohWVsO+fEtYKAPsJ4OkM4VUhKAO8qgt7o
+	 x2EawRI0DdxzTREhwvxhygC/9iou8ZQ5/tBb2d8vzGOj/o2Ks7YTdjyZ+Pwesc84kl
+	 w4kn95w0vhVldya2M8JSjxNtYiraG8zVA3urIkiY5IXp5vb7RVLNfnsaKX+HuSGLuG
+	 ekpmQjXxAjjVA==
+Date: Thu, 24 Dec 2026 10:02:41 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Wenjie Qiao <wenjie.qiao@amlogic.com>
+Cc: Neil Armstrong <neil.armstrong@linaro.org>, 
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
+	Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, 
+	Simona Vetter <simona@ffwll.ch>, Kevin Hilman <khilman@baylibre.com>, 
+	Jerome Brunet <jbrunet@baylibre.com>, Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+	linux-amlogic@lists.infradead.org, linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org
+Subject: Re: [PATCH 3/3] dt-bindings: display: add Amlogic IVCS HDMI TX [3/3]
+Message-ID: <20261224-inescapable-cobra-of-philosophy-197753@quoll>
+References: <20261223-ivcs-bridge-v1-0-fafd18e39de8@amlogic.com>
+ <20261223-ivcs-bridge-v1-3-fafd18e39de8@amlogic.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261224-a9-thermal-v9-2-6b13e99ebd10@amlogic.com>
-References: <20261224-a9-thermal-v9-0-6b13e99ebd10@amlogic.com>
-In-Reply-To: <20261224-a9-thermal-v9-0-6b13e99ebd10@amlogic.com>
-To: Guillaume La Roque <glaroque@baylibre.com>, 
- "Rafael J. Wysocki" <rafael@kernel.org>, 
- Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
- Lukasz Luba <lukasz.luba@arm.com>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: linux-pm@vger.kernel.org, linux-amlogic@lists.infradead.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Xianwei Zhao <xianwei.zhao@amlogic.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798095208; l=6523;
- i=xianwei.zhao@amlogic.com; s=20251216; h=from:subject:message-id;
- bh=ybtE6I4VbGJiTJL5xydXbVegJvvQ7s9IAML+EvGrn/c=;
- b=MOzaA+XBWLeN0wH/hM//dJ1U+jZ2ikyM96XmmgVPPxPOM9aMr4wqT7/vR5QK6rnEjP1KLI9ZD
- SBAneNLSw1JAGp21JWCNCHU0oTeQG3eeoPaxKXO6u1LUUdEai60PLtv
-X-Developer-Key: i=xianwei.zhao@amlogic.com; a=ed25519;
- pk=dWwxtWCxC6FHRurOmxEtr34SuBYU+WJowV/ZmRJ7H+k=
-X-Endpoint-Received: by B4 Relay for xianwei.zhao@amlogic.com/20251216 with
- auth_id=578
-X-Original-From: Xianwei Zhao <xianwei.zhao@amlogic.com>
+Content-Disposition: inline
+In-Reply-To: <20261223-ivcs-bridge-v1-3-fafd18e39de8@amlogic.com>
 X-BeenThere: linux-amlogic@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -111,209 +71,118 @@ List-Post: <mailto:linux-amlogic@lists.infradead.org>
 List-Help: <mailto:linux-amlogic-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-amlogic>,
  <mailto:linux-amlogic-request@lists.infradead.org?subject=subscribe>
-Reply-To: xianwei.zhao@amlogic.com
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-amlogic" <linux-amlogic-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Xianwei Zhao <xianwei.zhao@amlogic.com>
+On Wed, Dec 23, 2026 at 07:52:26AM +0000, Wenjie Qiao wrote:
+> Add the DT binding schema for the Amlogic IVCS HDMI transmitter found on
+> the T7C, S7D and A9 SoCs.
+> 
+> The transmitter is composed of a TOP control block that handles interrupts
+> and the HPD signal, and a CORE block that generates the TMDS output.
+> Pixel data arrives from the VENC block in 4:4:4 format, and the TMDS
+> signal is driven by an external HDMI PHY.
+> 
 
-Add support for the Amlogic A9 thermal controller.
+All your commit subjects have some trialing stuff. Please clean up the
+code before posting.
 
-The A9 thermal controller uses different calibration parameters, requires
-separate core and bus clocks, and supports a hardware over-temperature
-reset mechanism, and restore the hardware reset configuration after resume.
+> The HPD and DDC pins are muxed through a pinctrl state named "default".
+> 
+> Signed-off-by: Wenjie Qiao <wenjie.qiao@amlogic.com>
+> ---
+>  .../bindings/display/amlogic,ivcs-hdmi-tx.yaml     | 98 ++++++++++++++++++++++
+>  1 file changed, 98 insertions(+)
+> 
+> diff --git a/Documentation/devicetree/bindings/display/amlogic,ivcs-hdmi-tx.yaml b/Documentation/devicetree/bindings/display/amlogic,ivcs-hdmi-tx.yaml
+> new file mode 100644
+> index 000000000000..70b3906f5f86
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/display/amlogic,ivcs-hdmi-tx.yaml
+> @@ -0,0 +1,98 @@
+> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> +# Copyright 2026 Amlogic, Inc.
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/display/amlogic,ivcs-hdmi-tx.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: Amlogic IVCS HDMI TX Controller
+> +
+> +maintainers:
+> +  - Wenjie Qiao <wenjie.qiao@amlogic.com>
+> +
+> +description: |
+> +  The Amlogic IVCS HDMI transmitter is the HDMI 2.x TX encoder embedded in
+> +  the Amlogic T7C, S7D and A9 SoCs. It is composed of
+> +  - A TOP control block handling the interrupts and the HPD signal
+> +  - The HDMI controller CORE block generating the TMDS signal
+> +
+> +   ___________________________________
+> +  |            HDMI TOP               |<= HPD
+> +  |___________________________________|
+> +  |                  |                |
+> +  |    HDMI TX Core  | VPU interface  |<= VENC pixel stream
+> +  |                  |________________|
+> +  |___________________________________|<=> DDC
+> +                    |
+> +             External HDMI PHY  => TMDS
+> +
+> +  Pixel data arrives in "4:4:4" format from the VENC block and the VPU
+> +  interface block feeds it to the HDMI TX core. The TMDS output is driven
+> +  by the external HDMI PHY connected through the "hdmi" PHY.
+> +
+> +  The HPD and DDC pins are muxed with a pinctrl state named
+> +  "default".
+> +
+> +  The HDMI audio output is exposed as a sound DAI connected through the
+> +  port@2 graph port to the SoC audio controller.
+> +
+> +properties:
+> +  compatible:
+> +    enum:
+> +      - amlogic,a9-hdmi-tx
+> +
+> +  reg:
+> +    maxItems: 2
+> +
+> +  reg-names:
+> +    items:
+> +      - const: top
+> +      - const: core
+> +
+> +  interrupts:
+> +    maxItems: 1
+> +
+> +  pinctrl-names:
+> +    const: default
+> +
+> +  pinctrl-0:
+> +    minItems: 1
+> +    maxItems: 2
 
-Signed-off-by: Xianwei Zhao <xianwei.zhao@amlogic.com>
----
- drivers/thermal/amlogic_thermal.c | 94 +++++++++++++++++++++++++++++++++++++++
- 1 file changed, 94 insertions(+)
+Why?
 
-diff --git a/drivers/thermal/amlogic_thermal.c b/drivers/thermal/amlogic_thermal.c
-index 8971c5304e5d..052802d940d9 100644
---- a/drivers/thermal/amlogic_thermal.c
-+++ b/drivers/thermal/amlogic_thermal.c
-@@ -45,6 +45,17 @@
- 		 TSENSOR_CFG_REG1_DEM_EN |	\
- 		 TSENSOR_CFG_REG1_CH_SEL)
- 
-+#define TSENSOR_CFG_REG2			0x8
-+	#define TSENSOR_CFG_REG2_HITEMP_EN	BIT(31)
-+	#define TSENSOR_CFG_REG2_REBOOT_EN	BIT(30)
-+	#define TSENSOR_CFG_REG2_REBOOT_CODE	GENMASK(15, 4)
-+	#define TSENSOR_CFG_REG2_REBOOT_TIME	GENMASK(23, 16)
-+	#define TSENSOR_CFG_REG2_ENABLE		\
-+		(TSENSOR_CFG_REG2_HITEMP_EN |	\
-+		 TSENSOR_CFG_REG2_REBOOT_EN)
-+
-+#define TSENSOR_REBOOT_TIME_MAX		FIELD_PREP(TSENSOR_CFG_REG2_REBOOT_TIME, 0xff)
-+
- #define TSENSOR_STAT0			0x40
- 
- #define TSENSOR_STAT9			0x64
-@@ -85,6 +96,7 @@ struct amlogic_thermal_soc_calib_data {
-  * @u_efuse_off: register offset to read fused calibration value
-  * @calibration_parameters: calibration parameters structure pointer
-  * @regmap_config: regmap config for the device
-+ * @reset_temp: the hardware-controlled reset temperature value
-  * @use_sm: read data from secure monitor instead of efuse
-  * This structure is required for configuration of amlogic thermal driver.
-  */
-@@ -92,6 +104,7 @@ struct amlogic_thermal_data {
- 	int u_efuse_off;
- 	const struct amlogic_thermal_soc_calib_data *calibration_parameters;
- 	const struct regmap_config *regmap_config;
-+	u32 reset_temp;
- 	bool use_sm;
- };
- 
-@@ -104,6 +117,7 @@ struct amlogic_thermal {
- 	int num_clks;
- 	struct thermal_zone_device *tzd;
- 	u32 trim_info;
-+	u32 reset_temp_code;
- 	struct meson_sm_firmware *sm_fw;
- 	u32 tsensor_id;
- };
-@@ -139,6 +153,60 @@ static int amlogic_thermal_code_to_millicelsius(struct amlogic_thermal *pdata,
- 	return temp;
- }
- 
-+/*
-+ * Calculate a temperature code from a temperature value .
-+ * The unit of the temperature is degree milliCelsius.
-+ */
-+static u32 amlogic_thermal_millicelsius_to_code(struct amlogic_thermal *pdata)
-+{
-+	const struct amlogic_thermal_soc_calib_data *param =
-+					pdata->data->calibration_parameters;
-+	int millicelsius = pdata->data->reset_temp;
-+
-+	s64 factor, uptat, uefuse, temp_code;
-+
-+	uefuse = pdata->trim_info & TSENSOR_TRIM_SIGN_MASK ?
-+			~(pdata->trim_info & TSENSOR_TRIM_TEMP_MASK) + 1 :
-+			(pdata->trim_info & TSENSOR_TRIM_TEMP_MASK);
-+
-+	factor = param->B + div_s64(millicelsius, 100);
-+	factor = BIT(16) * factor;
-+	factor = div_s64(factor, param->A);
-+	factor = factor - uefuse;
-+
-+	uptat = param->n * factor;
-+	uptat = div_s64(uptat, BIT(16));
-+	uptat = param->m - uptat;
-+
-+	factor = factor * 100;
-+	if (uptat <= 0)
-+		return TSENSOR_TEMP_MASK;
-+
-+	factor = div_s64(factor, uptat);
-+
-+	/* Clamp negative values before extracting the temperature code. */
-+	factor = max_t(s64, factor, 0);
-+
-+	temp_code = (factor >> TSENSOR_CALIB_SHIFT) + TSENSOR_CALIB_OFFSET;
-+
-+	if (temp_code > TSENSOR_TEMP_MASK)
-+		return TSENSOR_TEMP_MASK;
-+
-+	return temp_code;
-+}
-+
-+static void amlogic_tsensor_setup_hw_reset(struct amlogic_thermal *data)
-+{
-+	regmap_update_bits(data->regmap, TSENSOR_CFG_REG2,
-+			   TSENSOR_CFG_REG2_ENABLE, 0);
-+	regmap_update_bits(data->regmap, TSENSOR_CFG_REG2, TSENSOR_CFG_REG2_REBOOT_CODE,
-+			   data->reset_temp_code << TSENSOR_CALIB_SHIFT);
-+	regmap_update_bits(data->regmap, TSENSOR_CFG_REG2, TSENSOR_CFG_REG2_REBOOT_TIME,
-+			   TSENSOR_REBOOT_TIME_MAX);
-+	regmap_update_bits(data->regmap, TSENSOR_CFG_REG2,
-+			   TSENSOR_CFG_REG2_ENABLE, TSENSOR_CFG_REG2_ENABLE);
-+}
-+
- static int amlogic_thermal_enable(struct amlogic_thermal *data)
- {
- 	int ret;
-@@ -146,6 +214,8 @@ static int amlogic_thermal_enable(struct amlogic_thermal *data)
- 	ret = clk_bulk_prepare_enable(data->num_clks, data->clks);
- 	if (ret)
- 		return ret;
-+	if (data->data->reset_temp)
-+		amlogic_tsensor_setup_hw_reset(data);
- 
- 	regmap_update_bits(data->regmap, TSENSOR_CFG_REG1,
- 			   TSENSOR_CFG_REG1_ENABLE, TSENSOR_CFG_REG1_ENABLE);
-@@ -155,6 +225,9 @@ static int amlogic_thermal_enable(struct amlogic_thermal *data)
- 
- static void amlogic_thermal_disable(struct amlogic_thermal *data)
- {
-+	if (data->data->reset_temp)
-+		regmap_update_bits(data->regmap, TSENSOR_CFG_REG2,
-+				   TSENSOR_CFG_REG2_ENABLE, 0);
- 	regmap_update_bits(data->regmap, TSENSOR_CFG_REG1,
- 			   TSENSOR_CFG_REG1_ENABLE, 0);
- 	clk_bulk_disable_unprepare(data->num_clks, data->clks);
-@@ -260,6 +333,13 @@ static const struct amlogic_thermal_soc_calib_data amlogic_thermal_g12a = {
- 	.n = 324,
- };
- 
-+static const struct amlogic_thermal_soc_calib_data amlogic_thermal_a9 = {
-+	.A = 9164,
-+	.B = 2747,
-+	.m = 370,
-+	.n = 270,
-+};
-+
- static const struct amlogic_thermal_data amlogic_thermal_g12a_cpu_param = {
- 	.u_efuse_off = 0x128,
- 	.calibration_parameters = &amlogic_thermal_g12a,
-@@ -278,6 +358,13 @@ static const struct amlogic_thermal_data amlogic_thermal_a1_cpu_param = {
- 	.regmap_config = &amlogic_thermal_regmap_config_g12a,
- };
- 
-+static const struct amlogic_thermal_data amlogic_thermal_a9_param = {
-+	.use_sm			= true,
-+	.calibration_parameters	= &amlogic_thermal_a9,
-+	.regmap_config		= &amlogic_thermal_regmap_config_g12a,
-+	.reset_temp		= 110000,
-+};
-+
- static const struct amlogic_thermal_data amlogic_thermal_t7_param = {
- 	.use_sm			= true,
- 	.calibration_parameters	= &amlogic_thermal_g12a,
-@@ -297,6 +384,10 @@ static const struct of_device_id of_amlogic_thermal_match[] = {
- 		.compatible = "amlogic,a1-cpu-thermal",
- 		.data = &amlogic_thermal_a1_cpu_param,
- 	},
-+	{
-+		.compatible = "amlogic,a9-thermal",
-+		.data = &amlogic_thermal_a9_param,
-+	},
- 	{
- 		.compatible = "amlogic,t7-thermal",
- 		.data = &amlogic_thermal_t7_param,
-@@ -341,6 +432,9 @@ static int amlogic_thermal_probe(struct platform_device *pdev)
- 	if (ret)
- 		return ret;
- 
-+	if (pdata->data->reset_temp)
-+		pdata->reset_temp_code = amlogic_thermal_millicelsius_to_code(pdata);
-+
- 	ret = amlogic_thermal_enable(pdata);
- 	if (ret)
- 		return ret;
+> +    description:
+> +      HPD and DDC pin groups for the HDMI transmitter
+> +
+> +  "#address-cells":
+> +    const: 1
+> +
+> +  "#size-cells":
+> +    const: 0
 
--- 
-2.52.0
+This is some random schema :/
 
+Best regards,
+Krzysztof
 
 
 _______________________________________________
