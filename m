@@ -2,107 +2,60 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EF57606A31A
-	for <linux-amlogic@archiver.kernel.org>; Thu, 24 Dec 2026 06:40:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7CA4606A31A
+	for <linux-amlogic@archiver.kernel.org>; Thu, 24 Dec 2026 06:48:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Rj7hlCBv;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FbuuhbFp
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=oiI8w1It;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gwAMnX/U
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
-	List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References:
-	Message-Id:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
+	List-Post:List-Archive:List-Unsubscribe:List-Id:Date:MIME-Version:References:
+	In-Reply-To:Cc:To:Subject:From:Message-ID:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=cBwvyQn6eyOH5K3VJrl5mUTRA84kz4Czz3piD3Tgpk0=; b=Rj7hlCBvrSjfHO3esMHbhl5AzK
-	Dmug7NdmL73nwzpoWrprE7fP3zBS5Aesy1xhU5QJ05Vlcp0/0WqSgTwhEeLEt2cCtKX0jvpkodUcX
-	wta5vdv6egMjPU3V4bLoo4zKdUKNMiGShWKdGj5uwZUdggf/OGJlCU4dJLMONB2nPy7Ey+9xlt0E0
-	FrieBTrZjjbPBymDxG6XIHRGpD4DQ6aJ1hPvy04fKa23OzW+bIDun3E/LPHb523pjxbi9BShDmmfS
-	QiVyb7eqLPV01/Vb+JgFOhjkFM1kL6cJURLVyqcXC7Q+I9oacpknWQ8/YiZPROEqV/72tdkQdMXOw
-	SW8vpFkw==;
+	bh=/ANpxBVhOdUtP4vvrPyWuFQ97fuc+C0s4iFvu0ssBIQ=; b=oiI8w1It+IvgixaADRgdrHkGkK
+	Ig7jZV3zpUVDno+Ys3H15IQZheUaLoIyb5N0N7B5ca6qzO0JDZAEof6HoMaKjf4VZY4wo3SNDY/CA
+	Zz2JkfDhhxGDfIPO7pXd7TD6xo+SePDsHN3AF9mzkVAYRjvgXsWpM/qhKl4pGrrbMtS0vu3WIgzgg
+	GN2Kz6yu6GxZvoVJrCktHjtoR+qi7pDovotb7e6+LDpVwnRnaUl4V8xqupaKD3mzkHLIoJPvBOWOo
+	54yPjwMHMG358CjkIHE+9uC7bba7sMAemfhjblZjYYJCRlySopzhDp/Sh9vNSx28jK3I5lxrAWzOZ
+	Pa2POquA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgcV1-0000000Ea0t-3bYX;
-	Thu, 24 Dec 2026 06:40:27 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xgcd8-0000000EaE7-2U5j;
+	Thu, 24 Dec 2026 06:48:50 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgcUv-0000000EZzU-3tug
+	id 1xgcd7-0000000EaE1-0huS
 	for linux-amlogic@lists.infradead.org;
-	Thu, 24 Dec 2026 06:40:22 +0000
+	Thu, 24 Dec 2026 06:48:49 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 0AFF3612B3;
-	Thu, 24 Dec 2026 06:40:21 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798094420;
-	b=KOlpXVZ113fL7y24A6Ts1virUOAonrhmgiXVbADUspPp9hDkLNnOxqc61SNmQgAbGzuc
-	 TcqyCKmXYXcLh5nKVbBMXluZFk357bS9NX5CXtFCJ0DTOqs2rQIMbSwoVNjkVkThmgnj/
-	 FyUnXRqJ6+uqKa6tLHjq76OqZ1n2Y0xeVjdci1Rm3DsFHDSQczGSBut9fztUZm82svQwf
-	 cI1u1w0fnNl12XGntC2zqt9SMXwB+xNtUCZXAw/Q1FW+PCsf4c88MDNrmHFpPIdB1DqyM
-	 0IjLQbDw8/pBjEJeSYmIjRZxEzgd16+4R+BxwaUG4PavfWqW5TU6y0C1ajMAlwuq18w==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798094420;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=UYZ7DWG22uSvUZD4soQau+tkHy5WI2TDITSnCiI+jCo=;
-	b=N//88R0Bg4Qbp9KuDCJqbusdseox8XgI4EMZyrCX58ZpN3nTxIgZ02vJjx2zZdtcuSFd
-	 aq8Ut9CiEclQQTCvy2/K83CFDDQ++2y/rUEa7iMJSUwFvUhaLZedlxapoYvUpjc+E151j
-	 lFO3kHIVCcD5RHZV1PNyLUA73Dn6k1qcPPHEWbGi2SaW30MLgnwVM27GCQHBtMAdPGjmo
-	 BKA+eKusI84fPPFrC2PGrzZR/IyXoOR2Y2wcm6rzzXAM0SXblhjb9ZSTj5m5RPUqegCyu
-	 9SohR5PVBfFx0skVzP4vbwP0nRJBJEYIci6GtNsrXA7WdgXL6VV55T8RZSraUFoE8gQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 334CB1F000DA;
-	Thu, 24 Dec 2026 06:40:20 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 49D92601B7;
+	Thu, 24 Dec 2026 06:48:48 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AD8DA1F000D9;
+	Thu, 24 Dec 2026 06:48:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798094420;
-	bh=UYZ7DWG22uSvUZD4soQau+tkHy5WI2TDITSnCiI+jCo=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=FbuuhbFp3eGD04Ysn424R8F7Se996njS7nwuPT7SxgNeX0WtvQycejgC+b6BgnQgh
-	 ceoJ61UvFBdedV58jW8mTiOBQkIkv4flwFaNo7qn/AnwSH4ycISZR5boGpKBG99m9g
-	 RNdJiV/O+vvakuV4oL+3+si2W0ngZwmUJHgYeHZRpQC0DfyWG4nR4rUwVBuBIg+mWi
-	 xzV/yiMoX51RBBEuYh33G6ssAj5RvVM3GY4FsAC3p0bPcvM92gbo4r167U6otJ/zbn
-	 LwHf25CtuBEPThr5INT7iJL0vvtKwuhy04RohQb/Yn+EQ42drcaTU05dVoSVJDNgU+
-	 5SIHZMLPRPL0g==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id B77FB57384;
-	Thu, 24 Dec 2026 06:40:19 +0000 (UTC)
-From: Xianwei Zhao via B4 Relay <devnull+xianwei.zhao.amlogic.com@kernel.org>
-Date: Thu, 24 Dec 2026 06:40:05 +0000
-Subject: [PATCH v8 1/2] dt-bindings: thermal: amlogic: Add A9 thermal
+	s=k20260515; t=1798094927;
+	bh=LGOEYN3eEkaToW4WN3EGvzylxKssTT+ed2xPh4meXh8=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=gwAMnX/UVkGah6sohqIapImxBGMpwu4KzMBbIGxmmUExuo2+TfzG+mKWD/YE8X17r
+	 /VZAq57G/AqqypqRl+fzqvsW9qmoMtPFxQzFLN5LRJFOairXeby/lMwZJrYG2yONTY
+	 FXlIuN2i+oB9C5Dzy9K9XclBBxAocAQlq9I/HmpIIWeJSrlhjZ5LoJk+uk0ifJaojX
+	 ZkQSL+ug1caR5N82JXmsx32SZvk+4iIP/uPrHedYRjRgjQt89tpYF5Jgzpa69px+qd
+	 17vhrlxicuDvqGHOdmsYYJmmwzAM+nOVVC4F+JNdfBQaXDU/rkYdJPI1tDFrzaSl2q
+	 686T5r/DNxKOg==
+Message-ID: <sashiko-outbox-286948@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH v8 2/2] thermal: amlogic: Add support for A9 thermal
  controller
+To: "Xianwei Zhao" <xianwei.zhao@amlogic.com>
+Cc: linux-amlogic@lists.infradead.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, neil.armstrong@linaro.org
+In-Reply-To: <20261224-a9-thermal-v8-2-a29f54d8c6b9@amlogic.com>
+References: <20261224-a9-thermal-v8-0-a29f54d8c6b9@amlogic.com>
+ <20261224-a9-thermal-v8-2-a29f54d8c6b9@amlogic.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261224-a9-thermal-v8-1-a29f54d8c6b9@amlogic.com>
-References: <20261224-a9-thermal-v8-0-a29f54d8c6b9@amlogic.com>
-In-Reply-To: <20261224-a9-thermal-v8-0-a29f54d8c6b9@amlogic.com>
-To: Guillaume La Roque <glaroque@baylibre.com>, 
- "Rafael J. Wysocki" <rafael@kernel.org>, 
- Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
- Lukasz Luba <lukasz.luba@arm.com>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: linux-pm@vger.kernel.org, linux-amlogic@lists.infradead.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Xianwei Zhao <xianwei.zhao@amlogic.com>, 
- Conor Dooley <conor.dooley@microchip.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798094415; l=1125;
- i=xianwei.zhao@amlogic.com; s=20251216; h=from:subject:message-id;
- bh=GjrKob31FA8QVoReKyvXs6DrTJSlzRoquIYpPrA3DFs=;
- b=Rrj5WwVlE4C4GuO9I19uPAzjeu2rVcR4RUp+5ufle5/Dd+rcxSCfxjFZj6nmg3XaGB8Mk6fHX
- La8J3IuCRf+DXYqBiFyJH46oLyjRobh+hYOXrabcAm9Ie2FUm/FYiFg
-X-Developer-Key: i=xianwei.zhao@amlogic.com; a=ed25519;
- pk=dWwxtWCxC6FHRurOmxEtr34SuBYU+WJowV/ZmRJ7H+k=
-X-Endpoint-Received: by B4 Relay for xianwei.zhao@amlogic.com/20251216 with
- auth_id=578
-X-Original-From: Xianwei Zhao <xianwei.zhao@amlogic.com>
+Date: Thu, 24 Dec 2026 06:48:47 +0000
 X-BeenThere: linux-amlogic@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -112,57 +65,56 @@ List-Post: <mailto:linux-amlogic@lists.infradead.org>
 List-Help: <mailto:linux-amlogic-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-amlogic>,
  <mailto:linux-amlogic-request@lists.infradead.org?subject=subscribe>
-Reply-To: xianwei.zhao@amlogic.com
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Reply-To: sashiko-reviews@lists.linux.dev
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Sender: "linux-amlogic" <linux-amlogic-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-10.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Xianwei Zhao <xianwei.zhao@amlogic.com>
-
-Document the thermal controller compatibles for the Amlogic A9 SoC.
-
-Acked-by: Conor Dooley <conor.dooley@microchip.com>
-Signed-off-by: Xianwei Zhao <xianwei.zhao@amlogic.com>
----
- Documentation/devicetree/bindings/thermal/amlogic,thermal.yaml | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
-
-diff --git a/Documentation/devicetree/bindings/thermal/amlogic,thermal.yaml b/Documentation/devicetree/bindings/thermal/amlogic,thermal.yaml
-index d125e92742a0..5d443e5ce6dd 100644
---- a/Documentation/devicetree/bindings/thermal/amlogic,thermal.yaml
-+++ b/Documentation/devicetree/bindings/thermal/amlogic,thermal.yaml
-@@ -27,6 +27,7 @@ properties:
-           - const: amlogic,t7-thermal
-       - enum:
-           - amlogic,a1-cpu-thermal
-+          - amlogic,a9-thermal
-           - amlogic,t7-thermal
- 
-   reg:
-@@ -88,7 +89,9 @@ allOf:
-       properties:
-         compatible:
-           contains:
--            const: amlogic,t7-thermal
-+            enum:
-+              - amlogic,a9-thermal
-+              - amlogic,t7-thermal
-     then:
-       properties:
-         clocks:
-
--- 
-2.52.0
-
-
-
-_______________________________________________
-linux-amlogic mailing list
-linux-amlogic@lists.infradead.org
-http://lists.infradead.org/mailman/listinfo/linux-amlogic
+VGhhbmsgeW91IGZvciB5b3VyIGNvbnRyaWJ1dGlvbiEgU2FzaGlrbyBBSSByZXZpZXcgZm91bmQg
+MSBwb3RlbnRpYWwKaXNzdWUgdG8gY29uc2lkZXI6Ci0gW0hpZ2hdIHRoZXJtYWw6IGFtbG9naWM6
+IGludmVydGVkIHJlc2V0X3RlbXAgY2hlY2sgaW4gZW5hYmxlIGFuZAogIGRpc2FibGUKLS0KCmNv
+bW1pdCBhNjU5YzBjN2FlYzYyZWU5NGJmNTZjNTYwNjY0M2Q3NjhkZDRjZmI4CkF1dGhvcjogWGlh
+bndlaSBaaGFvIDx4aWFud2VpLnpoYW9AYW1sb2dpYy5jb20+Cgp0aGVybWFsOiBhbWxvZ2ljOiBB
+ZGQgc3VwcG9ydCBmb3IgQTkgdGhlcm1hbCBjb250cm9sbGVyCgpUaGlzIGNvbW1pdCBhZGRzIEFt
+bG9naWMgQTkgdGhlcm1hbCBjb250cm9sbGVyIHN1cHBvcnQgd2l0aCBpdHMKY2FsaWJyYXRpb24g
+cGFyYW1ldGVycyBhbmQgaGFyZHdhcmUgb3Zlci10ZW1wZXJhdHVyZSByZXNldCBjb25maWd1cmF0
+aW9uLgoKPiBkaWZmIC0tZ2l0IGEvZHJpdmVycy90aGVybWFsL2FtbG9naWNfdGhlcm1hbC5jIGIv
+ZHJpdmVycy90aGVybWFsL2FtbG9naWNfdGhlcm1hbC5jCj4gaW5kZXggODk3MWM1MzA0ZTVkZC4u
+YzQ3MDgyNTA2YzgxZiAxMDA2NDQKPiAtLS0gYS9kcml2ZXJzL3RoZXJtYWwvYW1sb2dpY190aGVy
+bWFsLmMKPiArKysgYi9kcml2ZXJzL3RoZXJtYWwvYW1sb2dpY190aGVybWFsLmMKClsgLi4uIF0K
+Cj4gQEAgLTE0Niw2ICsyMTQsOCBAQCBzdGF0aWMgaW50IGFtbG9naWNfdGhlcm1hbF9lbmFibGUo
+c3RydWN0IGFtbG9naWNfdGhlcm1hbCAqZGF0YSkKPiAgCXJldCA9IGNsa19idWxrX3ByZXBhcmVf
+ZW5hYmxlKGRhdGEtPm51bV9jbGtzLCBkYXRhLT5jbGtzKTsKPiAgCWlmIChyZXQpCj4gIAkJcmV0
+dXJuIHJldDsKPiArCWlmICghZGF0YS0+ZGF0YS0+cmVzZXRfdGVtcCkKPiArCQlhbWxvZ2ljX3Rz
+ZW5zb3Jfc2V0dXBfaHdfcmVzZXQoZGF0YSk7Cj4gIAo+ICAJcmVnbWFwX3VwZGF0ZV9iaXRzKGRh
+dGEtPnJlZ21hcCwgVFNFTlNPUl9DRkdfUkVHMSwKPiAgCQkJICAgVFNFTlNPUl9DRkdfUkVHMV9F
+TkFCTEUsIFRTRU5TT1JfQ0ZHX1JFRzFfRU5BQkxFKTsKPiBAQCAtMTU1LDYgKzIyNSw5IEBAIHN0
+YXRpYyBpbnQgYW1sb2dpY190aGVybWFsX2VuYWJsZShzdHJ1Y3QgYW1sb2dpY190aGVybWFsICpk
+YXRhKQo+ICAKPiAgc3RhdGljIHZvaWQgYW1sb2dpY190aGVybWFsX2Rpc2FibGUoc3RydWN0IGFt
+bG9naWNfdGhlcm1hbCAqZGF0YSkKPiAgewo+ICsJaWYgKCFkYXRhLT5kYXRhLT5yZXNldF90ZW1w
+KQo+ICsJCXJlZ21hcF91cGRhdGVfYml0cyhkYXRhLT5yZWdtYXAsIFRTRU5TT1JfQ0ZHX1JFRzIs
+Cj4gKwkJCQkgICBUU0VOU09SX0NGR19SRUcyX0VOQUJMRSwgMCk7Cj4gIAlyZWdtYXBfdXBkYXRl
+X2JpdHMoZGF0YS0+cmVnbWFwLCBUU0VOU09SX0NGR19SRUcxLAo+ICAJCQkgICBUU0VOU09SX0NG
+R19SRUcxX0VOQUJMRSwgMCk7Cj4gIAljbGtfYnVsa19kaXNhYmxlX3VucHJlcGFyZShkYXRhLT5u
+dW1fY2xrcywgZGF0YS0+Y2xrcyk7CgpbU2V2ZXJpdHk6IEhpZ2hdCkFyZSB0aGUgcmVzZXRfdGVt
+cCBjaGVja3MgaW4gYW1sb2dpY190aGVybWFsX2VuYWJsZSgpIGFuZAphbWxvZ2ljX3RoZXJtYWxf
+ZGlzYWJsZSgpIGludmVydGVkPwoKYW1sb2dpY190aGVybWFsX3Byb2JlKCkgY29tcHV0ZXMgcmVz
+ZXRfdGVtcF9jb2RlIHdoZW4gcmVzZXRfdGVtcCBpcwpub24temVybywgd2hpY2ggaXMgb25seSB0
+cnVlIGZvciBBOSAoMTEwMDAwKS4gIFdpdGggIWRhdGEtPmRhdGEtPnJlc2V0X3RlbXAKaGVyZSwg
+QTkgbmV2ZXIgc2V0cyB1cCBvciBkaXNhYmxlcyBUU0VOU09SX0NGR19SRUcyLgoKT24gZXhpc3Rp
+bmcgU29DcyAoRzEyQSwgQTEsIFQ3KSwgcmVzZXRfdGVtcCBhbmQgcmVzZXRfdGVtcF9jb2RlIGFy
+ZSBib3RoIDAsCnNvIGFtbG9naWNfdGhlcm1hbF9lbmFibGUoKSBhcm1zIFRTRU5TT1JfQ0ZHX1JF
+RzIgd2l0aCByZWJvb3QgY29kZSAwIG9uCnByb2JlIGFuZCByZXN1bWUsIHdoaWNoIGNhbiB0cmln
+Z2VyIGFuIGltbWVkaWF0ZSBzcHVyaW91cyBoYXJkd2FyZSByZWJvb3QKYXQgbm9ybWFsIG9wZXJh
+dGluZyB0ZW1wZXJhdHVyZXMuCgotLSAKU2FzaGlrbyBBSSByZXZpZXcgwrcgaHR0cHM6Ly9zYXNo
+aWtvLmRldi8jL3BhdGNoc2V0LzIwMjYxMjI0LWE5LXRoZXJtYWwtdjgtMC1hMjlmNTRkOGM2YjlA
+YW1sb2dpYy5jb20/cGFydD0yCgpfX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
+X19fX19fX19fXwpsaW51eC1hbWxvZ2ljIG1haWxpbmcgbGlzdApsaW51eC1hbWxvZ2ljQGxpc3Rz
+LmluZnJhZGVhZC5vcmcKaHR0cDovL2xpc3RzLmluZnJhZGVhZC5vcmcvbWFpbG1hbi9saXN0aW5m
+by9saW51eC1hbWxvZ2ljCg==
