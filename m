@@ -2,10 +2,10 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40F42606A337
-	for <linux-amlogic@archiver.kernel.org>; Fri, 25 Dec 2026 04:50:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27F78606A693
+	for <linux-amlogic@archiver.kernel.org>; Fri, 25 Dec 2026 04:50:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=sDimMmWI
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=P0qf39Ag
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -13,24 +13,24 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Date:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=3bCW1ls/M9oDiYuQxwE5j4AR5kqLGSxVdeJgPbU9kGM=; b=sDimMmWIN32cjtHt0DLl9oOf79
-	Bf8aNjQfdi1bsSvRc+/tjugwcOjKRY36KYRbNa7+vlNpdWDnxo8HfcQ1gL4OvHMmNGS7R567IBWd4
-	SWHigypqK1UnzsP+SY7NtxZ4nsxZOZIjKXZFeb+RZteXWfPaWlMKhPiiw0sHJb24f/ATovE1YlZS3
-	kpFJSl9EF+ABjecCcL0vXrI9yT7QxR/J2NplpU6k7Rf4g/lzZsa7yWoB3paXzU67fu1NZsC2wlnxx
-	3OY9/iEWjpwrjF+o8K0JBPTHPGnTJftxytse7xedpNlMiazlXRWpfR2zK1T5uWV/8ahMj3rQywzKX
-	lY2tD+2Q==;
+	bh=xnyK1Vwo06yzStbByuI/qf3+ckjydn6pnA5D4XBnODY=; b=P0qf39Agj6xuJN9RM4EvzEkwLB
+	uxy7WsFGYbKqZ/ivMN0YWxNMIuSEMfyuA88PYvQaSN5JjRCi0oowPfag65WRC9esIdtY3MzB4IMDt
+	mvIjRqE2rleNCPlSXhyfQTzJm41XY7r0sFBN0wKY4QAHuhjt1YmFDNzpjbI/SDsakMLTWJOmu4oGq
+	z3JNIM+l8llDfe32Lk7lSsrsoCd3YZZV8NdHgC0NLnmfJ7yJ5cGNBkcl7RcYqYKpz5BS1AEuWeyMu
+	EWimWRqCt9+YjtZkZNvm6WgecNvlrKBApcccJWlt6Ujwo6z0hHYdjXwKbMBREliNU9fXeUQ+o1uje
+	K0WlHFWA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgxFz-0000000G0kI-1uGi;
-	Fri, 25 Dec 2026 04:50:20 +0000
+	id 1xgxG8-0000000G0oF-3Wm8;
+	Fri, 25 Dec 2026 04:50:28 +0000
 Received: from [64.106.246.77] (helo=mailsc.amlogic.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgxFw-0000000G0js-2xZT;
-	Fri, 25 Dec 2026 04:50:17 +0000
+	id 1xgxG6-0000000G0mn-2p5O;
+	Fri, 25 Dec 2026 04:50:27 +0000
 Received: from droid17-sz (10.28.11.139) by mailsc.amlogic.com (10.8.11.35)
  with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Thu, 24 Dec
- 2026 20:50:11 -0800
+ 2026 20:50:06 -0800
 From: Cheng Li <cheng.li@amlogic.com>
 To: <vkoul@kernel.org>, <neil.armstrong@linaro.org>, <mani@kernel.org>,
 	<robh@kernel.org>, <krzk+dt@kernel.org>, <conor+dt@kernel.org>,
@@ -42,20 +42,19 @@ CC: <linux-phy@lists.infradead.org>, <devicetree@vger.kernel.org>,
 	<linux-arm-kernel@lists.infradead.org>, <linux-amlogic@lists.infradead.org>,
 	<linux-kernel@vger.kernel.org>, <dri-devel@lists.freedesktop.org>,
 	<cheng.li@amlogic.com>
-Subject: [PATCH 6/6] arm64: dts: amlogic: gx: add CVBS DAC PHY support
-Date: Fri, 25 Dec 2026 04:49:53 +0000
-Message-ID: <20261225044953.2099654-2-cheng.li@amlogic.com>
+Subject: [PATCH 5/6] arm64: dts: amlogic: g12a: add CVBS DAC PHY support
+Date: Fri, 25 Dec 2026 04:49:52 +0000
+Message-ID: <20261225044953.2099654-1-cheng.li@amlogic.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261225044953.2099654-1-cheng.li@amlogic.com>
+In-Reply-To: <20261225-cvbs-community-v1-0-d672929ce26f@amlogic.com>
 References: <20261225-cvbs-community-v1-0-d672929ce26f@amlogic.com>
- <20261225044953.2099654-1-cheng.li@amlogic.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-ClientProxiedBy: mailsh.amlogic.com (10.18.11.5) To mailsc.amlogic.com
  (10.8.11.35)
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261224_205016_743899_2644E64F 
-X-CRM114-Status: UNSURE (   7.64  )
+X-CRM114-CacheID: sfid-20261224_205026_715201_1CC22D93 
+X-CRM114-Status: UNSURE (   8.05  )
 X-CRM114-Notice: Please train this message.
 X-Spam-Score: -1.1 (-)
 X-BeenThere: linux-amlogic@lists.infradead.org
@@ -77,33 +76,35 @@ X-Spam-Status: No, score=-18.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add the CVBS DAC PHY node to the GXBB/GXL/GXM SoCs and hook it
-up on the affected boards, and enable CVBS output by default.
+Add the CVBS DAC PHY node to the G12A HHI syscon. The PHY is
+referenced by the VPU node on the U200 board so that the DRM
+CVBS encoder can control it via the generic PHY framework.
 
 Signed-off-by: Cheng Li <cheng.li@amlogic.com>
 ---
- arch/arm64/boot/dts/amlogic/meson-gx.dtsi   | 7 +++++++
- arch/arm64/boot/dts/amlogic/meson-gxbb.dtsi | 4 ++++
- arch/arm64/boot/dts/amlogic/meson-gxl.dtsi  | 4 ++++
- 3 files changed, 15 insertions(+)
+ arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi | 9 +++++++++
+ arch/arm64/boot/dts/amlogic/meson-g12a-u200.dts   | 4 ++++
+ 2 files changed, 13 insertions(+)
 
-diff --git a/arch/arm64/boot/dts/amlogic/meson-gx.dtsi b/arch/arm64/boot/dts/amlogic/meson-gx.dtsi
-index c1d8e81d95cb9..3689ba8e78170 100644
---- a/arch/arm64/boot/dts/amlogic/meson-gx.dtsi
-+++ b/arch/arm64/boot/dts/amlogic/meson-gx.dtsi
-@@ -595,6 +595,11 @@ pwrc: power-controller {
- 					#power-domain-cells = <1>;
- 					amlogic,ao-sysctrl = <&sysctrl_AO>;
- 				};
+diff --git a/arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi b/arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi
+index 434df25f6247e..87b8e7427e267 100644
+--- a/arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi
++++ b/arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi
+@@ -1683,6 +1683,13 @@ mipi_analog_dphy: phy {
+ 						#phy-cells = <0>;
+ 						status = "disabled";
+ 					};
 +
-+				cvbs_dac: video-dac@2f4 {
-+					reg = <0x0 0x2f4 0x0 0x8>;
-+					#phy-cells = <0>;
-+				};
++					cvbs_dac: video-dac@2ec {
++						compatible = "amlogic,meson-g12a-cvbs-dac",
++							     "amlogic,meson-cvbs-dac";
++						reg = <0x0 0x2ec 0x0 0x8>;
++						#phy-cells = <0>;
++					};
+ 				};
  			};
  
- 			mailbox: mailbox@404 {
-@@ -659,6 +664,8 @@ vpu: vpu@d0100000 {
+@@ -2176,6 +2183,8 @@ vpu: vpu@ff900000 {
  			#address-cells = <1>;
  			#size-cells = <0>;
  			amlogic,canvas = <&canvas>;
@@ -112,36 +113,21 @@ index c1d8e81d95cb9..3689ba8e78170 100644
  
  			/* CVBS VDAC output port */
  			cvbs_vdac_port: port@0 {
-diff --git a/arch/arm64/boot/dts/amlogic/meson-gxbb.dtsi b/arch/arm64/boot/dts/amlogic/meson-gxbb.dtsi
-index 71bdb66e4f6da..7fc4333e0967b 100644
---- a/arch/arm64/boot/dts/amlogic/meson-gxbb.dtsi
-+++ b/arch/arm64/boot/dts/amlogic/meson-gxbb.dtsi
-@@ -287,6 +287,10 @@ &clkc_AO {
- 	clock-names = "xtal", "mpeg-clk";
- };
- 
-+&cvbs_dac {
-+	compatible = "amlogic,meson-gxbb-cvbs-dac", "amlogic,meson-cvbs-dac";
-+};
-+
- &efuse {
- 	clocks = <&clkc CLKID_EFUSE>;
- };
-diff --git a/arch/arm64/boot/dts/amlogic/meson-gxl.dtsi b/arch/arm64/boot/dts/amlogic/meson-gxl.dtsi
-index 59e7c6bb31e55..a0900e28a891b 100644
---- a/arch/arm64/boot/dts/amlogic/meson-gxl.dtsi
-+++ b/arch/arm64/boot/dts/amlogic/meson-gxl.dtsi
-@@ -124,6 +124,10 @@ usb2_phy1: phy@78020 {
+diff --git a/arch/arm64/boot/dts/amlogic/meson-g12a-u200.dts b/arch/arm64/boot/dts/amlogic/meson-g12a-u200.dts
+index 91df4793dd6e9..ab829970f998a 100644
+--- a/arch/arm64/boot/dts/amlogic/meson-g12a-u200.dts
++++ b/arch/arm64/boot/dts/amlogic/meson-g12a-u200.dts
+@@ -428,6 +428,10 @@ cvbs_vdac_out: endpoint {
  	};
  };
  
 +&cvbs_dac {
-+	compatible = "amlogic,meson-gxl-cvbs-dac", "amlogic,meson-cvbs-dac";
++	status = "okay";
 +};
 +
- &efuse {
- 	clocks = <&clkc CLKID_EFUSE>;
- };
+ &ethmac {
+ 	status = "okay";
+ 	phy-handle = <&internal_ephy>;
 -- 
 2.49.0
 
