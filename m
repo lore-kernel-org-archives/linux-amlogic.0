@@ -2,58 +2,65 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AA27606A31A
-	for <linux-amlogic@archiver.kernel.org>; Fri, 25 Dec 2026 08:30:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5B43606A323
+	for <linux-amlogic@archiver.kernel.org>; Fri, 25 Dec 2026 10:45:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=P5Pi41Vf;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H1SVVNWU
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=lzLr39h4;
+	dkim=fail reason="signature verification failed" (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=sPlxAV7d
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
-	List-Post:List-Archive:List-Unsubscribe:List-Id:Date:MIME-Version:References:
-	In-Reply-To:Cc:To:Subject:From:Message-ID:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:Cc
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=Z2yqYujSJuw83ZxIeTKDdZL0H/2OrhPXqepCuxxQu0s=; b=P5Pi41VfTCvOgiyjzkEZgEHH36
-	B566QzGNZRuxVQCuna1eaZIZlRqTV9vo7T5AXU8/m4+phON9pRjDZINnG0hMlFmE+NtSWj/xVt6gu
-	7NbDz4WuGR1VcqHSMTw9d3j+RO/Lzq3HH338xYJI3Ed0Kw2fuD1geFnWu8CNaT6Z+AXCS4pjAwMRW
-	ZWw6cLCB5eXlsv3cKAQfQaOJdnkNNZs7QiAmYvfxiCt/sDlFzQb4Ed+pKZZuM4/CmSWUpR76WQaxh
-	eeDejbu/Wq96QygpZBg9qy18Q79oOfPqgaXuUO9v9bIRgT8LsWszg0lEMBGCdD/I5EiW995xFR+DQ
-	mYmEejoQ==;
+	bh=YhuErHnX27+zbPk9WjvNSbZ13O616VSVtwMJMUE2XH8=; b=lzLr39h426nnFORezcJUZgDcrs
+	RACu3j5e2wrXsUPtFvDishqMPbsBgRxvO0GoqyYty03O/prV9qKwsZDGCOjxYsPRZGPdRaUbB0MYw
+	iuCBRNc0Vj1KgnfiC/MvRQBPPz+hb1IRgjeo0p1rcznE3U8hb4qP8FqOxyf9iuta1tGfKMJznt3kz
+	iGNh5wCQ+CPYB4REPYTN/kzfzqz9IUALpx55WrX+fUnHWbpJTIvoOPdQtGI6iUdPvmN8oR+ybUXHO
+	wnb0rkxiBVy41/zbyuSZDt9T+VRNXEOU278TK/FrsEHORO2HSBOYINUA/8yZ0RikMh4fXQcOyhMTl
+	pT7ivNBA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xh0gg-0000000G8c9-21LX;
-	Fri, 25 Dec 2026 08:30:06 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xh2nG-0000000GFiG-0BrB;
+	Fri, 25 Dec 2026 10:45:02 +0000
+Received: from out28-101.mail.aliyun.com ([115.124.28.101])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xh0gf-0000000G8bm-0qrD
-	for linux-amlogic@lists.infradead.org;
-	Fri, 25 Dec 2026 08:30:05 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 4925060E36;
-	Fri, 25 Dec 2026 08:30:04 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CF8F11F000D9;
-	Fri, 25 Dec 2026 08:30:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798187404;
-	bh=84YLfodWn+/qRVBX9XWpgtqCrkZXD+mqemOl8Xa0RnQ=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=H1SVVNWUn0prEeH6Pih9b86z/OjOrpsUCbzdtXqAR8Tz/x9/pqeL2MvCUX4a60MTl
-	 9tqpYjEofsExz5ib0db0OPH5Ga2Qpew/rEH5neZWF7f1hRedrynZvzIg1vEGSe7mu6
-	 mWBweaILMTeSoG3g0B8jSHNCX6tgxkDHFE+BRq6/3qW5yAI6YP5Q5Rfbx3YZyOeKQK
-	 0wms3z1c0IZZya4urm7m7VDMtfFCXK2oNqOZSas+iT39pW00ig9ih0MaEBPpwsLR8C
-	 Hq+gCdpy0QlWs8qcRog5eTG0/IExcs3zyaGFrVdzOrl/lq6anUnV6HS9KRhXQpN7o0
-	 POyGHIm81yb0Q==
-Message-ID: <sashiko-outbox-288067@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH] pwm: amlogic: Avoid changing clock rate of enabled PWM
-To: "Chuan Liu" <chuan.liu@amlogic.com>
-Cc: linux-pwm@vger.kernel.org, linux-amlogic@lists.infradead.org, neil.armstrong@linaro.org
-In-Reply-To: <20261225-pwm_avoid_changing_clk_rate-v1-1-d762b8e29abb@amlogic.com>
-References: <20261225-pwm_avoid_changing_clk_rate-v1-1-d762b8e29abb@amlogic.com>
+	id 1xh2nD-0000000GFgk-0zYg;
+	Fri, 25 Dec 2026 10:45:00 +0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=xiaopeng.com; s=default;
+	t=1798195489; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=cA8Pe4zZZgP7OyVzmepBcIUVofcmbQN9QTkAyoQWAVE=;
+	b=sPlxAV7dVOGUFrM0C4FABgINs/RQ0rGTJeQV5pQWzqFJzOO5/QfTRYWYfvDFEeXZ3NbTaBsZWfqkdy4EmVNQJgD+d2lzhnBWpAR7ZwFP54jF3JEBO/tMQxHVdhLepXjUkO5UrTVziMkkUOGQa8AjYdSo5Oa56uvb0FKUQamlCVY=
+X-Alimail-AntiSpam: AC=CONTINUE;BC=0.04890548|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.00290493-0.000969069-0.996126;FP=2373821544761632398|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033045023102;MF=fangxy@xiaopeng.com;NM=1;PH=DS;RN=12;RT=12;SR=0;TI=SMTPD_---.kVsKLgV_1798195487;
+Received: from localhost.localdomain(mailfrom:fangxy@xiaopeng.com fp:SMTPD_---.kVsKLgV_1798195487 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Fri, 25 Dec 2026 18:44:48 +0800
+From: Fang Xieyan <fangxy@xiaopeng.com>
+To: Liang Yang <liang.yang@amlogic.com>,
+	Miquel Raynal <miquel.raynal@bootlin.com>,
+	Richard Weinberger <richard@nod.at>,
+	Vignesh Raghavendra <vigneshr@ti.com>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Kevin Hilman <khilman@baylibre.com>
+Cc: Jerome Brunet <jbrunet@baylibre.com>,
+	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+	linux-mtd@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-amlogic@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] mtd: rawnand: meson: reject out of range CE index from device tree
+Date: Fri, 25 Dec 2026 18:44:43 +0800
+Message-ID: <20261225104443.91350-1-fangxy@xiaopeng.com>
+X-Mailer: git-send-email 2.50.1
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Date: Fri, 25 Dec 2026 08:30:03 +0000
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261225_024459_483178_2D4CB0D2 
+X-CRM114-Status: UNSURE (   8.77  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-amlogic@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -63,99 +70,67 @@ List-Post: <mailto:linux-amlogic@lists.infradead.org>
 List-Help: <mailto:linux-amlogic-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-amlogic>,
  <mailto:linux-amlogic-request@lists.infradead.org?subject=subscribe>
-Reply-To: sashiko-reviews@lists.linux.dev
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "linux-amlogic" <linux-amlogic-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-15.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS,UNPARSEABLE_RELAY,USER_AGENT_GIT autolearn=ham
+	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-VGhhbmsgeW91IGZvciB5b3VyIGNvbnRyaWJ1dGlvbiEgU2FzaGlrbyBBSSByZXZpZXcgZm91bmQg
-NCBwb3RlbnRpYWwKaXNzdWVzIHRvIGNvbnNpZGVyOgotIFtIaWdoXSBwd206IG1lc29uOiBmcmVl
-emluZyBjbG9jayBvbiBlbmFibGVkIGNoYW5uZWxzIGJyZWFrcyBkeW5hbWljCiAgcGVyaW9kIGNo
-YW5nZXMKLSBbSGlnaF0gcHdtOiBtZXNvbjogcmUtZW5hYmxpbmcgYWZ0ZXIgaW52ZXJ0ZWQtZGlz
-YWJsZWQgZmFpbHMgb24KICBub24tcG9sYXJpdHkgU29DcwotIFtMb3ddIHB3bTogbWVzb246IHNp
-Z25lZCBmaW5fZnJlcSBwcmludGVkIHdpdGggJWx1IGluIG1lc29uX3B3bV9jYWxjKCkKLSBbTG93
-XSBwd206IG1lc29uOiBtaXNzaW5nIEZpeGVzIHRyYWlsZXIgZm9yIGNvbW1pdCAzMjlkYjEwMmEy
-NmQKLS0KCmNvbW1pdCBiNjdlYTZjYzhlMTRhYTdkYmY3Y2M0MGJkZjQ2MTYxMDllYWRhNzcwCkF1
-dGhvcjogQ2h1YW4gTGl1IDxjaHVhbi5saXVAYW1sb2dpYy5jb20+Cgo+IHB3bTogYW1sb2dpYzog
-QXZvaWQgY2hhbmdpbmcgY2xvY2sgcmF0ZSBvZiBlbmFibGVkIFBXTQo+Cj4gVGhlIEFtbG9naWMg
-UFdNIGRyaXZlciBtYXkgY2hhbmdlIHRoZSBpbnB1dCBjbG9jayByYXRlIHdoZW4gY29uZmlndXJp
-bmcgYQo+IGNoYW5uZWwgdGhhdCBpcyBhbHJlYWR5IGVuYWJsZWQuCj4KPiBUaGlzIGNhbiBkaXN0
-dXJiIGEgUFdNIG91dHB1dCB0aGF0IHdhcyBjb25maWd1cmVkIGJ5IHRoZSBib290bG9hZGVyIGFu
-ZAo+IGlzIHN0aWxsIGRyaXZpbmcgYSBjb25zdW1lciwgc3VjaCBhcyBhIHB3bS1yZWd1bGF0b3Iu
-Cj4KPiBVc2UgdGhlIGN1cnJlbnQgaW5wdXQgY2xvY2sgcmF0ZSB3aGVuIGNhbGN1bGF0aW5nIHRo
-ZSBwYXJhbWV0ZXJzIGZvciBhbgo+IGVuYWJsZWQgY2hhbm5lbCwgYW5kIGF2b2lkIGNoYW5naW5n
-IGl0cyBjbG9jayByYXRlIHdoZW4gYXBwbHlpbmcgYW4KPiBlbmFibGVkIHN0YXRlLiBQcmVzZXJ2
-ZSB0aGUgY2xvY2stcmF0ZSBzZXR1cCBuZWVkZWQgZm9yIHRoZSBzcGVjaWFsCj4gaW52ZXJ0ZWQt
-ZGlzYWJsZWQgc3RhdGUuCj4KPiBTaWduZWQtb2ZmLWJ5OiBKdW55aSBaaGFvIDxqdW55aS56aGFv
-QGFtbG9naWMuY29tPgo+IFNpZ25lZC1vZmYtYnk6IENodWFuIExpdSA8Y2h1YW4ubGl1QGFtbG9n
-aWMuY29tPgoKW1NldmVyaXR5OiBMb3ddClRoaXMgZml4ZXMgdGhlIHVuY29uZGl0aW9uYWwgY2xv
-Y2sgcmF0ZSBjaGFuZ2VzIGludHJvZHVjZWQgYnkKMzI5ZGIxMDJhMjZkICgicHdtOiBtZXNvbjog
-bWFrZSBmdWxsIHVzZSBvZiBjb21tb24gY2xvY2sgZnJhbWV3b3JrIikuClNob3VsZCBpdCBpbmNs
-dWRlOgoKICBGaXhlczogMzI5ZGIxMDJhMjZkICgicHdtOiBtZXNvbjogbWFrZSBmdWxsIHVzZSBv
-ZiBjb21tb24gY2xvY2sgZnJhbWV3b3JrIikKCj4gZGlmZiAtLWdpdCBhL2RyaXZlcnMvcHdtL3B3
-bS1tZXNvbi5jIGIvZHJpdmVycy9wd20vcHdtLW1lc29uLmMKPiBpbmRleCAyMGU2Y2QwNzEyN2M0
-Li44YjY3M2NhZWE4YzFhIDEwMDY0NAo+IC0tLSBhL2RyaXZlcnMvcHdtL3B3bS1tZXNvbi5jCj4g
-KysrIGIvZHJpdmVycy9wd20vcHdtLW1lc29uLmMKClsgLi4uIF0KCj4gQEAgLTE3NywxNCArMTkz
-LDE5IEBAIHN0YXRpYyBpbnQgbWVzb25fcHdtX2NhbGMoc3RydWN0IHB3bV9jaGlwICpjaGlwLCBz
-dHJ1Y3QgcHdtX2RldmljZSAqcHdtLAo+ICAJaWYgKHN0YXRlLT5wb2xhcml0eSA9PSBQV01fUE9M
-QVJJVFlfSU5WRVJTRUQgJiYgIW1lc29uLT5kYXRhLT5oYXNfcG9sYXJpdHkpCj4gIAkJZHV0eSA9
-IHBlcmlvZCAtIGR1dHk7Cj4gIAo+IC0JZnJlcSA9IGRpdjY0X3U2NChOU0VDX1BFUl9TRUMgKiAw
-eGZmZmZVTEwsIHBlcmlvZCk7Cj4gLQlpZiAoZnJlcSA+IFVMT05HX01BWCkKPiAtCQlmcmVxID0g
-VUxPTkdfTUFYOwo+ICsJaWYgKG1lc29uX3B3bV9pc19lbmFibGVkKGNoaXAsIHB3bSkpIHsKPiAr
-CQlmaW5fZnJlcSA9IGNsa19nZXRfcmF0ZShjaGFubmVsLT5jbGspOwo+ICsJfSBlbHNlIHsKPiAr
-CQlmcmVxID0gZGl2NjRfdTY0KE5TRUNfUEVSX1NFQyAqIDB4ZmZmZlVMTCwgcGVyaW9kKTsKPiAr
-CQlpZiAoZnJlcSA+IFVMT05HX01BWCkKPiArCQkJZnJlcSA9IFVMT05HX01BWDsKPiArCj4gKwkJ
-ZmluX2ZyZXEgPSBjbGtfcm91bmRfcmF0ZShjaGFubmVsLT5jbGssIGZyZXEpOwo+ICsJfQoKW1Nl
-dmVyaXR5OiBIaWdoXQpEb2VzIGtlZXBpbmcgdGhlIGV4aXN0aW5nIGNsb2NrIHJhdGUgd2hlbmV2
-ZXIgYSBjaGFubmVsIGlzIGVuYWJsZWQgYnJlYWsKZHluYW1pYyBwZXJpb2QgY2hhbmdlcz8KCkNv
-bnN1bWVycyBzdWNoIGFzIHB3bS1iZWVwZXIsIHB3bV9hZGp1c3RfY29uZmlnKCksIGFuZCBzeXNm
-cyBwZXJpb2Rfc3RvcmUoKQp1cGRhdGUgc3RhdGUtPnBlcmlvZCB3aXRob3V0IGRpc2FibGluZyB0
-aGUgY2hhbm5lbCBmaXJzdC4gIElmIHRoZSBjaGFubmVsIGlzCnJ1bm5pbmcgb24gYSBmYXN0IGNs
-b2NrIGFuZCBzd2l0Y2hlcyB0byBhIGxvbmdlciBwZXJpb2Qgd2hvc2UgdGljayBjb3VudApleGNl
-ZWRzIDB4ZmZmZiwgbWVzb25fcHdtX2NhbGMoKSBmYWlscyB3aXRoIC1FSU5WQUwgZXZlbiB0aG91
-Z2ggdGhlIG11eCBhbmQKZGl2aWRlciBjYW4gc3VwcG9ydCBpdC4KCkNvbnZlcnNlbHksIG1vdmlu
-ZyBmcm9tIGEgc2xvdyBkaXZpZGVkIGNsb2NrIHRvIGEgc2hvcnRlciBwZXJpb2QgZGVncmFkZXMK
-ZHV0eS1jeWNsZSByZXNvbHV0aW9uIG9yIHRydW5jYXRlcyBjbnQgdG8gMCwgcHJvZ3JhbW1pbmcg
-aGkgPSAwIGFuZCBsbyA9IDAKc28gbWVzb25fcHdtX2dldF9zdGF0ZSgpIHJlcG9ydHMgYW4gZW5h
-YmxlZCBjaGFubmVsIHdpdGggcGVyaW9kID0gMC4KCj4gLQlmaW5fZnJlcSA9IGNsa19yb3VuZF9y
-YXRlKGNoYW5uZWwtPmNsaywgZnJlcSk7Cj4gIAlpZiAoZmluX2ZyZXEgPD0gMCkgewo+ICAJCWRl
-dl9lcnIocHdtY2hpcF9wYXJlbnQoY2hpcCksCj4gLQkJCSJpbnZhbGlkIHNvdXJjZSBjbG9jayBm
-cmVxdWVuY3kgJWxsdVxuIiwgZnJlcSk7Cj4gKwkJCSJpbnZhbGlkIHNvdXJjZSBjbG9jayBmcmVx
-dWVuY3kgJWx1XG4iLCBmaW5fZnJlcSk7Cj4gIAkJcmV0dXJuIGZpbl9mcmVxID8gZmluX2ZyZXEg
-OiAtRUlOVkFMOwo+ICAJfQoKW1NldmVyaXR5OiBMb3ddCmZpbl9mcmVxIGlzIGEgc2lnbmVkIGxv
-bmcgdGhhdCBjYW4gaG9sZCBhIG5lZ2F0aXZlIGVycm5vIGZyb20KY2xrX3JvdW5kX3JhdGUoKSwg
-c28gJWx1IHByaW50cyBpdCBhcyBhIGxhcmdlIHVuc2lnbmVkIHZhbHVlIGluc3RlYWQgb2YgYQpu
-ZWdhdGl2ZSBlcnJvciBjb2RlLiAgU2hvdWxkIHRoaXMgdXNlICVsZCBsaWtlIHRoZSBkZXZfZGJn
-KCkgYmVsb3c/CgpbIC4uLiBdCgo+IEBAIC0zMTYsNyArMzQxLDcgQEAgc3RhdGljIGludCBtZXNv
-bl9wd21fYXBwbHkoc3RydWN0IHB3bV9jaGlwICpjaGlwLCBzdHJ1Y3QgcHdtX2RldmljZSAqcHdt
-LAo+ICAJCQljaGFubmVsLT5sbyA9IDA7Cj4gIAkJCWNoYW5uZWwtPmNvbnN0YW50ID0gdHJ1ZTsK
-PiAgCj4gLQkJCW1lc29uX3B3bV9lbmFibGUoY2hpcCwgcHdtKTsKPiArCQkJbWVzb25fcHdtX2Vu
-YWJsZShjaGlwLCBwd20sIHRydWUpOwo+ICAJCX0gZWxzZSB7Cj4gIAkJCW1lc29uX3B3bV9kaXNh
-YmxlKGNoaXAsIHB3bSk7Cj4gIAkJfQo+IEBAIC0zMjUsNyArMzUwLDcgQEAgc3RhdGljIGludCBt
-ZXNvbl9wd21fYXBwbHkoc3RydWN0IHB3bV9jaGlwICpjaGlwLCBzdHJ1Y3QgcHdtX2RldmljZSAq
-cHdtLAo+ICAJCWlmIChlcnIgPCAwKQo+ICAJCQlyZXR1cm4gZXJyOwo+ICAKPiAtCQltZXNvbl9w
-d21fZW5hYmxlKGNoaXAsIHB3bSk7Cj4gKwkJbWVzb25fcHdtX2VuYWJsZShjaGlwLCBwd20sIGZh
-bHNlKTsKPiAgCX0KCltTZXZlcml0eTogSGlnaF0KQ2FuIGFuIGludmVydGVkIFBXTSBjaGFubmVs
-IG9uIGEgU29DIHdpdGhvdXQgaGFyZHdhcmUgcG9sYXJpdHkgc3VwcG9ydCBiZQpyZS1lbmFibGVk
-IGNsZWFubHkgYWZ0ZXIgYmVpbmcgZGlzYWJsZWQ/CgpXaGVuIG1lc29uLT5kYXRhLT5oYXNfcG9s
-YXJpdHkgaXMgZmFsc2UsIGRpc2FibGluZyBhbiBpbnZlcnRlZCBjaGFubmVsIHNldHMKY2hhbm5l
-bC0+cmF0ZSB0byBVTE9OR19NQVggYW5kIGxlYXZlcyBwd21fZW5fbWFzayBzZXQgaW4gUkVHX01J
-U0NfQUIuICBPbgp0aGUgbmV4dCBlbmFibGUsIG1lc29uX3B3bV9pc19lbmFibGVkKCkgc3RpbGwg
-cmV0dXJucyB0cnVlLCBzbwptZXNvbl9wd21fY2FsYygpIGtlZXBzIHRoYXQgbWF4aW11bSBjbG9j
-ayByYXRlIGFuZAptZXNvbl9wd21fZW5hYmxlKC4uLiwgZmFsc2UpIHNraXBzIGNsa19zZXRfcmF0
-ZSgpLgoKQW55IHBlcmlvZCB3aG9zZSB0aWNrIGNvdW50IGV4Y2VlZHMgMHhmZmZmIGF0IHRoZSBt
-YXhpbXVtIHJhdGUgdGhlbiBmYWlscwp3aXRoIC1FSU5WQUwsIGFuZCBzaG9ydGVyIHBlcmlvZHMg
-c3RheSBzdHVjayBhdCB0aGUgbWF4aW11bSByYXRlIGJlY2F1c2UKZGlzYWJsaW5nIHRoZSBpbnZl
-cnRlZCBjaGFubmVsIGFnYWluIG5ldmVyIGNsZWFycyBwd21fZW5fbWFzay4KCi0tIApTYXNoaWtv
-IEFJIHJldmlldyDCtyBodHRwczovL3Nhc2hpa28uZGV2LyMvcGF0Y2hzZXQvMjAyNjEyMjUtcHdt
-X2F2b2lkX2NoYW5naW5nX2Nsa19yYXRlLXYxLTEtZDc2MmI4ZTI5YWJiQGFtbG9naWMuY29tP3Bh
-cnQ9MQoKX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KbGlu
-dXgtYW1sb2dpYyBtYWlsaW5nIGxpc3QKbGludXgtYW1sb2dpY0BsaXN0cy5pbmZyYWRlYWQub3Jn
-Cmh0dHA6Ly9saXN0cy5pbmZyYWRlYWQub3JnL21haWxtYW4vbGlzdGluZm8vbGludXgtYW1sb2dp
-Ywo=
+meson_nfc_nand_chip_init() reads each chip-select index from the "reg"
+property of a child node and passes it directly to test_and_set_bit() on
+nfc->assigned_cs. Only the number of entries is checked, not the values.
+assigned_cs is a single unsigned long, so an index past its width makes
+test_and_set_bit() access memory past the field and corrupt adjacent
+members of struct meson_nfc.
+
+The binding allows indices 0 and 1 (MAX_CE_NUM is 2). Reject any index
+>= MAX_CE_NUM with -EINVAL before test_and_set_bit().
+
+Fixes: 8fae856c5350 ("mtd: rawnand: meson: add support for Amlogic NAND flash controller")
+Signed-off-by: Fang Xieyan <fangxy@xiaopeng.com>
+---
+Base: 24a19b953e2a3d0ea5a8c4951a0ab8f32720c907
+Boundary analysis: MAX_CE_NUM is 2 and the DT binding allows 0 and 1.
+assigned_cs is one unsigned long followed by bool no_rb_pin; an index of
+64 or more accesses past the field. Rejecting tmp >= MAX_CE_NUM also
+covers the smaller invalid indices. The log format uses %u for the u32
+tmp variable.
+The device tree is trusted configuration, so this is robustness against
+a malformed DT rather than a low-privilege attack surface.
+Testing: compiled meson_nand.o for arm64 with GCC 9.4 from baseline B
+plus this patch; forward and reverse apply passed on B and C; a pure
+boundary model (not driver or hardware execution) accepted tmp 0 and 1
+and rejected 2, 64, 128 and UINT_MAX before bit operations. C was not
+compiled; no hardware run.
+
+ drivers/mtd/nand/raw/meson_nand.c | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/drivers/mtd/nand/raw/meson_nand.c b/drivers/mtd/nand/raw/meson_nand.c
+index b8834aa96e81..13f7b99ed51f 100644
+--- a/drivers/mtd/nand/raw/meson_nand.c
++++ b/drivers/mtd/nand/raw/meson_nand.c
+@@ -1413,6 +1413,11 @@ meson_nfc_nand_chip_init(struct device *dev,
+ 			return ret;
+ 		}
+ 
++		if (tmp >= MAX_CE_NUM) {
++			dev_err(dev, "invalid CS %u\n", tmp);
++			return -EINVAL;
++		}
++
+ 		if (test_and_set_bit(tmp, &nfc->assigned_cs)) {
+ 			dev_err(dev, "CS %d already assigned\n", tmp);
+ 			return -EINVAL;
+-- 
+2.50.1
+
+_______________________________________________
+linux-amlogic mailing list
+linux-amlogic@lists.infradead.org
+http://lists.infradead.org/mailman/listinfo/linux-amlogic
