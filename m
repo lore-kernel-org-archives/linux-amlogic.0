@@ -2,104 +2,58 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 805A3606A31A
-	for <linux-amlogic@archiver.kernel.org>; Fri, 25 Dec 2026 08:21:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AA27606A31A
+	for <linux-amlogic@archiver.kernel.org>; Fri, 25 Dec 2026 08:30:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2bWgYOEZ;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PHGt/UVT
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=P5Pi41Vf;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H1SVVNWU
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
-	List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:Message-Id:MIME-Version
-	:Subject:Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	List-Post:List-Archive:List-Unsubscribe:List-Id:Date:MIME-Version:References:
+	In-Reply-To:Cc:To:Subject:From:Message-ID:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=pgV4Od0iG3orACSG3rMuxmZyeFH5lFhECp187f+79h0=; b=2bWgYOEZI8bEJKxeuNr1ApLIqx
-	492hT6Ksnh2wB9vFS/zNu5QOzV820LrglhudkLxUBw4nF3kXc0Gv/D6NwAeSOghDgtRmyxyF4juvo
-	t+IwRaQhnn5ho62sL6NriEcVUW4cAoYAnJTZ5RqyHXxl4SIiU3x5tPepqUAGYQjp6NKhqkMFclmv0
-	PE+6l9k1RhB54aD68PJhVzYiRueiMPdb1+R3nI6K9vLDB4+r1vKiMNkkOXf3Jj1P7QxhqJC/7DcTi
-	3sWd7jGWHEewFSwJXEujBh0Uf8ltk12D+Y4BOLNSBaY2b+K+Df9Gu2bxlzQqsgsUZL0zMyIALNFCE
-	8R87XATA==;
+	bh=Z2yqYujSJuw83ZxIeTKDdZL0H/2OrhPXqepCuxxQu0s=; b=P5Pi41VfTCvOgiyjzkEZgEHH36
+	B566QzGNZRuxVQCuna1eaZIZlRqTV9vo7T5AXU8/m4+phON9pRjDZINnG0hMlFmE+NtSWj/xVt6gu
+	7NbDz4WuGR1VcqHSMTw9d3j+RO/Lzq3HH338xYJI3Ed0Kw2fuD1geFnWu8CNaT6Z+AXCS4pjAwMRW
+	ZWw6cLCB5eXlsv3cKAQfQaOJdnkNNZs7QiAmYvfxiCt/sDlFzQb4Ed+pKZZuM4/CmSWUpR76WQaxh
+	eeDejbu/Wq96QygpZBg9qy18Q79oOfPqgaXuUO9v9bIRgT8LsWszg0lEMBGCdD/I5EiW995xFR+DQ
+	mYmEejoQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xh0Yj-0000000G7px-0CSk;
-	Fri, 25 Dec 2026 08:21:53 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xh0gg-0000000G8c9-21LX;
+	Fri, 25 Dec 2026 08:30:06 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xh0Yi-0000000G7pA-0S32;
-	Fri, 25 Dec 2026 08:21:52 +0000
+	id 1xh0gf-0000000G8bm-0qrD
+	for linux-amlogic@lists.infradead.org;
+	Fri, 25 Dec 2026 08:30:05 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 625834051B;
-	Fri, 25 Dec 2026 08:21:51 +0000 (UTC)
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798186911;
-	b=sVwCN/m0k+uysobXY/0gymqZeoT7T4mS+pW8LcvIG8dQpBHQW5WvOMO1iE4cpTt+oOIJ
-	 EtJ6M5eXK5CM4Ae/fNwwLgLHOO1xfuRqdZZ0Mmo+0geILJs72TpgP2tNVmclpZA8XmWQ8
-	 39zWtuX4bIxw9QNZzBjav8FGV2t1JEtHWP+GvdwRy6lOirSiTce7oUM+AkMiHS5L4jwRh
-	 IBbiEUIaJbLkC89iYQLrFBX1p9dUkXSamy1QjvayM5O1FIUCWREYCAz2x6lcs2d/+urKR
-	 1/oXJ348/up3sW2+2v3XZqHj5kHWpuw+cq8prbsSfG7wrXT+/xITLR0Hvunv3qoxi0g==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798186911;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:To:Cc:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
-	 Content-Transfer-Encoding;
-	bh=VOjuWBnZ+50RohWA6K5Ni0kPTd88QPJmgcAPuqbKuCY=;
-	b=DJAt3SyMpavFXeSUFUnBVTkXxNpPaCBR78cZSP+YSMjB8tQTMGuQJ4oAUBy6o8y5ne1b
-	 yv6vr8HmLJzGwdWHg4dyQDAmLRTp3GOe3tabKkT+GrXNOF3p5pnkHjTF/GXBh2IWBcgbo
-	 NU+gfYxZLDzzKwykUr81wH7Ct/iQXM8dxGsXJSH+ZUPCrocBJJPrZ8rBzieun90SmULX+
-	 feZCH8njfQI7QyopiXOV0GKAXibOaqvMCmiJW2rM+gp0KUfXH0ZJZDYFgOUO21F/EXJrE
-	 2OH5aDf6URO/mFjxoHPWqAeYyZ9y4riZRX2IcxF452lge8kfZyY80N8odCSOTAJLIAw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id A4F901F000DA;
-	Fri, 25 Dec 2026 08:21:50 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 4925060E36;
+	Fri, 25 Dec 2026 08:30:04 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CF8F11F000D9;
+	Fri, 25 Dec 2026 08:30:03 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798186911;
-	bh=VOjuWBnZ+50RohWA6K5Ni0kPTd88QPJmgcAPuqbKuCY=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=PHGt/UVTRk9mU0670RFmM/aPYWIHiH3t3SoIGjMHjovLIWHAVwjiDurAiIh2voBvV
-	 m+qTLjNp5t+CNfPqUya16am61thNWPpa1BGiuXnZXCFXmwguCB5PjZRPAkNCXrURUd
-	 d3M1q6sCnMthgoxlSqu0MpkypUc4ZF6iCzxZmCjBcCL4C76Ikv7Mr7bXtFkqC2Hcxa
-	 bX9ZC2SnIAXgo4wAeI1wk73v4il8aBIsukReGvyoVlEeSTOHYNDiV07ytWDZLEtk2r
-	 O55poRxgeGgi34uv98ur50AJ0sTIcna/5xICqnL8hnja6Ym9u/tQSRqUeazGqJBlK5
-	 EblsIkJRLGB/g==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 05F8C578DC;
-	Fri, 25 Dec 2026 08:21:50 +0000 (UTC)
-From: Chuan Liu via B4 Relay <devnull+chuan.liu.amlogic.com@kernel.org>
-Date: Fri, 25 Dec 2026 16:21:24 +0800
-Subject: [PATCH] pwm: amlogic: Avoid changing clock rate of enabled PWM
+	s=k20260515; t=1798187404;
+	bh=84YLfodWn+/qRVBX9XWpgtqCrkZXD+mqemOl8Xa0RnQ=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=H1SVVNWUn0prEeH6Pih9b86z/OjOrpsUCbzdtXqAR8Tz/x9/pqeL2MvCUX4a60MTl
+	 9tqpYjEofsExz5ib0db0OPH5Ga2Qpew/rEH5neZWF7f1hRedrynZvzIg1vEGSe7mu6
+	 mWBweaILMTeSoG3g0B8jSHNCX6tgxkDHFE+BRq6/3qW5yAI6YP5Q5Rfbx3YZyOeKQK
+	 0wms3z1c0IZZya4urm7m7VDMtfFCXK2oNqOZSas+iT39pW00ig9ih0MaEBPpwsLR8C
+	 Hq+gCdpy0QlWs8qcRog5eTG0/IExcs3zyaGFrVdzOrl/lq6anUnV6HS9KRhXQpN7o0
+	 POyGHIm81yb0Q==
+Message-ID: <sashiko-outbox-288067@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH] pwm: amlogic: Avoid changing clock rate of enabled PWM
+To: "Chuan Liu" <chuan.liu@amlogic.com>
+Cc: linux-pwm@vger.kernel.org, linux-amlogic@lists.infradead.org, neil.armstrong@linaro.org
+In-Reply-To: <20261225-pwm_avoid_changing_clk_rate-v1-1-d762b8e29abb@amlogic.com>
+References: <20261225-pwm_avoid_changing_clk_rate-v1-1-d762b8e29abb@amlogic.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261225-pwm_avoid_changing_clk_rate-v1-1-d762b8e29abb@amlogic.com>
-X-B4-Tracking: v=1; b=H4sIAIMnLmsC/x3M0QqDMAxA0V+RPFtoMlbBXxEpQaMGtUo73KD47
- ys+Hi7cDEmiSoK2yhDl0qRHKMC6gmHhMIvRsRjIkkOitzm/u+fr0NE/XcPsh231kT9iGsvI8iK
- 0DqEcziiT/p5719/3H1WV0A9tAAAA
-To: =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>, 
- Neil Armstrong <neil.armstrong@linaro.org>, 
- Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>
-Cc: linux-pwm@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-amlogic@lists.infradead.org, linux-kernel@vger.kernel.org, 
- Xianwei Zhao <xianwei.zhao@amlogic.com>, 
- Junyi Zhao <junyi.zhao@amlogic.com>, Chuan Liu <chuan.liu@amlogic.com>
-X-Mailer: b4 0.14.1
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798186906; l=5180;
- i=chuan.liu@amlogic.com; s=20240902; h=from:subject:message-id;
- bh=e+x9RM20afgS5RoorQ43JatLZT8uSh6fukRPnGoT9wg=;
- b=5kEITyFnI5z2xigmyVLV4m3dbPblMIvaa5+P7iQzrx43vGByi7zj3zEVmYERAUr+ncXBMazcJ
- 23XwFfXYWaLDybzT29DBzMxX737FyyVGHrsX+EcxjQvonqQW2M919l/
-X-Developer-Key: i=chuan.liu@amlogic.com; a=ed25519;
- pk=fnKDB+81SoWGKW2GJNFkKy/ULvsDmJZRGBE7pR5Xcpo=
-X-Endpoint-Received: by B4 Relay for chuan.liu@amlogic.com/20240902 with
- auth_id=203
-X-Original-From: Chuan Liu <chuan.liu@amlogic.com>
+Date: Fri, 25 Dec 2026 08:30:03 +0000
 X-BeenThere: linux-amlogic@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -109,167 +63,99 @@ List-Post: <mailto:linux-amlogic@lists.infradead.org>
 List-Help: <mailto:linux-amlogic-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-amlogic>,
  <mailto:linux-amlogic-request@lists.infradead.org?subject=subscribe>
-Reply-To: chuan.liu@amlogic.com
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Reply-To: sashiko-reviews@lists.linux.dev
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Sender: "linux-amlogic" <linux-amlogic-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-18.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-15.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Chuan Liu <chuan.liu@amlogic.com>
-
-The Amlogic PWM driver may change the input clock rate when configuring a
-channel that is already enabled.
-
-This can disturb a PWM output that was configured by the bootloader and
-is still driving a consumer, such as a pwm-regulator.
-
-Use the current input clock rate when calculating the parameters for an
-enabled channel, and avoid changing its clock rate when applying an
-enabled state. Preserve the clock-rate setup needed for the special
-inverted-disabled state.
-
-Signed-off-by: Junyi Zhao <junyi.zhao@amlogic.com>
-Signed-off-by: Chuan Liu <chuan.liu@amlogic.com>
----
-The Amlogic PWM driver unconditionally calls clk_set_rate() when
-configuring a PWM channel, even if the channel is already enabled.
-
-This can cause unexpected changes to the PWM output waveform when Linux
-takes over a PWM channel that was configured and enabled by the
-bootloader.
-
-A typical example is pwm-regulator with regulator-boot-on and
-regulator-always-on. During initialization, pwm-regulator may apply a
-new PWM state while the PWM is already driving the regulator output.
-
-Changing the input clock rate in this situation can cause voltage
-fluctuations. This is particularly critical when the regulator supplies
-the CPU, as it may lead to system instability or even a system crash.
-
-This patch checks the hardware enable state before changing the input
-clock rate. For an already enabled PWM channel, the current input clock
-rate is used to calculate the PWM parameters, and the clock rate is left
-unchanged.
-
-The existing clock configuration behavior is retained for disabled
-channels, including the special inverted-disabled state.
----
- drivers/pwm/pwm-meson.c | 47 ++++++++++++++++++++++++++++++++++++-----------
- 1 file changed, 36 insertions(+), 11 deletions(-)
-
-diff --git a/drivers/pwm/pwm-meson.c b/drivers/pwm/pwm-meson.c
-index 20e6cd07127c..8b673caea8c1 100644
---- a/drivers/pwm/pwm-meson.c
-+++ b/drivers/pwm/pwm-meson.c
-@@ -156,6 +156,22 @@ static void meson_pwm_free(struct pwm_chip *chip, struct pwm_device *pwm)
- 	clk_disable_unprepare(channel->clk);
- }
- 
-+static bool meson_pwm_is_enabled(struct pwm_chip *chip, struct pwm_device *pwm)
-+{
-+	struct meson_pwm *meson = to_meson_pwm(chip);
-+	struct meson_pwm_channel_data *channel_data;
-+	unsigned long flags;
-+	u32 value;
-+
-+	channel_data = &meson_pwm_per_channel_data[pwm->hwpwm];
-+
-+	spin_lock_irqsave(&meson->lock, flags);
-+	value = readl(meson->base + REG_MISC_AB);
-+	spin_unlock_irqrestore(&meson->lock, flags);
-+
-+	return value & channel_data->pwm_en_mask;
-+}
-+
- static int meson_pwm_calc(struct pwm_chip *chip, struct pwm_device *pwm,
- 			  const struct pwm_state *state)
- {
-@@ -177,14 +193,19 @@ static int meson_pwm_calc(struct pwm_chip *chip, struct pwm_device *pwm,
- 	if (state->polarity == PWM_POLARITY_INVERSED && !meson->data->has_polarity)
- 		duty = period - duty;
- 
--	freq = div64_u64(NSEC_PER_SEC * 0xffffULL, period);
--	if (freq > ULONG_MAX)
--		freq = ULONG_MAX;
-+	if (meson_pwm_is_enabled(chip, pwm)) {
-+		fin_freq = clk_get_rate(channel->clk);
-+	} else {
-+		freq = div64_u64(NSEC_PER_SEC * 0xffffULL, period);
-+		if (freq > ULONG_MAX)
-+			freq = ULONG_MAX;
-+
-+		fin_freq = clk_round_rate(channel->clk, freq);
-+	}
- 
--	fin_freq = clk_round_rate(channel->clk, freq);
- 	if (fin_freq <= 0) {
- 		dev_err(pwmchip_parent(chip),
--			"invalid source clock frequency %llu\n", freq);
-+			"invalid source clock frequency %lu\n", fin_freq);
- 		return fin_freq ? fin_freq : -EINVAL;
- 	}
- 
-@@ -221,7 +242,8 @@ static int meson_pwm_calc(struct pwm_chip *chip, struct pwm_device *pwm,
- 	return 0;
- }
- 
--static void meson_pwm_enable(struct pwm_chip *chip, struct pwm_device *pwm)
-+static void meson_pwm_enable(struct pwm_chip *chip, struct pwm_device *pwm,
-+			     bool force_rate)
- {
- 	struct meson_pwm *meson = to_meson_pwm(chip);
- 	struct meson_pwm_channel *channel = &meson->channels[pwm->hwpwm];
-@@ -232,9 +254,12 @@ static void meson_pwm_enable(struct pwm_chip *chip, struct pwm_device *pwm)
- 
- 	channel_data = &meson_pwm_per_channel_data[pwm->hwpwm];
- 
--	err = clk_set_rate(channel->clk, channel->rate);
--	if (err)
--		dev_err(pwmchip_parent(chip), "setting clock rate failed\n");
-+	if (force_rate || !meson_pwm_is_enabled(chip, pwm)) {
-+		err = clk_set_rate(channel->clk, channel->rate);
-+		if (err)
-+			dev_err(pwmchip_parent(chip),
-+				"setting clock rate failed\n");
-+	}
- 
- 	spin_lock_irqsave(&meson->lock, flags);
- 
-@@ -316,7 +341,7 @@ static int meson_pwm_apply(struct pwm_chip *chip, struct pwm_device *pwm,
- 			channel->lo = 0;
- 			channel->constant = true;
- 
--			meson_pwm_enable(chip, pwm);
-+			meson_pwm_enable(chip, pwm, true);
- 		} else {
- 			meson_pwm_disable(chip, pwm);
- 		}
-@@ -325,7 +350,7 @@ static int meson_pwm_apply(struct pwm_chip *chip, struct pwm_device *pwm,
- 		if (err < 0)
- 			return err;
- 
--		meson_pwm_enable(chip, pwm);
-+		meson_pwm_enable(chip, pwm, false);
- 	}
- 
- 	return 0;
-
----
-base-commit: 706f2c822c2e65b77d2be43618f8ad38e89ae495
-change-id: 20261225-pwm_avoid_changing_clk_rate-70a1ae321061
-
-Best regards,
--- 
-Chuan Liu <chuan.liu@amlogic.com>
-
-
-
-_______________________________________________
-linux-amlogic mailing list
-linux-amlogic@lists.infradead.org
-http://lists.infradead.org/mailman/listinfo/linux-amlogic
+VGhhbmsgeW91IGZvciB5b3VyIGNvbnRyaWJ1dGlvbiEgU2FzaGlrbyBBSSByZXZpZXcgZm91bmQg
+NCBwb3RlbnRpYWwKaXNzdWVzIHRvIGNvbnNpZGVyOgotIFtIaWdoXSBwd206IG1lc29uOiBmcmVl
+emluZyBjbG9jayBvbiBlbmFibGVkIGNoYW5uZWxzIGJyZWFrcyBkeW5hbWljCiAgcGVyaW9kIGNo
+YW5nZXMKLSBbSGlnaF0gcHdtOiBtZXNvbjogcmUtZW5hYmxpbmcgYWZ0ZXIgaW52ZXJ0ZWQtZGlz
+YWJsZWQgZmFpbHMgb24KICBub24tcG9sYXJpdHkgU29DcwotIFtMb3ddIHB3bTogbWVzb246IHNp
+Z25lZCBmaW5fZnJlcSBwcmludGVkIHdpdGggJWx1IGluIG1lc29uX3B3bV9jYWxjKCkKLSBbTG93
+XSBwd206IG1lc29uOiBtaXNzaW5nIEZpeGVzIHRyYWlsZXIgZm9yIGNvbW1pdCAzMjlkYjEwMmEy
+NmQKLS0KCmNvbW1pdCBiNjdlYTZjYzhlMTRhYTdkYmY3Y2M0MGJkZjQ2MTYxMDllYWRhNzcwCkF1
+dGhvcjogQ2h1YW4gTGl1IDxjaHVhbi5saXVAYW1sb2dpYy5jb20+Cgo+IHB3bTogYW1sb2dpYzog
+QXZvaWQgY2hhbmdpbmcgY2xvY2sgcmF0ZSBvZiBlbmFibGVkIFBXTQo+Cj4gVGhlIEFtbG9naWMg
+UFdNIGRyaXZlciBtYXkgY2hhbmdlIHRoZSBpbnB1dCBjbG9jayByYXRlIHdoZW4gY29uZmlndXJp
+bmcgYQo+IGNoYW5uZWwgdGhhdCBpcyBhbHJlYWR5IGVuYWJsZWQuCj4KPiBUaGlzIGNhbiBkaXN0
+dXJiIGEgUFdNIG91dHB1dCB0aGF0IHdhcyBjb25maWd1cmVkIGJ5IHRoZSBib290bG9hZGVyIGFu
+ZAo+IGlzIHN0aWxsIGRyaXZpbmcgYSBjb25zdW1lciwgc3VjaCBhcyBhIHB3bS1yZWd1bGF0b3Iu
+Cj4KPiBVc2UgdGhlIGN1cnJlbnQgaW5wdXQgY2xvY2sgcmF0ZSB3aGVuIGNhbGN1bGF0aW5nIHRo
+ZSBwYXJhbWV0ZXJzIGZvciBhbgo+IGVuYWJsZWQgY2hhbm5lbCwgYW5kIGF2b2lkIGNoYW5naW5n
+IGl0cyBjbG9jayByYXRlIHdoZW4gYXBwbHlpbmcgYW4KPiBlbmFibGVkIHN0YXRlLiBQcmVzZXJ2
+ZSB0aGUgY2xvY2stcmF0ZSBzZXR1cCBuZWVkZWQgZm9yIHRoZSBzcGVjaWFsCj4gaW52ZXJ0ZWQt
+ZGlzYWJsZWQgc3RhdGUuCj4KPiBTaWduZWQtb2ZmLWJ5OiBKdW55aSBaaGFvIDxqdW55aS56aGFv
+QGFtbG9naWMuY29tPgo+IFNpZ25lZC1vZmYtYnk6IENodWFuIExpdSA8Y2h1YW4ubGl1QGFtbG9n
+aWMuY29tPgoKW1NldmVyaXR5OiBMb3ddClRoaXMgZml4ZXMgdGhlIHVuY29uZGl0aW9uYWwgY2xv
+Y2sgcmF0ZSBjaGFuZ2VzIGludHJvZHVjZWQgYnkKMzI5ZGIxMDJhMjZkICgicHdtOiBtZXNvbjog
+bWFrZSBmdWxsIHVzZSBvZiBjb21tb24gY2xvY2sgZnJhbWV3b3JrIikuClNob3VsZCBpdCBpbmNs
+dWRlOgoKICBGaXhlczogMzI5ZGIxMDJhMjZkICgicHdtOiBtZXNvbjogbWFrZSBmdWxsIHVzZSBv
+ZiBjb21tb24gY2xvY2sgZnJhbWV3b3JrIikKCj4gZGlmZiAtLWdpdCBhL2RyaXZlcnMvcHdtL3B3
+bS1tZXNvbi5jIGIvZHJpdmVycy9wd20vcHdtLW1lc29uLmMKPiBpbmRleCAyMGU2Y2QwNzEyN2M0
+Li44YjY3M2NhZWE4YzFhIDEwMDY0NAo+IC0tLSBhL2RyaXZlcnMvcHdtL3B3bS1tZXNvbi5jCj4g
+KysrIGIvZHJpdmVycy9wd20vcHdtLW1lc29uLmMKClsgLi4uIF0KCj4gQEAgLTE3NywxNCArMTkz
+LDE5IEBAIHN0YXRpYyBpbnQgbWVzb25fcHdtX2NhbGMoc3RydWN0IHB3bV9jaGlwICpjaGlwLCBz
+dHJ1Y3QgcHdtX2RldmljZSAqcHdtLAo+ICAJaWYgKHN0YXRlLT5wb2xhcml0eSA9PSBQV01fUE9M
+QVJJVFlfSU5WRVJTRUQgJiYgIW1lc29uLT5kYXRhLT5oYXNfcG9sYXJpdHkpCj4gIAkJZHV0eSA9
+IHBlcmlvZCAtIGR1dHk7Cj4gIAo+IC0JZnJlcSA9IGRpdjY0X3U2NChOU0VDX1BFUl9TRUMgKiAw
+eGZmZmZVTEwsIHBlcmlvZCk7Cj4gLQlpZiAoZnJlcSA+IFVMT05HX01BWCkKPiAtCQlmcmVxID0g
+VUxPTkdfTUFYOwo+ICsJaWYgKG1lc29uX3B3bV9pc19lbmFibGVkKGNoaXAsIHB3bSkpIHsKPiAr
+CQlmaW5fZnJlcSA9IGNsa19nZXRfcmF0ZShjaGFubmVsLT5jbGspOwo+ICsJfSBlbHNlIHsKPiAr
+CQlmcmVxID0gZGl2NjRfdTY0KE5TRUNfUEVSX1NFQyAqIDB4ZmZmZlVMTCwgcGVyaW9kKTsKPiAr
+CQlpZiAoZnJlcSA+IFVMT05HX01BWCkKPiArCQkJZnJlcSA9IFVMT05HX01BWDsKPiArCj4gKwkJ
+ZmluX2ZyZXEgPSBjbGtfcm91bmRfcmF0ZShjaGFubmVsLT5jbGssIGZyZXEpOwo+ICsJfQoKW1Nl
+dmVyaXR5OiBIaWdoXQpEb2VzIGtlZXBpbmcgdGhlIGV4aXN0aW5nIGNsb2NrIHJhdGUgd2hlbmV2
+ZXIgYSBjaGFubmVsIGlzIGVuYWJsZWQgYnJlYWsKZHluYW1pYyBwZXJpb2QgY2hhbmdlcz8KCkNv
+bnN1bWVycyBzdWNoIGFzIHB3bS1iZWVwZXIsIHB3bV9hZGp1c3RfY29uZmlnKCksIGFuZCBzeXNm
+cyBwZXJpb2Rfc3RvcmUoKQp1cGRhdGUgc3RhdGUtPnBlcmlvZCB3aXRob3V0IGRpc2FibGluZyB0
+aGUgY2hhbm5lbCBmaXJzdC4gIElmIHRoZSBjaGFubmVsIGlzCnJ1bm5pbmcgb24gYSBmYXN0IGNs
+b2NrIGFuZCBzd2l0Y2hlcyB0byBhIGxvbmdlciBwZXJpb2Qgd2hvc2UgdGljayBjb3VudApleGNl
+ZWRzIDB4ZmZmZiwgbWVzb25fcHdtX2NhbGMoKSBmYWlscyB3aXRoIC1FSU5WQUwgZXZlbiB0aG91
+Z2ggdGhlIG11eCBhbmQKZGl2aWRlciBjYW4gc3VwcG9ydCBpdC4KCkNvbnZlcnNlbHksIG1vdmlu
+ZyBmcm9tIGEgc2xvdyBkaXZpZGVkIGNsb2NrIHRvIGEgc2hvcnRlciBwZXJpb2QgZGVncmFkZXMK
+ZHV0eS1jeWNsZSByZXNvbHV0aW9uIG9yIHRydW5jYXRlcyBjbnQgdG8gMCwgcHJvZ3JhbW1pbmcg
+aGkgPSAwIGFuZCBsbyA9IDAKc28gbWVzb25fcHdtX2dldF9zdGF0ZSgpIHJlcG9ydHMgYW4gZW5h
+YmxlZCBjaGFubmVsIHdpdGggcGVyaW9kID0gMC4KCj4gLQlmaW5fZnJlcSA9IGNsa19yb3VuZF9y
+YXRlKGNoYW5uZWwtPmNsaywgZnJlcSk7Cj4gIAlpZiAoZmluX2ZyZXEgPD0gMCkgewo+ICAJCWRl
+dl9lcnIocHdtY2hpcF9wYXJlbnQoY2hpcCksCj4gLQkJCSJpbnZhbGlkIHNvdXJjZSBjbG9jayBm
+cmVxdWVuY3kgJWxsdVxuIiwgZnJlcSk7Cj4gKwkJCSJpbnZhbGlkIHNvdXJjZSBjbG9jayBmcmVx
+dWVuY3kgJWx1XG4iLCBmaW5fZnJlcSk7Cj4gIAkJcmV0dXJuIGZpbl9mcmVxID8gZmluX2ZyZXEg
+OiAtRUlOVkFMOwo+ICAJfQoKW1NldmVyaXR5OiBMb3ddCmZpbl9mcmVxIGlzIGEgc2lnbmVkIGxv
+bmcgdGhhdCBjYW4gaG9sZCBhIG5lZ2F0aXZlIGVycm5vIGZyb20KY2xrX3JvdW5kX3JhdGUoKSwg
+c28gJWx1IHByaW50cyBpdCBhcyBhIGxhcmdlIHVuc2lnbmVkIHZhbHVlIGluc3RlYWQgb2YgYQpu
+ZWdhdGl2ZSBlcnJvciBjb2RlLiAgU2hvdWxkIHRoaXMgdXNlICVsZCBsaWtlIHRoZSBkZXZfZGJn
+KCkgYmVsb3c/CgpbIC4uLiBdCgo+IEBAIC0zMTYsNyArMzQxLDcgQEAgc3RhdGljIGludCBtZXNv
+bl9wd21fYXBwbHkoc3RydWN0IHB3bV9jaGlwICpjaGlwLCBzdHJ1Y3QgcHdtX2RldmljZSAqcHdt
+LAo+ICAJCQljaGFubmVsLT5sbyA9IDA7Cj4gIAkJCWNoYW5uZWwtPmNvbnN0YW50ID0gdHJ1ZTsK
+PiAgCj4gLQkJCW1lc29uX3B3bV9lbmFibGUoY2hpcCwgcHdtKTsKPiArCQkJbWVzb25fcHdtX2Vu
+YWJsZShjaGlwLCBwd20sIHRydWUpOwo+ICAJCX0gZWxzZSB7Cj4gIAkJCW1lc29uX3B3bV9kaXNh
+YmxlKGNoaXAsIHB3bSk7Cj4gIAkJfQo+IEBAIC0zMjUsNyArMzUwLDcgQEAgc3RhdGljIGludCBt
+ZXNvbl9wd21fYXBwbHkoc3RydWN0IHB3bV9jaGlwICpjaGlwLCBzdHJ1Y3QgcHdtX2RldmljZSAq
+cHdtLAo+ICAJCWlmIChlcnIgPCAwKQo+ICAJCQlyZXR1cm4gZXJyOwo+ICAKPiAtCQltZXNvbl9w
+d21fZW5hYmxlKGNoaXAsIHB3bSk7Cj4gKwkJbWVzb25fcHdtX2VuYWJsZShjaGlwLCBwd20sIGZh
+bHNlKTsKPiAgCX0KCltTZXZlcml0eTogSGlnaF0KQ2FuIGFuIGludmVydGVkIFBXTSBjaGFubmVs
+IG9uIGEgU29DIHdpdGhvdXQgaGFyZHdhcmUgcG9sYXJpdHkgc3VwcG9ydCBiZQpyZS1lbmFibGVk
+IGNsZWFubHkgYWZ0ZXIgYmVpbmcgZGlzYWJsZWQ/CgpXaGVuIG1lc29uLT5kYXRhLT5oYXNfcG9s
+YXJpdHkgaXMgZmFsc2UsIGRpc2FibGluZyBhbiBpbnZlcnRlZCBjaGFubmVsIHNldHMKY2hhbm5l
+bC0+cmF0ZSB0byBVTE9OR19NQVggYW5kIGxlYXZlcyBwd21fZW5fbWFzayBzZXQgaW4gUkVHX01J
+U0NfQUIuICBPbgp0aGUgbmV4dCBlbmFibGUsIG1lc29uX3B3bV9pc19lbmFibGVkKCkgc3RpbGwg
+cmV0dXJucyB0cnVlLCBzbwptZXNvbl9wd21fY2FsYygpIGtlZXBzIHRoYXQgbWF4aW11bSBjbG9j
+ayByYXRlIGFuZAptZXNvbl9wd21fZW5hYmxlKC4uLiwgZmFsc2UpIHNraXBzIGNsa19zZXRfcmF0
+ZSgpLgoKQW55IHBlcmlvZCB3aG9zZSB0aWNrIGNvdW50IGV4Y2VlZHMgMHhmZmZmIGF0IHRoZSBt
+YXhpbXVtIHJhdGUgdGhlbiBmYWlscwp3aXRoIC1FSU5WQUwsIGFuZCBzaG9ydGVyIHBlcmlvZHMg
+c3RheSBzdHVjayBhdCB0aGUgbWF4aW11bSByYXRlIGJlY2F1c2UKZGlzYWJsaW5nIHRoZSBpbnZl
+cnRlZCBjaGFubmVsIGFnYWluIG5ldmVyIGNsZWFycyBwd21fZW5fbWFzay4KCi0tIApTYXNoaWtv
+IEFJIHJldmlldyDCtyBodHRwczovL3Nhc2hpa28uZGV2LyMvcGF0Y2hzZXQvMjAyNjEyMjUtcHdt
+X2F2b2lkX2NoYW5naW5nX2Nsa19yYXRlLXYxLTEtZDc2MmI4ZTI5YWJiQGFtbG9naWMuY29tP3Bh
+cnQ9MQoKX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX18KbGlu
+dXgtYW1sb2dpYyBtYWlsaW5nIGxpc3QKbGludXgtYW1sb2dpY0BsaXN0cy5pbmZyYWRlYWQub3Jn
+Cmh0dHA6Ly9saXN0cy5pbmZyYWRlYWQub3JnL21haWxtYW4vbGlzdGluZm8vbGludXgtYW1sb2dp
+Ywo=
