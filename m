@@ -2,83 +2,73 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB2CB606A31F
-	for <linux-amlogic@archiver.kernel.org>; Thu, 24 Dec 2026 14:20:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CAEF606A336
+	for <linux-amlogic@archiver.kernel.org>; Fri, 25 Dec 2026 04:42:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=t+QzALvV;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=lWQ28jsg
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=IFL7JT5t
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:References
-	:In-Reply-To:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Archive:List-Unsubscribe:List-Id:CC:To:MIME-Version:Message-ID:Date:
+	Subject:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=xUFn2lIGZtdNuDI52tmimACboRBkfAS9TX2BjSCLRuk=; b=t+QzALvVG98iuwzIdfpv6eLV/R
-	p5cwS5R+jjs+VCrD4GWZZG1IZm/SEWORKn7Gyr9dGZ0C8BfMMGZcfZyk/YbBTfpJzECb7u05ZgBty
-	+r5eYC1l6dxS7sQySW0ZM41pBaEU0wkhiGPREcCOp6XAbTHxmsvzZSnlliwNK3hOokOEm61rZ+MZW
-	3i3v4G10C9OXUQgaUmlO1Hf95Xe4BHy8FtAeqhVEgugcqp1fQUUdltbmOM0P6gR3aNVVtyLmgb2jJ
-	npRdRyB5y7cGr73YpaImA1wudla35+X3AbF3bR1VamQ216ritnJpm6euWEN8ykKtXbpvVJ9o6Dx3x
-	bQmYcsDQ==;
+	bh=P9jRAeqD3IhTBYLPB9s8mKhvuKBifHMp0Bz8Xtle9EE=; b=IFL7JT5tcWQfkxvZbmZGsByM9I
+	/fx7tLFQX+SJZxfRm8Ogc6rI6vIDNIVk7UzDLMtkjk9BFbXOXcCcGPXt8qsYK0Le3Gg7R7/tQGZfl
+	GQP9obR2SNDmqKYfR1aR7zhshzd8KCaJzQ692JiR8+Ct6JuYp50mrt55sI/D0SM8TQlpVkJZ6NfOy
+	6E96omWX51mp1gATizO9WoqF+NdVefLDkVrgoai7+mnbpDAhEK3zFTAdzaJDGDwAGvjBBlgE1XcWB
+	g6rENZXs04Nbug9PfjyJcIT4DY3u+RAxN1YdirrvCgxd30u6cfATMJ3OTlSokc7GJmJjP+3uh9Jwb
+	+DZeSMzw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgjg9-0000000FH0m-1Crm;
-	Thu, 24 Dec 2026 14:20:25 +0000
-Received: from smtpout-04.galae.net ([185.171.202.116])
+	id 1xgx89-0000000Fzof-2Nbf;
+	Fri, 25 Dec 2026 04:42:13 +0000
+Received: from [64.106.246.77] (helo=mailsc.amlogic.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xgjg2-0000000FGyU-41Zt;
-	Thu, 24 Dec 2026 14:20:24 +0000
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 12F0EC0D61A;
-	Thu, 24 Dec 2026 14:20:15 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id CCE91604ED;
-	Thu, 24 Dec 2026 14:20:15 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id B5052102F1ED1;
-	Thu, 24 Dec 2026 15:20:10 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1798122014; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=NDWX1PKKY4Vz07QPLPhZKdYozyVoGpwSY0vMC6Uzmz8=;
-	b=lWQ28jsg7NrZYOtyGblI8UzDnJhcR9FWSi4wonWRCI8sKeqJXOk368zVYzFexdak14uXGn
-	KCF8eEsJIjoLC+YNBFCb7CbihC13MVBim4j1DskRfPh21gTpfpYnhwqjA6caeH3lgVGd4X
-	WoSGkVi46LloZHuVmACuWBwKruCehaD46OOdGCl/1iGuSHpdLWZ8xWK2vQphmhtHPzTZeT
-	EQ/mfYimCHMsKTd36Q8DJtkmoDvyg59EJEUqr+FOX/5rjTzNV82dS3r+rf5gKT+Anlczbp
-	eVoYciiM1XuNJiM07Kpn0fmVW5SNWRVCuBhvyOo8aK1V4AbXOM7ytK0dvY9RLQ==
-From: Miquel Raynal <miquel.raynal@bootlin.com>
-To: Jerome Brunet <jbrunet@baylibre.com>
-Cc: Stephen Boyd <sboyd@kernel.org>,  Brian Masney <bmasney+clk@redhat.com>,
-  Jerome Brunet <jbrunet+clk@baylibre.com>,  James Hogan
- <jhogan@kernel.org>,  Mike Turquette <mturquette@linaro.org>,  Michael
- Turquette <mturquette@baylibre.com>,  Krzysztof Kozlowski
- <krzk@kernel.org>,  Marek Szyprowski <m.szyprowski@samsung.com>,  Ulf
- Hansson <ulfh@kernel.org>,  Sergio Paracuellos
- <sergio.paracuellos@gmail.com>,  Heiko Stuebner <heiko@sntech.de>,  Neil
- Armstrong <neil.armstrong@linaro.org>,  Kevin Hilman
- <khilman@baylibre.com>,  Martin Blumenstingl
- <martin.blumenstingl@googlemail.com>,  Jonathan Corbet <corbet@lwn.net>,
-  Shuah Khan <skhan@linuxfoundation.org>,  Randy Dunlap
- <rdunlap@infradead.org>,  Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-  linux-clk@vger.kernel.org,  linux-kernel@vger.kernel.org,  Stephen Boyd
- <sboyd@codeaurora.org>,  linux-arm-kernel@lists.infradead.org,
-  linux-rockchip@lists.infradead.org,  linux-amlogic@lists.infradead.org,
-  linux-doc@vger.kernel.org
-Subject: Re: [PATCH 3/9] clk: use __clk_set_parent() to switch parents in
- clk_change_rate()
-In-Reply-To: <20261218-clk-ccf-range-fixups-v1-3-3c515a04a7f4@baylibre.com>
-	(Jerome Brunet's message of "Fri, 18 Dec 2026 20:05:09 +0100")
-References: <20261218-clk-ccf-range-fixups-v1-0-3c515a04a7f4@baylibre.com>
-	<20261218-clk-ccf-range-fixups-v1-3-3c515a04a7f4@baylibre.com>
-User-Agent: mu4e 1.12.12; emacs 30.2
-Date: Thu, 24 Dec 2026 15:20:10 +0100
-Message-ID: <875wwi4v6t.fsf@bootlin.com>
+	id 1xgx86-0000000Fzns-3v06;
+	Fri, 25 Dec 2026 04:42:12 +0000
+Received: from [127.0.1.1] (10.28.11.139) by mailsc.amlogic.com (10.8.11.35)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Thu, 24 Dec
+ 2026 20:42:03 -0800
+From: Cheng Li <cheng.li@amlogic.com>
+Subject: [PATCH 0/6] drm/meson: add CVBS DAC PHY support for Amlogic Meson
+ SoCs
+Date: Fri, 25 Dec 2026 04:41:52 +0000
+Message-ID: <20261225-cvbs-community-v1-0-d672929ce26f@amlogic.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Last-TLS-Session-Version: TLSv1.3
+X-B4-Tracking: v=1; b=H4sIABD0LWsC/yXMQQqDMBBA0avIrBvQQYv2KtJFMk50BGPJqFjEu
+ zfa5Vv8f4ByFFZ4ZQdE3kRlDgnFIwMabOjZSJcMmOOzQKwMbU4NzdO0Blm+Bj3a0tWNr8hDij6
+ Rvez3sH3/rasbmZbrAuf5AyWs8qtyAAAA
+X-Change-ID: 20261225-cvbs-community-2f2a4b89f5cf
+To: Vinod Koul <vkoul@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>,
+	Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+	Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>,
+	Martin Blumenstingl <martin.blumenstingl@googlemail.com>, Maarten Lankhorst
+	<maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>
+CC: <linux-phy@lists.infradead.org>, <devicetree@vger.kernel.org>,
+	<linux-arm-kernel@lists.infradead.org>, <linux-amlogic@lists.infradead.org>,
+	<linux-kernel@vger.kernel.org>, <dri-devel@lists.freedesktop.org>, Cheng Li
+	<cheng.li@amlogic.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798173722; l=2298;
+ i=cheng.li@amlogic.com; s=20261225; h=from:subject:message-id;
+ bh=hHIU74bt7Z9Zy1OTYvLLvZRIymeRhZtLvfrdtO7bIqA=;
+ b=bmVyKTswDY9KmZdkXnKuARzPHTz9FHT7Zw5U4NHS5xqCp0l8e2Zr7sL8gZLro3NwBqdQImRMy
+ 2daQYlO6miBDDr1CjNLjbiLEzDMVJ6u4MNCco7+/DxN+a2zdHyxezEV
+X-Developer-Key: i=cheng.li@amlogic.com; a=ed25519;
+ pk=aGSOUsaIf18Sbfp4kxgJ0e38kjTNc5/OEzdkoGNMvyM=
+X-ClientProxiedBy: mailsh.amlogic.com (10.18.11.5) To mailsc.amlogic.com
+ (10.8.11.35)
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261224_062019_138345_A1E8B692 
-X-CRM114-Status: GOOD (  10.88  )
-X-Spam-Score: -2.1 (--)
+X-CRM114-CacheID: sfid-20261224_204210_990914_695CA8B6 
+X-CRM114-Status: UNSURE (   8.77  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -1.1 (-)
 X-BeenThere: linux-amlogic@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -88,36 +78,68 @@ List-Post: <mailto:linux-amlogic@lists.infradead.org>
 List-Help: <mailto:linux-amlogic-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-amlogic>,
  <mailto:linux-amlogic-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "linux-amlogic" <linux-amlogic-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-10.2 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-18.5 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
-	autolearn=ham autolearn_force=no version=4.0.1
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-T24gMTgvMTIvMjAyNiBhdCAyMDowNTowOSArMDEsIEplcm9tZSBCcnVuZXQgPGpicnVuZXRAYmF5
-bGlicmUuY29tPiB3cm90ZToKCj4gY2xrX2NoYW5nZV9yYXRlKCkgaGFzIGl0cyBvd24gY29weSBv
-ZiB0aGUgcGFyZW50IHN3aXRjaCBzZXF1ZW5jZSBvZgo+IF9fY2xrX3NldF9wYXJlbnQoKS4gVGhp
-cyBjb3B5IGhhcyBubyBlcnJvciBoYW5kbGluZy4gSWYgdGhlIGhhcmR3YXJlCj4gcmVmdXNlcyB0
-aGUgc3dpdGNoLCB0aGUgZnJhbWV3b3JrIGNvbnRpbnVlcyBhcyBpZiB0aGUgY2xvY2sgaGFzIHRo
-ZSBuZXcKPiBwYXJlbnQuCj4KPiBVc2UgX19jbGtfc2V0X3BhcmVudCgpIGluIGNsa19jaGFuZ2Vf
-cmF0ZSgpLiBXaGVuIHRoZSBjbG9jayBoYXMKPiBzZXRfcmF0ZV9hbmRfcGFyZW50KCksIF9fY2xr
-X3NldF9wYXJlbnQoKSBjYW4gbm93IHByb2dyYW0gdGhlIHJhdGUKPiB0b2dldGhlciB3aXRoIHRo
-ZSBwYXJlbnQuCj4KPiBJZiB0aGUgaGFyZHdhcmUgcmVmdXNlcyB0aGUgc3dpdGNoLCB0aGUgY2xv
-Y2sgdHJlZSBub3cga2VlcHMgdGhlIG9sZAo+IHBhcmVudCwgYXMgdGhlIGhhcmR3YXJlIGRvZXMu
-IGNsa19jaGFuZ2VfcmF0ZSgpIHN0aWxsIGRvZXMgbm90IHJlcG9ydAo+IHRoZSBlcnJvci4KPgo+
-IEZpeGVzOiAzZmEyMjUyYjdhNzggKCJjbGs6IEFkZCBzZXRfcmF0ZV9hbmRfcGFyZW50KCkgb3Ai
-KQo+IFNpZ25lZC1vZmYtYnk6IEplcm9tZSBCcnVuZXQgPGpicnVuZXRAYmF5bGlicmUuY29tPgoK
-UmV2aWV3ZWQtYnk6IE1pcXVlbCBSYXluYWwgPG1pcXVlbC5yYXluYWxAYm9vdGxpbi5jb20+CgpJ
-IGRvbid0IGtub3cgaWYgeW91IGludGVuZCB0byBwcmV2ZW50IHRoZXNlIGZpeGVzIHRvIGJlIGJh
-Y2twb3J0ZWQgb3IKbm90PyBJZiB0aGF0J3MgdGhlIGNhc2UgSSB3b3VsZCByZWNvbW1lbmQgdG8g
-ZXhwbGljaXRseSB0ZWxsIGl0IHdpdGggYQogQ2M6IHN0YWJsZS1uby1hdXRvc2VsIHRhZyAoSSBk
-b24ndCByZW1lbWJlciB0aGUgZXhhY3QgbGluZSBmb3IKIHRoYXQpLiBJZiB5b3UgaG93ZXZlciBk
-byBpbnRlbmQgdG8gc2VlIHRoZW0gYmFja3BvcnRlZCwgYW4gZXhwbGljaXQgdGFnCiBtaWdodCBi
-ZSByZWxldmFudC4KCkNoZWVycywKTWlxdcOobAoKX19fX19fX19fX19fX19fX19fX19fX19fX19f
-X19fX19fX19fX19fX19fX19fX18KbGludXgtYW1sb2dpYyBtYWlsaW5nIGxpc3QKbGludXgtYW1s
-b2dpY0BsaXN0cy5pbmZyYWRlYWQub3JnCmh0dHA6Ly9saXN0cy5pbmZyYWRlYWQub3JnL21haWxt
-YW4vbGlzdGluZm8vbGludXgtYW1sb2dpYwo=
+Amlogic Meson SoCs embed a CVBS DAC which converts the digital video
+signal from the VPU into the analog composite video baseband signal.
+
+This series models the CVBS DAC as a generic PHY:
+patches 1/2 add the dt-bindings and the phy driver for the CVBS DAC,
+covering Meson8, Meson8b, GXBB, GXL, GXM, G12A/G12B/SM1 and S4.
+patch 3 adds the phy and phy-names properties to the meson-vpu
+binding, and patch 4 switches the DRM CVBS encoder to the generic
+PHY consumer API, moving all SoC-specific VDAC register handling
+into the dedicated PHY driver.
+patches 5/6 add the CVBS DAC nodes for the G12A and GXBB/GXL SoCs.
+
+The PHY driver keeps backwards compatibility with old .dtbs through
+a platform_device_id table, so boards with old device trees keep
+working CVBS output.
+
+Signed-off-by: Cheng Li <cheng.li@amlogic.com>
+---
+Cheng Li (3):
+      drm/meson: cvbs: switch to PHY consumer API
+      arm64: dts: amlogic: g12a: add CVBS DAC PHY support
+      arm64: dts: amlogic: gx: add CVBS DAC PHY support
+
+Martin Blumenstingl (3):
+      dt-bindings: phy: Add bindings for the Amlogic Meson CVBS DAC
+      phy: amlogic: Add a new driver for the CVBS DAC (CVBS PHY)
+      dt-bindings: display: meson-vpu: Add the CVBS DAC properties
+
+ .../bindings/display/amlogic,meson-vpu.yaml        |  12 +
+ .../bindings/phy/amlogic,meson-cvbs-dac-phy.yaml   |  85 ++++
+ arch/arm64/boot/dts/amlogic/meson-g12-common.dtsi  |   9 +
+ arch/arm64/boot/dts/amlogic/meson-g12a-u200.dts    |   4 +
+ arch/arm64/boot/dts/amlogic/meson-gx.dtsi          |   7 +
+ arch/arm64/boot/dts/amlogic/meson-gxbb.dtsi        |   4 +
+ arch/arm64/boot/dts/amlogic/meson-gxl.dtsi         |   4 +
+ drivers/gpu/drm/meson/Kconfig                      |   1 +
+ drivers/gpu/drm/meson/meson_encoder_cvbs.c         | 179 +++++++--
+ drivers/gpu/drm/meson/meson_venc.c                 |  13 -
+ drivers/phy/amlogic/Kconfig                        |  15 +
+ drivers/phy/amlogic/Makefile                       |   1 +
+ drivers/phy/amlogic/phy-meson-cvbs-dac.c           | 444 +++++++++++++++++++++
+ 13 files changed, 737 insertions(+), 41 deletions(-)
+---
+base-commit: 742bc5bf1c12d4ca86de3d45fc3347781332dd54
+change-id: 20261225-cvbs-community-2f2a4b89f5cf
+
+Best regards,
+--  
+Cheng Li <cheng.li@amlogic.com>
+
+
+_______________________________________________
+linux-amlogic mailing list
+linux-amlogic@lists.infradead.org
+http://lists.infradead.org/mailman/listinfo/linux-amlogic
