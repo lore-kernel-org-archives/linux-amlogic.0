@@ -2,90 +2,73 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7B37606A31F
-	for <linux-amlogic@archiver.kernel.org>; Mon, 28 Dec 2026 17:14:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0487606A31F
+	for <linux-amlogic@archiver.kernel.org>; Mon, 28 Dec 2026 17:18:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=mJAG3q76;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=S+QP+mri
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=WPrnFw63;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mm0e9a+m
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Message-ID:Date:Subject:To:From:Reply-To:Cc:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Date:Message-Id:Subject:
+	References:In-Reply-To:Cc:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=S82gUbfGvap7BdT67MEd1OgDDuAX5Tw3nhCC7dR23sI=; b=mJAG3q76WaLwCv+17NDf7+/nLm
-	4ybx2rO2/gDapkVM1UIDV3soR4WEWv0eq3N6VR/xyubhPhWIJGQhq5yYEZd4zfVRZs+q9qVd096Sk
-	3JsGZ0qzQX6z1x8V0o/3KZL9ZvhbZRF7Tqa2aFt8/5uOfSNOVkMhj5lyBl6OdkqcErCUBQkcNxXlK
-	STH2OAy6BRBoaxTtwESkz4v4RMcefs8s0Xiap8qOkw1duS6qu8LtJIy1V4Kc/MxAalIcQcA4ceo5r
-	vTm4tp5wmBahwEOc6AVSBd3Ivu2B8NWXDZIJLT3rrUppn54CX2eReEXVJ4sU4vbpmpZNtw0Ks5Rjt
-	xw5/9wNQ==;
+	bh=b5SEzFYHAuDkc1k40CISXAEve1qO2QZe0GDib2lbdws=; b=WPrnFw63saU/chOgZDv6UktYMa
+	LBmU3JxzYomtfGBcgJJp8xWkyX1eNV9RHfWsewge+iEzFaOh0DkGkuuemMcJEc6qTYfONZP2PRBOM
+	XHll8LyAMgsS7faLk6B7CDBJ0yCtDULcC69d1VaPtx9zvbNYDatSyqvNYMy7dC9duXph0b6Lbsdat
+	miLa1ZTFE/FPja0+v5VxQv9h1shMudiwsRc7M3tjHn4X84/4VJ4nFyqCi9J4Geb3sW7RI2eQj3b93
+	VYxQZGY/AljqrCMYvmdwDZ1ghgxNZzpa027adVsmOzY0Lu22CeYQV5k4Tv9ImyHa8ig1xXs2qx9jV
+	pdzqrjSg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiEIX-00000002cPO-2HTb;
-	Mon, 28 Dec 2026 17:14:13 +0000
-Received: from mail-wr1-x435.google.com ([2a00:1450:4864:20::435])
+	id 1xiEMr-00000002cZa-03Sl;
+	Mon, 28 Dec 2026 17:18:41 +0000
+Received: from tor.source.kernel.org ([172.105.4.254])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiEIS-00000002cO2-2pJa
+	id 1xiEMp-00000002cZR-0Pte
 	for linux-amlogic@lists.infradead.org;
-	Mon, 28 Dec 2026 17:14:09 +0000
-Received: by mail-wr1-x435.google.com with SMTP id ffacd0b85a97d-4f16f23042fso384283f8f.0
-        for <linux-amlogic@lists.infradead.org>; Mon, 28 Dec 2026 09:14:08 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798478047; x=1799082847; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=7uw/NgnmsuxtQ+46GDeFE2l9Vw08w2/oT/nhnQrkxKk=;
-        b=S+QP+mriiruGgxLYtdhP/6IT5qwQT02Zi8u6n6NO/kCKMqF1hkkV3OgSDYd8FWGZ2l
-         ZCgjSor62Kfdt5IhdP0PTRj8+PBCdDei2PEidPcjbfxrf02ie+FfT89rkA6ZhM1i4g5M
-         TReFeom7/72XMtDtChFXIVG3FjpJoQOBoUXu+udwCdDOkSqRQ6c5hyFCBrfUAh/4nXwM
-         1u4M/Qkw+gBBjAqLGyLAUXh6VBRBPh6Bxy65R9tlW4ZItHGtfL+0TuGJaYZnwhb380bT
-         L/OrONI8cxW2MVme6nN/pgudFGfyVzgV59nYc1Fj/c+xZl4uBTDjFbgvRJFj8lfI/nBH
-         h5YA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798478047; x=1799082847;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=7uw/NgnmsuxtQ+46GDeFE2l9Vw08w2/oT/nhnQrkxKk=;
-        b=Wsk8hAihRfszRbKoIz4pdsK93IFqPp32wvsMkWDwA1W5CKTJ5iIsp3xYTDcsGK4tjQ
-         H4FmHOqaxvLGxkL2OPDdxOuFMihjB7zvBvOYsft2tNq+bS60xTC3dK66oR2r8LbJt/Me
-         mx+ULuwhfLcuI4qSr5JuaceA50uHrHmQJloJc6fA0J75Bg0PZ/Z6bROaPVhU3E+tF1Vq
-         2zcEqJiI+GzGhi/gN6dq9aWxZ3DwbfaMCX5f2f7IB3OHOzBlwPLRYQbLYNb1Zcb/5qmt
-         oYTjVdGfcvKYHK0quHfmt5CP1aIYHO3AcdQzJVidAvfrDE0a9n5T+i7bovL4vwe4lNgW
-         m4kg==
-X-Gm-Message-State: AB4q+uEcZCild00Q8TGfXfGY0ZE7ZVPRlFTaf1NQ13cmDGs7v0o+r7LN
-	mWK+IXBiVfNK6xdG35Zv0xjjqCh6KtYruQDeNFsP7t+dVpuev+QegTo4DdfejjfW
-X-Gm-Gg: AZFdTZdS11walS37CMzrzWKVcMnuNkIsPXmI17+8b1D0pD5LNUAEOuZ8tojlmwk0s7+
-	itk4vdNMG5uySB6YsmJZS4O5SR5qFbzVRlTUmHnX8wKWyXyY9lKnGoEk5X+tUn9PFCHyAcFjVKM
-	W2mPyWJFgrl8CtyyWrDnXi57pnNRkxFBMlid03cWP6q/WqMCXB1hifnrizpBOfrah0IpMvhTIdo
-	Emx1hn1ruRbeLAe1AmiXhoSFrJS86IEla7JciVuSNfpra3Wd4fHgslMFOvCr/bvDLwSjAbcf42G
-	eTNJ/NCj9ob/DIzMdP04UbidiGDt2iZdGc8Vu30uWwNGqjgPxDKANZjtEHdnPQdrMBCRt/DJ5aI
-	0rSuqEIxnzrXsOTb9C7MvqJFzZKX531ZCTT8ewRCuPod/Mlz8ah0u77F/aXXLa8IOTqua+ry3tO
-	SIJqefj65YZHIUHMa10fFLFP8yp/U80BRbdH1fhtbiLd7/X9ZNiwqVkycsEzpvjU57yJCDcBV/B
-	258nGC9z0QhHd2vFohNdnX3gctE66cWzU4+X6Ky7G2PZxhpIPOXMnBYn66HbPz3xIv8t4FyybQh
-	emOAddGq1XLiLG20xrIEDfZ17lcIuiCYrQqTcqOVzGv9lFqJ0sMJ
-X-Received: by 2002:a05:6000:4203:b0:4f1:5165:ec09 with SMTP id ffacd0b85a97d-4f15165ef47mr22294969f8f.30.1798478046516;
-        Mon, 28 Dec 2026 09:14:06 -0800 (PST)
-Received: from cachyos-x8664 ([79.117.201.6])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f15dfa20e7sm19587129f8f.4.2026.12.28.09.14.05
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 09:14:06 -0800 (PST)
-From: Josema <jomadeto@gmail.com>
-To: linux-amlogic@lists.infradead.org
-Subject: [PATCH v4 3/3] arm64: dts: amlogic: add Magicsee C400 Plus
-Date: Mon, 28 Dec 2026 18:14:02 +0100
-Message-ID: <20261228171402.4227-3-jomadeto@gmail.com>
-X-Mailer: git-send-email 2.98.0
-In-Reply-To: <20261228171402.4227-1-jomadeto@gmail.com>
-References: <20261228171402.4227-1-jomadeto@gmail.com>
+	Mon, 28 Dec 2026 17:18:39 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 7338960EFD;
+	Mon, 28 Dec 2026 17:18:37 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 101711F000D9;
+	Mon, 28 Dec 2026 17:18:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798478317;
+	bh=8/DcDBFH4pVy2K29dDW3QbGlgxqYtG2hUeMkv3lSUGY=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=Mm0e9a+mLEcIl3BDu6A5gFi6i4qBe9arVd5vJP44zxQ4YVSZmXsn/VI8rrm5yj+nG
+	 3V8Vc6HO1BZcj2XjGSOqC1f5fQdRVCIOfLJkEVb+Eu6pJYFZbWwQezAjNb5vgd/zpK
+	 VI2l4WKimVyggoQ+zNAhfmwguWtM65UYuTNl5J/1wZK2Sl9OmLuMsZ4kuCAHiPFjLt
+	 KVTH/8aewpnHU6xo5mHg38Y2ofaMOvRo3pHMK8oTjDqK5kcKwyWxhUgt9vorXsHago
+	 ADtaC62X5WiV4RJtu2hz9haMs5ydmUbary/GhXAsgFGdlkHtBJflTc5bTA60TOUiX9
+	 7zvgLqFMm6Taw==
+Received: from traversing.sirena.org.uk (localhost [IPv6:::1])
+	by traversing.sirena.org.uk (Postfix) with ESMTP id 5C660432F193;
+	Mon, 28 Dec 2026 17:18:35 +0000 (GMT)
+From: Mark Brown <broonie@kernel.org>
+To: Thomas Fourier <fourier.thomas@gmail.com>
+Cc: Liang Yang <liang.yang@amlogic.com>, Feng Chen <feng.chen@amlogic.com>, 
+ Xianwei Zhao <xianwei.zhao@amlogic.com>, linux-amlogic@lists.infradead.org, 
+ linux-spi@vger.kernel.org
+In-Reply-To: <20261218125040.102979-1-fourier.thomas@gmail.com>
+References: <20261218125040.102979-1-fourier.thomas@gmail.com>
+Subject: Re: [PATCH] spi: amlogic: spifc-a4: unmap the data buffer before
+ freeing it
+Message-Id: <179833402059.962067.11656203383202626547.b4-ty@b4>
+Date: Sun, 27 Dec 2026 01:13:40 +0000
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261228_091408_759084_A42BEC2B 
-X-CRM114-Status: GOOD (  14.26  )
-X-Spam-Score: -2.1 (--)
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1142; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=08BzrUw4vtbu9x1doMCRoBhhFuFSMPPnXsXYYqpemWg=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLKNZr5+khTw7HKffuV7SS+TPWtuZP1R/qtauC73hsfrn
+ BTe27+8OkpZGMS4GGTFFFnisrhf1pe8XsN3cGEbzBxWJpAhDFycAjCR5nyGv3Jb112rnm17uydi
+ TZBF0+E1197snD23x9/6X7IVd2Kexx1Ghklx7oxOiwqmbwu3kBTL0Q+Pqzosrlku1v32Q8a1ySd
+ aOQE=
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 X-BeenThere: linux-amlogic@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -98,98 +81,44 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-amlogic>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-amlogic" <linux-amlogic-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,
-	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
-	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-11.5 required=3.0 tests=BAYES_00,DATE_IN_PAST_24_48,
+	DKIMWL_WL_HIGH,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
+	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
+	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
+	version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add device tree for the Magicsee C400 Plus, an Amlogic S912 (GXM)
-based TV box.
+On Fri, 18 Dec 2026 13:50:38 +0100, Thomas Fourier wrote:
+> spi: amlogic: spifc-a4: unmap the data buffer before freeing it
 
-- Ethernet uses the internal PHY in RMII mode.
-- The SD card detect GPIO is unreliable (electrical noise on the CD
-  signal), so broken-cd is used to poll for card presence instead
-  of relying on hotplug detection.
-- Bluetooth (QCA9377) is attached to UART_A with RTS/CTS.
+Applied to
 
-Signed-off-by: Josema <jomadeto@gmail.com>
----
-Changes in v4:
-- Add SPDX-License-Identifier header.
-- Drop redundant status = "okay" from sd_emmc_b.
-- Drop the sd_emmc_a override, redundant in mainline (the q20x base
-  already defaults to 50 MHz; the 100 MHz comes from an Armbian/
-  LibreELEC kernel patch not present upstream).
-- Resend as v4 with the subject fix in the binding patch.
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/spi.git for-7.5
 
- arch/arm64/boot/dts/amlogic/Makefile          |  1 +
- .../amlogic/meson-gxm-magicsee-c400-plus.dts  | 40 +++++++++++++++++++
- 2 files changed, 41 insertions(+)
- create mode 100644 arch/arm64/boot/dts/amlogic/meson-gxm-magicsee-c400-plus.dts
+Thanks!
 
-diff --git a/arch/arm64/boot/dts/amlogic/Makefile b/arch/arm64/boot/dts/amlogic/Makefile
-index 369c435f03d8..18feee7a4d68 100644
---- a/arch/arm64/boot/dts/amlogic/Makefile
-+++ b/arch/arm64/boot/dts/amlogic/Makefile
-@@ -76,6 +76,7 @@ dtb-$(CONFIG_ARCH_MESON) += meson-gxlx-s905l-p271.dtb
- dtb-$(CONFIG_ARCH_MESON) += meson-gxlx-s905l-xiaomi-mibox4.dtb
- dtb-$(CONFIG_ARCH_MESON) += meson-gxm-gt1-ultimate.dtb
- dtb-$(CONFIG_ARCH_MESON) += meson-gxm-khadas-vim2.dtb
-+dtb-$(CONFIG_ARCH_MESON) += meson-gxm-magicsee-c400-plus.dtb
- dtb-$(CONFIG_ARCH_MESON) += meson-gxm-mecool-kiii-pro.dtb
- dtb-$(CONFIG_ARCH_MESON) += meson-gxm-minix-neo-u9h.dtb
- dtb-$(CONFIG_ARCH_MESON) += meson-gxm-nexbox-a1.dtb
-diff --git a/arch/arm64/boot/dts/amlogic/meson-gxm-magicsee-c400-plus.dts b/arch/arm64/boot/dts/amlogic/meson-gxm-magicsee-c400-plus.dts
-new file mode 100644
-index 000000000000..bad9e112975d
---- /dev/null
-+++ b/arch/arm64/boot/dts/amlogic/meson-gxm-magicsee-c400-plus.dts
-@@ -0,0 +1,40 @@
-+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
-+/dts-v1/;
-+
-+#include "meson-gxm.dtsi"
-+#include "meson-gx-p23x-q20x.dtsi"
-+#include <dt-bindings/gpio/gpio.h>
-+
-+/ {
-+	compatible = "magicsee,c400-plus", "amlogic,s912", "amlogic,meson-gxm";
-+	model = "Magicsee C400 Plus";
-+};
-+
-+&ethmac {
-+	phy-mode = "rmii";
-+	phy-handle = <&internal_phy>;
-+};
-+
-+&sd_emmc_b {
-+	/delete-property/ cd-gpios;
-+	/*
-+	 * The card-detect GPIO is unreliable on this board (electrical noise
-+	 * on the CD signal causes the card to be missed at boot), so poll for
-+	 * card presence instead of relying on hotplug detection.
-+	 */
-+	broken-cd;
-+};
-+
-+&uart_A {
-+	status = "okay";
-+	pinctrl-0 = <&uart_a_pins>, <&uart_a_cts_rts_pins>;
-+	pinctrl-names = "default";
-+	uart-has-rtscts;
-+
-+	bluetooth {
-+		compatible = "qcom,qca9377-bt";
-+		enable-gpios = <&gpio GPIOX_17 GPIO_ACTIVE_HIGH>;
-+		max-speed = <2000000>;
-+		clocks = <&wifi32k>;
-+	};
-+};
--- 
-2.98.0
+[1/1] spi: amlogic: spifc-a4: unmap the data buffer before freeing it
+      https://git.kernel.org/broonie/spi/c/e3c0d3dc8b1d
+
+All being well this means that it will be integrated into the linux-next
+tree (usually sometime in the next 24 hours) and sent to Linus during
+the next merge window (or sooner if it is a bug fix), however if
+problems are discovered then the patch may be dropped or reverted.
+
+You may get further e-mails resulting from automated or manual testing
+and review of the tree, please engage with people reporting problems and
+send followup patches addressing any issues that are reported if needed.
+
+If any updates are required or you are submitting further changes they
+should be sent as incremental updates against current git, existing
+patches will not be replaced.
+
+Please add any relevant lists and maintainers to the CCs when replying
+to this mail.
+
+Thanks,
+Mark
 
 
 _______________________________________________
