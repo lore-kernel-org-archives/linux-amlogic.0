@@ -2,79 +2,115 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A14F606A31A
-	for <linux-amlogic@archiver.kernel.org>; Sat, 26 Dec 2026 22:09:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C78C5606A31A
+	for <linux-amlogic@archiver.kernel.org>; Sun, 27 Dec 2026 18:07:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Dxr+806E;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hGSfG1is
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=GsulIG4X;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=V10c08Ul
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Date:Message-Id:Subject:
-	References:In-Reply-To:Cc:To:From:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
+	List-Post:List-Archive:List-Unsubscribe:List-Id:Cc:To:Message-Id:MIME-Version
+	:Subject:Date:From:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=r98SxrSGRtY+Uuhl6KfXPEe1HFY9pWeGBeer0h5yivw=; b=Dxr+806EsZR+QChyCDcKgBE0DL
-	rNDNnd3Vfkk8JJCkmEiwyaCS0OT9raCp3/z9KP3ZSNOUU3IYkvUOTE9XNVI4TkCEp7t89+4LnFg+C
-	EuE+kbzL/OJkbPcViMi74RUpTlTLcIPf6gpEDdCXACIegvUNr2+DfpVOGlJZT1Y5sJ9lBBwE+pdmY
-	nHFJUCyq+4jNGrUuohXArbUDc2pnIERrWoSoxAt6N/645FCs/pcCohPPjcEQL3vicNl/owLZto4cK
-	4hbsWh7DfmSTKWdNSBPvohd8pE5eUMfwXqBdwBtFOleD4ODfYOL6kXKTspkOLP9zk1LzCqhtMS874
-	BDfY1vCA==;
+	bh=2WOe8Pie+RlzbQmCEVdTKv0Pbb/mNyRnkWvAVvjE2uA=; b=GsulIG4XWiiw3HOOhTFcwWAoom
+	BSFz0PJiDIvByy8M86tQmbnQyzHJRJQ6Dl4QQiXQpamI6vRuuaIbdvduCfV3UDHd33woNrKT6tYI1
+	zl0p+NpBEpYkExJ0KKncvREKamqiwhNdoFmB4INFCmK1gcjVrwKt72ke5m9HdjvBiPabzpI0uqdeP
+	RcLQGF6rHtCug1go03fxtI4APUDgMr7aBPss1EiR43ioK2xXUSNMJ4wPS77pM1nd7NnegBbxSqzTE
+	RbI6u/Jb+der1d2YGZDmCjrAiyQjm/Q1ZC1PkLvm+1Jz8pz7/qnlwc6nDDYmxtlceJpB6d4i3fiCO
+	rGBL0wgQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xhZxU-00000000FnP-1gDa;
-	Sat, 26 Dec 2026 22:09:48 +0000
-Received: from tor.source.kernel.org ([172.105.4.254])
+	id 1xhsei-00000001Bii-3sO0;
+	Sun, 27 Dec 2026 18:07:40 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xhZxS-00000000FnD-3Wj4;
-	Sat, 26 Dec 2026 22:09:46 +0000
+	id 1xhseh-00000001BiH-0Pdv;
+	Sun, 27 Dec 2026 18:07:39 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id 035C060E1D;
-	Sat, 26 Dec 2026 22:09:46 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 92F291F000DA;
-	Sat, 26 Dec 2026 22:09:45 +0000 (UTC)
+	by tor.source.kernel.org (Postfix) with ESMTP id 416E260DB4;
+	Sun, 27 Dec 2026 18:07:37 +0000 (UTC)
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1798394857;
+	b=u8/iGq0lE7DOzIqk6O1TPVXerOmfvtQ3KMpNh14OiZ/+W+IgQeEncMil7S5pgYIvySAo
+	 IA9E9P8z5FEjWyFDUG5LE8djoem94KreHUy5HJ1k6bY9pY75l4SjFAvO0Y9fAIkcvebfO
+	 2d1xNQxgn26IqmkFQv4ViTyhG0LkdKmFQ807CwM6COG68GBn6elbjv+iZjRlay3NQB/Nu
+	 uk63w5wS5yVVNq8GjryazMQWzwC+VgjXY4nBaI51c3VOsg8kvg7tMRqvCWZBmdY0uhmPV
+	 95Ey9ElTycZCSufazXb2z1hNhn7k5TiYRsGsekXKgoYK6pjWPgSI/aOP/mkHI1glpnQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1798394857;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=YbFQ2ltBJAl6OYRm+p6Uk5Wc+gwEecMOx+Vas9lFANE=;
+	b=YT2ME+MqWLZ1j4lqCJ7o1c9NremjikZLwUpR4ctrlllVloQK8iGX/uKlrU5hKe1YWGw6
+	 e6XzH+ZCSwFNmp4ZlFbTeRVgrYQ/qrcrTWWZmC7h3DHf+Fgrm9MK/mPeoG20G3nazt4s+
+	 AVI8NjkMZJlJEgGPMKhd4PMQ7LSH4mni3dfnUxnlHEt/2e4/GPBEaxGLJX9lRJ7BPpSob
+	 TJXlwq2EUYxFGs9R6FxtUY/OHQqsvSdtl2xPGEPw0okFCYtTvLmx7QP0YmZSJTikmLCBk
+	 UlE6+rVN8OusrT58vHWSOC81eJBywJz4EA1zmuonwdvOy779GsKHLQSYltHFzODVEsA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 6EF641F000DA;
+	Sun, 27 Dec 2026 18:07:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798322985;
-	bh=QVuGstWwJ4rB2q2+LTgYINSqBFsrm7xUptnaX8xjKgQ=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=hGSfG1isa+mXvsj39+mLmILXJcPGGCQhCfjFxgTvlUyVJ7t823OPzZfOrY6oztB6A
-	 nxq2rBDOspU8XWq0cMGGdpelw+nmfgyujRmJXVQQKOSkXP3nxtxKKNcNyiLWuHp9HZ
-	 81whi/fuyuYMLOk8nOxfFq2QTT5e0QGKGbh5DXMbkuCL2+aNGx8MEeXy0MiRGnMUSR
-	 /I2m9TCplBnf4/OljtSDkPQmO00XEomHeRPOebn/unqNXVVh4F7JdoYdkDxxGRBx5v
-	 dtPs09zHl9ne24cP5mFXS2ZGCLzUZqpkmZ9SwGGCRQ3k4hEn/O8TN0CyXFDT5Y7evj
-	 BoONn6+tz+ILg==
-Received: from traversing.sirena.org.uk (localhost [IPv6:::1])
-	by traversing.sirena.org.uk (Postfix) with ESMTP id EAACF3EE0828;
-	Sat, 26 Dec 2026 22:09:43 +0000 (GMT)
-From: Mark Brown <broonie@kernel.org>
-To: Jerome Brunet <jbrunet@baylibre.com>, 
- Liam Girdwood <lgirdwood@gmail.com>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Jaroslav Kysela <perex@perex.cz>, 
- Takashi Iwai <tiwai@suse.com>, Neil Armstrong <neil.armstrong@linaro.org>, 
- Kevin Hilman <khilman@baylibre.com>, 
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
- Valerio Setti <vsetti@baylibre.com>
-Cc: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>, 
- linux-sound@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-amlogic@lists.infradead.org
-In-Reply-To: <20261222-audin-increase-reg-range-v2-0-b2a3fafd59ba@baylibre.com>
-References: <20261222-audin-increase-reg-range-v2-0-b2a3fafd59ba@baylibre.com>
-Subject: Re: [PATCH v2 0/2] ASoC: meson: audin: extend register range to
- 1KB
-Message-Id: <179811679165.962067.100706986605086180.b4-ty@b4>
-Date: Thu, 24 Dec 2026 12:53:11 +0000
+	s=k20260515; t=1798394856;
+	bh=YbFQ2ltBJAl6OYRm+p6Uk5Wc+gwEecMOx+Vas9lFANE=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=V10c08UlEwN9XM6hvzaL+oemI1UNfsmiM7WTrji1CzaW1RbSHFNGm7vXGXx+9NnoL
+	 N8sk7d3hnc9y6hNhkjwttRu9wHR+8WgBsZMMpyPy0X/WO4YSTJLtp2bXvCY9cJcwvF
+	 37x0QlNm7uhHyDB/1reQu9nZS/KFNvFTQf4YZAiFjVbbYz+N5fCe31PR9xsXa0PXdm
+	 PJhc12/GC1wUvOtWBQdomyCyCNgpzmPH15ONAbFxulr46dZHDQNAlMzPhCNr++Y9vF
+	 Vc2gKH6vY7oTJmqPt8jG2Ya7jXO0q9VVt5dB51liHwRxlilyOxwYM2NcsEzQfv3+Bx
+	 i3AZTLr+2wapg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id C29DF5817B;
+	Sun, 27 Dec 2026 18:07:35 +0000 (UTC)
+From: YuChia-Kan via B4 Relay <devnull+raspberrykan.stu.hqu.edu.cn@kernel.org>
+Date: Mon, 28 Dec 2026 02:07:32 +0800
+Subject: [PATCH] arm64: dts: amlogic: fix Wi-Fi host-wake interrupt on
+ Xiaomi Mi Box 4
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1567; i=broonie@kernel.org;
- h=from:subject:message-id; bh=TClfmYSoaug3qvN+3JDLDqfr7xy+lHbNUoalBxcrEdI=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLINrNXXzvmZGtsa/+Xamsef1nT/n76qY+XznUl7XuVtl
- 8y9zWXr3VHKwiDGxSArpsgSl8X9sr7k9Rq+gwvbYOawMoEMYeDiFICJPPVn+F/7bsGZtQ+/7km5
- cH2dh/+8TZKtvT+ipyrbXMqcKBzdsXUpw/+0p80nivLzGPL2fTliPan96KIKG4M3nO/690Um2uR
- 0ubEAAA==
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
+Message-Id: <20261228-mibox4-fix-wifi-irq-v1-1-e88f31d6596e@stu.hqu.edu.cn>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMWQqDMBSF4a3IffZCkjrhVqQPDjf1CE5Jq4K49
+ 6b28eNw/pO8OIinMjrJyQaPeQrQcURtX08vYXTBZJTJtDEFj2jmI2GLg3dYMNzKqerywtZKq+R
+ B4bk4CftdrZ5/+08zSPv+pei6vqY5X5V3AAAA
+X-Change-ID: 20261228-mibox4-fix-wifi-irq-50d78fa01043
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, 
+ Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>
+Cc: devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-amlogic@lists.infradead.org, YuChia-Kan <raspberrykan@stu.hqu.edu.cn>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1648;
+ i=raspberrykan@stu.hqu.edu.cn; h=from:subject:message-id;
+ bh=5dWnjaRz6blGYJGreZZd9HYQ0RxR+HRQSYG+3CxevAk=;
+ b=owEBbQKS/ZANAwAKAZoNcluxItUHAcsmYgBrMVPoxkJH98oq6De1EsTBoBoRBt/q9Tw9sLooy
+ h1nfSJruvyJAjMEAAEKAB0WIQTDd02egjFwFlgfDD2aDXJbsSLVBwUCazFT6AAKCRCaDXJbsSLV
+ B6QED/9L9TYdFvcS2JvIPxRTMNuv7bwUchPxmUoaR0gUoKqmHIVT7apLMprwgzvSx2tRB0d8SmO
+ aiG0B2xQv7+LLyw2wcPEAbf3jR3ZCYz3qkvKMDM6mQmYTX/jR2+mfZI1few8JSvoKwaKPhH1g/h
+ 77gj39Yym03a5MlqgIpyxl2vBUyF/J2nDNk0Ueltu+ZQlOp0ZuJT6bv4bsARO58vkftKO9DEYPw
+ uzLHOKEt1KZ5S4qceOVLODOq8Fd0xRYNAVoFr9f+GP+yqmxX6dxAlILA/bKz3uIRgu0FnPiPshO
+ 9/7A31APKnsZLd/8Zx+a+h9WkohNGA/bYW4WPbBSQ6zyKYzQ3rMAP3w0N6igQjDIyXupYA3JgIV
+ K5FrR7YRZi6Q6Zh9gis/sbGPCLICgPl4iRArdOAfAlTL7hFzbrJc4Gf2NXIOqEMwt825EECWsRn
+ tqwuBicBFZyQ1exgkM8pxK85ifV4XQ8HbVCryspvP6hVMSlSctmks3Le6STEfhTYPp/ToUK/QtR
+ rgVPTWKwJ6sDIrux2aQehcxvoyOi27yiOC7FlX/l3UY03vScbrDYtt2vzEzniwlNUw90X/Ff+rc
+ RZKWF4wwHIK7zvBz1wzhvQt165C8eluuTjhuA8XdL4mR6xVEH17Y4d/mI8XXSNPM+D/p4SvUJbs
+ hGHi0I0+mZ7KSRA==
+X-Developer-Key: i=raspberrykan@stu.hqu.edu.cn; a=openpgp;
+ fpr=C3774D9E82317016581F0C3D9A0D725BB122D507
+X-Endpoint-Received: by B4 Relay for raspberrykan@stu.hqu.edu.cn/default
+ with auth_id=2020
+X-Original-From: YuChia-Kan <raspberrykan@stu.hqu.edu.cn>
 X-BeenThere: linux-amlogic@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -84,58 +120,62 @@ List-Post: <mailto:linux-amlogic@lists.infradead.org>
 List-Help: <mailto:linux-amlogic-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-amlogic>,
  <mailto:linux-amlogic-request@lists.infradead.org?subject=subscribe>
+Reply-To: raspberrykan@stu.hqu.edu.cn
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-amlogic" <linux-amlogic-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-11.9 required=3.0 tests=BAYES_00,DATE_IN_PAST_48_96,
-	DKIMWL_WL_HIGH,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
-	HEADER_FROM_DIFFERENT_DOMAINS,MAILING_LIST_MULTI,MENTIONS_GIT_HOSTING,
-	SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no
-	version=4.0.1
+X-Spam-Status: No, score=-18.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
+	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, 22 Dec 2026 18:05:03 +0100, Valerio Setti wrote:
-> ASoC: meson: audin: extend register range to 1KB
-> 
-> Following an offline discussion with Amlogic engineers, it turned out that
-> AUDIN actually takes the full 1KB range, not 0x148 as it was originally
-> proposed when AUDIN driver was introduced [1].
-> 
-> This work has been tested on 'broonie/for-7.5' because [1] has already
-> been merged there.
-> 
-> [...]
+From: YuChia-Kan <raspberrykan@stu.hqu.edu.cn>
 
-Applied to
+The stock device tree uses GPIO offset 0x56 (86) for the Wi-Fi
+host-wake signal, corresponding to GPIOX_7.
 
-   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
+However, the Meson GPIO interrupt controller uses a different
+numbering scheme. According to Table III.22.9 (GPIO Interrupt
+Sources) of the Amlogic S905X datasheet, GPIOX_0 through GPIOX_18
+map to interrupt inputs 89 through 107.
 
-Thanks!
+Using GPIOX_7 directly as the interrupt specifier selects
+GPIODV_27 instead of GPIOX_7.
 
-[1/2] ASoC: dt-bindings: amlogic,gxbb-audin: extend register range to 1KB
-      https://git.kernel.org/broonie/sound/c/eed70cce2084
-[2/2] ASoC: meson: audin: extend regmap range to 1KB
-      https://git.kernel.org/broonie/sound/c/bda89fcb3f25
+Use interrupt input 96 to select GPIOX_7.
 
-All being well this means that it will be integrated into the linux-next
-tree (usually sometime in the next 24 hours) and sent to Linus during
-the next merge window (or sooner if it is a bug fix), however if
-problems are discovered then the patch may be dropped or reverted.
+Fixes: 36f28822232a ("arm64: dts: amlogic: add Xiaomi Mi Box 4 support")
+Link: https://dl.khadas.com/products/vim1/datasheet/s905x-datasheet-v0.3.pdf#page=94
+Signed-off-by: YuChia-Kan <raspberrykan@stu.hqu.edu.cn>
+---
+ arch/arm64/boot/dts/amlogic/meson-gxlx-s905l-xiaomi-mibox4.dts | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-You may get further e-mails resulting from automated or manual testing
-and review of the tree, please engage with people reporting problems and
-send followup patches addressing any issues that are reported if needed.
+diff --git a/arch/arm64/boot/dts/amlogic/meson-gxlx-s905l-xiaomi-mibox4.dts b/arch/arm64/boot/dts/amlogic/meson-gxlx-s905l-xiaomi-mibox4.dts
+index 3b293dc31..9a07e1b52 100644
+--- a/arch/arm64/boot/dts/amlogic/meson-gxlx-s905l-xiaomi-mibox4.dts
++++ b/arch/arm64/boot/dts/amlogic/meson-gxlx-s905l-xiaomi-mibox4.dts
+@@ -286,7 +286,8 @@ rtl8723ds: wifi@1 {
+ 		nvmem-cells = <&wifi_mac>;
+ 		nvmem-cell-names = "mac-address";
+ 		interrupt-parent = <&gpio_intc>;
+-		interrupts = <GPIOX_7 IRQ_TYPE_LEVEL_HIGH>;
++		/* WLAN_HOST_WAKE on GPIOX_7 */
++		interrupts = <96 IRQ_TYPE_LEVEL_HIGH>;
+ 		interrupt-names = "host-wake";
+ 	};
+ };
 
-If any updates are required or you are submitting further changes they
-should be sent as incremental updates against current git, existing
-patches will not be replaced.
+---
+base-commit: a79543c10b2022bbe6bc557a4c2f945f3b959e9e
+change-id: 20261228-mibox4-fix-wifi-irq-50d78fa01043
 
-Please add any relevant lists and maintainers to the CCs when replying
-to this mail.
+Best regards,
+--  
+YuChia-Kan <raspberrykan@stu.hqu.edu.cn>
 
-Thanks,
-Mark
 
 
 _______________________________________________
