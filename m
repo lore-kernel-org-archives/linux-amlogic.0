@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E585860A2635
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2AAC60A2633
 	for <linux-amlogic@archiver.kernel.org>; Mon, 28 Dec 2026 17:29:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Do+Qm+T8;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G/U7Bj8J
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=dhE8Fu89;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BSGPPLm3
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
@@ -14,71 +14,71 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-Id:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=wRfVLoFupI0RzRgmgSlNKUjpUwTYMBjo+A/Lw5hlyQ4=; b=Do+Qm+T8fZDT/b9I4W/tzWNW2K
-	Njxmink+bZvLeLjE5NNQ7KKFeRYM0GaPi2beMLPlvaAofupeg7gn2XPj2hYILfW9G1w4M+cjKzQ9m
-	NIRzLV1IsWGpqIhbOf5psP7PA4pcI73Kf87zQb/rUNDmkgV8Nw5ItTVhmfLvxYNozjTwAuQ/88oXI
-	F++/u9hB/AClju4rPbbEUvgy6UJnX3osJQ8NyaT/jEGLrWzqwmGbabhNK384ORxWT4wnMPPzcSsTI
-	okB48Y9R3xIH6AIyz/SwsmC+9FISHCo36vzoL64XId72nOgOEhA9cyfcPMmbUL2iWnU47vXug9lw5
-	Ce1+FDmQ==;
+	bh=rABOALk+U8Z/5GB3/Iw+zufx5KtAul+yT7Xmqxu4XPk=; b=dhE8Fu89xDRHzczp47LZEW+Q2n
+	PT439huZPbLeR2ICIbhYzXJKuGbTji2Z6cnJs/1k/wvxKLQ5GkDB9HO1Gvtxigz1U7oI3/npZGBxi
+	NjLq4N/+JgFCus52yPNUK3FZ5kGKHVaTImbW1HPte/PWm4wujOwTg4FfwOI1bnZyipvqzoAkNQH7F
+	mCYIJrUK47Yr4xtYmI2GwM7ARQmPfZqvQw2KpWmyQxM/rVqnfXLogSuBKGgX2bbpQILSHYWijludb
+	VU6qZUnt/cb7T0eEGvIUmcEYWheBIIORhnfK3kg8Ky4XyngyzZmtVY01a8EIaSy7atC8xGU8JdtKA
+	xFHfrJiA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiEXU-00000002dUq-1X6I;
+	id 1xiEXU-00000002dUh-193M;
 	Mon, 28 Dec 2026 17:29:40 +0000
 Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiEXS-00000002dTL-0gj7;
+	id 1xiEXS-00000002dTI-0OYn;
 	Mon, 28 Dec 2026 17:29:38 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id E4F9943D78;
+	by sea.source.kernel.org (Postfix) with ESMTP id 8A1324089D;
 	Mon, 28 Dec 2026 17:29:37 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1798478977;
-	b=D7kA3Sh83AYj6Kampv39NFbw/Bm/Ua+75FV+rFgnKfYmXStwk47zQAI0CH79jolmLqyz
-	 w0lu+2+BdJqULXvz8vqAzsRdHUfm7JlV+bMrhmzio7xTFYaZSzjWluDvJ/rIrYTACUe0z
-	 q/nilgbGowRDGNij2boRD4Yaqg0ChQBNcLEfs77/C1rd6B89OBJQJX6HoW2wjQJBnDet8
-	 DOLaWve5YhotqeL4icJ8KA1A6EYiP09Qq3AhZrW3maPW2tUMy/HgCDCm7vFiltuPV3/nW
-	 MyZBLDuKgGfBih+XcjoDh0eysVUB4xUNGmQMDWBz2RmV3ACWuAvXS0GjbPjusg8ve4w==
+	b=d9yfdkQoJGcsmvqOIFyVfy3LAlEtGDpATnBhunN/y7cN02Pac8MUPY5HnVf0v0f9fjMR
+	 A6xp5Zc2G3lEo93Pso8X6WIADngHZp2e4kqFWOSDHvKQV8zPrgFOcxT3v9Qfk0fmascwf
+	 kMnxOd5aw6zeeFLLu4SvyLWlasb1E7RRVXllWzjcTpgBW5S9LRRiQLPZMKtcbMHydSM9m
+	 UDIV0WVd0h+ZoOQ4IAmEYj9srDuV/aM4u8M8vd+0NZnc9uIj8t3RinAawYCWthQKnljh6
+	 CGXmuM7iJ3IOwinkJIWQftWsPY9m/Hfgst9H+0Wz2ownhkbVsQJZBKy1F0xGbJ0YB9w==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1798478977;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=TxYv31oo08RszXU/QrSQ4FV2xms7w+vYEqCs4Gwm7+Q=;
-	b=W+Y9tYvGt0x2n4vavZNRwn5jrd/98R1eVsugX34LvYNzB4/V0gOXGLBHvwGUiCTmNFB1
-	 iiBFWZ7IiZtUsaPgKOOod/qRjVJhoE84odFDbelM6GcHjM+65rRRAqsrxO+UfhQWeHCZ4
-	 dHlXp3pRfAttelC111kGO3gwPNQvpm2xk7Xao0JIzfE9vWUdI+hbyCamlF8LrFcW0czVJ
-	 qVqfLgxYr8DbQdq/OgukKWopPH8ePeIwK7hL1dmsMGusuZ3f5AO6+KKjH+zb2Cb9GM0ic
-	 TJ2Y0sZJYkxjfixcG8v8lgy1zCGUyBOAEsZxFeNj4vvkrWlfL95G4f58MC/Ij4CAP8Q==
+	bh=NiSCRnKXERc4VkRu2HGWG2t4+6p90bhFOoTz9x/Mn48=;
+	b=Xk1tulIMmB6HMQFQK+qK7vJCUjtlfpodD4qjbzCOzP+veGiv61D/q34bk0So9VtfOKao
+	 SFpy7GscMMlXpsfmtCwHdfQZd+Z460C7bKr4Ifsop8s9sDSwnlLvlQuGt1K9l7/8C/p6r
+	 N+hwkH4XJ25tt+TD7rRDTb1uEy3fBgqVlY1DqNKWOPR56tSAxOQ+AEG0Vjp9WV3QAO8W6
+	 TBkadTiPN9U6ar/1s/J9Q88pFqAOqQEcvO5+JePdsdEpLSdcopRfIqir9OF4vvFFr6yYm
+	 +egYfQ787rEmTh/McrEZMRD8/khMEj+ytQIsqKhVlSQtED+wbMNxR1KBAush0FIxvUw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id CAED31F000DD;
+	by smtp.kernel.org (Postfix) with ESMTPS id 863651F000DB;
 	Mon, 28 Dec 2026 17:29:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1798478977;
-	bh=TxYv31oo08RszXU/QrSQ4FV2xms7w+vYEqCs4Gwm7+Q=;
+	bh=NiSCRnKXERc4VkRu2HGWG2t4+6p90bhFOoTz9x/Mn48=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=G/U7Bj8JFc3mH09zNr35c5/z+mjBVKumJxKaM888BOQzFUKdq8DY2pr5V/pkR53gQ
-	 YKXKQsOYkmiZUsIjLFGgEUic4RBzzLB7fS3bQtXKIBhgkjUTvFEQhmrlH9eJ0g2EZj
-	 PJfXMdP2+S1dfib2PwRSSjK5rD9wVH3TgtDs0VsHxzpezlv3avVdsMkUKlZZsAMlG/
-	 vjBw4E0tpIXZt2wsEgPxAHHJwbI0ij37W55i8R8XgnmwsPOOqK6cOiFlR9C3HTPn6Z
-	 8p2zEGRh24qpXZpNSxNe/gOaB/uHMXu6Q5nsZznWv/6FNZZhYDm8n6t6JjDLRzUAAk
-	 QeafUNry6E+1Q==
+	b=BSGPPLm3vPKpIprSQKPRFck7wurSaGI2LUDCt8ICFFRpPeloPSEULl5aXcJfbUvLo
+	 hHRAHTpMrcYAjhzBgBXs5cbon6unzRkYvREZnSZTigGuer/wOoVKuxYkiQLZD2l+MY
+	 17OYX/CS98pi8QapEHCk/w1p/ycWrO063w7DAkBBpsH2XkxvxZ/aI8yVAG5nUEPejg
+	 47+nzE9vZMfNVZPPJRaHoslm7nDGig1XX3R0mIStxd5iXl2y0nFjAZwgWTot0RGf9z
+	 fkefPNkGzhFpP463g0Jr9RYzw1Fy2XoOQXxS7PAV+ADEn6mP6TufnEFPsWcarPjPpb
+	 +xASBcagj5pgg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 540965841E;
+	by lkml.kernel.org (Postfix) with ESMTP id 11D4C5841A;
 	Mon, 28 Dec 2026 17:29:36 +0000 (UTC)
 From: Ronald Claveau via B4 Relay <devnull+linux-kernel-dev.aliel.fr@kernel.org>
-Date: Mon, 28 Dec 2026 18:28:40 +0100
-Subject: [PATCH v7 03/11] dt-bindings: soc: amlogic: meson-gx-hhi-sysctrl:
- Add hdmi-phy child node
+Date: Mon, 28 Dec 2026 18:28:39 +0100
+Subject: [PATCH v7 02/11] dt-bindings: phy: amlogic: add GXBB, GXL and G12A
+ HDMI TX PHY
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261228-meson-drm-create-hdmitx-phy-v7-3-69cab331c28c@aliel.fr>
+Message-Id: <20261228-meson-drm-create-hdmitx-phy-v7-2-69cab331c28c@aliel.fr>
 References: <20261228-meson-drm-create-hdmitx-phy-v7-0-69cab331c28c@aliel.fr>
 In-Reply-To: <20261228-meson-drm-create-hdmitx-phy-v7-0-69cab331c28c@aliel.fr>
 To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
@@ -95,13 +95,13 @@ Cc: devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
  linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, 
  Ronald Claveau <linux-kernel-dev@aliel.fr>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2447;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2730;
  i=linux-kernel-dev@aliel.fr; h=from:subject:message-id;
- bh=Xa98Q2v0P9AbVWzKTqoVWLxaSWVf5k0GTfK0VLATfs4=;
- b=owGbwMvMwCWm1SvKXP3cUInxtFoSQ7bRnPKfmX3FB4MKBPUUVO5cmM/rnF2gey6DMa73gvb1a
- 6zW/5Z2lLIwiHExyIopsvTPtTzx7vLRM1/3qKfAzGFlAhnCwMUpABN5MpHhf6nsu9CcWdI+5soX
- 36WJzFvUkNHDs3he+oajCa3G7Xsiqhn++xzT9vGwkZfJUtLOaBe35pRMzVHpebl24SLbattkO1Z
- eAA==
+ bh=x6S+I3RKSDKAUQgyWZrDEx1N3ZwHPMh0WfhWDcYGhWw=;
+ b=owGbwMvMwCWm1SvKXP3cUInxtFoSQ7bRnPLwTAah0IjN3hN2T18cv79bONP669uatr52iUMzL
+ q8U+VrUUcrCIMbFICumyNI/1/LEu8tHz3zdo54CM4eVCWQIAxenAExk8kuG/6kck6od/pjV3dmm
+ KNHIW127uG7XQfYdNosL9jBmRIuHJTMyTMpT5FX+lcIeW/Rgs8X1+wHlz+9JZ/rdMNFjbvdb9DS
+ GEQA=
 X-Developer-Key: i=linux-kernel-dev@aliel.fr; a=openpgp;
  fpr=DFD863F61375BF917F0012173953305EF1D0EC3E
 X-Endpoint-Received: by B4 Relay for linux-kernel-dev@aliel.fr/default with
@@ -129,84 +129,83 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Ronald Claveau <linux-kernel-dev@aliel.fr>
 
-The HDMI TX PHY found on Amlogic Meson SoCs is a child of the HHI
-system controller.
+Extend the existing Meson8 HDMI TX PHY binding to also cover the PHY
+found on the GXBB, GXL and G12A SoCs, using the following compatible
+strings:
 
-Add an optional "hdmi-phy" child node referencing the
-amlogic,meson-hdmi-tx-phy binding, and add it to the example.
+  - amlogic,meson-gxbb-hdmi-tx-phy
+  - amlogic,meson-gxl-hdmi-tx-phy
+  - amlogic,meson-g12a-hdmi-tx-phy
 
-Also add "#address-cells" and "#size-cells" properties needed to
-describe its "reg" property.
+The PHY is a child of the HHI system controller.
 
-The node is forbidden for the other system controller variants.
+Since the binding is no longer specific to the Meson8 family, rename it
+to amlogic,meson-hdmi-tx-phy.yaml and update its title accordingly.
+
+Also remove the "clocks" property and drop it from the examples as it is
+managed by the VPU.
 
 Signed-off-by: Ronald Claveau <linux-kernel-dev@aliel.fr>
 ---
- .../soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml  | 23 ++++++++++++++++++++++
- 1 file changed, 23 insertions(+)
+ ...-hdmi-tx-phy.yaml => amlogic,meson-hdmi-tx-phy.yaml} | 17 +++++++----------
+ 1 file changed, 7 insertions(+), 10 deletions(-)
 
-diff --git a/Documentation/devicetree/bindings/soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml b/Documentation/devicetree/bindings/soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml
-index 285edac4c082..137d3b6aad9f 100644
---- a/Documentation/devicetree/bindings/soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml
-+++ b/Documentation/devicetree/bindings/soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml
-@@ -36,6 +36,17 @@ properties:
-   phy:
-     type: object
+diff --git a/Documentation/devicetree/bindings/phy/amlogic,meson8-hdmi-tx-phy.yaml b/Documentation/devicetree/bindings/phy/amlogic,meson-hdmi-tx-phy.yaml
+similarity index 79%
+rename from Documentation/devicetree/bindings/phy/amlogic,meson8-hdmi-tx-phy.yaml
+rename to Documentation/devicetree/bindings/phy/amlogic,meson-hdmi-tx-phy.yaml
+index 6f9fd1c953f0..0c9c5d810905 100644
+--- a/Documentation/devicetree/bindings/phy/amlogic,meson8-hdmi-tx-phy.yaml
++++ b/Documentation/devicetree/bindings/phy/amlogic,meson-hdmi-tx-phy.yaml
+@@ -1,10 +1,10 @@
+ # SPDX-License-Identifier: (GPL-2.0 OR BSD-2-Clause)
+ %YAML 1.2
+ ---
+-$id: http://devicetree.org/schemas/phy/amlogic,meson8-hdmi-tx-phy.yaml#
++$id: http://devicetree.org/schemas/phy/amlogic,meson-hdmi-tx-phy.yaml#
+ $schema: http://devicetree.org/meta-schemas/core.yaml#
  
-+  "#address-cells":
-+    const: 1
-+
-+  "#size-cells":
-+    const: 1
-+
-+patternProperties:
-+  "^hdmi-phy@[0-9a-f]+$":
-+    type: object
-+    $ref: /schemas/phy/amlogic,meson-hdmi-tx-phy.yaml
-+
- allOf:
-   - if:
-       properties:
-@@ -80,6 +91,8 @@ allOf:
+-title: Amlogic Meson8, Meson8b and Meson8m2 HDMI TX PHY
++title: Amlogic Meson HDMI TX PHY
  
-         power-controller: false
-         phy: false
-+      patternProperties:
-+        "^hdmi-phy@[0-9a-f]+$": false
+ maintainers:
+   - Martin Blumenstingl <martin.blumenstingl@googlemail.com>
+@@ -29,16 +29,15 @@ properties:
+               - amlogic,meson8b-hdmi-tx-phy
+               - amlogic,meson8m2-hdmi-tx-phy
+           - const: amlogic,meson8-hdmi-tx-phy
+-      - const: amlogic,meson8-hdmi-tx-phy
++      - enum:
++          - amlogic,meson-gxbb-hdmi-tx-phy
++          - amlogic,meson-gxl-hdmi-tx-phy
++          - amlogic,meson-g12a-hdmi-tx-phy
++          - amlogic,meson8-hdmi-tx-phy
  
-   - if:
-       properties:
-@@ -104,6 +117,8 @@ allOf:
-           oneOf:
-             - $ref: /schemas/phy/amlogic,g12a-mipi-dphy-analog.yaml
-             - $ref: /schemas/phy/amlogic,meson-axg-mipi-pcie-analog.yaml
-+      patternProperties:
-+        "^hdmi-phy@[0-9a-f]+$": false
+   reg:
+     maxItems: 1
  
- required:
-   - compatible
-@@ -124,6 +139,8 @@ examples:
-         sysctrl: system-controller@0 {
-             compatible = "amlogic,meson-gx-hhi-sysctrl", "simple-mfd", "syscon";
-             reg = <0 0x400>;
-+            #address-cells = <1>;
-+            #size-cells = <1>;
+-  clocks:
+-    minItems: 1
+-    description:
+-      HDMI TMDS clock
+-
+   "#phy-cells":
+     const: 0
  
-             clock-controller {
-                 compatible = "amlogic,gxbb-clkc";
-@@ -155,6 +172,12 @@ examples:
-                 clocks = <&clk_vpu>, <&clk_vapb>;
-                 clock-names = "vpu", "vapb";
-             };
-+
-+            hdmi-phy@3a0 {
-+                compatible = "amlogic,meson-g12a-hdmi-tx-phy";
-+                reg = <0x3a0 0x1c>;
-+                #phy-cells = <0>;
-+            };
-         };
+@@ -53,13 +52,11 @@ examples:
+     hdmi-phy@3a0 {
+       compatible = "amlogic,meson8-hdmi-tx-phy";
+       reg = <0x3a0 0xc>;
+-      clocks = <&tmds_clock>;
+       #phy-cells = <0>;
      };
- 
+   - |
+     hdmi-phy@3a0 {
+       compatible = "amlogic,meson8b-hdmi-tx-phy", "amlogic,meson8-hdmi-tx-phy";
+       reg = <0x3a0 0xc>;
+-      clocks = <&tmds_clock>;
+       #phy-cells = <0>;
+     };
 
 -- 
 2.56.1
