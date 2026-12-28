@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 464D5606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62613606A682
 	for <linux-amlogic@archiver.kernel.org>; Mon, 28 Dec 2026 12:24:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=MrEqKGk8;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qsU6Ivmx
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=4N8PD1Sw;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GRBfZkNJ
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,78 +14,77 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Date:Subject:To:From:Reply-To:Cc:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=77EUpSkf/OnAazax27sX5cEr7Z/qknRAZM4XpLS2YFA=; b=MrEqKGk8pRAx70w+SN9NtqgjfX
-	gkviesiFXOBEPARC8f6ca6S6AEJh/pivkGxJLaK3xoKRbNC2cX0yFZZz/7xpX+HKW+VDwRWAypZFw
-	NmvoZDNwe6iXCT3K0E/w67a0jG8pnmqe5Gh9j17JX26WhMIZ2pQwv4hjftxUQcJeHFtvNvYUFgj3B
-	bkO4AlvCQ/C1Fl08iAEXkjIbRDZiG4GHVGFCzuusM7L+OOvjfGMRVQs3NbcErsLe8yaG7jnOLq6AA
-	XgXGoIuf97OliSgvRy3mv6q4c2UXAdWJaid81KSdWzbDfF0sxEEGMCzCdTgy4z0KBopjZEfIB1YPd
-	JT0udT6w==;
+	bh=pqndvR54XD9rZ+p+KjTWg+n1jOxf5q21CL3MEDKdoWY=; b=4N8PD1SwSDOlwzgBrFASrwRUvT
+	ozjiudIULKAc0zWmQb2iwvIMNXWiqNmobFFiBCtJeyvHGBftHfgkqJvXdxuWm3EfnrWvgYs5UREBS
+	5qXpDbvsLeezyOdjYtsFkebIKp5jcy2gWM5nIpcPSo9y4f54aqwyA6WLj8pLGpIvIfm9E4uaWadhV
+	Cckn1H6xz/ZUSgj3xDLdw2Pv6hcQax0/haQN0tZv0/qnPJ3tm8kbQr9rmvwB0OOw9SonFzqhRf0pL
+	ylUZsaGs+FHsfeIdQEu0qQgnUmvJswfYZTe55qKg+9KKI/W7v3tvQmORNC3HzlVd4cHd3bJQ6FeG5
+	J5AZ28Og==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xi9mM-00000002C8U-42fY;
-	Mon, 28 Dec 2026 12:24:42 +0000
-Received: from mail-wm1-x32a.google.com ([2a00:1450:4864:20::32a])
+	id 1xi9mN-00000002C8Z-0EEJ;
+	Mon, 28 Dec 2026 12:24:43 +0000
+Received: from mail-wm1-x330.google.com ([2a00:1450:4864:20::330])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xi9mI-00000002C6k-1MO5
+	id 1xi9mJ-00000002C6x-0xyM
 	for linux-amlogic@lists.infradead.org;
-	Mon, 28 Dec 2026 12:24:39 +0000
-Received: by mail-wm1-x32a.google.com with SMTP id 5b1f17b1804b1-4bdd71a0288so31017715e9.1
-        for <linux-amlogic@lists.infradead.org>; Mon, 28 Dec 2026 04:24:37 -0800 (PST)
+	Mon, 28 Dec 2026 12:24:40 +0000
+Received: by mail-wm1-x330.google.com with SMTP id 5b1f17b1804b1-4bd85564de9so36687435e9.2
+        for <linux-amlogic@lists.infradead.org>; Mon, 28 Dec 2026 04:24:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798460676; x=1799065476; darn=lists.infradead.org;
+        d=gmail.com; s=20260707; t=1798460677; x=1799065477; darn=lists.infradead.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Do62masxjRMMDyNrxEApS+Ov1gK0+ep25TFuI7X7/Z0=;
-        b=qsU6IvmxD8MMDPQvaV3b34SyqLa39YoUhcljG2GSD6j60IXigA24XNVuueiMbuJe2q
-         XP5/f9kPX4AF//aKpyaWkl3RzgUkda/nLDJAz43WJF6PpmYHU+g1nzkAWV1zD3O+saYW
-         kNj+Zv3sYBiV1Uri9Od6ROJuWJZNEjgJBc01/Cd4dBKxOACu+FNewjBvdG7J7OjNyr6H
-         Jo5wZRboSz6652eKst85T36nC4c/Uzee6u6U5cSvSGkOCkFombvh/LK0t2+SPD5NIhph
-         2KmXVaVG+NGV0/il72Gj4sWYAs1mgW0x+BqFla5mX1L5/CH+2ua3D4DLHtwdZUhHdD4p
-         lrfw==
+        bh=3gOK9z0BDxCcb6tnYvzGXNgA+RI1kLDNnoekemyAiYU=;
+        b=GRBfZkNJjrqx6row8krVSHitJtGcxsC+31LOqHkLE48BDBJgHfs0NvFjIupAUR7g5t
+         XS2iK2Tm65517GjZz/yvGiFPTinMuLgAIOhaJwiI8oRqP9LDBmEzOEMZlKvD4RXxBSv9
+         OchXuJYLu/FFOZVRDaUWPc/NJu4W3vDK8sQfFL5cqntSdc0TpJZ6QZYguozFQsltyMuE
+         UpZkv7pTgvYoo+PAhqDL/FT8pWdSxOHadLKBvarm29G8P736Wq7D888kXLhfNxMSsgY1
+         WMpXg7nSUs+V42JOfZHTb/pkbdgtb/ZHIDVf+i9jEW7IF6L4YwkFiroNVd/W4xmUTCWW
+         J8rg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798460676; x=1799065476;
+        d=1e100.net; s=20260707; t=1798460677; x=1799065477;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Do62masxjRMMDyNrxEApS+Ov1gK0+ep25TFuI7X7/Z0=;
-        b=q6Uek5u83H1tA8MkhIuQtRhyMZv/cEcAlXVVNaUvnmyHHjQiYmAtKLqEMKt/ncyzhL
-         yJfH/4yt6WGOWiiFU47rxdHCsjJ4ljOWmAg3su6F4N8P2VdSP98vY5Q/sP0szBphEHRh
-         JjZo7eLBGWIReqrnBjPrTPVsbkEV3ScKI3uLkN5zmZjau7T1xXo++3xEGDPbBNto8Aik
-         2EX/Ik18f8PRIO0k/IB8nRuEu37uaVjDxE1lWAEfv99F346yh99v8+t6RWJ/9v6s8XPI
-         35iC4DPqivXwSDvqtWBwdfCyr7vWL8GN3f3ZqYhRwW/5cvJCMImIQQUBc6GyKcI4KBsf
-         r78A==
-X-Gm-Message-State: AB4q+uGLgsgHXRN1aIIeIguk/Brv9WQpQvKonAJy+hRW7i/a8InqCL6g
-	QBFIVaQM8Xp7pBUmU8L3drjF/wjkEyWmWpbawmmuo49Ht0BOpSJ4eQyr2kGLZC95
-X-Gm-Gg: AZFdTZe4tqNIiD73eT0hGM17Yf9xviHzBrrN/6gSn3nN4U+CRfOtBft2McK92wdCvyL
-	vL+wQuqN7aCF59sk+ID+ukPoRdXs1H5oOcr5y/uHu/eMo0d2Q1+TSt3U8DkPT3setMJeAoX4d9o
-	bOVU3lf8hJ1+BEQ6WlbKd4egoMaZpZjbFO6vz4rr2nt84KSDchjOcDh+W1sCNDX0rLUrnmHfWUK
-	lxXz66S/E2IpR6XpH4cpAJrZJC38GQZSrtdoKRMU/VgstmtM5rllgzWTQ4iVwhU0/WRrS2c2kqb
-	BtD/YMdlo8KoU95ZQXW/zSviFQKqt+zbQEl1NAulEjkwJ60w0Lj/RPkXNxuZV75/leWMxzSkgBd
-	fKurBdg3pb9R1fAyPGssRe/stzQHuyaQvbFGuNSCys6Ra0CTL4ybD9XK0RoUciF0TvCVitS5JzF
-	++/8WlwTwYR772gs8rHRnW5K/ApFD9qYpVZ9RpK2q7jTWUM6zK54VzPQBTFvSVq53rgGIoQlOq+
-	HtUofoBZYmxtr9xVO9yHPTV1OopZjw0zJmfyRn+ttHYqgydy/dMC/50hZw1lpa6XMOWvOsYvNR8
-	JVrnDGB5SwNVCaDkvoRxwdOABRusKalT0O/+2S1KToul1CNntYg=
-X-Received: by 2002:a05:600c:4616:b0:4bd:8206:e828 with SMTP id 5b1f17b1804b1-4bdccf5d191mr243887185e9.12.1798460676403;
-        Mon, 28 Dec 2026 04:24:36 -0800 (PST)
+        bh=3gOK9z0BDxCcb6tnYvzGXNgA+RI1kLDNnoekemyAiYU=;
+        b=cAggW9viAzw/TKwpO10tsawfaM9tvDb32EbhXaxZB1+IdTcGHWKZPx2FksSp64pxsa
+         bYytvdkMgtAzGfTnqfx0KN3dLUomP6FZrs94D3g2CAe67Wg8czGj2U+NBYwg4t+lIlzL
+         Lz0U/EkppbhhEmWGJkx5EdhGmjFNN+ocGb9SZom96iX57LXx/eD9903jSeJ4pJxEjJfh
+         eLws3ffntKG0MnqtDTcOaomzx1CWb+HtrOPHQ/akGDlk5bX6cvH1i/E2aPp4XeDA4RjA
+         FbMWvDfClsbPAEldjNNLtjTDqkTukWYZxg1/5zGxS/RTBmytKnDptXccd4rxMdIAzUCp
+         1h8g==
+X-Gm-Message-State: AB4q+uEujhdEpnwhIoYRqHWMyn6NDbcxCJSvTG91yEWrhwOL5ikeF6T8
+	pR9qpET7VkQlKgoUMd7j3wWbsRROQKXNgKeBqzIDYak+sS5VbNy4XJlk1S9b91Z0
+X-Gm-Gg: AZFdTZdXTuqsjf5mIfM7Nqc6fN4OplVPAECckSDbLTXAjQ5+LWxsebFOlx17jz+SLAi
+	sX2BxGPB+T0v5A6hhSJJvSq6TjUMvpD+xhuPPnkxFDXtS+HyWvwxavvGDuHIuAI5cJezGumHDoD
+	T9xM8LTHJe+XwYAKnqZldcgHew7UvtraBtY4mo+W3KR6LFrkFXYiXIAjPFY2yPh8YMAqVMMLJhP
+	vPuYK50nbucdnCTDeDxHSBhhnC7/DqSVXUoV/cQcv5dRZFW+CSM9oeZfLkEqvMUY45FwgRlI74d
+	Rcgra+qXQ4pSkhnbHxCxmozqaT4YzV1XtY1UGxmgmdKut24bwxxXAhC1RMPcXDg2jvRMabCbqQB
+	rvrOwQO0GRajT8Ph1EnBPQidFlesrqCA2wjWQJ9SRb7zW6TSk8HoGMRdD7aJpyjbQVqP9ZDNE5H
+	Su76wpOhjekoEafKcRfbkK7tOoBn7QBrm6MHuwpt35fCfTJ78xntVUEsOVBNMECngQo6rje6VHz
+	Jlsvy+/6E+pt2t+/nAa5HLlZasicfy5/DUXsjiBL/wvg8Uocki6HusUzGQ5VEiKvRlyhKDdcNED
+	4jIjvSlIad2BIxTb+rTiZoy++KyI9dABMpR4UYii6dcHwmGoH+wIhWPttoRNwPfSE/s5iQDi
+X-Received: by 2002:a05:600c:620b:b0:4bd:828c:22f3 with SMTP id 5b1f17b1804b1-4bdcf8b0938mr316188595e9.22.1798460677287;
+        Mon, 28 Dec 2026 04:24:37 -0800 (PST)
 Received: from cachyos-x8664 ([79.117.201.6])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee238c2f9sm59986904f8f.57.2026.12.28.04.24.35
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eee238c2f9sm59986904f8f.57.2026.12.28.04.24.36
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 28 Dec 2026 04:24:35 -0800 (PST)
+        Mon, 28 Dec 2026 04:24:36 -0800 (PST)
 From: Josema <jomadeto@gmail.com>
 To: linux-amlogic@lists.infradead.org
-Subject: [PATCH 2/3] dt-bindings: arm: amlogic: add Magicsee C400 Plus bindings
-Date: Mon, 28 Dec 2026 13:24:32 +0100
-Message-ID: <20261228122433.895908-2-jomadeto@gmail.com>
+Subject: [PATCH 3/3] arm64: dts: amlogic: add Magicsee C400 Plus
+Date: Mon, 28 Dec 2026 13:24:33 +0100
+Message-ID: <20261228122433.895908-3-jomadeto@gmail.com>
 X-Mailer: git-send-email 2.98.0
 In-Reply-To: <20261228122433.895908-1-jomadeto@gmail.com>
 References: <20261228122433.895908-1-jomadeto@gmail.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261228_042438_360047_51FC26AE 
-X-CRM114-Status: UNSURE (   6.77  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261228_042439_282917_0B683B67 
+X-CRM114-Status: GOOD (  14.29  )
 X-Spam-Score: -2.1 (--)
 X-BeenThere: linux-amlogic@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -107,26 +106,87 @@ X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add the board compatible for the Magicsee C400 Plus, an Amlogic S912
-(GXM) based TV box.
+Add device tree for the Magicsee C400 Plus, an Amlogic S912 (GXM)
+based TV box.
+
+- Ethernet uses the internal PHY in RMII mode.
+- SDIO WiFi (QCA9377) is limited to 50 MHz; the 100 MHz default in
+  the q20x base causes the WiFi to fail on this board.
+- The SD card detect GPIO is unreliable (electrical noise on the CD
+  signal), so broken-cd is used to poll for card presence instead
+  of relying on hotplug detection.
+- Bluetooth (QCA9377) is attached to UART_A with RTS/CTS.
 
 Signed-off-by: Josema <jomadeto@gmail.com>
 ---
- Documentation/devicetree/bindings/arm/amlogic.yaml | 1 +
- 1 file changed, 1 insertion(+)
+ arch/arm64/boot/dts/amlogic/Makefile          |  1 +
+ .../amlogic/meson-gxm-magicsee-c400-plus.dts  | 45 +++++++++++++++++++
+ 2 files changed, 46 insertions(+)
+ create mode 100644 arch/arm64/boot/dts/amlogic/meson-gxm-magicsee-c400-plus.dts
 
-diff --git a/Documentation/devicetree/bindings/arm/amlogic.yaml b/Documentation/devicetree/bindings/arm/amlogic.yaml
-index 3c732230bfa1..5e734be14b45 100644
---- a/Documentation/devicetree/bindings/arm/amlogic.yaml
-+++ b/Documentation/devicetree/bindings/arm/amlogic.yaml
-@@ -133,6 +133,7 @@ properties:
-               - khadas,vim2
-               - kingnovel,r-box-pro
-               - libretech,aml-s912-pc
-+              - magicsee,c400-plus
-               - minix,neo-u9h
-               - nexbox,a1
-               - oranth,tx9-pro
+diff --git a/arch/arm64/boot/dts/amlogic/Makefile b/arch/arm64/boot/dts/amlogic/Makefile
+index 369c435f03d8..18feee7a4d68 100644
+--- a/arch/arm64/boot/dts/amlogic/Makefile
++++ b/arch/arm64/boot/dts/amlogic/Makefile
+@@ -76,6 +76,7 @@ dtb-$(CONFIG_ARCH_MESON) += meson-gxlx-s905l-p271.dtb
+ dtb-$(CONFIG_ARCH_MESON) += meson-gxlx-s905l-xiaomi-mibox4.dtb
+ dtb-$(CONFIG_ARCH_MESON) += meson-gxm-gt1-ultimate.dtb
+ dtb-$(CONFIG_ARCH_MESON) += meson-gxm-khadas-vim2.dtb
++dtb-$(CONFIG_ARCH_MESON) += meson-gxm-magicsee-c400-plus.dtb
+ dtb-$(CONFIG_ARCH_MESON) += meson-gxm-mecool-kiii-pro.dtb
+ dtb-$(CONFIG_ARCH_MESON) += meson-gxm-minix-neo-u9h.dtb
+ dtb-$(CONFIG_ARCH_MESON) += meson-gxm-nexbox-a1.dtb
+diff --git a/arch/arm64/boot/dts/amlogic/meson-gxm-magicsee-c400-plus.dts b/arch/arm64/boot/dts/amlogic/meson-gxm-magicsee-c400-plus.dts
+new file mode 100644
+index 000000000000..09d978ccb290
+--- /dev/null
++++ b/arch/arm64/boot/dts/amlogic/meson-gxm-magicsee-c400-plus.dts
+@@ -0,0 +1,45 @@
++// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
++/dts-v1/;
++
++#include "meson-gxm.dtsi"
++#include "meson-gx-p23x-q20x.dtsi"
++#include <dt-bindings/gpio/gpio.h>
++
++/ {
++	compatible = "magicsee,c400-plus", "amlogic,s912", "amlogic,meson-gxm";
++	model = "Magicsee C400 Plus";
++};
++
++&ethmac {
++	phy-mode = "rmii";
++	phy-handle = <&internal_phy>;
++};
++
++&sd_emmc_a {
++	status = "okay";
++	max-frequency = <50000000>;
++};
++
++&sd_emmc_b {
++	/delete-property/ cd-gpios;
++	/*
++	 * The card-detect GPIO is unreliable on this board (electrical noise
++	 * on the CD signal causes the card to be missed at boot), so poll for
++	 * card presence instead of relying on hotplug detection.
++	 */
++	broken-cd;
++};
++
++&uart_A {
++	status = "okay";
++	pinctrl-0 = <&uart_a_pins>, <&uart_a_cts_rts_pins>;
++	pinctrl-names = "default";
++	uart-has-rtscts;
++
++	bluetooth {
++		compatible = "qcom,qca9377-bt";
++		enable-gpios = <&gpio GPIOX_17 GPIO_ACTIVE_HIGH>;
++		max-speed = <2000000>;
++		clocks = <&wifi32k>;
++	};
++};
 -- 
 2.98.0
 
