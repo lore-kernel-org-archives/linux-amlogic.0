@@ -2,88 +2,61 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C26F4606A682
-	for <linux-amlogic@archiver.kernel.org>; Mon, 28 Dec 2026 10:40:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F012606A31F
+	for <linux-amlogic@archiver.kernel.org>; Mon, 28 Dec 2026 10:50:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=DaH4ybQz;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QlWn44XL
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=2SJdx74m
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=lists.infradead.org; s=bombadil.20210309; h=Sender:Content-Type:
-	List-Subscribe:List-Help:List-Post:List-Archive:List-Unsubscribe:List-Id:
-	In-Reply-To:References:From:Cc:Subject:To:Message-Id:Date:Mime-Version:
-	Reply-To:Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date
-	:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
+	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
+	Message-ID:Date:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=j+Xa1ouHfW1rOdDT78zGEI6hZnLWaK121zeiU3r1lJc=; b=DaH4ybQzN9jzibJUbNbz4Yy0r2
-	zE9X3Xn8U37n2xYboscihDNIcFSlIBOvTHbqa+BQcvQSsCWAewxxOVkliCFTMAHpzpu+ZCR7gFfQK
-	YncDxcMqbeI04TrI4ZNIyS43OooI/JTdJO+c1LirXWeGOgxBRZyPY8o06OkbIQf+J+onZBSA2GjHj
-	VXg2N8LVHeXCmjwd+ertSmQgLUC9GwSZJk+AlSHw2hmD3o54hPfgpXmUOp83XsXOHYCJPPB81eWjK
-	xRfwFo88SjKVHh3bMD0a7uWwTNYUg7J58O5bNdK6KSuElbW7stGzTSzT6B8rjt6gi7gRq+HpFiMoA
-	Bl50sm0Q==;
+	bh=nqKPeDG+R/oVni3GgfkM9gWVON6LGw2supV3hRN020M=; b=2SJdx74m4176NbbJ+23EpJHK3P
+	IgFrMT/ZK2qwYBq+d9SDki4ZAzlBf7VX9ANW68RWOk2czt/zICXLJnxU4jQvrGneLdosJF7giLJ/3
+	Eu3lY0QHQQ1477fsgqvjy0A2D3fFFp+b8LTD4hIixS0+Lc38WA36QM2ZKlPgsPxFrwKX0KscGnMwy
+	8xO2780pEqsJcCtwvXyRHuzlZjNMRvGk5tmJBhJcv0cVC/zZqpMk3V9vmf5N0IGFpaZ832osI2h4v
+	vfxNC0snBMVBsiaa//fb0OuWfkTHFPFotm8e4nL9CGCNrodJhYNjdQwgWfnCcLHSv/WV7ywgEoYs9
+	EAL6cZxw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xi894-00000001wEP-0IZr;
-	Mon, 28 Dec 2026 10:40:02 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xi8JR-00000001x9Z-1Dtn;
+	Mon, 28 Dec 2026 10:50:45 +0000
+Received: from [64.106.246.77] (helo=mailsc.amlogic.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xi893-00000001wDo-06wS;
-	Mon, 28 Dec 2026 10:40:01 +0000
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with UTF8SMTP id 73DBF440FE;
-	Mon, 28 Dec 2026 10:40:00 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id A17451F000E7;
-	Mon, 28 Dec 2026 10:39:59 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798454400;
-	bh=UKeEBqUZS+Qz8Kf3TH1nbpH/O7PbLkwAu4colb1cRPo=;
-	h=Date:To:Subject:Cc:From:References:In-Reply-To;
-	b=QlWn44XLsaOMTThkq7Zmt+kKdOrRiqB9JYsojLL25EbVr+xYZw3wgnhrfVY28MP0B
-	 TWHIgPpMIiUZtP+pgsIsSTeKXLYvTmXA31wYGbSe8r587/or2BvWDmIR+m8wgw6CNI
-	 q03+drPuYxPZok6dwhjuAnJLqfj8kkZMsd414SOB36NEKPnEnA8g9gdYi9P56Ti+2D
-	 gnW2O27YJSJQW0FDMYx5W83Emmhmy5SkDhklKvstJ7VlE8jU/VEHW8C0eJFhhOu3eF
-	 jQtpf1CcTYGKO7pLczlPeXgSxwP5r9icnjIQylOBZ3R6C5B0LNDLm/nqph7lv4vMNL
-	 Km0Rr9xTrxs6Q==
+	id 1xi8JN-00000001x97-1KKh;
+	Mon, 28 Dec 2026 10:50:43 +0000
+Received: from droid17-sz (10.28.11.139) by mailsc.amlogic.com (10.8.11.35)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Mon, 28 Dec
+ 2026 02:50:20 -0800
+From: Cheng Li <cheng.li@amlogic.com>
+To: =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
+CC: <vkoul@kernel.org>, <neil.armstrong@linaro.org>, <mani@kernel.org>,
+	<robh@kernel.org>, <krzk+dt@kernel.org>, <conor+dt@kernel.org>,
+	<khilman@baylibre.com>, <jbrunet@baylibre.com>,
+	<martin.blumenstingl@googlemail.com>, <maarten.lankhorst@linux.intel.com>,
+	<mripard@kernel.org>, <tzimmermann@suse.de>, <airlied@gmail.com>,
+	<simona@ffwll.ch>, <linux-phy@lists.infradead.org>,
+	<devicetree@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
+	<linux-amlogic@lists.infradead.org>, <linux-kernel@vger.kernel.org>,
+	<dri-devel@lists.freedesktop.org>
+Subject: Re: [PATCH v2 2/6] phy: amlogic: Add a new driver for the CVBS DAC (CVBS PHY)
+Date: Mon, 28 Dec 2026 10:50:07 +0000
+Message-ID: <20261228105007.3561025-1-cheng.li@amlogic.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <azItV8RIxpOd3SSo@monoceros>
+References: <20261228-cvbs-community-v2-0-aae2a041b48b@amlogic.com> <20261228-cvbs-community-v2-2-aae2a041b48b@amlogic.com> <azItV8RIxpOd3SSo@monoceros>
 X-Archived-By: <archiver.kernel.org>
-Mime-Version: 1.0
-Date: Mon, 28 Dec 2026 11:39:56 +0100
-Message-Id: <DNWAVK26UXIS.1TPOBWP1H38H6@kernel.org>
-To: "Miquel Raynal" <miquel.raynal@bootlin.com>
-Subject: Re: [PATCH RFC v2 00/35] spi: spi-mem: Express the dummy phase
- using cycles when relevant
-Cc: "Mark Brown" <broonie@kernel.org>, "Liang Yang"
- <liang.yang@amlogic.com>, "Feng Chen" <feng.chen@amlogic.com>, "Xianwei
- Zhao" <xianwei.zhao@amlogic.com>, "Han Xu" <han.xu@nxp.com>, "Conor Dooley"
- <conor.dooley@microchip.com>, "Valentina Fernandez"
- <valentina.fernandezalanis@microchip.com>, "Daire McNamara"
- <daire.mcnamara@microchip.com>, "Haibo Chen" <haibo.chen@nxp.com>, "Jyan
- Chou" <jyanchou@realtek.com>, "Yu-Chun Lin" <eleanor.lin@realtek.com>,
- "Maxime Coquelin" <mcoquelin.stm32@gmail.com>, "Alexandre Torgue"
- <alexandre.torgue@foss.st.com>, "Pratyush Yadav" <pratyush@kernel.org>,
- "Takahiro Kuwano" <takahiro.kuwano@infineon.com>, "Richard Weinberger"
- <richard@nod.at>, "Vignesh Raghavendra" <vigneshr@ti.com>, "Tudor Ambarus"
- <tudor.ambarus@linaro.org>, "Steven Rostedt" <rostedt@goodmis.org>, "Masami
- Hiramatsu" <mhiramat@kernel.org>, "Mathieu Desnoyers"
- <mathieu.desnoyers@efficios.com>, "Nicolas Ferre"
- <nicolas.ferre@microchip.com>, "Alexandre Belloni"
- <alexandre.belloni@bootlin.com>, "Claudiu Beznea"
- <claudiu.beznea@tuxon.dev>, "Matthias Brugger" <matthias.bgg@gmail.com>,
- "AngeloGioacchino Del Regno" <angelogioacchino.delregno@collabora.com>,
- "Yogesh Gaur" <yogeshgaur.83@gmail.com>, "Chris Packham"
- <chris.packham@alliedtelesis.co.nz>, =?utf-8?q?Jonathan_Neusch=C3=A4fer?=
- <j.neuschaefer@gmx.net>, "Michal Simek" <michal.simek@amd.com>, "Thomas
- Petazzoni" <thomas.petazzoni@bootlin.com>, "Alvin Zhou"
- <alvinzhou@mxic.com.tw>, "Cheng Ming Lin" <chengminglin@mxic.com.tw>,
- <linux-spi@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
- <linux-amlogic@lists.infradead.org>, <imx@lists.linux.dev>,
- <linux-riscv@lists.infradead.org>,
- <linux-stm32@st-md-mailman.stormreply.com>,
- <linux-arm-kernel@lists.infradead.org>, <linux-mtd@lists.infradead.org>,
- <linux-trace-kernel@vger.kernel.org>, <linux-mediatek@lists.infradead.org>,
- <openbmc@lists.ozlabs.org>
-From: "Michael Walle" <mwalle@kernel.org>
-X-Mailer: aerc 0.20.0
-References: <20261127-macronix-upstreaming-spi-mem-cycles-v2-0-5c93f5e5d630@bootlin.com> <DNNQUB3190DU.YL4SFPAJ2L4Z@kernel.org> <87qzffaqit.fsf@bootlin.com> <DNNRP55XDJQT.WUB3Z2UN2OVW@kernel.org> <87ld5mc329.fsf@bootlin.com> <DNNY8STV3M9W.7BO68LKN6R56@kernel.org> <87a4m2bl37.fsf@bootlin.com>
-In-Reply-To: <87a4m2bl37.fsf@bootlin.com>
+MIME-Version: 1.0
+X-ClientProxiedBy: mailsh.amlogic.com (10.18.11.5) To mailsc.amlogic.com
+ (10.8.11.35)
+X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
+X-CRM114-CacheID: sfid-20261228_025043_007171_19B98443 
+X-CRM114-Status: UNSURE (   3.84  )
+X-CRM114-Notice: Please train this message.
+X-Spam-Score: -1.1 (-)
 X-BeenThere: linux-amlogic@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -93,124 +66,26 @@ List-Post: <mailto:linux-amlogic@lists.infradead.org>
 List-Help: <mailto:linux-amlogic-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-amlogic>,
  <mailto:linux-amlogic-request@lists.infradead.org?subject=subscribe>
-Content-Type: multipart/mixed; boundary="===============8758575427280556876=="
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 Sender: "linux-amlogic" <linux-amlogic-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-9.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-7.8 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
---===============8758575427280556876==
-Content-Type: multipart/signed;
- boundary=8cd142eea624f1b98f6c88e645a00a06f13b853f1f252dd7c9394b4db96c;
- micalg=pgp-sha384; protocol="application/pgp-signature"
+Hello Uwe,
 
---8cd142eea624f1b98f6c88e645a00a06f13b853f1f252dd7c9394b4db96c
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
+Thanks for the review. I've dropped the <linux/mod_devicetable.h> include
+and changed the '=' alignment in phy_meson_cvbs_dac_driver to single
+spaces as you suggested. Both will be included in v3.
 
-On Fri Dec 18, 2026 at 5:38 PM CET, Miquel Raynal wrote:
-> Can you show me how to use those mode bits in the fspi driver? If you
-> can give me a diff that can be applied and writes nmodes and ndummy cycle=
-s
-> to the correct fields, I'll have a look. Don't bother about the external
-> details, just assume you get those two u8 variables as part of the
-> op->dummy structure, show me how you would use them.
-
-Totally untested/unverified:
-
---snip--
---- a/drivers/spi/spi-nxp-fspi.c
-+++ b/drivers/spi/spi-nxp-fspi.c
-@@ -652,16 +652,43 @@ static void nxp_fspi_prepare_lut(struct nxp_fspi *f,
- 		lutidx++;
- 	}
-
--	/* dummy bytes, if needed */
--	if (op->dummy.nbytes) {
--		lutval[lutidx / 2] |=3D LUT_DEF(lutidx, op->dummy.dtr ? LUT_DUMMY_DDR : =
-LUT_DUMMY,
-+	/* mode bits, if needed */
-+	if (op->mode.nbits) {
-+		u8 lut_op;
-+
-+		switch (op->mode.nbits) {
-+			case 1: lut_op =3D LUT_MODE; break;
-+			case 2: lut_op =3D LUT_MODE2; break;
-+			case 4: lut_op =3D LUT_MODE4; break;
-+			case 8: lut_op =3D LUT_MODE8; break;
-+			default:
-+				/* should of course go into spi_mem_supports_op() */
-+				return -EOPNOTSUPP;
-+		}
-+
-+		if (op->addr.dtr)
-+			lut_op |=3D 0x20; /* translate LUT_MODEx to LUT_MODEx_DDR */
-+
-+
-+		lutval[lutidx / 2] |=3D LUT_DEF(lutidx, lut_op,
-+					      LUT_PAD(op->addr.buswidth),
-+					      op->mode.value);
-+		lutidx++;
-+	}
-+
-+	/* dummy cycles, if needed */
-+	if (op->dummy.ncycles) {
- 		/*
-+		 * Can we always use DUMMY_SDR, even if address phase and data
-+		 * phase is in DDR mode? That would simplify things.  Assuming
-+		 * we can. Otherwise use DUMMY_DDR with ncycles * 2.
-+		 *
- 		 * Due to FlexSPI controller limitation number of PAD for dummy
- 		 * buswidth needs to be programmed as equal to data buswidth.
- 		 */
-+		lutval[lutidx / 2] |=3D LUT_DEF(lutidx, LUT_DUMMY,
- 					      LUT_PAD(op->data.buswidth),
--					      op->dummy.nbytes * 8 /
--					      op->dummy.buswidth);
-+					      op->dummy.ncycles);
- 		lutidx++;
- 	}
---snip--
-
-I wouldn't conflate the mode bits with the dummy cycles. The mode
-bits has an actual value, thus it should be counted in bits along
-with the actual value.
-
-Dummy cycles are really.. just cycles, no matter if SDR or DDR,
-though some controllers as the fspi one might need to convert it to
-DDR half cycles, if you cannot mix SDR mode cycles with DDR
-address/data phases.
-
--michael
-
---8cd142eea624f1b98f6c88e645a00a06f13b853f1f252dd7c9394b4db96c
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iKgEABMJADAWIQTIVZIcOo5wfU/AngkSJzzuPgIf+AUCazI8fRIcbXdhbGxlQGtl
-cm5lbC5vcmcACgkQEic87j4CH/h5EQF/cJfo6NsRRHBQWZqB36kDP9RxzDMC7ysz
-ZX59j7g2CD1rYlkEwuepFwB6xVr3bcrAAX9KsCsCbjcLLpM3xDrii+iRX/6WJlbZ
-6KF7ebD3DIauW9xTZebEJ+gXz4vzAKOVnZI=
-=YFEw
------END PGP SIGNATURE-----
-
---8cd142eea624f1b98f6c88e645a00a06f13b853f1f252dd7c9394b4db96c--
-
-
---===============8758575427280556876==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-Content-Disposition: inline
+Best regards,
+Cheng Li
 
 _______________________________________________
 linux-amlogic mailing list
 linux-amlogic@lists.infradead.org
 http://lists.infradead.org/mailman/listinfo/linux-amlogic
-
---===============8758575427280556876==--
-
