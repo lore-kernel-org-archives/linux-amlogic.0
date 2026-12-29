@@ -2,35 +2,35 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5905B606A31F
-	for <linux-amlogic@archiver.kernel.org>; Tue, 29 Dec 2026 08:51:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADDA9606A6B7
+	for <linux-amlogic@archiver.kernel.org>; Tue, 29 Dec 2026 08:51:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=RX0vRU8B
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=x0FYhq3L
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Message-ID:Date:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:
-	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
+	List-Archive:List-Unsubscribe:List-Id:MIME-Version:Message-ID:Date:Subject:CC
+	:To:From:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
 	List-Unsubscribe-Post:List-Owner;
-	bh=LIFr3cZ/pL5+DQHAwW6rutYOBxk/enGY0S5y42lEykk=; b=RX0vRU8BmTaKrckXC00iGXPSG+
-	68GHq7K6BGdOM/HXZ71j5PJHFu9QD/ZKEy4kwLJnQKr6owhrMNwF94xEwFoBKi5H9WVjvPvMRn3rZ
-	yrQbPXwbO75CA6zEJRhy8JFPLbvtNzcgzZ00WUYSHeHEfsOXu0O+yxFfLDLwooTPV008cITxyiUAf
-	0zFUK0TEirO3V5mf5JOPQlJiW1eRo0KYcCVshsFNJBcmlPBYkDT9Kk1TaLxRjCdAD2B/VrNBuovmK
-	6eWE1Is4U48B4ThXSjqxtoxCmju+DqcSX0/4bmiE8lMCH3zS6BesYaI1NkgKXFvHqDuoAEGY3lHsf
-	7JbvSeLA==;
+	bh=hU7vHqutQhiQq27EKiKM/P8TkZrtcwi6rLypKwHGI9w=; b=x0FYhq3LJZwtLSBMb74VyYry3l
+	MGyQLNsQsFHYNsvIjxmfekrsFGnAii80DxcNPf5muvKmJAy5LjanG2dC1wsz0C5kqx/JaRhoruvak
+	ptQ1dM4ve706nm8flEl42r/jG4Y6Fti92eg/uFW1cmB4SMA0RuI5vQDTYctwR9Fh+EeQCSVVERNyU
+	ydK7IztHzyN5eA6EoeasuZZC70aX+IQWe9YSAu1feRgqADQFSUsnzv7jBfTJavvPfnQuBh2BarMEj
+	PhQ+Mch1WoVUixAGoXVUihVgC5YXDRMlt4aFK5SQWjc/eYtbiIENKEPjzp1GZmq6Fpb2vAncDnGE9
+	FQjUgzVQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiSvQ-00000003f2t-0G9g;
-	Tue, 29 Dec 2026 08:51:20 +0000
+	id 1xiSvZ-00000003fAP-1SH5;
+	Tue, 29 Dec 2026 08:51:29 +0000
 Received: from [64.106.246.77] (helo=mailsc.amlogic.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiSvH-00000003exg-0VaD;
-	Tue, 29 Dec 2026 08:51:12 +0000
+	id 1xiSvI-00000003eyK-1VGu;
+	Tue, 29 Dec 2026 08:51:13 +0000
 Received: from droid17-sz (10.28.11.139) by mailsc.amlogic.com (10.8.11.35)
  with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Tue, 29 Dec
- 2026 00:51:06 -0800
+ 2026 00:50:52 -0800
 From: Cheng Li <cheng.li@amlogic.com>
 To: <vkoul@kernel.org>, <neil.armstrong@linaro.org>, <mani@kernel.org>,
 	<robh@kernel.org>, <krzk+dt@kernel.org>, <conor+dt@kernel.org>,
@@ -41,20 +41,18 @@ To: <vkoul@kernel.org>, <neil.armstrong@linaro.org>, <mani@kernel.org>,
 CC: <linux-phy@lists.infradead.org>, <devicetree@vger.kernel.org>,
 	<linux-arm-kernel@lists.infradead.org>, <linux-amlogic@lists.infradead.org>,
 	<linux-kernel@vger.kernel.org>, <dri-devel@lists.freedesktop.org>
-Subject: [PATCH v3 3/6] dt-bindings: display: meson-vpu: Add the CVBS DAC properties
-Date: Tue, 29 Dec 2026 08:50:36 +0000
-Message-ID: <20261229-cvbs-community-v3-3-04e920cf14ea@amlogic.com>
+Subject: [PATCH v3 0/6] drm/meson: add CVBS DAC PHY support for Amlogic Meson SoCs
+Date: Tue, 29 Dec 2026 08:50:33 +0000
+Message-ID: <20261229-cvbs-community-v3-0-04e920cf14ea@amlogic.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261229-cvbs-community-v3-0-04e920cf14ea@amlogic.com>
-References: <20261229-cvbs-community-v3-0-04e920cf14ea@amlogic.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+X-Change-ID: 20261225-cvbs-community-2f2a4b89f5cf
 X-ClientProxiedBy: mailsh.amlogic.com (10.18.11.5) To mailsc.amlogic.com
  (10.8.11.35)
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261229_005111_181839_A0C8E872 
-X-CRM114-Status: UNSURE (   7.68  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261229_005112_411901_8DD69B10 
+X-CRM114-Status: GOOD (  15.24  )
 X-Spam-Score: -1.1 (-)
 X-BeenThere: linux-amlogic@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -65,8 +63,8 @@ List-Post: <mailto:linux-amlogic@lists.infradead.org>
 List-Help: <mailto:linux-amlogic-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-amlogic>,
  <mailto:linux-amlogic-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Sender: "linux-amlogic" <linux-amlogic-bounces@lists.infradead.org>
 X-Spam-Status: No, score=-18.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
@@ -75,53 +73,81 @@ X-Spam-Status: No, score=-18.3 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-From: Martin Blumenstingl <martin.blumenstingl@googlemail.com>
-
-The CVBS DAC converts the digital video signal to the (analog) composite
-video baseband signal (CVBS). This DAC is part of the HHI registers.
-Add the phy and phy-names property to describe the relation between the
-VPU (which outputs the digital signal) and the CVBS DAC.
-
-Signed-off-by: Martin Blumenstingl <martin.blumenstingl@googlemail.com>
-Signed-off-by: Cheng Li <cheng.li@amlogic.com>
----
- .../devicetree/bindings/display/amlogic,meson-vpu.yaml        | 11 +++++++++++
- 1 file changed, 11 insertions(+)
-
-diff --git a/Documentation/devicetree/bindings/display/amlogic,meson-vpu.yaml b/Documentation/devicetree/bindings/display/amlogic,meson-vpu.yaml
-index 3ae45db85ea79..27b1931678286 100644
---- a/Documentation/devicetree/bindings/display/amlogic,meson-vpu.yaml
-+++ b/Documentation/devicetree/bindings/display/amlogic,meson-vpu.yaml
-@@ -81,6 +81,15 @@ properties:
-     description: should point to a canvas provider node
-     $ref: /schemas/types.yaml#/definitions/phandle
- 
-+  phys:
-+    maxItems: 1
-+    description:
-+      PHY specifier for the CVBS DAC
-+
-+  phy-names:
-+    items:
-+      - const: cvbs-dac
-+
-   power-domains:
-     maxItems: 1
-     description: phandle to the associated power domain
-@@ -127,6 +136,8 @@ examples:
-         interrupts = <3>;
-         #address-cells = <1>;
-         #size-cells = <0>;
-+        phys = <&cvbs_dac_phy>;
-+        phy-names = "cvbs-dac";
-         amlogic,canvas = <&canvas>;
- 
-         /* CVBS VDAC output port */
-
--- 
-2.49.0
-
-_______________________________________________
-linux-amlogic mailing list
-linux-amlogic@lists.infradead.org
-http://lists.infradead.org/mailman/listinfo/linux-amlogic
+QW1sb2dpYyBNZXNvbiBTb0NzIGVtYmVkIGEgQ1ZCUyBEQUMgd2hpY2ggY29udmVydHMgdGhlIGRp
+Z2l0YWwgdmlkZW8Kc2lnbmFsIGZyb20gdGhlIFZQVSBpbnRvIHRoZSBhbmFsb2cgY29tcG9zaXRl
+IHZpZGVvIGJhc2ViYW5kIHNpZ25hbC4KClRoaXMgc2VyaWVzIG1vZGVscyB0aGUgQ1ZCUyBEQUMg
+YXMgYSBnZW5lcmljIFBIWToKcGF0Y2hlcyAxLzIgYWRkIHRoZSBkdC1iaW5kaW5ncyBhbmQgdGhl
+IHBoeSBkcml2ZXIgZm9yIHRoZSBDVkJTIERBQywKY292ZXJpbmcgTWVzb244LCBNZXNvbjhiLCBH
+WEJCLCBHWEwsIEdYTSwgRzEyQS9HMTJCL1NNMSBhbmQgUzQuCnBhdGNoIDMgYWRkcyB0aGUgcGh5
+IGFuZCBwaHktbmFtZXMgcHJvcGVydGllcyB0byB0aGUgbWVzb24tdnB1CmJpbmRpbmcsIGFuZCBw
+YXRjaCA0IHN3aXRjaGVzIHRoZSBEUk0gQ1ZCUyBlbmNvZGVyIHRvIHRoZSBnZW5lcmljClBIWSBj
+b25zdW1lciBBUEksIG1vdmluZyBhbGwgU29DLXNwZWNpZmljIFZEQUMgcmVnaXN0ZXIgaGFuZGxp
+bmcKaW50byB0aGUgZGVkaWNhdGVkIFBIWSBkcml2ZXIuCnBhdGNoZXMgNS82IGFkZCB0aGUgQ1ZC
+UyBEQUMgbm9kZXMgZm9yIHRoZSBHMTJBIGFuZCBHWEJCL0dYTCBTb0NzLgoKVGhlIFBIWSBkcml2
+ZXIga2VlcHMgYmFja3dhcmRzIGNvbXBhdGliaWxpdHkgd2l0aCBvbGQgLmR0YnMgdGhyb3VnaAph
+IHBsYXRmb3JtX2RldmljZV9pZCB0YWJsZSwgc28gYm9hcmRzIHdpdGggb2xkIGRldmljZSB0cmVl
+cyBrZWVwCndvcmtpbmcgQ1ZCUyBvdXRwdXQuCgpTaWduZWQtb2ZmLWJ5OiBDaGVuZyBMaSA8Y2hl
+bmcubGlAYW1sb2dpYy5jb20+Ci0tLQpDaGFuZ2VzIGluIHYzOgotIGR0LWJpbmRpbmdzOiBkcm9w
+ICRub2RlbmFtZSBhbmQgdGhlIHBhcmVudCBzeXNjb24gY29tcGF0aWJsZSBzbmlwcGV0cwogIGZy
+b20gdGhlIGRlc2NyaXB0aW9uLCB1c2Ugb25seSBTb0Mtc3BlY2lmaWMgY29tcGF0aWJsZSBzdHJp
+bmdzLCBrZWVwIGEKICBzaW5nbGUgZXhhbXBsZSwgYW5kIGFkZCAjYWRkcmVzcy1jZWxscy8jc2l6
+ZS1jZWxscyBwbHVzIGEgdmlkZW8tZGFjCiAgbm9kZSB0byB0aGUgR1ggSEhJIHN5c2N0cmwgZXhh
+bXBsZS4gQ29uc3RyYWluIHZpZGVvLWRhYyBub2RlcyB3aXRoCiAgcGF0dGVyblByb3BlcnRpZXMg
+YW5kIHJlamVjdCB0aGVtIG9uIHRoZSBBTy9BWEcgc3lzY3RybCB2YXJpYW50cy4KLSBwaHk6IGFk
+ZCB0aGUgSEFTX0lPTUVNIGRlcGVuZGVuY3ksIHVzZSBudm1lbV9jZWxsX2dldCgpL252bWVtX2Nl
+bGxfcHV0KCkKICBmb3IgdGhlIHRyaW1taW5nIGNlbGwsIGZpeCB0aGUgUzQgQU5BQ1RSTCBkZXNj
+cmlwdGlvbiwgZHJvcCB0aGUKICBtb2RfZGV2aWNldGFibGUuaCBpbmNsdWRlLCBhbmQgZml4IHRo
+ZSBkcml2ZXIgc3RydWN0IGFsaWdubWVudAogIChyZXZpZXcgY29tbWVudHMgZnJvbSBLcnp5c3p0
+b2YgS296bG93c2tpIGFuZCBVd2UgS2xlaW5lLUvDtm5pZykuCi0gZHJtL21lc29uOiBhZGQgYSBQ
+SFkgbG9va3VwIHBsdXMgY29uc3VtZXIgcHJveHkgZGV2aWNlIGZvciBvbGQgRFRCcwogIHdpdGhv
+dXQgYSBDVkJTIERBQyBub2RlLCBkbyBub3QgcmVnaXN0ZXIgdGhlIENWQlMgY29ubmVjdG9yIHdo
+ZW4gbm8KICBQSFkgaXMgYXZhaWxhYmxlLCB0cmFjayBQSFkgcG93ZXIgc3RhdGUsIGFuZCBzZWxl
+Y3QKICBQSFlfTUVTT05fQ1ZCU19EQUMgd2l0aCBhIEhBU19JT01FTSBkZXBlbmRlbmN5LgotIGFy
+bTY0OiBkdHM6IHVzZSBzaW5nbGUgU29DLXNwZWNpZmljIGNvbXBhdGlibGUgc3RyaW5ncyBmb3Ig
+dGhlIEdYQkIsCiAgR1hMIGFuZCBHMTJBIENWQlMgREFDIG5vZGVzLgotIExpbmsgdG8gdjI6IGh0
+dHBzOi8vcGF0Y2gubXNnaWQubGluay8yMDI2MTIyOC1jdmJzLWNvbW11bml0eS12Mi0wLWFhZTJh
+MDQxYjQ4YkBhbWxvZ2ljLmNvbQoKQ2hhbmdlcyBpbiB2MjoKLSBGaXggdGhlIGJ1aWxkIGVycm9y
+IGluIHRoZSBEUk0gQ1ZCUyBlbmNvZGVyIHBhdGNoLgotIGR0LWJpbmRpbmdzOiByZW5hbWUgdGhl
+IENWQlMgREFDIGJpbmRpbmcsIGZpeCB0aGUgc3lzY3RybCBjb21wYXRpYmxlCiAgZGVzY3JpcHRp
+b24gYW5kIG52bWVtLWNlbGxzIG1heEl0ZW1zLCBjb3JyZWN0IHRoZSBTNCBleGFtcGxlCiAgaW5k
+ZW50YXRpb24sIGFuZCBhZGQgdmlkZW8tZGFjIGFuZCBhZGRyZXNzL3NpemUgY2VsbHMgdG8gdGhl
+IEdYIEhISQogIHN5c2N0cmwgYmluZGluZy4KLSBwaHk6IHNlbGVjdCBHRU5FUklDX1BIWSwgc2V0
+IHJlZ19zdHJpZGUsIGNsZWFyIHRoZSByZXNlcnZlZCBiaXRzIG9uCiAgcG93ZXItb2ZmLCBwcm9w
+YWdhdGUgcmVnbWFwIHdyaXRlIGVycm9ycywgZmFsbCBiYWNrIHRvIHRoZSBkZWZhdWx0CiAgdHJp
+bW1pbmcgdmFsdWUgZm9yIGludmFsaWQgbnZtZW0gZGF0YSwgYW5kIGRvY3VtZW50IHRoYXQgUzQg
+Q1RSTDEKICBiaXRzIDguLjMxIGFyZSBsZWZ0IHVudG91Y2hlZC4KLSBkcm0vbWVzb246IGZpeCB0
+aGUgUEhZIHJlZmVyZW5jZSBsaWZldGltZSBhbmQgY2xlYW4gdXAgdGhlIERSTSBicmlkZ2UKICBv
+biBwcm9iZSBmYWlsdXJlLgotIGFybTY0OiBkdHM6IGFkZCBhZGRyZXNzL3NpemUgY2VsbHMgYW5k
+IHR3by1jZWxsIHJlZyBlbnRyaWVzIGZvciB0aGUKICBHMTJBIGFuZCBHWCBDVkJTIERBQyBub2Rl
+cywgYW5kIGRyb3AgdGhlIHJlZHVuZGFudCBVMjAwIHN0YXR1cwogIG92ZXJyaWRlOyB1cGRhdGUg
+dGhlIGNvbW1pdCBtZXNzYWdlcyBhY2NvcmRpbmdseS4KLSBMaW5rIHRvIHYxOiBodHRwczovL3Bh
+dGNoLm1zZ2lkLmxpbmsvMjAyNjEyMjUtY3Zicy1jb21tdW5pdHktdjEtMC1kNjcyOTI5Y2UyNmZA
+YW1sb2dpYy5jb20KCi0tLQpDaGVuZyBMaSAoMyk6CiAgICAgIGRybS9tZXNvbjogY3Ziczogc3dp
+dGNoIHRvIFBIWSBjb25zdW1lciBBUEkKICAgICAgYXJtNjQ6IGR0czogYW1sb2dpYzogZzEyYTog
+YWRkIENWQlMgREFDIFBIWSBzdXBwb3J0CiAgICAgIGFybTY0OiBkdHM6IGFtbG9naWM6IGd4OiBh
+ZGQgQ1ZCUyBEQUMgUEhZIHN1cHBvcnQKCk1hcnRpbiBCbHVtZW5zdGluZ2wgKDMpOgogICAgICBk
+dC1iaW5kaW5nczogcGh5OiBBZGQgYmluZGluZ3MgZm9yIHRoZSBBbWxvZ2ljIE1lc29uIENWQlMg
+REFDCiAgICAgIHBoeTogYW1sb2dpYzogQWRkIGEgbmV3IGRyaXZlciBmb3IgdGhlIENWQlMgREFD
+IChDVkJTIFBIWSkKICAgICAgZHQtYmluZGluZ3M6IGRpc3BsYXk6IG1lc29uLXZwdTogQWRkIHRo
+ZSBDVkJTIERBQyBwcm9wZXJ0aWVzCgogLi4uL2JpbmRpbmdzL2Rpc3BsYXkvYW1sb2dpYyxtZXNv
+bi12cHUueWFtbCAgICAgICAgfCAgMTEgKwogLi4uL2JpbmRpbmdzL3BoeS9hbWxvZ2ljLG1lc29u
+LWN2YnMtZGFjLnlhbWwgICAgICAgfCAgNjUgKysrCiAuLi4vc29jL2FtbG9naWMvYW1sb2dpYyxt
+ZXNvbi1neC1oaGktc3lzY3RybC55YW1sICB8ICAyOSArKwogYXJjaC9hcm02NC9ib290L2R0cy9h
+bWxvZ2ljL21lc29uLWcxMi1jb21tb24uZHRzaSAgfCAgMTAgKwogYXJjaC9hcm02NC9ib290L2R0
+cy9hbWxvZ2ljL21lc29uLWd4LmR0c2kgICAgICAgICAgfCAgIDkgKwogYXJjaC9hcm02NC9ib290
+L2R0cy9hbWxvZ2ljL21lc29uLWd4YmIuZHRzaSAgICAgICAgfCAgIDQgKwogYXJjaC9hcm02NC9i
+b290L2R0cy9hbWxvZ2ljL21lc29uLWd4bC5kdHNpICAgICAgICAgfCAgIDQgKwogZHJpdmVycy9n
+cHUvZHJtL21lc29uL0tjb25maWcgICAgICAgICAgICAgICAgICAgICAgfCAgIDIgKwogZHJpdmVy
+cy9ncHUvZHJtL21lc29uL21lc29uX2VuY29kZXJfY3Zicy5jICAgICAgICAgfCAyMzMgKysrKysr
+Ky0tCiBkcml2ZXJzL2dwdS9kcm0vbWVzb24vbWVzb25fdmVuYy5jICAgICAgICAgICAgICAgICB8
+ICAxMyAtCiBkcml2ZXJzL3BoeS9hbWxvZ2ljL0tjb25maWcgICAgICAgICAgICAgICAgICAgICAg
+ICB8ICAxOSArCiBkcml2ZXJzL3BoeS9hbWxvZ2ljL01ha2VmaWxlICAgICAgICAgICAgICAgICAg
+ICAgICB8ICAgMSArCiBkcml2ZXJzL3BoeS9hbWxvZ2ljL3BoeS1tZXNvbi1jdmJzLWRhYy5jICAg
+ICAgICAgICB8IDUzMiArKysrKysrKysrKysrKysrKysrKysKIDEzIGZpbGVzIGNoYW5nZWQsIDg4
+MyBpbnNlcnRpb25zKCspLCA0OSBkZWxldGlvbnMoLSkKLS0tCmJhc2UtY29tbWl0OiA3NDJiYzVi
+ZjFjMTJkNGNhODZkZTNkNDVmYzMzNDc3ODEzMzJkZDU0CmNoYW5nZS1pZDogMjAyNjEyMjUtY3Zi
+cy1jb21tdW5pdHktMmYyYTRiODlmNWNmCgpCZXN0IHJlZ2FyZHMsCi0tICAKQ2hlbmcgTGkgPGNo
+ZW5nLmxpQGFtbG9naWMuY29tPgoKX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
+X19fX19fX19fX18KbGludXgtYW1sb2dpYyBtYWlsaW5nIGxpc3QKbGludXgtYW1sb2dpY0BsaXN0
+cy5pbmZyYWRlYWQub3JnCmh0dHA6Ly9saXN0cy5pbmZyYWRlYWQub3JnL21haWxtYW4vbGlzdGlu
+Zm8vbGludXgtYW1sb2dpYwo=
