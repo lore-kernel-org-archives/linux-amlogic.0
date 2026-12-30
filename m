@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 200D9606A695
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22D3F60A261B
 	for <linux-amlogic@archiver.kernel.org>; Wed, 30 Dec 2026 12:16:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=EJS3ZRZe;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NTO/r4X6
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=JxC7n5ur;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cOuWDAJW
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
@@ -14,71 +14,71 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-Id:MIME-Version:Subject:Date:From:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=gCpOzDKGbVqYG2xDK4b+66xASJqLMhtffhppJRHKu4g=; b=EJS3ZRZekpTkZnyyhiqYMkSIDC
-	FtLKi54rUUtDK8ykDU8M6OlH/Wp0jaz0FSJ1hJknCF5xgu4dnxles6oODsSY2/BFEtrdubsNXCdJh
-	IjlvgGihlo+Cy4cVF/poWMgHpB3UYfwL7F4BCri05Q18OsgOMpp3xoH553tg09LOFT2G1M1pkFOio
-	UYvb6fnPFIPTPJfwHUWFhTpWhHLKpi1mmMXEHOz6OqYmigRIflS0y/j+AKnYLBGfHnTvMYKarpc+U
-	gDH8CnKJRwE5tawrIAZ9rs+4PKXQyD0INJsntl6lHT/8P9bVDxe3oVUoJa2e5s9ATfB0btEz06Mw5
-	k0STv8Sw==;
+	bh=AccC8v+LH2ek3fZFWktbznJqDilt3MvMYjl67YfxuHU=; b=JxC7n5urDwvI6OpLbWq7Merczy
+	rKsKuJQ43Y2pER0KZ1qAAgvgbyfOWCGcD39ILjEztkCQthankjtq5dMCdtPpJFkvjmKl6ddplF/Vv
+	OPCjhLQsgi6BOmLoXvU+gSu8VHI0NATCRIAnQGVnuZrex3vRlsD04gXt6gdcIn3mzeC+GNMuT8Pyq
+	OmWoSwcvIisWrUPzcCKQjP8RLLOno3fnCSCTIl91jko99hxCDAcsKFd+OdYn3j9J1dLkfWVB0r0+g
+	Lal86jMyqvk0DM3bp/3f8yCzsqF3BiQ/+uv+c7df1a+5pJdXuvIqrCmy2DaDaQ2Cznw3G52FDOIlb
+	5SWiREvg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xisbD-00000005ZSZ-1cJU;
-	Wed, 30 Dec 2026 12:16:11 +0000
-Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
+	id 1xisbC-00000005ZRP-12cd;
+	Wed, 30 Dec 2026 12:16:10 +0000
+Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xisbA-00000005ZQV-44eF;
-	Wed, 30 Dec 2026 12:16:09 +0000
+	id 1xisbA-00000005ZQY-3H6V;
+	Wed, 30 Dec 2026 12:16:08 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by tor.source.kernel.org (Postfix) with ESMTP id DA94160EE8;
-	Wed, 30 Dec 2026 12:16:07 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 2ED8C446C0;
+	Wed, 30 Dec 2026 12:16:08 +0000 (UTC)
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1798632967;
-	b=n4AzO8jk8tEJZ4cSJAs3yOunfCQlvO7j8+IUv4ZQSPrxUtoF14HbOavZ6JqOY1rzC9UK
-	 zSN7SNCwrKepH+sz6OmXg+ThwIKq+Uiu5bMXZJZ/uqzSgLGKiLXWleWfYVy92k7rKRPgh
-	 rxRoGy8sjBCsUA1i4F0rznYvtkUVDwfdrP22Ts8EJrnRhq41IFt01K9ynDbgeU0ksS3iP
-	 5ORB4y8pUSKMCTKzLNuT97i5cj0YLpW3ZL5b2S7Sd7Bn4+9uQJR6RIcNnIKBhld25DRds
-	 M8UjXH8T/EZ+oKWkukFmBIfEKNgNsd+QcYI6+RA/Lf+B7U2O9SUknWltkwcplGIekXQ==
+	t=1798632968;
+	b=IixqBmkLSsnSDZ5Grs/Bp2aoZP889BbdzcWrL5VYH2Vh6LkumGp80jJLWp5XVcL2L/J5
+	 ScPHIMeNg+dkl1AmrZCmxfRHrRQ7i/wS6whOjlV7wz7y/sXlWtW5dbfQfzxL7PN4aTRnW
+	 HWcRZhcRVk7sm5lAm1+4dRhhFXcbhOqO+99hIC6ATHZJ7flsC7vmBBySxaFftVtHHRUtF
+	 1EXhAEC308kBqA+er4JrZxmRTv5O+87M6dTiZ49ywnX4QmauTrIEB/J7jGVSkBxydeANp
+	 MwpLkanawblJia88kpmSL0ZzG5x9ivNJq3HpB1aVsxLIRCp3b2F7Xxic/kaL/5zZY3Q==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1798632967;
+	c=relaxed/relaxed; t=1798632968;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=EDWafYjn9NQ44+57PKYHBKeEOCxbCzIZapa2V7D96ug=;
-	b=FUN4oOW7fqRL+5g//70qBtwWZiCnruxaeCprKMF5TzFT6f5+I79N48BjCnCZdRPtgOcV
-	 t0QqZZJ9c9Q7ye7RTADIJrFHO6wKaKyp0ymy7W0n/FW0Fq2rUFC8oAegXZmodlw+hNd63
-	 Ae2SSGLH37mr9fjt+FJ4RlJr0EM3ieUSTgwdJnAuwWY0Ezopes5JdTWHLicub9ZL6tKjD
-	 jqzthH2m7qNoxAIiH2iJ1qdsDmNuwlfudAVlM3PgKzUIhtchQMWfRz7Nflwv5EDov0GyC
-	 7RjY5mRg8bxnQZf1JmflZaKjtD5sU0OfHfp00vDIHVnc9NSZK/iEcW4HJWHVppikqJw==
+	bh=F4/ZFa6ud+gj0okKoUIb85RYDVDf+sEQ4twlMsy2ZGU=;
+	b=i6kl/aGfJDdXejQBxP9wlw4xPWQ+I0cSopGBukdnwtzAumhq4lYIe4VM79fxBPXBbjkX
+	 dWDlE6fmvWFnD12RT/f9BP/7x/7gVIJrN+Kkevl5QVcfqO8Fnst6yn9FjJTbYe7hrqazq
+	 ryTxD2N8DTP8lIxEhkHjNA3dZ9/G7tN5sFAv5g/N8eJjdhqqAvEOs12Iw1MoPn4d/OBvG
+	 YSLLHMer0btzGPq5PaRs69hcmrj7ROv9A9J4MrZcictB6a3uOy7gmZOvsyGjUDAG+rslY
+	 vd61NowiTGTkS/r3HTMjUYvq8sljunSOIs8iz6sJ6GiSOrFWyk3Y6BApwp4XypWaGQg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id B96AB1F000DD;
-	Wed, 30 Dec 2026 12:16:06 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 03F851F000E4;
+	Wed, 30 Dec 2026 12:16:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798632967;
-	bh=EDWafYjn9NQ44+57PKYHBKeEOCxbCzIZapa2V7D96ug=;
+	s=k20260515; t=1798632968;
+	bh=F4/ZFa6ud+gj0okKoUIb85RYDVDf+sEQ4twlMsy2ZGU=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=NTO/r4X6PpQNGJJhlcjmdrfjedMQHzl0HjltcPdACppRDNBJTnLbFZNjbhsGWp6bf
-	 h3Cb022wlgclLWBbK1Kuc4FiEQMQWuGx1uk/BS+1wLzrsIpUugp9n38PyM1dEqk7gH
-	 BU6F05zZhKMdBUX8DTgHUC/qUUx1ms2ml+itg3I1z9S7ghgMSaeUr3Sy3tmqieTb0r
-	 XUOsqrJS0/dzJ1DkVVKS5TtVjyWyFO4UzF3u3Mkm3WvYtlo9PqiIp+BjDg6FZCujNN
-	 XmAiCaxS4qXU7ovfj89tXzHgHKgAkh1smbM+zpL3DBeOutFrkAYtyaPJ4wuj0LFFZu
-	 Ulac2ME5hjyMw==
+	b=cOuWDAJWU6JpdiuI9nFsQZlwFLzhs8Sx+DV7DHMD6SHIuMFavd5E7dmP2qMlF/MT8
+	 DmqGpxxBcfAqLHPesQWdTOEgK4WwD1dOz1o65Z9+1bLX+BzqZKjW81Komk+PPjDl1z
+	 3J7JAhgDdYZHLI0XR1TQqc+/RhTY+eYJYk9Xyz/8UopaHdV85ou/Axbqn1yw+NJW4q
+	 pGUn4vquIiKXaZYR1BctMaUq9+cu5qUcAoEEhXbC9ruIK1o2RjkQgW5AQT08iJFZvj
+	 lrY0NLLbpEpyEL4wty5il1QZf0BvJxbYWSiJi8WmJtCOSWd0i97Rq7NfQpDjtC6PMB
+	 oE8Jd0WOZM+7w==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 4154858ADE;
+	by lkml.kernel.org (Postfix) with ESMTP id 8188A58AEE;
 	Wed, 30 Dec 2026 12:16:06 +0000 (UTC)
 From: Jian Hu via B4 Relay <devnull+jian.hu.amlogic.com@kernel.org>
-Date: Wed, 30 Dec 2026 20:15:40 +0800
-Subject: [PATCH RFT v5 01/16] clk: divider: Fix a division by zero in
- divider_ro_determine_rate()
+Date: Wed, 30 Dec 2026 20:15:41 +0800
+Subject: [PATCH RFT v5 02/16] clk: divider: Reject a zero rate in
+ divider_get_val()
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261230-meson_refactor_n-v5-1-d2400c9284d9@amlogic.com>
+Message-Id: <20261230-meson_refactor_n-v5-2-d2400c9284d9@amlogic.com>
 References: <20261230-meson_refactor_n-v5-0-d2400c9284d9@amlogic.com>
 In-Reply-To: <20261230-meson_refactor_n-v5-0-d2400c9284d9@amlogic.com>
 To: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
@@ -97,11 +97,11 @@ Cc: Carlo Caione <ccaione@baylibre.com>, linux-clk@vger.kernel.org,
  linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
  Jian Hu <jian.hu@amlogic.com>, Sashiko <sashiko-bot@kernel.org>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1798632963; l=3340;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1798632963; l=1461;
  i=jian.hu@amlogic.com; s=20260415; h=from:subject:message-id;
- bh=+9oUUGEydTYi/5QSAoV/GIW7PozXnzOR+RxcF15P8bE=;
- b=taHqimz7ikQFN32f4ZRA6pmdn8VBb6fnVKXuVqXSTNiERHaSvefbpR3ZDJEZWV8f4JXPy4YyG
- ftgOp7oXy3ADQp0Xzs2S24FikPluE7DekWnpIG3t53ZaoRMkTmxWYli
+ bh=dAyM87bMWo4tfL/+dd4rEto82y3wpqNGn8LS4wEMG0k=;
+ b=GsRY/llc0awHOgkIHgWnX8/UWa2R4PFyG+vnPee7Z2C7XOWqbauCr6v+p6pE63MhnLSDcjhVf
+ HsZjWlmyggIBcBcnv8vEZ5EwN2r3Op02cK/0KjLE1K1YsGAGOEfwfsO
 X-Developer-Key: i=jian.hu@amlogic.com; a=ed25519;
  pk=zHUE+rNtH9z+Sb8au1/elWknjFQmy5QDVkBoxleuOIA=
 X-Endpoint-Received: by B4 Relay for jian.hu@amlogic.com/20260415 with
@@ -129,96 +129,44 @@ X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 
 From: Jian Hu <jian.hu@amlogic.com>
 
-divider_ro_determine_rate() decodes the divisor from the register with
-_get_div() and then uses it as a divisor. Nothing guarantees that the
-decoded value is not zero: a divider table may not describe the value
-read from the register, and CLK_DIVIDER_ONE_BASED encodes a register
-value of zero as a divisor of zero.
+divider_get_val() computes the divisor with
+DIV_ROUND_UP_ULL(parent_rate, rate) without checking rate. A zero rate
+divides by zero: on architectures where the division traps this is an
+oops, and where it returns zero, _is_valid_div() accepts the value when
+the clock has no table and is not CLK_DIVIDER_POWER_OF_TWO, so a bogus
+divisor is programmed.
 
-With CLK_SET_RATE_PARENT this asks the parent to round a rate of zero,
-without it DIV_ROUND_UP_ULL() is called with a zero divisor, which is
-undefined and divides by zero.
+A zero rate can reach the set_rate() callback through the rate
+propagation: clk_calc_subtree() stores the recalc_rate() result of every
+child in child->new_rate, and clk_change_rate() calls set_rate() with
+that value, even when it is zero.
 
-Treat a zero divisor as a bypass when CLK_DIVIDER_ALLOW_ZERO is set and
-fall back to a divisor of one with a warning when the clock does not
-set it.
+This is also needed by the next patch, which makes a divider report 0 Hz.
 
-Since _get_div() now handles CLK_DIVIDER_ALLOW_ZERO, the condition of the
-WARN in divider_recalc_rate() is always true; simplify it while at it.
+Return -EINVAL when rate is zero.
 
-Fixes: e6d5e7d90be9 ("clk-divider: Fix READ_ONLY when divider > 1")
+Fixes: 9d9f78ed9af0 ("clk: basic clock hardware types")
 Reported-by: Sashiko <sashiko-bot@kernel.org>
-Link: https://lore.kernel.org/all/sashiko-outbox-242919@kernel.org/
+Link: https://lore.kernel.org/all/sashiko-outbox-260948@kernel.org/
 Signed-off-by: Jian Hu <jian.hu@amlogic.com>
 ---
- drivers/clk/clk-divider.c | 39 ++++++++++++++++++++++++++-------------
- 1 file changed, 26 insertions(+), 13 deletions(-)
+ drivers/clk/clk-divider.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/drivers/clk/clk-divider.c b/drivers/clk/clk-divider.c
-index f68216c65d3d..731eb00f7bed 100644
+index 731eb00f7bed..a7b752934935 100644
 --- a/drivers/clk/clk-divider.c
 +++ b/drivers/clk/clk-divider.c
-@@ -94,17 +94,26 @@ static unsigned int _get_table_div(const struct clk_div_table *table,
- static unsigned int _get_div(const struct clk_div_table *table,
- 			     unsigned int val, unsigned long flags, u8 width)
+@@ -436,6 +436,9 @@ int divider_get_val(unsigned long rate, unsigned long parent_rate,
  {
-+	unsigned int div;
+ 	unsigned int div, value;
+ 
++	if (!rate)
++		return -EINVAL;
 +
- 	if (flags & CLK_DIVIDER_ONE_BASED)
--		return val;
--	if (flags & CLK_DIVIDER_POWER_OF_TWO)
--		return 1 << val;
--	if (flags & CLK_DIVIDER_MAX_AT_ZERO)
--		return val ? val : clk_div_mask(width) + 1;
--	if (flags & CLK_DIVIDER_EVEN_INTEGERS)
--		return 2 * (val + 1);
--	if (table)
--		return _get_table_div(table, val);
--	return val + 1;
-+		div = val;
-+	else if (flags & CLK_DIVIDER_POWER_OF_TWO)
-+		div = 1 << val;
-+	else if (flags & CLK_DIVIDER_MAX_AT_ZERO)
-+		div = val ? val : clk_div_mask(width) + 1;
-+	else if (flags & CLK_DIVIDER_EVEN_INTEGERS)
-+		div = 2 * (val + 1);
-+	else if (table)
-+		div = _get_table_div(table, val);
-+	else
-+		div = val + 1;
-+
-+	/* A zero divisor is a bypass for the clocks which allow it */
-+	if (!div && (flags & CLK_DIVIDER_ALLOW_ZERO))
-+		div = 1;
-+
-+	return div;
- }
+ 	div = DIV_ROUND_UP_ULL((u64)parent_rate, rate);
  
- static unsigned int _get_table_val(const struct clk_div_table *table,
-@@ -143,9 +152,8 @@ unsigned long divider_recalc_rate(struct clk_hw *hw, unsigned long parent_rate,
- 
- 	div = _get_div(table, val, flags, width);
- 	if (!div) {
--		WARN(!(flags & CLK_DIVIDER_ALLOW_ZERO),
--			"%s: Zero divisor and CLK_DIVIDER_ALLOW_ZERO not set\n",
--			clk_hw_get_name(hw));
-+		WARN(1, "%s: Zero divisor and CLK_DIVIDER_ALLOW_ZERO not set\n",
-+		     clk_hw_get_name(hw));
- 		return parent_rate;
- 	}
- 
-@@ -380,6 +388,11 @@ int divider_ro_determine_rate(struct clk_hw *hw, struct clk_rate_request *req,
- 	int div;
- 
- 	div = _get_div(table, val, flags, width);
-+	if (!div) {
-+		WARN(1, "%s: Zero divisor and CLK_DIVIDER_ALLOW_ZERO not set\n",
-+		     clk_hw_get_name(hw));
-+		div = 1;
-+	}
- 
- 	/* Even a read-only clock can propagate a rate change */
- 	if (clk_hw_get_flags(hw) & CLK_SET_RATE_PARENT) {
+ 	if (!_is_valid_div(table, div, flags))
 
 -- 
 2.47.1
