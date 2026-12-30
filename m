@@ -2,106 +2,60 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53908606A335
-	for <linux-amlogic@archiver.kernel.org>; Wed, 30 Dec 2026 12:18:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28C47606A31F
+	for <linux-amlogic@archiver.kernel.org>; Wed, 30 Dec 2026 12:26:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=VKVAG7ak;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qGL1h+8k
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=XyJY7qVa;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XKZRYlLI
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
-	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:Cc:To:Subject:Message-ID:Date:From:
-	MIME-Version:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:In-Reply-To:References:
+	Content-Transfer-Encoding:Content-Type:Reply-To:List-Subscribe:List-Help:
+	List-Post:List-Archive:List-Unsubscribe:List-Id:Date:MIME-Version:References:
+	In-Reply-To:Cc:To:Subject:From:Message-ID:Content-ID:Content-Description:
+	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=bY/17iicN1QhdJjb7qrtN9ICF7CtKvq3tNuHYTRHnkc=; b=VKVAG7akOgxbcS6vIiYWXmiqgT
-	yeET4xiIdmeoqBT0ZXe+pbYStbuTsGL6aYipSwx0yo/DbuHB1wuJzic2F1kHTDg35XzzhKXu+vwqX
-	kNvRnYZ8Igos3yVmuiqa0rr9Fw3QuYwjgU150a7HQrP8pYbJO/nZ/6q+F3y0hYsSWlQafcUrvg6jh
-	WTko6AEI+u71IVZ+tUOLcjdPWDAeuBZEm6R+5Iv4Vyt0DScsSpvxeoAj+wAj2O3xk+GNbPRsZfc6H
-	hR0Zvuw/Kr22MYaOJtNT+FdoQeLtGV3paGa775e2uLuuHKoBTEPL3/H8vMf1p7uYdnF9NJZgIN72S
-	6gTMdGxg==;
+	bh=6kv2FjsvF1dlqqLEklH+SfHDf1C4wUKE7aEkibvztnA=; b=XyJY7qVaKmFo9O3cS77yL/r5L6
+	8LxM9z1u/MVQCxelgD6r2aNhhZ+tdIdwEkK/oqgjKJjvgHAm3B+4Lc/MnuiUszwjubj0JuVftuA5W
+	g6F9wwrNFrWgYs6FuTS8aJ+/X61tTG4DYTRe14s19sWPdXGtjO4xz0voDVb8jxi0+/wo5XW8Gs4W8
+	BRo3HQsg6bjvGHec1Tdw7oHDnFceqMKziRJVfWdo9Pdz5cacB5IwFrjLS5cYZXHdgx+R1pOlihxSN
+	m9vi6lHY0hu6K48aKej2RiGsV3XcWzBe+BT103Zn1X8R4n2wQ5TTx508F+Lr2Q6Y+ezpAsT8WZijr
+	o+IKI2sw==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xisdM-00000005bBH-3vxF;
-	Wed, 30 Dec 2026 12:18:24 +0000
-Received: from mail-qv1-xf35.google.com ([2607:f8b0:4864:20::f35])
+	id 1xislb-00000005c7X-1znC;
+	Wed, 30 Dec 2026 12:26:55 +0000
+Received: from tor.source.kernel.org ([2600:3c04:e001:324:0:1991:8:25])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xiscs-00000005asF-370v
+	id 1xisla-00000005c7J-0UlK
 	for linux-amlogic@lists.infradead.org;
-	Wed, 30 Dec 2026 12:17:57 +0000
-Received: by mail-qv1-xf35.google.com with SMTP id 6a1803df08f44-925c0b6adfdso8572916d6.3
-        for <linux-amlogic@lists.infradead.org>; Wed, 30 Dec 2026 04:17:54 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1798633073; cv=none;
-        d=google.com; s=arc-20260327;
-        b=ksGMi8g9Llhy0NHpJpaHykv2bozFv6tRIyzggSPETc1bk2M3M/rVi1F2yWdPGl386W
-         Tip5nDv4eLM1PxPAzDQQeN6QtGpVlglwKsDjVrluBCZPwrdfabfRC5NvzdOAMT2EEBZt
-         TR7YuXHxDhGAXeciz85FvQt3HjXhKBsQ1EyLzaAnEycqHHLuJn4RQ2nVhM3+1Vc55vt5
-         p2DeeVT+GeC8+VoBseZMplgGxQWmcPiuyZYLRqMHplQ88AgxYWFm8MvN1yo8brBgW1w2
-         7aLYFMaX40wGAdjyfqSCdmnGX99YddDzXQ98PO1w+Jry9k8+1UK1mJx8ra6qIhHs8M0c
-         T/Wg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=qAIwPooWZVgAw4yNy/1KdsVg5pUL7PAo46GTnR8yq6E=;
-        fh=ns0BgKpngwXaWZpTUztiBsx86xDjISVl3NbFRO0O8uQ=;
-        b=RXEAsShu8UTPba3JToojf3A9jlrGGqDWCQz0bh4w7RhoAM8mKV0dNmBPNRI3xmjf/3
-         wDQ7Lmt4FqBsn8+Is6bFrVgeFQf7vE7N/iUz4WoG8NkzMcbnvZM0qtK+0o3eyiGrZoPG
-         aPW/tan6kYK4EDCxGqWNzwkX3cUciD97UGv5e+UDpV67wBaAQRp3qm4tte4srzBw3l6k
-         6QG22JZARqxW3JgarvBHrIM3VLwTVKxwrUFD13AsRrsUvvmOEq1e0RTSTuDcsJ7ElD0J
-         Y9iQTkad544+4IPHEtj/k6zCp98ZD0i9hq5f1sLMySRcten5zo7I7pD16DMq1L0IRLpE
-         /hBg==;
-        darn=lists.infradead.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798633073; x=1799237873; darn=lists.infradead.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=qAIwPooWZVgAw4yNy/1KdsVg5pUL7PAo46GTnR8yq6E=;
-        b=qGL1h+8kxJSvxErTGIPSik/wHMxta+vtYasyBTuC8ws1n1BklPbehoBn3P8bV8XxxR
-         6gankZmd6K4JCzotMTvU+5yyidvxTBzqz+8noo8E0PqtxAnH6q79KxtgdXNT59Y85aOx
-         6A1/GjNA4kJbQgGkwsC0dCkNJRf0LIAC2bdDsiG5v9Ux8B8nrBI+W16S66B7/y7iRYPh
-         IADM02uV+17TbeEZqzpjbujox1MP/rG7uiJpLSEB3GQbaLI/xOpiZroY4MZTZeyN7aQ2
-         oOykABb3vhT/djpThgwMjGrWO0+mXZjlSThNZq9l4I+IE9xOQNJkV5z7z/WHZVUZQG6B
-         CS7w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798633073; x=1799237873;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=qAIwPooWZVgAw4yNy/1KdsVg5pUL7PAo46GTnR8yq6E=;
-        b=tuvlbaIXx6I42lSsUj2FwzCUUQUeylih5EV4tRga4AC6GUp37wkJevAEYFKorwSn3Y
-         JP3pch3uax8bnbWOpjpV6OoD/Gbl7yG9reiWgreb9b7LW5S3s1psaAL85sNNIGRqgpdQ
-         KnSrPgTwd2FC+P+uIXFHOQwXsrqYtFYWsB2Fkpk4z3pMP2uoCPerTQg7joLNDYouwvnd
-         0byupGM52u/T0pYWK1Ku5ykOfE3Z1vRZJb+OKktvXmn/D1Ucp+s0k6vlL4gHzDyD77EY
-         G2HTiHVZF2e/ycL5nYJJ2jW+LTu9FDXEnKaJfmGRd99ZBf/c/3Tp6gJyz644Jc+3KqL6
-         MI/Q==
-X-Forwarded-Encrypted: i=1; AL+hErF1TEoyDE2r3TWk2o/fl/vrK/PAcKHioSmF66gOspOBfZdd/5oOw9d/fvPtu0kgd+7X3qqGef9Wkxn5eqPB@lists.infradead.org
-X-Gm-Message-State: AB4q+uEAX2xmAzIUEidEYI5B6u0B8rlxfBQNsXL4CY5sQ02h11ySOlb3
-	u2iMik8yxHmqeYyeIw8l63F6geUyfv0uyO1mSoXNERifMMbrc7m3nhWWF4lvtwvQDVv4iPgffiH
-	P2osQsQw1D1MLdzlhjGUJHOzj+B0yTX0=
-X-Gm-Gg: AZFdTZd9tVjcz6GUmhT2otynK1TGvK9dq5bi267MOL//6FUlp0FaZSpdA/NrwI8fNul
-	fbJghvbkVAH2A4Zws+43bkKWjyBeJcQDcPyGbooG4oOh+ZGLTFyQKsEV5D4lVdPubhVbqDqqX4o
-	CtAj0jhzvrVD10LCsYYxNQyMDi5EAzHbRclccsriDv++zIOFXMfbvZOl7JzeVR+gUDa2uZ76o18
-	6kc6TzwpBqsM9xfwV5iDRiegqF0Jd4WgRG4qXzun7vzCXBIteovToxjy2bIqW6c2DsjtwMaj4fy
-	ojMqSWUEr8Ioazm0E5vZsl8xJiW8++H+Ubi+15FhaJO0dpm3xvloCeefoAx9zZg8q4YdUTsCOhm
-	0GF7oo5eDnTTeagB5tHPXA5seCpDTULDjFHpjQaDi7HG6HXK0bT3YKEWrmg==
-X-Received: by 2002:ad4:5f8b:0:b0:924:9ac7:6f6e with SMTP id
- 6a1803df08f44-9249fb70007mr633034806d6.1.1798633073104; Wed, 30 Dec 2026
- 04:17:53 -0800 (PST)
+	Wed, 30 Dec 2026 12:26:54 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by tor.source.kernel.org (Postfix) with ESMTP id 66C14601DC;
+	Wed, 30 Dec 2026 12:26:52 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C9F771F000D9;
+	Wed, 30 Dec 2026 12:26:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798633612;
+	bh=fD/gBoLoixtOfOn3Q6gdAsPa7S4c7ccNv2j9jSyRdkg=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=XKZRYlLIVHel8NCcIgm0jU2/B46WQA2rRSovlE5hrdcMM5LVPraNVei4H6b6CqBI2
+	 R+oHbhCo8NcnxT7p+S9LwrC4uRypGk3iUQClDWvNKZ3nzeinyC8okDiXRQDxI5hYSo
+	 jeG3UZh+MXYLk2M5NR0SiTm1ViemBIqcLW0MfWqslY8no0KgkyF7dDFMcda+ef3oJe
+	 xvG2/KZvX/NKz3TzYQ5VE6G0qXWs5mp56vZhqQlQVRXc7lbTU5BuZ6WsGu81oFvsMS
+	 QGaZoEWyz7YxXKLunrw/G99nV8Tsq0fkw2toeEzzSbPnwQ7iJqdoKapa7uIXsgcS3j
+	 Q+TZk9Hm9YuIA==
+Message-ID: <sashiko-outbox-292788@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH RFT v5 08/16] clk: meson: a1: Model the PLL pre-divider
+ as a divider clock
+To: "Jian Hu" <jian.hu@amlogic.com>
+Cc: linux-clk@vger.kernel.org, linux-amlogic@lists.infradead.org, devicetree@vger.kernel.org, robh@kernel.org, conor+dt@kernel.org, neil.armstrong@linaro.org
+In-Reply-To: <20261230-meson_refactor_n-v5-8-d2400c9284d9@amlogic.com>
+References: <20261230-meson_refactor_n-v5-0-d2400c9284d9@amlogic.com>
+ <20261230-meson_refactor_n-v5-8-d2400c9284d9@amlogic.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-From: Mayank Raut <msingh2127@gmail.com>
-Date: Wed, 30 Dec 2026 17:47:42 +0530
-X-Gm-Features: Aa3M54rSjHmTWCrbwwqHaSAIfOH92yaMeSI3Pyfns1hxprpSanLzgmbr0Q4eaD8
-Message-ID: <CAEsGsFnBRxub2e-dW-eBx_g1uCoc6FwGkbzRxN+O39Jk47V7JQ@mail.gmail.com>
-Subject: WAVE420L (Amlogic S905X4) support in mainline: wave5 or separate driver?
-To: Nas Chung <nas.chung@chipsnmedia.com>, Jackson Lee <jackson.lee@chipsnmedia.com>
-Cc: Neil Armstrong <neil.armstrong@linaro.org>, linux-media@vger.kernel.org, 
-	linux-amlogic@lists.infradead.org
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261230_041754_814767_9B07E0CD 
-X-CRM114-Status: UNSURE (   9.29  )
-X-CRM114-Notice: Please train this message.
-X-Spam-Score: -0.8 (/)
+Date: Wed, 30 Dec 2026 12:26:51 +0000
 X-BeenThere: linux-amlogic@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -111,44 +65,38 @@ List-Post: <mailto:linux-amlogic@lists.infradead.org>
 List-Help: <mailto:linux-amlogic-request@lists.infradead.org?subject=help>
 List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-amlogic>,
  <mailto:linux-amlogic-request@lists.infradead.org?subject=subscribe>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+Reply-To: sashiko-reviews@lists.linux.dev
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 Sender: "linux-amlogic" <linux-amlogic-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-0.0 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FORGED_GMAIL_RCVD,
-	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
-	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
-	autolearn_force=no version=4.0.1
+X-Spam-Status: No, score=-10.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
+	INCLUDES_CR_TRAILER,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS
+	autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Nas, hi Jackson,
-
-I am working on mainline Linux support for a set-top box based on
-the Amlogic S905X4 (SC2). Its HEVC encoder is a Chips&Media WAVE420L
-(register block at 0xfe310000). In the vendor BSP the kernel part is
-only a thin memory/IRQ/clock shim; the firmware upload and the whole
-command flow live in a userspace library.
-
-Before starting any work, I would like to ask:
-
-1. Is WAVE420L (WAVE4 generation) close enough to the WAVE5 host
-   interface that it could become a variant in the wave5 driver, or
-   would it need a separate driver?
-2. Is there public documentation, or reference host code under a
-   GPL-compatible licence, for the WAVE4 host interface?
-3. Is WAVE420L firmware available for redistribution in
-   linux-firmware, as the wave521c firmware is? Or is that only
-   possible through the SoC vendor (Amlogic)? I have asked Amlogic
-   separately.
-
-If WAVE420L is not something you can support upstream, that is
-useful to know too.
-
-Thanks,
-Mayank Raut
-
-_______________________________________________
-linux-amlogic mailing list
-linux-amlogic@lists.infradead.org
-http://lists.infradead.org/mailman/listinfo/linux-amlogic
+VGhhbmsgeW91IGZvciB5b3VyIGNvbnRyaWJ1dGlvbiEgU2FzaGlrbyBBSSByZXZpZXcgZm91bmQg
+MSBwb3RlbnRpYWwKaXNzdWUgdG8gY29uc2lkZXI6Ci0gW0xvd10gY2xrOiBtZXNvbjogYTE6IGNv
+bW1pdCBtZXNzYWdlIG9taXRzIGExX2hpZmlfcHJlZGl2IHJlc3RyaWN0aW9uCiAgdG8gZGl2PTEK
+LS0KCmNvbW1pdCA3YzRmNzc0MmZjYmY2ZTYzNzRhZGIyYTc4ZTgzNTI0OTlhNTA4YjY0CkF1dGhv
+cjogSmlhbiBIdSA8amlhbi5odUBhbWxvZ2ljLmNvbT4KCj4gY2xrOiBtZXNvbjogYTE6IE1vZGVs
+IHRoZSBQTEwgcHJlLWRpdmlkZXIgYXMgYSBkaXZpZGVyIGNsb2NrCj4KPiBUaGUgcHJlLWRpdmlk
+ZXIgaXMgY3VycmVudGx5IGRlc2NyaWJlZCBieSBhIGRlZGljYXRlZCBuIHBhcmFtZXRlciwKPiBh
+bHRob3VnaCBpdCBpcyBhIHBsYWluIGRpdmlkZXIgYmV0d2VlbiB0aGUgaW5wdXQgY2xvY2sgYW5k
+IHRoZSBEQ08uCj4KPiBNb2RlbCBpdCBhcyBhIHJlZ3VsYXIgZGl2aWRlciBjbG9jayBhbmQgbWFr
+ZSBpdCB0aGUgcGFyZW50IG9mIHRoZSBEQ08uCj4KPiBSZXZpZXdlZC1ieTogSmVyb21lIEJydW5l
+dCA8amJydW5ldEBiYXlsaWJyZS5jb20+Cj4gU2lnbmVkLW9mZi1ieTogSmlhbiBIdSA8amlhbi5o
+dUBhbWxvZ2ljLmNvbT4KCltTZXZlcml0eTogTG93XQpTaG91bGQgdGhlIGNvbW1pdCBtZXNzYWdl
+IG1lbnRpb24gdGhhdCBhMV9oaWZpX3ByZWRpdiBpcyBhbHNvIHJlc3RyaWN0ZWQgdG8KYSBkaXZp
+ZGVyIG9mIDE/CgpQcmV2aW91c2x5IGExX2hpZmlfcGxsIGFsbG93ZWQgbiA9IDEuLjMxLCBzbyBh
+IDI0IE1IeiBpbnB1dCBjb3VsZCBwcm9kdWNlCmV4YWN0IGludGVnZXIgcmF0ZXMgc3VjaCBhcyAx
+MDAwIE1IeiAobiA9IDMsIG0gPSAxMjUpLiAgRm9yY2luZyBkaXYgPSAxIGluCmExX2hpZmlfcGxs
+X3ByZWRpdl9kaXZfdGFibGUgc2hpZnRzIG5vbi0yNCBNSHogbXVsdGlwbGVzIG9udG8gdGhlIDE5
+LWJpdApmcmFjdGlvbmFsIGRpdmlkZXIgKDk5OTk5OTk4NSBIeiBmb3IgMTAwMCBNSHopIHRvIG1p
+bmltaXplIFBMTCBqaXR0ZXIuCgotLSAKU2FzaGlrbyBBSSByZXZpZXcgwrcgaHR0cHM6Ly9zYXNo
+aWtvLmRldi8jL3BhdGNoc2V0LzIwMjYxMjMwLW1lc29uX3JlZmFjdG9yX24tdjUtMC1kMjQwMGM5
+Mjg0ZDlAYW1sb2dpYy5jb20/cGFydD04CgpfX19fX19fX19fX19fX19fX19fX19fX19fX19fX19f
+X19fX19fX19fX19fX19fXwpsaW51eC1hbWxvZ2ljIG1haWxpbmcgbGlzdApsaW51eC1hbWxvZ2lj
+QGxpc3RzLmluZnJhZGVhZC5vcmcKaHR0cDovL2xpc3RzLmluZnJhZGVhZC5vcmcvbWFpbG1hbi9s
+aXN0aW5mby9saW51eC1hbWxvZ2ljCg==
