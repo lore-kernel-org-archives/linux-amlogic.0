@@ -2,102 +2,59 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4969606A31F
-	for <linux-amlogic@archiver.kernel.org>; Wed, 30 Dec 2026 13:19:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4CAE606A6A2
+	for <linux-amlogic@archiver.kernel.org>; Wed, 30 Dec 2026 14:04:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=ZQoViX+U;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cvptWvP2
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=Y02Lc95t
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
 	List-Archive:List-Unsubscribe:List-Id:MIME-Version:References:In-Reply-To:
-	Message-ID:Date:Subject:Cc:To:From:Reply-To:Content-ID:Content-Description:
+	Message-ID:Date:Subject:CC:To:From:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=S429E9Tf7pwxFVc1GWkkqUAEleddSisuTYktrHF0c60=; b=ZQoViX+Uh4efHhbPCW8xrdLYTy
-	lDMaq78dp36ZJgzf77F6x5ZIVd6CwKJlVKfRC1hpEGJ92Nv9j2nuy3eJvAhW9/6wj/LZ5cupWUpQ5
-	Dxsrnp0+pXWTvm2xL8hnMv1Lx17rxU0/p/r6/eltAwPVGD39KDXXA/MaAeR3flliJG2h5fErEEN1y
-	27kGmsT4TF5FRFtKMEwa94RLEvUVrRnDHZxhZUJwf/XQXNw6/8ihmojmfO7dZHHR7c5XCultek1BR
-	arycTCUVT6WyS18lh1xJtuP8HT9uujg+jD7cDUqUQIHoBfFlRI2ynI7/hKeTtEcMe2NjP4gDOFOyd
-	m3CnxAmQ==;
+	bh=46gTeyP4Xc951gb+aoKIQ5lbMwHDucVbmHDkwWCm1CQ=; b=Y02Lc95tO/tBeCzDmDfttUJPKM
+	h6Vl6dZA1SpUn1BDhC4K6As0eKD2OTpwEOuimcKf+glMFGuaUZfpCQzgBtfe6yKwoXRirELAdWO4J
+	EFtuEhvvNpxP7BLVLTkvUf/M5HLiAelx4vCit42wi4BPPEsaIzzCT8q29RJ73gejsZ4Ia4kdgt6kP
+	zVafEgSIZJ5x7E+Mc6cJBwQ/Na4EFjCaOwRWRQxIQyY3XdKM+ssgurpEQ3BPdz48wnF9KOZ01C6mo
+	Feor8uZVU+OXOFocB2qB57/KS4bOrv+G0NEynycWlMgrT0tkEek4053aLgjb6IMkT31wC+32F4G6M
+	dvP+VSwg==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xitad-00000005gGF-2ZmR;
-	Wed, 30 Dec 2026 13:19:39 +0000
-Received: from mail-wr1-x42b.google.com ([2a00:1450:4864:20::42b])
+	id 1xiuHl-00000005pf2-1Cuk;
+	Wed, 30 Dec 2026 14:04:13 +0000
+Received: from [64.106.246.77] (helo=mailsc.amlogic.com)
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xitab-00000005gF8-2SaI
-	for linux-amlogic@lists.infradead.org;
-	Wed, 30 Dec 2026 13:19:38 +0000
-Received: by mail-wr1-x42b.google.com with SMTP id ffacd0b85a97d-4efb90d8790so4617189f8f.0
-        for <linux-amlogic@lists.infradead.org>; Wed, 30 Dec 2026 05:19:37 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798636776; x=1799241576; darn=lists.infradead.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=hchyGhMf3Moje023MUg53+5jJaQgdi9trj/BBzzuG/w=;
-        b=cvptWvP2LP9y63SBEjpxyJ3SecSTpGPxoDSljyhQojYw4DiMfSwfmGnvAdHM3g6h4y
-         ICdpCsPRIQdeK1ZtQSMtgKdlKdjbvtLS+Y7h48g21pHX0wySGn7D3SNegn+VqFzkd+3P
-         /tI3o+9bnwA86HrZBfG5ePnvd2Gm6rh+C6CiNsQh5i9Xp/vAi8g/umU9fxY1yasEXuym
-         /Mq/CqYc4WJySSIUp+cNzqK4jDLhcpHca0MYkOhE+q8RLxFulA7GkyhsELBh/ZqXy5l7
-         ex8FB7Y0+ew6OqdUMzEgPsJcTIHMrxgXMdV3bZrUtMiCbNDnZZlsx3ATPmFaoehv4xxL
-         j2tQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798636776; x=1799241576;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=hchyGhMf3Moje023MUg53+5jJaQgdi9trj/BBzzuG/w=;
-        b=rgtnliL6Yhy0wSDry2h8t4M8RJ7VtBOgmWE+bF0R5ruVzD+s8Luje/wTb74nzQ7V9b
-         MVG2u3HxIzn8jxIM/6KqdHTT/30t3DGNEXuFFGKg6T8T62qiFzQrh/Qbeh//nn+ouO2J
-         k/KXtlulYG7J90ox8gCah//MH6ws9Hdz5XLMda2oxBLRbMX3LnjE7T05wJiWI/GpYmoO
-         GiqwaXJPFrXjnT2DbKzgg4nURm3TSnOAGh5kkr7T1E3HoJ7POIro//thG20x6k/rCl8x
-         LNwMJIt08JmMhjXVKC3dT4y/FEiMgrQ/LHVHcSVClFyu5jvjTNNzi5/xIGLRNl+6MtQL
-         bggQ==
-X-Forwarded-Encrypted: i=1; AL+hErHpmFYXFQIK0TNrxKGOnxPVLANSx92Rc9LLQAwSIasGgtR9QmXaBCs2buEVfUPaxUKilOUS7a22S1HS1KAU@lists.infradead.org
-X-Gm-Message-State: AB4q+uH0riBkRuxL0KmstZHmeuHGNOoZGg4KXOVLwb4eUDUmiSK/zJrX
-	hSFXdNqLQnIdkbNvL+P2V+km/28RE9UFABBntp9I4FoMCu2maDLZdi6X
-X-Gm-Gg: AZFdTZdNCXOeYNUbVF/8N90Ej3hMsH2T0w5XX3HE43eyCrApO9vOrN2b3UE6jwKSzST
-	KqVMZ2rwuGD8T5hC9Bpd8zZx3ImxTAapEG2euMsBcphBRpV/K1DyIxsBZ9XbovNHBUNeQ6xiOo+
-	PdxMe1dLIkXoW+MAR6Polsg9QDC7VV6izeJSkdumBwIRzhEwen1Ie4xrppJy4hBK2PxLNzNCzfG
-	RlOYkLnyRjBDv7/RJ+gu7K4rqwFQPqzNzTpZyBrvPohxjKHU7VQLjNuQrRUZHt5Rq1FqZUFcPQL
-	9plHPPqVm6pSWuv2VAJ+UoB+n2B+MfE0FosmRBym34IQs4m4JMs/x9pJ2/EaKsnGJ7cjSz3wf/B
-	OMuH3tdprOKd0wTlYkVDyT5LLiblxZjjJEaR8rbKvTpPsXzHUsioP265++9JjN8g9H2fMFSQEPH
-	c9nGTQlHKlx06YbvEg1y2FF5VEYGY6cDtHj/DAk0hzZ+MQ2OcIlKfeNPjcTVzqV4xAZaAo/d/6E
-	mw5V5aLHpVHxznF7BrYVKjhN427KHZ6ikutN/Gd7AOSi6JzYq+ceMonGcmxRTpvtej+8PsytljU
-	BXuknVqYBLwKo1qYMW+vA8/L6/9tzeIXDRc2PsWAWjBvVczKJga4+mb1hBZbAFss4BWPzRIPVwb
-	D3DA6dVml6r+d
-X-Received: by 2002:a5d:5f92:0:b0:4f1:6d66:1e53 with SMTP id ffacd0b85a97d-4f16d661f83mr13647968f8f.42.1798636775467;
-        Wed, 30 Dec 2026 05:19:35 -0800 (PST)
-Received: from localhost.localdomain ([79.117.198.103])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4f1426d1134sm46532709f8f.35.2026.12.30.05.19.34
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 05:19:34 -0800 (PST)
-From: Jose Nieto <jnieto.alaber@gmail.com>
-To: Neil Armstrong <neil.armstrong@linaro.org>,
-	Kevin Hilman <khilman@baylibre.com>,
-	linux-amlogic@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org
-Cc: Jerome Brunet <jbrunet@baylibre.com>,
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] arm64: dts: amlogic: khadas-vim3: add SPI NOR flash overlay
-Date: Wed, 30 Dec 2026 14:19:30 +0100
-Message-ID: <20261230131930.430874-1-jnieto.alaber@gmail.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261124111333.33734-1-jnieto.alaber@gmail.com>
-References: <20261103164730.160593-1-jnieto.alaber@gmail.com> <20261124111333.33734-1-jnieto.alaber@gmail.com>
+	id 1xiuHj-00000005peV-0FAw;
+	Wed, 30 Dec 2026 14:04:12 +0000
+Received: from droid17-sz (10.28.11.139) by mailsc.amlogic.com (10.8.11.35)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Wed, 30 Dec
+ 2026 06:04:03 -0800
+From: Cheng Li <cheng.li@amlogic.com>
+To: Krzysztof Kozlowski <krzk@kernel.org>
+CC: <vkoul@kernel.org>, <neil.armstrong@linaro.org>, <mani@kernel.org>,
+	<robh@kernel.org>, <krzk+dt@kernel.org>, <conor+dt@kernel.org>,
+	<khilman@baylibre.com>, <jbrunet@baylibre.com>,
+	<martin.blumenstingl@googlemail.com>, <maarten.lankhorst@linux.intel.com>,
+	<mripard@kernel.org>, <tzimmermann@suse.de>, <airlied@gmail.com>,
+	<simona@ffwll.ch>, <linux-phy@lists.infradead.org>,
+	<devicetree@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
+	<linux-amlogic@lists.infradead.org>, <linux-kernel@vger.kernel.org>,
+	<dri-devel@lists.freedesktop.org>
+Subject: Re: [PATCH v3 1/6] dt-bindings: phy: Add bindings for the Amlogic Meson CVBS DAC
+Date: Wed, 30 Dec 2026 14:03:50 +0000
+Message-ID: <20261230140350.1299809-1-cheng.li@amlogic.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261230-imperial-delightful-seal-fef4ff@quoll>
+References: <20261229-cvbs-community-v3-0-04e920cf14ea@amlogic.com> <20261229-cvbs-community-v3-1-04e920cf14ea@amlogic.com> <20261230-imperial-delightful-seal-fef4ff@quoll>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
+X-ClientProxiedBy: mailsh.amlogic.com (10.18.11.5) To mailsc.amlogic.com
+ (10.8.11.35)
 X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261230_051937_630764_2DC8CE56 
-X-CRM114-Status: UNSURE (   7.25  )
-X-CRM114-Notice: Please train this message.
+X-CRM114-CacheID: sfid-20261230_060411_096438_1C60440A 
+X-CRM114-Status: GOOD (  10.81  )
 X-Spam-Score: -1.1 (-)
 X-BeenThere: linux-amlogic@lists.infradead.org
 X-Mailman-Version: 2.1.34
@@ -111,23 +68,67 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-amlogic>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-amlogic" <linux-amlogic-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-3.0 required=3.0 tests=BAYES_00,DKIM_ADSP_CUSTOM_MED,
-	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,FORGED_GMAIL_RCVD,
-	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-8.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS,USER_AGENT_GIT autolearn=no
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Hi Neil, Kevin,
+On Wed, 30 Dec 2026 09:40:49 +0100, Krzysztof Kozlowski wrote:
+> On Tue, Dec 29, 2026 at 08:50:34AM +0000, Cheng Li wrote:
+> >   GXM reuses the GXL programming interface and is therefore described using
+> >   the amlogic,meson-gxl-cvbs-dac compatible.
+>
+> Do not write schema in free form text.
 
-This v2 has Neil's Reviewed-by from Nov 24, but I don't see it in
-amlogic-arm64-dt-for-v7.5 (up to 49db8ad2807a) nor in linux-next.
-Did it miss the queue? Is there still a chance to include it for v7.5,
-or should it be queued for v7.6?
+Ack, I'll remove that sentence from description in v4 and express it in
+compatible below.
 
-Thanks,
-Jose
+> > properties:
+> >   compatible:
+> >     enum:
+> >       - amlogic,meson8-cvbs-dac
+> >       - amlogic,meson8b-cvbs-dac
+> >       - amlogic,meson-gxbb-cvbs-dac
+> >       - amlogic,meson-gxl-cvbs-dac
+> >       - amlogic,meson-g12a-cvbs-dac
+> >       - amlogic,meson-s4-cvbs-dac
+>
+> What happened with the fallback compatible? First you claim ALL of these
+> were compatible. Now you claim NOTHING is compatible.
+
+Sorry, I misread your v2 comment and dropped all fallbacks instead of
+only removing the generic one. The register layouts and programming
+differ between meson8, gxbb, gxl, g12a and s4, while gxm matches gxl
+and meson8b matches meson8 in the driver. In v4 I'll use:
+
+  compatible:
+    oneOf:
+      - enum:
+          - amlogic,meson8-cvbs-dac
+          - amlogic,meson-gxbb-cvbs-dac
+          - amlogic,meson-gxl-cvbs-dac
+          - amlogic,meson-g12a-cvbs-dac
+          - amlogic,meson-s4-cvbs-dac
+      - items:
+          - const: amlogic,meson-gxm-cvbs-dac
+          - const: amlogic,meson-gxl-cvbs-dac
+      - items:
+          - const: amlogic,meson8b-cvbs-dac
+          - const: amlogic,meson8-cvbs-dac
+
+> This is just confusing and with several comments unaddressed I am
+> assuming you just send us slop.
+
+Fair enough. I already dropped $nodename, trimmed the parent syscon
+text, reduced to one example and updated the HHI sysctrl example in v3,
+and ran dt_binding_check/CHECK_DTBS=y, though I missed the free-form
+text and over-corrected the fallback compatible. I'll fix both and
+wait for any other reviews before sending v4 next week.
+
+Best regards,
+Cheng Li
 
 _______________________________________________
 linux-amlogic mailing list
