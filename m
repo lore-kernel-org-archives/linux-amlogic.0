@@ -2,99 +2,66 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7246606A31F
-	for <linux-amlogic@archiver.kernel.org>; Wed, 30 Dec 2026 08:23:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BD41606A684
+	for <linux-amlogic@archiver.kernel.org>; Wed, 30 Dec 2026 08:41:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=HYvHNfHz;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QbJwH/zO
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=NcA3YYGi;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mEVI0La6
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
-	List-Archive:List-Unsubscribe:List-Id:Cc:To:In-Reply-To:References:Message-Id
-	:MIME-Version:Subject:Date:From:Reply-To:Content-ID:Content-Description:
+	List-Archive:List-Unsubscribe:List-Id:In-Reply-To:MIME-Version:References:
+	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=Hbc8L3xT3JrQt+9gtdQ66/rdzi57dVwgtLl8Cdm6y68=; b=HYvHNfHzOBA0QVyRRw5efMSac1
-	GEU2nqY/RD2LfCGsAINQ/ft/1YznxSLsPZGiYTgu+IJvipOqYDRvFZoMMwNABKAg7tcsl1pNkNy+a
-	epvqtE5Bo7hUw591XjrdQ3wkluhF/4lnLEfaVGfWl2dKEepFR48DGv70qEagi91zfgMHtd056eWpi
-	A9cmFwGQKqMpdaRQsja5vdinCrmT8bODJ8i0QDhcn3Ct3U0u3xbX2A1Reb3TryjJPCfCJvOWyPbhN
-	/fKUcHYgC/qwiVRHrhBteNi7olQO4D2Lt5MzeRTlQWGNakH5eEUmQzLawVztGjokaaB2RpL8kU6a0
-	C81DgC2g==;
+	bh=nYIKTAFulckRf2qP0wn/kXQvy2tRPDQIIc2Cgb0oPQA=; b=NcA3YYGiXS/3sj4E5ELEjjOXUg
+	sBPKj34SHuv37Fk6s5Sfm308UOY4Qi7KReDdLA9JgyOmc3bHtF1d2iDexDQFKKSCWjG6EKjb4dX8/
+	s32acozT2kdrI2jbBlwHPVjM75n0C5eU2rIBCNviYUWLl3KDFJV7lAI21PLZo9wqybgLquvsYt3QR
+	lbn3WnQdm+kjK4vbJjWdXC7rc5sRyG/r429XnJh2u09orbiIIfevNQFhlqraSuigYX29PzbQVX1sV
+	LJ8ULnO23dE+5KJUhwGpFCf8nuG54oFfY6AozW8nkj3JBOzmxeX0qPSbC/OWZ09f5Vw49p42xKpuN
+	foRcIpQQ==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xioyU-00000005CGc-1ZDS;
-	Wed, 30 Dec 2026 08:23:58 +0000
-Received: from mail-wm1-x336.google.com ([2a00:1450:4864:20::336])
+	id 1xipEu-00000005Eq6-13vv;
+	Wed, 30 Dec 2026 08:40:56 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xioyK-00000005CAq-1aPF
-	for linux-amlogic@lists.infradead.org;
-	Wed, 30 Dec 2026 08:23:49 +0000
-Received: by mail-wm1-x336.google.com with SMTP id 5b1f17b1804b1-4bdb779be7fso45710295e9.1
-        for <linux-amlogic@lists.infradead.org>; Wed, 30 Dec 2026 00:23:47 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1798619026; x=1799223826; darn=lists.infradead.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=hatxQBx+wWupw1FVr/uPi1oM1pNwLw7o8VKi8OwBLwQ=;
-        b=QbJwH/zOCoJZ9ZjgRQ7oUFdF7MRkAKh4dNbLzHsOrwq6uMVv9qswCPqNeS0ULzeZaZ
-         OTBnQD4CwEUzm+sdKpKJMNEeMkjHZXpt/FBizVNpgLzEd8rLEj03Xoz+Q8VGf85h/yYF
-         NVDI3NmH4oAKD8ZiOqI0UQCOuNrM8egC9vPx43qp9nAjRRxvgkZf1nP/+k3l879jE/Hi
-         EL+771NCunQIp12RxG8jqg0ndhWYi1HZSbXsfs7QMGuj8xsEwkMALT6SAd1Y1mrzpl+e
-         JYXAMoFHZq8zbnHWxaPY9iEyWglcM53ON4cZnXjHgBk97k+sELe2bOenTp0/7k+hpNw3
-         nG5w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1798619026; x=1799223826;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=hatxQBx+wWupw1FVr/uPi1oM1pNwLw7o8VKi8OwBLwQ=;
-        b=GAydglitivsEEbpLdqgmcaYe/3WTztrK2hgwab4zP9sJ7ALWiCHGaWdL+L6l9YKHrS
-         LeWx/a0XX3ar0ikG9cb2Hu1P716h50RQYLU2LURT2JXAvDM+bmteuKZidFywSbHZci0s
-         NbEtmJi1MQo2Fvu/xUYlvvpPc1zqFbgT/tAompMbiEkBmhamcBR9axacJnH3ftcz6Liv
-         u3Mhf7y3JSooragRFvGrW/RZNaJtA/GtFHhYxqKyleTG1FSZv3e3MaOC5txRorrvNvie
-         qAdOLH+zN6Q6WZnNTb7S0uFz3kt05WjRq4Gllntn0MGrDj7yiGjNCTDbbcZhWurX2OtY
-         /urA==
-X-Forwarded-Encrypted: i=1; AL+hErGKnGw7zKi02WaqZp7907pOm1ZbXZj3AI/6NFecO5juBHqcg2x/zR2F4JnxT0ZvKW/ev6pFJAQRO6pGrYDw@lists.infradead.org
-X-Gm-Message-State: AB4q+uFiyq4qs/h61OAIt0cZVmTfBm0DNdaNd542d43UafUKhMcQYUFG
-	epvIHoVUtqWFq8o8523a7XXhvA1uGUEPvKPcC4ftfRc64K3HRDg4zljv
-X-Gm-Gg: AZFdTZdWHyKOew2xS9WpyJ0fgqLbldlOMlOU7PilodyARlMqFY8GcQ0wr67W2F8Q8A5
-	TXdyN40hk8EvmxU4VxgLh3V0O18gY9Ga6vWDwgRU3eDcUSp7Z9wF4Wxg8uxe7oQE+balQrrrb/m
-	UcvwdgJxrHaVyOp4szSJkpTieQPVhvXXvyLy2mDi4dDEIWcOX4f6regSQFTBR1ByPlk1nfZlpIR
-	yAmT4RfoYGmfrZgt+GGH32gdJW+cwqD7svYBs80EyLE23Gj06tpUG5u2McZL1Cj8c/rc1h/NITE
-	tgW9RGO8GODcc5BYpW53ix5X35LVboCb9dEHEvYNCHpGOnM5PmoaB6646yIp3XgCJ92J8jsBx+C
-	jUzdeOR6Svrwv2jPYqf+kwSLk2zKeJJADP4dh5NTfTB5tcEuimo8KTc2rpaI7wheUxFBI24H1N3
-	9fv+4m4qf4hp+RBFDCfN/UorjyrInyVulY+L0dzdQSzqOjZfyQF/VIiC+vE1FbcykFfQLvCPub8
-	KJha6exKYKX496ZK2ImTIgRcx5D1SHKG6bwuqynIhqTjn5/a1+xsaay2l4BoBsgTWgpEJG8QGNG
-	9GtZWBRnqX+dCOyTqZqxv+P7ha/wTf5WGLyofOj2APu2BeCJ
-X-Received: by 2002:a05:600c:468a:b0:4bd:8d8c:26cf with SMTP id 5b1f17b1804b1-4bdcf8b771cmr443170545e9.8.1798619026233;
-        Wed, 30 Dec 2026 00:23:46 -0800 (PST)
-Received: from [127.0.1.1] ([79.117.201.4])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ef09175d3asm73305677f8f.40.2026.12.30.00.23.45
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 30 Dec 2026 00:23:45 -0800 (PST)
-From: Josema <jomadeto@gmail.com>
-Date: Wed, 30 Dec 2026 09:23:30 +0100
-Subject: [PATCH v5 3/3] arm64: dts: amlogic: add Magicsee C400 Plus
+	id 1xipEs-00000005Ept-4B66;
+	Wed, 30 Dec 2026 08:40:55 +0000
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	by sea.source.kernel.org (Postfix) with ESMTP id 77E3341A5A;
+	Wed, 30 Dec 2026 08:40:54 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE00C1F000D9;
+	Wed, 30 Dec 2026 08:40:52 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1798620054;
+	bh=ojakhitNUzAyFexOz+AlaTeoonnQfgJuuzPHrBd8OfA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=mEVI0La6JOFXB+BxLMJpB1SNkkWnrAe+51Z/1gMwHdIh0Y82HEqExDpUGfOuf8Av5
+	 nCrOA3efpPEvHTPSqW7bziw9+YjZGKI/X5Te2T5W9Duq1cgWL371TxJ9qNv1wCtMQr
+	 rqmwWFrBzokn6aOTKhI4wpl9yRFaxCvTkhax4rLGA8buoLjAymUUeGyDidswFI1U+6
+	 0U8QTVolnDJO6w/O7ud2NhlzHrLv6IgsNeek6JIAQu6tY4GVrTwxa43Gf6BFco5i7z
+	 /MKQbe/3xr9BKju12e8GcHhTIZRbgxLZT9cTNfgELa8SlB4e/G5m4o7BEQdg/a6AUh
+	 PRoCfif9T2F8w==
+Date: Wed, 30 Dec 2026 09:40:49 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Cheng Li <cheng.li@amlogic.com>
+Cc: vkoul@kernel.org, neil.armstrong@linaro.org, mani@kernel.org, 
+	robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, khilman@baylibre.com, 
+	jbrunet@baylibre.com, martin.blumenstingl@googlemail.com, 
+	maarten.lankhorst@linux.intel.com, mripard@kernel.org, tzimmermann@suse.de, airlied@gmail.com, 
+	simona@ffwll.ch, linux-phy@lists.infradead.org, devicetree@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-amlogic@lists.infradead.org, linux-kernel@vger.kernel.org, 
+	dri-devel@lists.freedesktop.org
+Subject: Re: [PATCH v3 1/6] dt-bindings: phy: Add bindings for the Amlogic
+ Meson CVBS DAC
+Message-ID: <20261230-imperial-delightful-seal-fef4ff@quoll>
+References: <20261229-cvbs-community-v3-0-04e920cf14ea@amlogic.com>
+ <20261229-cvbs-community-v3-1-04e920cf14ea@amlogic.com>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
-Message-Id: <20261230-magicsee-c400-plus-v5-3-6e6472dd33ee@gmail.com>
-References: <20261230-magicsee-c400-plus-v5-0-6e6472dd33ee@gmail.com>
-In-Reply-To: <20261230-magicsee-c400-plus-v5-0-6e6472dd33ee@gmail.com>
-To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Neil Armstrong <neil.armstrong@linaro.org>, 
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
- Jerome Brunet <jbrunet@baylibre.com>, Kevin Hilman <khilman@baylibre.com>
-Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-amlogic@lists.infradead.org, 
- Josema <jomadeto@gmail.com>
-X-Mailer: b4 0.15.2
-X-CRM114-Version: 20100106-BlameMichelson ( TRE 0.9.0 (BSD) ) MR-646709E3 
-X-CRM114-CacheID: sfid-20261230_002348_578033_17DBC932 
-X-CRM114-Status: GOOD (  13.49  )
-X-Spam-Score: -2.1 (--)
+Content-Disposition: inline
+In-Reply-To: <20261229-cvbs-community-v3-1-04e920cf14ea@amlogic.com>
 X-BeenThere: linux-amlogic@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -107,90 +74,87 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-amlogic>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-amlogic" <linux-amlogic-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-14.0 required=3.0 tests=BAYES_00,
-	DKIM_ADSP_CUSTOM_MED,DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,
-	FREEMAIL_FORGED_FROMDOMAIN,FREEMAIL_FROM,HEADER_FROM_DIFFERENT_DOMAINS,
+X-Spam-Status: No, score=-15.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
 	INCLUDES_CR_TRAILER,INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,
-	SPF_PASS,USER_AGENT_GIT autolearn=ham autolearn_force=no version=4.0.1
+	SPF_PASS autolearn=ham autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-Add device tree for the Magicsee C400 Plus, an Amlogic S912 (GXM)
-based TV box.
+On Tue, Dec 29, 2026 at 08:50:34AM +0000, Cheng Li wrote:
+> From: Martin Blumenstingl <martin.blumenstingl@googlemail.com>
+> 
+> Amlogic Meson SoCs embed a Composite Video Baseband Signal DAC. Add the
+> bindings for this IP.
+> 
+> The VDAC clock is part of the VPU clock tree and is currently managed
+> by the DRM CVBS encoder through the VPU node, so this binding does not
+> describe a clock for the PHY.
+> 
+> Also declare the compatible for the S4 SoC, which uses the G12A
+> programming interface, with its registers in a standalone ANACTRL block.
+> 
+> Signed-off-by: Martin Blumenstingl <martin.blumenstingl@googlemail.com>
+> Signed-off-by: Cheng Li <cheng.li@amlogic.com>
 
-- Ethernet uses the internal PHY in RMII mode.
-- The SD card detect GPIO is unreliable (electrical noise on the CD
-  signal), so broken-cd is used to poll for card presence instead
-  of relying on hotplug detection.
-- Bluetooth (QCA9377) is attached to UART_A with RTS/CTS.
+I see half of the issues still not resolved...
 
-Signed-off-by: Josema <jomadeto@gmail.com>
----
- arch/arm64/boot/dts/amlogic/Makefile               |  1 +
- .../dts/amlogic/meson-gxm-magicsee-c400-plus.dts   | 40 ++++++++++++++++++++++
- 2 files changed, 41 insertions(+)
+> ---
+>  .../bindings/phy/amlogic,meson-cvbs-dac.yaml       | 65 ++++++++++++++++++++++
+>  .../soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml  | 29 ++++++++++
+>  2 files changed, 94 insertions(+)
+> 
+> diff --git a/Documentation/devicetree/bindings/phy/amlogic,meson-cvbs-dac.yaml b/Documentation/devicetree/bindings/phy/amlogic,meson-cvbs-dac.yaml
+> new file mode 100644
+> index 0000000000000..fffaf816d543d
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/phy/amlogic,meson-cvbs-dac.yaml
+> @@ -0,0 +1,65 @@
+> +# SPDX-License-Identifier: (GPL-2.0 OR BSD-2-Clause)
+> +# Copyright (C) 2026 Amlogic, Inc. All rights reserved
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/phy/amlogic,meson-cvbs-dac.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: Amlogic Meson Composite Video Baseband Signal DAC
+> +
+> +maintainers:
+> +  - Martin Blumenstingl <martin.blumenstingl@googlemail.com>
+> +
+> +description: |+
+> +  On Meson8, Meson8b, GXBB, GXL, GXM and G12A SoCs the CVBS DAC node is a
+> +  child of the HHI system controller described in
+> +  Documentation/devicetree/bindings/soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml
+> +
+> +  On S4 the CVBS DAC registers are located in the ANACTRL register area
+> +  which is not modeled as a syscon. The CVBS DAC node is then a standalone
+> +  node with its own reg property describing the VDAC registers.
+> +
+> +  GXM reuses the GXL programming interface and is therefore described using
+> +  the amlogic,meson-gxl-cvbs-dac compatible.
 
-diff --git a/arch/arm64/boot/dts/amlogic/Makefile b/arch/arm64/boot/dts/amlogic/Makefile
-index 369c435f03d8..18feee7a4d68 100644
---- a/arch/arm64/boot/dts/amlogic/Makefile
-+++ b/arch/arm64/boot/dts/amlogic/Makefile
-@@ -76,6 +76,7 @@ dtb-$(CONFIG_ARCH_MESON) += meson-gxlx-s905l-p271.dtb
- dtb-$(CONFIG_ARCH_MESON) += meson-gxlx-s905l-xiaomi-mibox4.dtb
- dtb-$(CONFIG_ARCH_MESON) += meson-gxm-gt1-ultimate.dtb
- dtb-$(CONFIG_ARCH_MESON) += meson-gxm-khadas-vim2.dtb
-+dtb-$(CONFIG_ARCH_MESON) += meson-gxm-magicsee-c400-plus.dtb
- dtb-$(CONFIG_ARCH_MESON) += meson-gxm-mecool-kiii-pro.dtb
- dtb-$(CONFIG_ARCH_MESON) += meson-gxm-minix-neo-u9h.dtb
- dtb-$(CONFIG_ARCH_MESON) += meson-gxm-nexbox-a1.dtb
-diff --git a/arch/arm64/boot/dts/amlogic/meson-gxm-magicsee-c400-plus.dts b/arch/arm64/boot/dts/amlogic/meson-gxm-magicsee-c400-plus.dts
-new file mode 100644
-index 000000000000..bad9e112975d
---- /dev/null
-+++ b/arch/arm64/boot/dts/amlogic/meson-gxm-magicsee-c400-plus.dts
-@@ -0,0 +1,40 @@
-+// SPDX-License-Identifier: (GPL-2.0+ OR MIT)
-+/dts-v1/;
-+
-+#include "meson-gxm.dtsi"
-+#include "meson-gx-p23x-q20x.dtsi"
-+#include <dt-bindings/gpio/gpio.h>
-+
-+/ {
-+	compatible = "magicsee,c400-plus", "amlogic,s912", "amlogic,meson-gxm";
-+	model = "Magicsee C400 Plus";
-+};
-+
-+&ethmac {
-+	phy-mode = "rmii";
-+	phy-handle = <&internal_phy>;
-+};
-+
-+&sd_emmc_b {
-+	/delete-property/ cd-gpios;
-+	/*
-+	 * The card-detect GPIO is unreliable on this board (electrical noise
-+	 * on the CD signal causes the card to be missed at boot), so poll for
-+	 * card presence instead of relying on hotplug detection.
-+	 */
-+	broken-cd;
-+};
-+
-+&uart_A {
-+	status = "okay";
-+	pinctrl-0 = <&uart_a_pins>, <&uart_a_cts_rts_pins>;
-+	pinctrl-names = "default";
-+	uart-has-rtscts;
-+
-+	bluetooth {
-+		compatible = "qcom,qca9377-bt";
-+		enable-gpios = <&gpio GPIOX_17 GPIO_ACTIVE_HIGH>;
-+		max-speed = <2000000>;
-+		clocks = <&wifi32k>;
-+	};
-+};
+Do not write schema in free form text.
 
--- 
-2.98.0
+> +
+> +properties:
+> +  compatible:
+> +    enum:
+> +      - amlogic,meson8-cvbs-dac
+> +      - amlogic,meson8b-cvbs-dac
+> +      - amlogic,meson-gxbb-cvbs-dac
+> +      - amlogic,meson-gxl-cvbs-dac
+> +      - amlogic,meson-g12a-cvbs-dac
+> +      - amlogic,meson-s4-cvbs-dac
+
+What happened with the fallback compatible? First you claim ALL of these
+were compatible. Now you claim NOTHING is compatible.
+
+This is just confusing and with several comments unaddressed I am
+assuming you just send us slop.
+
+Best regards,
+Krzysztof
 
 
 _______________________________________________
