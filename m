@@ -2,11 +2,11 @@ Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 37915606A31F
-	for <linux-amlogic@archiver.kernel.org>; Wed, 30 Dec 2026 10:37:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B42A606A31F
+	for <linux-amlogic@archiver.kernel.org>; Wed, 30 Dec 2026 10:37:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=YrjBKJHk;
-	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CvBaKEA+
+	dkim=pass (2048-bit key) header.d=lists.infradead.org header.i=@lists.infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=GkKEwt2b;
+	dkim=fail reason="signature verification failed" (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AhETjcyd
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	d=lists.infradead.org; s=bombadil.20210309; h=Sender:
 	Content-Transfer-Encoding:Content-Type:List-Subscribe:List-Help:List-Post:
@@ -14,54 +14,53 @@ DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
 	Message-ID:Subject:Cc:To:From:Date:Reply-To:Content-ID:Content-Description:
 	Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:
 	List-Unsubscribe-Post:List-Owner;
-	bh=HmaSi6GpOroMDpIOF3z3I8ni9Ig4llQNcByPfK+ONTY=; b=YrjBKJHkaiVsJR3eCtxIAN/YkM
-	m0LLEfIkSLGaed8L4ZXxauh6FPxyDtO5tCTEJfqjc3A4OZBOzVH5h+VJYXrwVYk02GQWQU410cMbN
-	IB3pizXT1WNThogt9mvEd/RRifpb19kN2rtgrl+xrLp0lWRfWJglWGP5kYXOvhtRVd3gkP6IuP4hk
-	WNIL4P5Kxkf4r0caF8BVnsj48oDXLMCvHg6Y/RC4YAWY/DbGWjmB0UHtNKXYB00RbI/mxV91OIL7j
-	XPiloFrBYsonU/oYXqmZZDoDTU3TRU0EyT6NYQA+mqnYbsSb2q8LSGBLVLd2/jlDEZmWa64tEZIxW
-	eoaMUXSQ==;
+	bh=YQypGHqDpXmL04r3yA5o2hbYw6FnqjxAGkjUN9O+XQI=; b=GkKEwt2b6BhjEpjlLF2XN5cf3K
+	yGkp2D2JC4/mQbuOE5V/qLFqxx1+g2splSE2ICPsE02HDGmELtS7wXb426a2J06PiR4UyRtDKss5i
+	yqPQ13yv+9ocXTvu7HEjN3ia1sF7zeyChPZimQI+K64ZgiWPStz5sXjbDpzqlSp+6GWdvvywVkI3N
+	Z+lbWw9yZJWS+xzn1IUtqLo9t+dYa1fAL0i30FbUxhYE4PfgGOfn29Csvv4QcCLVVGMYwrgfE3Owv
+	OAHndDq+jCWhBaTyQ4MN5Xw0UJWrhMKRFQP0uIluqISRzqqS/kgTbIFdYS9hrkg4SXKzkcI0LGrVm
+	Fvyo8zfA==;
 Received: from localhost ([::1] helo=bombadil.infradead.org)
 	by bombadil.infradead.org with esmtp (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xir3C-00000005Q6X-39x8;
-	Wed, 30 Dec 2026 10:36:58 +0000
-Received: from sea.source.kernel.org ([2600:3c0a:e001:78e:0:1991:8:25])
+	id 1xir3g-00000005QES-42q8;
+	Wed, 30 Dec 2026 10:37:28 +0000
+Received: from sea.source.kernel.org ([172.234.252.31])
 	by bombadil.infradead.org with esmtps (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xir3A-00000005Q6H-3yjs;
-	Wed, 30 Dec 2026 10:36:56 +0000
+	id 1xir3g-00000005QDz-0rOj
+	for linux-amlogic@lists.infradead.org;
+	Wed, 30 Dec 2026 10:37:28 +0000
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	by sea.source.kernel.org (Postfix) with ESMTP id 4CC6243C2F;
-	Wed, 30 Dec 2026 10:36:56 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 03CEE1F000D9;
-	Wed, 30 Dec 2026 10:36:54 +0000 (UTC)
+	by sea.source.kernel.org (Postfix) with ESMTP id 9DFCD403D2;
+	Wed, 30 Dec 2026 10:37:27 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 528AE1F000D9;
+	Wed, 30 Dec 2026 10:37:25 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1798627016;
-	bh=Q+PmxoZ6vltvo24mfByAl3ay784A6nhO0FHZRz9g0rs=;
+	s=k20260515; t=1798627047;
+	bh=9CgG5t6LOGIPAC5v/TIZRw08aobTcn9EaGCj63CMdaU=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=CvBaKEA+xJN+3a40DL56VWk62nb7s+W4QNldwJ8jROgebpmoFhYffNVgqkPl2Resn
-	 YtUUZ8DzAMCPJMLf3vJHZLciIN5l7SjDxnMaG0fyc8oB6bw4QxzCFSW9cmACU5BDqu
-	 eOfh3v8J1fnD13RpTWcvWmSSjQZRjx0/SQtYzrvJQRrMMmpqtDsegU0iphhOD9Bspk
-	 OvyA9/309voN/FqIVHjeue3d0c/YfDjv+GXanLkSETSNcwNxSuT1KuhClD2uMhcpOt
-	 OfM1ol/QY4Lwc6Jr9kpocdiXTidC5sfPguOeR2tg6AdoIrD6ykZ/hF5RfI+Mk02bAK
-	 wrmzpZxLKbxkQ==
-Date: Wed, 30 Dec 2026 11:36:51 +0100
+	b=AhETjcydo1VYkaWkKyaRFLgUI9+AvRlagih3Bv+OUvgs/v4kAn4PCkjHM0R7v4xr6
+	 By9tBjKpuHV1ktuN19oeGXX2wY+MmxyWNNc+Zp/wraOaW09rYR6tjsTtPmg4ymCOsq
+	 Y4Yo6hjmM3XnKvAolqcDGkfSSFBUs+F/lj/6XZPj9ajgLBNOwuHz8ro9yu1m4ZNDhW
+	 j34dPNNvTxyIMh4xaZTn35zNW6diOMgslAFOnby3QOIEnEZfi+rCTiyMy0EwfBKeal
+	 Ui4fxoWzsMB0/OeI1QzvTLzbFmooj0kzFJClrX5PupJGjShlS88IPSlKu6j5ayBzY4
+	 mr47yXfwTYH0A==
+Date: Wed, 30 Dec 2026 11:37:22 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
 To: Carlo Caione <ccaione@baylibre.com>
-Cc: Jerome Brunet <jbrunet@baylibre.com>, 
-	Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, 
-	Neil Armstrong <neil.armstrong@linaro.org>, Kevin Hilman <khilman@baylibre.com>, 
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>, Jiebing Chen <jiebing.chen@amlogic.com>, 
-	linux-sound@vger.kernel.org, devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-amlogic@lists.infradead.org
-Subject: Re: [PATCH 2/4] ASoC: meson: axg-toddr: Add S7 support
-Message-ID: <20261230-prodigious-controversial-nightingale-f30c06@quoll>
+Cc: sashiko-reviews@lists.linux.dev, linux-sound@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-amlogic@lists.infradead.org, robh@kernel.org, 
+	conor+dt@kernel.org, neil.armstrong@linaro.org, Jerome Brunet <jbrunet@baylibre.com>, 
+	Mark Brown <broonie@kernel.org>
+Subject: Re: [PATCH 1/4] ASoC: dt-bindings: amlogic,axg-fifo: Add S7 TODDR
+Message-ID: <20261230-laughing-outgoing-trout-36cdcf@quoll>
 References: <20261229-upstream-s7-audio-asoc-v1-0-b92dba53f52e@baylibre.com>
- <20261229-upstream-s7-audio-asoc-v1-2-b92dba53f52e@baylibre.com>
+ <20261229-upstream-s7-audio-asoc-v1-1-b92dba53f52e@baylibre.com>
+ <sashiko-outbox-291459@kernel.org>
+ <azOxKofVyLIcSo4v@macbook.tail959722.ts.net>
 X-Archived-By: <archiver.kernel.org>
 MIME-Version: 1.0
 Content-Disposition: inline
-In-Reply-To: <20261229-upstream-s7-audio-asoc-v1-2-b92dba53f52e@baylibre.com>
+In-Reply-To: <azOxKofVyLIcSo4v@macbook.tail959722.ts.net>
 X-BeenThere: linux-amlogic@lists.infradead.org
 X-Mailman-Version: 2.1.34
 Precedence: list
@@ -74,27 +73,26 @@ List-Subscribe: <http://lists.infradead.org/mailman/listinfo/linux-amlogic>,
 Content-Type: text/plain; charset="us-ascii"
 Content-Transfer-Encoding: 7bit
 Sender: "linux-amlogic" <linux-amlogic-bounces@lists.infradead.org>
-X-Spam-Status: No, score=-10.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
+X-Spam-Status: No, score=-5.0 required=3.0 tests=BAYES_00,DKIMWL_WL_HIGH,
 	DKIM_SIGNED,DKIM_VALID,DKIM_VALID_EF,HEADER_FROM_DIFFERENT_DOMAINS,
-	INCLUDES_PATCH,MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=ham
+	MAILING_LIST_MULTI,SPF_HELO_NONE,SPF_PASS autolearn=no
 	autolearn_force=no version=4.0.1
 X-Spam-Checker-Version: SpamAssassin 4.0.1 (2024-03-26) on
 	aws-us-west-2-korg-listserv-alma10-1
 
-On Tue, Dec 29, 2026 at 12:46:50PM +0100, Carlo Caione wrote:
->  static const struct of_device_id axg_toddr_of_match[] = {
->  	{
->  		.compatible = "amlogic,axg-toddr",
-> @@ -335,6 +388,9 @@ static const struct of_device_id axg_toddr_of_match[] = {
->  	}, {
->  		.compatible = "amlogic,sm1-toddr",
->  		.data = &sm1_toddr_match_data,
-> +	}, {
-> +		.compatible = "amlogic,s7-toddr",
-> +		.data = &s7_toddr_match_data,
+On Tue, Dec 29, 2026 at 02:31:40PM +0100, Carlo Caione wrote:
+> On Tue, Dec 29, 2026 at 11:52:41 +0100, sashiko-bot@kernel.org wrote:
+> 
+> ...
+> > [Severity: Medium]
+> > Should amlogic,s7-toddr require the amlogic,axg-toddr fallback compatible?
+> 
+> Sashiko is right in a way here because the AXG settings can't drive the
+> S7 TODDR. I added it as a fallback because the AXG sound card uses it to
+> find the capture FIFOs (as it already does for G12A and SM1 though).
 
-Entries look ordered by compatible, so don't just stuff things to the
-end.
+Yes, you should not use fallback if it is unusable for device driver
+handling this binding.
 
 Best regards,
 Krzysztof
